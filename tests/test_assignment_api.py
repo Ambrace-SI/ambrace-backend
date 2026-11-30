@@ -166,7 +166,9 @@ def start(world, student, group_id, assignment_id):
 def test_the_whole_loop_reaches_the_teacher(world, group):
     viva = set_viva(world, group, due_on="2099-01-01")
     assert viva["title"] == "Motion"
-    assert (viva["completed_count"], viva["average_score"]) == (0, None)
+    assert viva["completed_count"] == 0
+    # Teachers asked not to see a class average: it hid who needed help.
+    assert "average_score" not in viva
 
     assigned = world.api("riya").get("/api/v1/groups/assigned").json()
     assert [(a["title"], a["status"], a["owner_name"]) for a in assigned] == [
@@ -195,7 +197,7 @@ def test_the_whole_loop_reaches_the_teacher(world, group):
         session_id,
     )
     listed = world.api("teacher").get(f"/api/v1/groups/{group}/assignments").json()
-    assert (listed[0]["completed_count"], listed[0]["average_score"]) == (1, 7.0)
+    assert listed[0]["completed_count"] == 1
     results = asyncio.run(world.assignments.list_results(group, viva["assignment_id"]))
     assert [(r.student_id, r.feedback.score) for r in results] == [("riya", 7)]
     assert "private words" not in results[0].model_dump_json()
@@ -390,7 +392,7 @@ def test_the_owner_sees_who_has_done_a_viva_and_how_they_scored(world, group):
     assert response.headers["cache-control"] == "no-store"
     body = response.json()
     assert body["assignment"]["completed_count"] == 1
-    assert body["average_score"] == 8.0
+    assert "average_score" not in body
     assert [
         (s["name"], s["status"], s["score"], s["in_group"]) for s in body["students"]
     ] == [
@@ -440,9 +442,9 @@ def test_a_student_who_left_after_finishing_stays_in_the_results(world, group):
         ("Aman Gupta", "not_started", True),
         ("Riya Verma", "done", False),
     ]
-    # Done counts who is still in the group; the average keeps every result.
+    # Done counts who is still in the group.
     listed = world.api("teacher").get(f"/api/v1/groups/{group}/assignments").json()
-    assert (listed[0]["completed_count"], listed[0]["average_score"]) == (0, 9.0)
+    assert listed[0]["completed_count"] == 0
     report = world.api("teacher").get(
         f"/api/v1/groups/{group}/assignments/{aid}/results/riya"
     )

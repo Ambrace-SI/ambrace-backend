@@ -17,7 +17,7 @@ class GroupCreateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     name: GroupName
-    # Optional: a parent's group often spans classes.
+    # Required for a teacher (GroupService checks); a parent's group often spans classes.
     class_level: int | None = Field(
         default=None, ge=MIN_CLASS_LEVEL, le=MAX_CLASS_LEVEL, strict=True
     )

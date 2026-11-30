@@ -38,8 +38,6 @@ class AssignmentResponse(BaseModel):
     due_on: datetime.date | None
     created_at: datetime.datetime
     completed_count: int
-    # The mean score of those who finished it, to one decimal place.
-    average_score: float | None = None
 
 
 class StudentAssignmentResponse(BaseModel):
@@ -78,7 +76,6 @@ class StudentResultRow(BaseModel):
 
 class AssignmentResultsResponse(BaseModel):
     assignment: AssignmentResponse
-    average_score: float | None
     students: list[StudentResultRow]
 
 
