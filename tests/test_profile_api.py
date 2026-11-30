@@ -13,8 +13,10 @@ from app.main import app
 from app.services.profile_service import ProfileService
 
 NOW = datetime.datetime(2026, 11, 21, 10, 30, tzinfo=datetime.UTC)
+PHONE = "+919876543210"
 VALID = {
     "name": "Asha Rao",
+    "phone_number": PHONE,
     "class_level": 9,
     "board": "CBSE",
     "school_name": "Hill View School",
@@ -106,7 +108,7 @@ def test_school_details_are_optional_and_blank_text_means_absent(repository):
     repository.save.return_value = stored(school_name=None, school_address=None)
 
     for body in (
-        {"name": "Asha Rao", "class_level": 9, "board": "CBSE"},
+        {"name": "Asha Rao", "phone_number": PHONE, "class_level": 9, "board": "CBSE"},
         {**VALID, "school_name": "   ", "school_address": ""},
     ):
         assert TestClient(app).put("/api/v1/me", json=body).status_code == 200
@@ -121,7 +123,7 @@ def test_only_name_and_class_are_needed_to_complete_onboarding(repository):
     )
 
     response = TestClient(app).put(
-        "/api/v1/me", json={"name": "Asha Rao", "class_level": 9}
+        "/api/v1/me", json={"name": "Asha Rao", "phone_number": PHONE, "class_level": 9}
     )
 
     assert response.status_code == 200
@@ -174,7 +176,7 @@ def test_invalid_or_unexpected_fields_are_rejected(repository, change):
     repository.save.assert_not_awaited()
 
 
-@pytest.mark.parametrize("missing", ["name", "class_level"])
+@pytest.mark.parametrize("missing", ["name", "phone_number", "class_level"])
 def test_required_fields_cannot_be_omitted(repository, missing):
     body = {key: value for key, value in VALID.items() if key != missing}
 
@@ -218,7 +220,7 @@ def test_profile_text_is_never_logged(repository, caplog):
     TestClient(app).put("/api/v1/me", json=VALID)
     TestClient(app).get("/api/v1/me")
 
-    for private in ("Asha Rao", "Hill View School", "Lake Road"):
+    for private in ("Asha Rao", "Hill View School", "Lake Road", "98765"):
         assert private not in caplog.text
 
 
@@ -283,6 +285,7 @@ def test_a_field_added_to_storage_is_not_published_until_the_api_declares_it(
 
 EDUCATOR = {
     "name": "Meera Sharma",
+    "phone_number": PHONE,
     "account_type": "teacher",
 }
 
@@ -424,3 +427,55 @@ def test_an_existing_user_can_still_edit_their_profile(repository):
     response = TestClient(app).put("/api/v1/me", json={**VALID, "name": "Asha R"})
 
     assert response.status_code == 200
+
+
+@pytest.mark.parametrize(
+    "typed,e164",
+    [
+        ("9876543210", PHONE),
+        ("98765 43210", PHONE),
+        ("098765-43210", PHONE),
+        ("+91 98765 43210", PHONE),
+        ("+44 7400 123456", "+447400123456"),
+        ("+1 (650) 253-0000", "+16502530000"),
+    ],
+)
+def test_the_phone_number_is_stored_in_international_form(repository, typed, e164):
+    repository.save.return_value = stored(phone_number=e164)
+
+    response = TestClient(app).put("/api/v1/me", json={**VALID, "phone_number": typed})
+
+    assert response.status_code == 200
+    assert repository.save.await_args.args[1].phone_number == e164
+
+
+@pytest.mark.parametrize(
+    "phone_number",
+    [
+        None,
+        "",
+        "12345",
+        "1234567890",
+        "+91 12345 67890",
+        "+0123456789",
+        "98765abcde",
+        9876543210,
+    ],
+)
+def test_a_missing_or_malformed_phone_number_is_rejected(repository, phone_number):
+    response = TestClient(app).put(
+        "/api/v1/me", json={**VALID, "phone_number": phone_number}
+    )
+
+    assert response.status_code == 422
+    repository.save.assert_not_awaited()
+
+
+def test_a_profile_saved_before_phone_numbers_still_loads(repository):
+    repository.get.return_value = stored(phone_number=None)
+
+    response = TestClient(app).get("/api/v1/me")
+
+    assert response.status_code == 200
+    assert response.json()["onboarding_complete"] is True
+    assert response.json()["profile"]["phone_number"] is None

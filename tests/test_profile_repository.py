@@ -193,3 +193,18 @@ def test_a_parent_profile_round_trips_without_a_class(repository):
     loaded = asyncio.run(repository.get("owner"))
 
     assert (loaded.account_type, loaded.class_level) == ("parent", None)
+
+
+def test_a_profile_stored_before_phone_numbers_reads_with_none(client, repository):
+    client.put_item(
+        TableName=TABLE,
+        Item={
+            "pk": {"S": "USER#owner"},
+            "sk": {"S": "PROFILE"},
+            "data": {"S": '{"name": "Asha Rao", "class_level": 9}'},
+            "created_at": {"S": "2026-11-01T00:00:00+00:00"},
+            "updated_at": {"S": "2026-11-01T00:00:00+00:00"},
+        },
+    )
+
+    assert asyncio.run(repository.get("owner")).phone_number is None
