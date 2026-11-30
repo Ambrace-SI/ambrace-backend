@@ -60,6 +60,10 @@ class GroupLimitReached(Exception):
     pass
 
 
+class GroupClassRequired(ValueError):
+    """A teacher's group is one class, so its vivas can take the class from it."""
+
+
 def new_join_code() -> str:
     return "".join(secrets.choice(JOIN_CODE_ALPHABET) for _ in range(JOIN_CODE_LENGTH))
 
@@ -99,6 +103,9 @@ class GroupService:
         self, user_id: str, request: GroupCreateRequest
     ) -> GroupDetailResponse:
         educator = await self._require(user_id, "educator")
+        # A parent's group often spans classes, so only a teacher must pick one.
+        if educator.account_type == "teacher" and request.class_level is None:
+            raise GroupClassRequired
         if (
             len(await self.groups.list_owned_group_ids(user_id))
             >= MAX_GROUPS_PER_EDUCATOR

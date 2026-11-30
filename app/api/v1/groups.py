@@ -33,6 +33,7 @@ from app.schemas.group import (
 )
 from app.services.group_service import (
     AccountTypeRequired,
+    GroupClassRequired,
     GroupLimitReached,
     GroupService,
 )
@@ -66,6 +67,8 @@ async def _run[T](operation: Awaitable[T], event: str) -> T:
         raise HTTPException(404, "That code does not match any group.") from None
     except GroupFull:
         raise HTTPException(409, "This group is full.") from None
+    except GroupClassRequired:
+        raise HTTPException(422, "Pick the class this group is for.") from None
     except GroupLimitReached:
         raise HTTPException(409, "You have reached the limit of groups.") from None
     except AccountTypeRequired as error:
