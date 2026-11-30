@@ -64,8 +64,12 @@ def _group(points: Iterable[tuple[str, str]]) -> list[tuple[str, list[str]]]:
     return [(min(phrases, key=len), refs) for phrases, _, refs in ranked]
 
 
+def _students(count: int) -> str:
+    return "1 student" if count == 1 else f"{count} students"
+
+
 class HeuristicInsightGenerator:
-    id = "heuristic:v1"
+    id = "heuristic:v2"
 
     async def generate(self, data: InsightInput) -> InsightDraft:
         students = data.students
@@ -75,24 +79,26 @@ class HeuristicInsightGenerator:
         gaps = _group(
             (s.ref, point) for s in students for point in s.areas_of_improvement
         )
-        shared_gaps = [(label, refs) for label, refs in gaps if len(refs) > 1]
+        # In a group of one or two there are no class-wide patterns to wait for.
+        min_shared = 1 if len(students) <= 2 else 2
+        shared_gaps = [(label, refs) for label, refs in gaps if len(refs) >= min_shared]
         top_gaps = (shared_gaps or gaps)[:MAX_THEMES]
         average = sum(s.score for s in students) / len(students) if students else 0
 
         overview = (
-            f"{len(students)} students finished the viva on {data.chapter}, "
+            f"{_students(len(students))} finished the viva on {data.chapter}, "
             f"averaging {average:.1f} out of 10."
         )
         if top_gaps:
             label, refs = top_gaps[0]
-            overview += f' The most common gap ({len(refs)} students): "{label}".'
+            overview += f' The most common gap ({_students(len(refs))}): "{label}".'
 
         return InsightDraft(
             overview=overview,
             strengths=[
                 ThemeDraft(point=label, student_refs=refs)
                 for label, refs in strengths[:MAX_THEMES]
-                if len(refs) > 1
+                if len(refs) >= min_shared
             ],
             gaps=[GapDraft(point=label, student_refs=refs) for label, refs in top_gaps],
             students_to_support=[

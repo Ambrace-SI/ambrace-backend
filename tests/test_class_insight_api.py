@@ -56,6 +56,7 @@ PROFILES = {
     "aman": UserProfile(name="Aman Gupta", class_level=9),
     "zoya": UserProfile(name="Zoya Khan", class_level=9),
     "dev": UserProfile(name="Dev Patel", class_level=9),
+    "sita": UserProfile(name="सीता वर्मा", class_level=9),
 }
 
 
@@ -216,6 +217,75 @@ def test_fewer_than_three_results_is_not_enough_for_an_insight(world, viva):
     assert world.generator.inputs == []
 
 
+def small_viva(world, students):
+    """A group with only `students` in it, and one set viva."""
+    group = (
+        world.api("teacher")
+        .post("/api/v1/groups", json={"name": "Home", "class_level": 9})
+        .json()
+    )
+    for student in students:
+        world.api(student).post(
+            "/api/v1/groups/join", json={"code": group["join_code"]}
+        )
+    assignment = (
+        world.api("teacher")
+        .post(
+            f"/api/v1/groups/{group['group_id']}/assignments",
+            json={"curriculum_selection": selection()},
+        )
+        .json()
+    )
+    base = (
+        f"/api/v1/groups/{group['group_id']}/assignments/{assignment['assignment_id']}"
+    )
+    return SimpleNamespace(
+        group_id=group["group_id"], base=base, insight=f"{base}/insight"
+    )
+
+
+@pytest.mark.parametrize("students", [["riya"], ["riya", "aman"]])
+def test_a_group_smaller_than_three_needs_everyone_to_finish(world, students):
+    small = small_viva(world, students)
+    waiting = teacher(world).get(small.insight).json()
+    assert (waiting["status"], waiting["min_results"]) == (
+        "not_enough_results",
+        len(students),
+    )
+
+    for student in students:
+        finish(world, small, student)
+
+    assert teacher(world).get(small.insight).json()["status"] == "ready_to_generate"
+    response = teacher(world).post(small.insight)
+    assert response.status_code == 200, response.text
+    assert response.json()["insight"]["based_on"] == len(students)
+    assert len(world.generator.inputs[0].students) == len(students)
+
+
+def test_the_minimum_follows_the_group_as_students_leave(world, viva):
+    finish(world, viva, "riya")
+    finish(world, viva, "aman")
+    for student in ("zoya", "dev"):
+        world.api(student).delete(f"/api/v1/groups/joined/{viva.group_id}")
+
+    body = teacher(world).get(viva.insight).json()
+
+    assert (body["status"], body["min_results"]) == ("ready_to_generate", 2)
+
+
+def test_a_group_of_three_or_more_still_needs_three(world, viva):
+    finish(world, viva, "riya")
+    finish(world, viva, "aman")
+
+    response = teacher(world).post(viva.insight)
+
+    assert response.status_code == 409
+    assert response.json()["detail"] == (
+        "A class insight needs 3 students to finish this viva."
+    )
+
+
 def test_the_insight_is_written_from_reports_named_and_counted_by_the_server(
     world, viva
 ):
@@ -266,6 +336,69 @@ def test_the_model_sees_pseudonyms_and_reports_never_names_or_transcripts(world,
         assert secret not in text
     riya = next(s for s in sent.students if "explained" in s.summary)
     assert riya.summary == f"{riya.ref} explained speed; {riya.ref} mixed up units."
+
+
+def test_a_classmate_named_in_a_report_gets_their_own_ref_or_none(world, viva):
+    finish(world, viva, "aman")
+    finish(world, viva, "zoya")
+    finish(
+        world,
+        viva,
+        "riya",
+        summary="Riya explained speed after Aman's hint; Dev Patel was not asked.",
+    )
+
+    teacher(world).post(viva.insight)
+
+    # Refs follow the order students finished: Aman S1, Zoya S2, Riya S3.
+    # Aman finished, so he keeps his own ref; Dev did not, so he gets none.
+    riya = world.generator.inputs[0].students[2]
+    assert riya.summary == (
+        "S3 explained speed after S1's hint; a classmate was not asked."
+    )
+
+
+def test_names_in_hindi_are_taken_out_too(world):
+    small = small_viva(world, ["sita", "riya", "aman"])
+    finish(world, small, "sita", summary="सीता ने गति को अच्छी तरह समझाया।")
+    finish(world, small, "riya")
+    finish(world, small, "aman")
+
+    teacher(world).post(small.insight)
+
+    text = world.generator.inputs[0].model_dump_json()
+    assert "सीता" not in text and "वर्मा" not in text
+
+
+def test_a_new_model_or_prompt_makes_the_insight_refreshable(world, viva):
+    for student in ("riya", "aman", "zoya"):
+        finish(world, viva, student)
+    teacher(world).post(viva.insight)
+
+    world.generator.id = "fake:prompt-v2"
+    stale = teacher(world).get(viva.insight).json()
+    assert (stale["is_stale"], stale["new_results"]) == (True, 0)
+
+    fresh = teacher(world).post(viva.insight).json()
+    assert fresh["is_stale"] is False
+    assert fresh["insight"]["generator_id"] == "fake:prompt-v2"
+    assert len(world.generator.inputs) == 2
+
+
+def test_a_saved_insight_in_an_old_shape_is_written_again(world, viva):
+    for student in ("riya", "aman", "zoya"):
+        finish(world, viva, student)
+    world.insights.client.put_item(
+        TableName=TABLE,
+        Item={
+            "pk": {"S": f"GROUP#{viva.group_id}"},
+            "sk": {"S": f"INSIGHT#{viva.assignment_id}"},
+            "data": {"S": '{"assignment_id": "old", "summary": "v0 shape"}'},
+        },
+    )
+
+    assert teacher(world).get(viva.insight).json()["status"] == "ready_to_generate"
+    assert teacher(world).post(viva.insight).status_code == 200
 
 
 def test_asking_again_without_new_results_reuses_the_insight(world, viva):

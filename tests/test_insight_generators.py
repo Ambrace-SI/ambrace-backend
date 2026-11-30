@@ -93,6 +93,16 @@ def test_the_heuristic_groups_repeated_gaps_across_students():
     assert "without an AI model" in insight.coverage_note
 
 
+def test_the_heuristic_describes_a_single_student_too():
+    one = CLASS.model_copy(update={"students": CLASS.students[:1]})
+
+    insight = asyncio.run(HeuristicInsightGenerator().generate(one))
+
+    assert [t.point for t in insight.strengths] == ["Defines speed clearly"]
+    assert [t.point for t in insight.gaps] == ["Velocity needs a direction"]
+    assert insight.overview.startswith("1 student finished")
+
+
 def test_the_heuristic_output_fits_the_shared_schema():
     insight = asyncio.run(HeuristicInsightGenerator().generate(CLASS))
 
@@ -246,3 +256,13 @@ def test_the_registry_builds_the_configured_generator():
 
     assert heuristic.id.startswith("heuristic")
     assert gemini.id == f"gemini-test:prompt-{PROMPT_VERSION}"
+
+
+def test_every_configurable_provider_is_registered_and_vice_versa():
+    from typing import get_args
+
+    from app.core.config import Settings
+
+    allowed = get_args(Settings.model_fields["CLASS_INSIGHT_PROVIDER"].annotation)
+
+    assert set(allowed) == set(registry.PROVIDERS)

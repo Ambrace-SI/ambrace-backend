@@ -9,12 +9,15 @@ removes it (see AssignmentRepository and GroupRepository).
 
 import asyncio
 import datetime
+import logging
 from typing import Any
 
 from botocore.exceptions import BotoCoreError, ClientError
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 
 from app.db.session_repository import RepositoryUnavailable
+
+logger = logging.getLogger(__name__)
 
 
 class StoredTheme(BaseModel):
@@ -72,7 +75,15 @@ class InsightRepository:
         )
         if "Item" not in response:
             return None
-        return StoredInsight.model_validate_json(response["Item"]["data"]["S"])
+        try:
+            return StoredInsight.model_validate_json(response["Item"]["data"]["S"])
+        except ValidationError:
+            # A cache, not a record: one saved before a shape change is simply
+            # written again, rather than failing every read of the viva.
+            logger.warning(
+                "event=class_insight_unreadable assignment=%s", assignment_id
+            )
+            return None
 
     async def save(self, group_id: str, insight: StoredInsight) -> None:
         await self._call(

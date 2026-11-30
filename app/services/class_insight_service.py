@@ -15,6 +15,7 @@ import asyncio
 import logging
 import re
 import time
+from collections import defaultdict
 from collections.abc import Callable, Iterable
 
 from app.db.assignment_repository import AssignmentRepository, AssignmentResult
@@ -28,6 +29,7 @@ from app.db.insight_repository import (
 )
 from app.db.models import utc_now
 from app.domain.class_insight import (
+    GapDraft,
     InsightDraft,
     InsightInput,
     StudentEvidence,
@@ -48,7 +50,9 @@ from app.schemas.class_insight import (
 
 logger = logging.getLogger(__name__)
 
-# With fewer reports an "insight" would just repeat one student's report.
+# In a group of this size or more, an insight waits for this many reports, so
+# it describes the class rather than repeating one student's report. A smaller
+# group (a parent's own children, a tutor's pair) waits for everyone instead.
 MIN_RESULTS = 3
 # Inside the 30 s Lambda and API Gateway limits, with room to save the result.
 GENERATION_TIMEOUT_SECONDS = 20
@@ -58,6 +62,8 @@ _REF = re.compile(r"\bS\d+\b")
 _MARK = re.compile(r"\{student:([^{}]+)\}")
 # Name parts shorter than this ("Al") are too likely to match ordinary words.
 _MIN_NAME_PART = 3
+# What a name in a report becomes when it can't be one student's ref.
+_CLASSMATE = "a classmate"
 
 
 def _mark(student_id: str) -> str:
@@ -68,26 +74,68 @@ def _optional[T](convert: Callable[[str], T], value: str | None) -> T | None:
     return None if value is None else convert(value)
 
 
+def results_needed(member_count: int) -> int:
+    """How many finished vivas an insight needs in a group of this size."""
+    return max(1, min(MIN_RESULTS, member_count))
+
+
 class NotEnoughResults(Exception):
-    """Fewer than MIN_RESULTS students in the group have finished the viva."""
+    """Too few students in the group have finished the viva; `needed` says how many."""
+
+    def __init__(self, needed: int):
+        super().__init__(needed)
+        self.needed = needed
 
 
 class InsightUnavailable(Exception):
     """The generator failed or ran out of time. Nothing was saved; retry later."""
 
 
-def _redactor(members: Iterable[GroupMember]) -> re.Pattern[str] | None:
-    """Matches any student's full name or name part, longest first."""
-    parts = {m.name.strip() for m in members if m.name.strip()}
-    parts |= {
-        part for m in members for part in m.name.split() if len(part) >= _MIN_NAME_PART
-    }
-    if not parts:
-        return None
-    alternatives = sorted(parts, key=len, reverse=True)
-    return re.compile(
-        r"\b(?:" + "|".join(map(re.escape, alternatives)) + r")\b", re.IGNORECASE
-    )
+class _Redactor:
+    """Replaces students' names in report text with refs, so none reach a model.
+
+    A name becomes the ref of the student it belongs to: the report's own
+    student first, then a classmate who also took the viva. A classmate who
+    did not, or a name shared by several students, becomes "a classmate".
+    Lookarounds rather than \\b mark the word's ends, because \\b misses names
+    that end in a Devanagari vowel sign (सीता).
+    """
+
+    def __init__(self, members: Iterable[GroupMember], refs: dict[str, str]):
+        owners: dict[str, set[str]] = defaultdict(set)
+        for member in members:
+            name = member.name.strip()
+            if not name:
+                continue
+            owners[name.casefold()].add(member.student_id)
+            for part in name.split():
+                if len(part) >= _MIN_NAME_PART:
+                    owners[part.casefold()].add(member.student_id)
+        self._owners = owners
+        self._refs = refs
+        longest_first = sorted(owners, key=len, reverse=True)
+        self._pattern = (
+            re.compile(
+                r"(?<!\w)(?:" + "|".join(map(re.escape, longest_first)) + r")(?!\w)",
+                re.IGNORECASE,
+            )
+            if owners
+            else None
+        )
+
+    def __call__(self, text: str, writer: str) -> str:
+        if self._pattern is None:
+            return text
+
+        def replace(match: re.Match[str]) -> str:
+            ids = self._owners[match[0].casefold()]
+            if writer in ids:
+                return self._refs[writer]
+            if len(ids) == 1:
+                return self._refs.get(next(iter(ids)), _CLASSMATE)
+            return _CLASSMATE
+
+        return self._pattern.sub(replace, text)
 
 
 class ClassInsightService:
@@ -118,23 +166,18 @@ class ClassInsightService:
         await self._owned_group(user_id, group_id)
         assignment = await self.assignments.get_assignment(group_id, assignment_id)
         members, results = await self._class_results(group_id, assignment_id)
-        if len(results) < MIN_RESULTS:
-            raise NotEnoughResults
+        needed = results_needed(len(members))
+        if len(results) < needed:
+            raise NotEnoughResults(needed)
         stored = await self.insights.get(group_id, assignment_id)
-        sources = sorted(r.session_id for r in results)
-        if stored is not None and stored.source_session_ids == sources:
+        if stored is not None and not self._is_stale(stored, results):
             return self._response(members, results, stored)
 
         # Oldest first, so refs follow the order students finished.
         results.sort(key=lambda r: (r.completed_at, r.session_id))
         ref_to_student = {f"S{i}": r.student_id for i, r in enumerate(results, 1)}
         student_to_ref = {sid: ref for ref, sid in ref_to_student.items()}
-        redact = _redactor(members)
-
-        def clean(text: str, student_id: str) -> str:
-            if redact is None:
-                return text
-            return redact.sub(student_to_ref[student_id], text)
+        clean = _Redactor(members, student_to_ref)
 
         selection = assignment.curriculum_selection
         data = InsightInput(
@@ -163,8 +206,13 @@ class ClassInsightService:
         )
 
         draft = await self._draft(data)
-        insight = _ground(draft, ref_to_student, assignment_id, self.generator.id)
-        insight.source_session_ids = sources
+        insight = _ground(
+            draft,
+            ref_to_student,
+            assignment_id=assignment_id,
+            generator_id=self.generator.id,
+            source_session_ids=sorted(r.session_id for r in results),
+        )
         await self.insights.save(group_id, insight)
         return self._response(members, results, insight)
 
@@ -209,22 +257,27 @@ class ClassInsightService:
         ]
         return members, results
 
-    @staticmethod
+    def _is_stale(self, stored: StoredInsight, results: list[AssignmentResult]) -> bool:
+        """Results changed, or another model or prompt is now configured."""
+        return stored.generator_id != self.generator.id or set(
+            stored.source_session_ids
+        ) != {r.session_id for r in results}
+
     def _response(
+        self,
         members: list[GroupMember],
         results: list[AssignmentResult],
         stored: StoredInsight | None,
     ) -> ClassInsightResponse:
+        needed = results_needed(len(members))
         base = {
             "results_count": len(results),
             "member_count": len(members),
-            "min_results": MIN_RESULTS,
+            "min_results": needed,
         }
         if stored is None:
             status = (
-                "ready_to_generate"
-                if len(results) >= MIN_RESULTS
-                else "not_enough_results"
+                "ready_to_generate" if len(results) >= needed else "not_enough_results"
             )
             return ClassInsightResponse(status=status, **base)
 
@@ -253,7 +306,7 @@ class ClassInsightService:
 
         return ClassInsightResponse(
             status="ready",
-            is_stale=current != sources,
+            is_stale=self._is_stale(stored, results),
             new_results=len(current - sources),
             insight=ClassInsight(
                 overview=text(stored.overview),
@@ -283,8 +336,10 @@ class ClassInsightService:
 def _ground(
     draft: InsightDraft,
     ref_to_student: dict[str, str],
+    *,
     assignment_id: str,
     generator_id: str,
+    source_session_ids: list[str],
 ) -> StoredInsight:
     """Keep only what the class supports: known refs, each once, no empty themes."""
 
@@ -308,9 +363,9 @@ def _ground(
                     StoredTheme(
                         point=text(t.point),
                         student_ids=student_ids,
-                        misconception=_optional(
-                            text, getattr(t, "misconception", None)
-                        ),
+                        misconception=_optional(text, t.misconception)
+                        if isinstance(t, GapDraft)
+                        else None,
                     )
                 )
         return kept
@@ -337,6 +392,6 @@ def _ground(
         ],
         coverage_note=text(draft.coverage_note),
         generator_id=generator_id,
-        source_session_ids=[],
+        source_session_ids=source_session_ids,
         generated_at=utc_now(),
     )

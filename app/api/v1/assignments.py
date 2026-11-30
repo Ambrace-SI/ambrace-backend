@@ -37,7 +37,6 @@ from app.services.assignment_service import (
     ResultNotFound,
 )
 from app.services.class_insight_service import (
-    MIN_RESULTS,
     ClassInsightService,
     InsightUnavailable,
     NotEnoughResults,
@@ -76,10 +75,11 @@ async def _run[T](operation: Awaitable[T], event: str) -> T:
     except AssignmentInvalid as invalid:
         # Our own sentence about the request; it contains no personal data.
         raise HTTPException(422, str(invalid)) from None
-    except NotEnoughResults:
+    except NotEnoughResults as short:
         raise HTTPException(
             409,
-            f"A class insight needs at least {MIN_RESULTS} students to finish this viva.",
+            f"A class insight needs {short.needed} "
+            f"{'student' if short.needed == 1 else 'students'} to finish this viva.",
         ) from None
     except InsightUnavailable:
         raise HTTPException(

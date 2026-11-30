@@ -47,6 +47,7 @@ class ClassInsightResponse(BaseModel):
     # Finished vivas by students now in the group, out of member_count.
     results_count: int
     member_count: int
+    # Finished vivas needed: 3, or everyone in a group smaller than that.
     min_results: int
     # Results that arrived after the insight was written, or its sources changed.
     is_stale: bool = False
