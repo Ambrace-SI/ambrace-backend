@@ -1,6 +1,7 @@
 """Request and response shapes for the signed-in user's profile (/api/v1/me)."""
 
 import datetime
+import re
 from typing import Annotated, Self
 
 from pydantic import (
@@ -20,12 +21,33 @@ from app.db.profile_repository import (
 )
 from app.schemas.text import reject_control_characters
 
+_SEPARATORS = re.compile(r"[ ().-]")
+_INDIAN_MOBILE = re.compile(r"0?([6-9][0-9]{9})")
+_INTERNATIONAL = re.compile(r"\+[1-9][0-9]{7,14}")
+
+
+def to_e164(typed: str) -> str:
+    """A mobile number in E.164 (+919876543210), the form WhatsApp expects.
+
+    India is the default: a bare ten-digit mobile is Indian. Any other country
+    is written with its + code and only checked for E.164's shape.
+    """
+    number = _SEPARATORS.sub("", typed)
+    if number.startswith("+91") or not number.startswith("+"):
+        if indian := _INDIAN_MOBILE.fullmatch(number.removeprefix("+91")):
+            return f"+91{indian[1]}"
+    elif _INTERNATIONAL.fullmatch(number):
+        return number
+    # Never repeat the number: error messages can end up in logs.
+    raise ValueError("enter a valid mobile number")
+
 
 class ProfileUpdateRequest(BaseModel):
     """Everything onboarding collects. Sending it again replaces the profile.
 
-    A student needs a name and a class: they are what a viva needs. A teacher
-    or parent needs only a name; their classes belong to their groups. The
+    Everyone needs a name and a mobile (WhatsApp) number. A student also needs
+    a class: it is what a viva needs. A teacher or parent does not; their
+    classes belong to their groups. The
     board and the school can be added later, so nobody is blocked.
 
     The user id is NOT part of this request: it comes from the verified token.
@@ -37,6 +59,7 @@ class ProfileUpdateRequest(BaseModel):
     name: Annotated[
         str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)
     ]
+    phone_number: Annotated[str, Field(strict=True, max_length=32)]
     # Defaults to student so clients written before educators existed keep working.
     account_type: AccountType = "student"
     class_level: int | None = Field(
@@ -45,6 +68,11 @@ class ProfileUpdateRequest(BaseModel):
     board: Board | None = None
     school_name: Annotated[str, StringConstraints(max_length=150)] | None = None
     school_address: Annotated[str, StringConstraints(max_length=300)] | None = None
+
+    @field_validator("phone_number", mode="after")
+    @classmethod
+    def mobile_number(cls, value: str) -> str:
+        return to_e164(value)
 
     @field_validator("name", "school_name", mode="after")
     @classmethod
@@ -85,6 +113,8 @@ class ProfileResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     name: str
+    # None only for a profile saved before phone numbers were required.
+    phone_number: str | None
     account_type: AccountType
     class_level: int | None
     board: Board | None

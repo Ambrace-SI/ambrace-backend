@@ -35,6 +35,9 @@ class UserProfile(BaseModel):
     """What a person tells us once, after signing in."""
 
     name: str
+    # E.164, e.g. +919876543210. None only on profiles saved before it was
+    # required. Shown to its owner only; never copied into groups.
+    phone_number: str | None = None
     # Profiles saved before account types existed are students.
     account_type: AccountType = "student"
     class_level: int | None = None

@@ -28,7 +28,6 @@ from app.schemas.assignment import (
     StudentResultRow,
 )
 from app.schemas.viva import CurriculumSelectionRequest, VivaStartRequest
-from app.services.class_summary import average as _average
 from app.services.class_summary import summarise
 from app.services.group_service import AccountTypeRequired
 from app.services.viva_service import VivaService
@@ -125,13 +124,11 @@ class AssignmentService:
             created_at=now,
         )
         await self.assignments.create_assignment(assignment)
-        return self._owner_view(assignment, [], 0)
+        return self._owner_view(assignment, 0)
 
     @staticmethod
-    def _owner_view(
-        assignment: Assignment, scores: list[int], completed: int
-    ) -> AssignmentResponse:
-        """`completed` counts current members; `scores` are every result, leavers' too."""
+    def _owner_view(assignment: Assignment, completed: int) -> AssignmentResponse:
+        """`completed` counts current members, not those who left after finishing."""
         return AssignmentResponse(
             assignment_id=assignment.assignment_id,
             title=assignment.title,
@@ -139,7 +136,6 @@ class AssignmentService:
             due_on=assignment.due_on,
             created_at=assignment.created_at,
             completed_count=completed,
-            average_score=_average(scores),
         )
 
     async def list_for_group(
@@ -148,16 +144,11 @@ class AssignmentService:
         await self._owned_group(user_id, group_id)
         assignments = await self.assignments.list_assignments(group_id)
         members = {m.student_id for m in await self.groups.list_members(group_id)}
-        scores: dict[str, list[int]] = defaultdict(list)
         completed: dict[str, int] = defaultdict(int)
         for result in await self.assignments.list_group_results(group_id):
-            scores[result.assignment_id].append(result.feedback.score)
             if result.student_id in members:
                 completed[result.assignment_id] += 1
-        return [
-            self._owner_view(a, scores[a.assignment_id], completed[a.assignment_id])
-            for a in assignments
-        ]
+        return [self._owner_view(a, completed[a.assignment_id]) for a in assignments]
 
     async def results(
         self, user_id: str, group_id: str, assignment_id: str
@@ -181,12 +172,10 @@ class AssignmentService:
             if r.student_id not in in_group
         ]
         rows.sort(key=lambda row: row.name.casefold())
-        scores = [r.feedback.score for r in results.values()]
         return AssignmentResultsResponse(
             assignment=self._owner_view(
-                assignment, scores, sum(1 for r in results if r in in_group)
+                assignment, sum(1 for r in results if r in in_group)
             ),
-            average_score=_average(scores),
             students=rows,
         )
 

@@ -64,8 +64,10 @@ def api():
         limiter.reset()
 
 
-def create_group(api, name="Class 9-A", **body):
-    response = api("teacher").post("/api/v1/groups", json={"name": name, **body})
+def create_group(api, name="Class 9-A", class_level=9, **body):
+    response = api("teacher").post(
+        "/api/v1/groups", json={"name": name, "class_level": class_level, **body}
+    )
     assert response.status_code == 201
     return response.json()
 
@@ -99,6 +101,21 @@ def test_a_teacher_can_own_many_groups(api):
 
     assert [g["group_id"] for g in listed] == [first["group_id"], second["group_id"]]
     assert first["join_code"] != second["join_code"]
+
+
+def test_a_teacher_must_say_which_class_the_group_is_for(api):
+    response = api("teacher").post("/api/v1/groups", json={"name": "9-A"})
+
+    assert response.status_code == 422
+    assert response.json()["detail"] == "Pick the class this group is for."
+    assert api("teacher").get("/api/v1/groups").json() == []
+
+
+def test_a_parent_can_leave_the_class_out(api):
+    response = api("other-teacher").post("/api/v1/groups", json={"name": "Home"})
+
+    assert response.status_code == 201
+    assert response.json()["class_level"] is None
 
 
 def test_a_student_cannot_create_a_group(api):
@@ -247,7 +264,14 @@ def test_the_owner_renames_a_group(api):
 
 @pytest.mark.parametrize(
     "body",
-    [{"name": ""}, {"name": "x" * 61}, {"name": "a‮b"}, {"name": "ok", "owner_id": "x"}],
+    [
+        {"name": ""},
+        {"name": "x" * 61},
+        {"name": "a‮b"},
+        {"name": "ok", "class_level": 9, "owner_id": "x"},
+        {"name": "ok", "class_level": 4},
+        {"name": "ok", "class_level": "9"},
+    ],
 )
 def test_group_names_are_validated(api, body):
     assert api("teacher").post("/api/v1/groups", json=body).status_code == 422
