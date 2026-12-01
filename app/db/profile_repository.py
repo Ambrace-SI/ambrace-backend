@@ -15,9 +15,10 @@ from app.db.models import utc_now
 from app.db.session_repository import RepositoryUnavailable
 
 Board = Literal["CBSE", "ICSE", "STATE_BOARD", "OTHER"]
-# Who the person is, as onboarding asks it. Teachers and parents have the same
-# powers (see is_educator); the difference only changes wording. A future
-# school admin is a role inside an organisation, not another account type.
+# Who the person is, as onboarding asks it. Only student and teacher can be
+# chosen (PUT /me refuses parent); parent stays so profiles saved as one still
+# load, with a teacher's powers, until a parent role gets its own permissions.
+# A future school admin is a role inside an organisation, not an account type.
 AccountType = Literal["student", "teacher", "parent"]
 EducatorType = Literal["teacher", "parent"]
 

@@ -47,7 +47,7 @@ def _result_row(
         name=name,
         in_group=in_group,
         status="done" if result else "not_started",
-        score=result.feedback.score if result else None,
+        progress=result.feedback.progress if result and result.feedback else None,
         completed_at=result.completed_at if result else None,
     )
 
@@ -249,7 +249,6 @@ class AssignmentService:
                         due_on=assignment.due_on,
                         created_at=assignment.created_at,
                         status="done" if completion else "pending",
-                        score=completion.score if completion else None,
                         session_id=completion.session_id if completion else None,
                     )
                 )

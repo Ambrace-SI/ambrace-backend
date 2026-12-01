@@ -62,90 +62,17 @@ GEMINI_LIVE_CONFIG = GeminiLiveConfig()
 class GeminiService:
     """Mint credentials using a settings snapshot and the backend-owned assessment policy."""
 
-    # This tool is exposed to the AI and must be called at the end of
-    # the viva session with detailed evaluation metadata.
+    # The examiner's end-of-viva signal. It carries nothing: the browser sends
+    # the transcript, the backend writes the report from it (app/evaluation),
+    # and the browser opens the report page.
     _CONCLUDE_VIVA_TOOL = {
         "name": "conclude_viva",
         # 3.8 defaults to non-blocking calls; conclusion must follow spoken closing.
         "behavior": "BLOCKING",
         "description": (
-            "Call this tool to END the viva session. You MUST provide a score, "
-            "summary, strengths, development areas and session evidence AFTER the spoken closing."
+            "Ends the viva. Call it once, right after the closing turn that tells "
+            "the student their report will open on screen. Takes no arguments."
         ),
-        "parameters": {
-            "type": "OBJECT",
-            "properties": {
-                "next_steps": {
-                    "type": "ARRAY",
-                    "maxItems": 3,
-                    "items": {"type": "STRING", "minLength": 1, "maxLength": 600},
-                    "description": (
-                        "Up to three prioritized, class-appropriate practice actions tied to "
-                        "session evidence. Each says what to practise and how to check progress. "
-                        "Use simple available materials; parents can prompt without giving answers. "
-                        "Empty when there is insufficient evidence for advice."
-                    ),
-                },
-                "coverage_note": {
-                    "type": "STRING",
-                    "minLength": 1,
-                    "maxLength": 600,
-                    "description": (
-                        "Brief scope and limits: topic/concepts explored, important skills not "
-                        "tested, and that this is one short session rather than overall mastery."
-                    ),
-                },
-                "score": {
-                    "type": "INTEGER",
-                    "minimum": 0,
-                    "maximum": 10,
-                    "description": (
-                        "Final score out of 10 based on technical accuracy "
-                        "and explanation; secondary compatibility field, never speaking fluency."
-                    ),
-                },
-                "summary": {
-                    "type": "STRING",
-                    "minLength": 1,
-                    "maxLength": 2000,
-                    "description": (
-                        "Parent-readable summary of topic coverage and demonstrated reasoning. "
-                        "Distinguish independent answers from meaningful hints, mention observed "
-                        "misconceptions/corrections and coverage gaps. One short session only; "
-                        "never infer fixed ability. This is the written report, not the spoken goodbye."
-                    ),
-                },
-                "strong_points": {
-                    "type": "ARRAY",
-                    "maxItems": 5,
-                    "items": {"type": "STRING", "minLength": 1, "maxLength": 600},
-                    "description": (
-                        "Up to five specific concepts or reasoning behaviors demonstrated, "
-                        "with concise session evidence and any meaningful assistance; "
-                        "empty if none observed."
-                    ),
-                },
-                "areas_of_improvement": {
-                    "type": "ARRAY",
-                    "maxItems": 5,
-                    "items": {"type": "STRING", "minLength": 1, "maxLength": 600},
-                    "description": (
-                        "Up to five specific learning gaps demonstrated in the answers. "
-                        "Describe what remains unclear, recognizing later corrections; "
-                        "never penalize untested skills; "
-                        "empty if insufficient evidence."
-                    ),
-                },
-            },
-            "required": [
-                "score",
-                "summary",
-                "strong_points",
-                "areas_of_improvement",
-                "next_steps",
-                "coverage_note",
-            ],
-        },
     }
 
     def __init__(self) -> None:

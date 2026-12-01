@@ -7,6 +7,8 @@ no generator, prompt or provider ever sees a name or a transcript.
 
 from pydantic import BaseModel, Field
 
+from app.evaluation.contracts import StageCounts
+
 # Output limits, shared by the response schema sent to models and by the
 # validation of what comes back.
 MAX_THEMES = 5
@@ -19,7 +21,8 @@ class StudentEvidence(BaseModel):
     """One student's written report for the viva, with their name taken out."""
 
     ref: str
-    score: int = Field(ge=0, le=10)
+    # Concepts at each stage in the report.
+    progress: StageCounts
     summary: str
     strong_points: list[str] = Field(default_factory=list)
     areas_of_improvement: list[str] = Field(default_factory=list)

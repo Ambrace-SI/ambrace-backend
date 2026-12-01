@@ -2,7 +2,7 @@
 
 import datetime
 import re
-from typing import Annotated, Self
+from typing import Annotated, Literal, Self
 
 from pydantic import (
     BaseModel,
@@ -46,8 +46,8 @@ class ProfileUpdateRequest(BaseModel):
     """Everything onboarding collects. Sending it again replaces the profile.
 
     Everyone needs a name and a mobile (WhatsApp) number. A student also needs
-    a class: it is what a viva needs. A teacher or parent does not; their
-    classes belong to their groups. The
+    a class: it is what a viva needs. A teacher does not; their classes
+    belong to their groups. The
     board and the school can be added later, so nobody is blocked.
 
     The user id is NOT part of this request: it comes from the verified token.
@@ -61,7 +61,9 @@ class ProfileUpdateRequest(BaseModel):
     ]
     phone_number: Annotated[str, Field(strict=True, max_length=32)]
     # Defaults to student so clients written before educators existed keep working.
-    account_type: AccountType = "student"
+    # Parent is not offered: it is reserved for a future role with its own
+    # permissions. Stored parent profiles still load (see AccountType).
+    account_type: Literal["student", "teacher"] = "student"
     class_level: int | None = Field(
         default=None, ge=MIN_CLASS_LEVEL, le=MAX_CLASS_LEVEL, strict=True
     )

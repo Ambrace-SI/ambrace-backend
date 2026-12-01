@@ -18,6 +18,7 @@ from app.api.deps import (
     get_assignment_service,
     get_class_insight_service,
     get_group_service,
+    get_viva_feedback_service,
     get_viva_service,
 )
 from app.api.v1.assignments import limiter as assignment_limiter
@@ -29,6 +30,7 @@ from app.db.group_repository import GroupRepository
 from app.db.insight_repository import InsightRepository
 from app.db.profile_repository import ProfileRepository, UserProfile
 from app.db.session_repository import SessionRepository
+from app.db.transcript_repository import TranscriptRepository
 from app.domain.class_insight import (
     GapDraft,
     InsightDraft,
@@ -37,6 +39,7 @@ from app.domain.class_insight import (
     SupportDraft,
     ThemeDraft,
 )
+from app.evaluation.contracts import EvidencedPoint, GapPoint
 from app.interfaces.insight_generator import InsightGenerationFailed
 from app.main import app
 from app.services.assignment_service import (
@@ -45,8 +48,9 @@ from app.services.assignment_service import (
 )
 from app.services.class_insight_service import ClassInsightService
 from app.services.group_service import GroupService
+from app.services.viva_feedback_service import VivaFeedbackService
 from app.services.viva_service import VivaService
-from tests.test_assignment_api import TOKEN, selection
+from tests.test_assignment_api import TOKEN, FakeEvaluator, make_report, selection
 
 TABLE = "test-sessions"
 PROFILES = {
@@ -71,7 +75,9 @@ def draft(**overrides) -> InsightDraft:
                 student_refs=["S1", "S2", "S3"],
             )
         ],
-        "students_to_support": [SupportDraft(student_ref="S3", reason="Low score")],
+        "students_to_support": [
+            SupportDraft(student_ref="S3", reason="Velocity not secure yet")
+        ],
         "suggestions": [
             SuggestionDraft(
                 action="Walk the class around the room and compare paths",
@@ -120,11 +126,10 @@ def world():
         assignments = AssignmentRepository(client, TABLE)
         insights = InsightRepository(client, TABLE)
         llm = SimpleNamespace(create_ephemeral_token=AsyncMock(return_value=TOKEN))
-        viva = VivaService(
-            llm,
-            SessionRepository(client, TABLE),
-            AssignmentResultRecorder(assignments),
-        )
+        sessions = SessionRepository(client, TABLE)
+        transcripts = TranscriptRepository(client, TABLE)
+        viva = VivaService(llm, sessions, profiles, transcripts)
+        evaluator = FakeEvaluator()
         generator = FakeGenerator()
         identity = SimpleNamespace(user_id="teacher")
         app.dependency_overrides[get_current_user] = lambda: identity
@@ -132,6 +137,14 @@ def world():
             groups, profiles
         )
         app.dependency_overrides[get_viva_service] = lambda: viva
+        app.dependency_overrides[get_viva_feedback_service] = lambda: (
+            VivaFeedbackService(
+                sessions,
+                transcripts,
+                evaluator,
+                AssignmentResultRecorder(assignments),
+            )
+        )
         app.dependency_overrides[get_assignment_service] = lambda: AssignmentService(
             groups, assignments, profiles, viva
         )
@@ -145,7 +158,9 @@ def world():
             identity.user_id = user_id
             return TestClient(app)
 
-        yield SimpleNamespace(api=as_user, generator=generator, insights=insights)
+        yield SimpleNamespace(
+            api=as_user, generator=generator, insights=insights, evaluator=evaluator
+        )
         app.dependency_overrides.clear()
 
 
@@ -180,20 +195,39 @@ def viva(world):
     )
 
 
-def finish(world, viva, student, score=6, summary="Clear on speed."):
+def finish(world, viva, student, summary="Clear on speed.", starting=0):
+    """Start, conclude and write the report, whose overview is `summary`."""
+    world.evaluator.report = make_report(starting=starting).model_copy(
+        update={
+            "overview": summary,
+            "strengths": [EvidencedPoint(point="Defined speed", turn_refs=["T2"])],
+            "areas_to_work_on": [
+                GapPoint(
+                    point="Velocity has a direction",
+                    misconception="Velocity is the same as speed",
+                    turn_refs=["T2"],
+                )
+            ],
+        }
+    )
     started = world.api(student).post(f"{viva.base}/start").json()
+    session_id = started["viva_session_id"]
     response = world.api(student).post(
         "/api/v1/viva/conclude-viva",
         json={
-            "viva_session_id": started["viva_session_id"],
-            "score": score,
-            "summary": summary,
-            "strong_points": ["Defined speed"],
-            "areas_of_improvement": ["Velocity has a direction"],
-            "transcript": "private spoken words",
+            "viva_session_id": session_id,
+            "transcript": {
+                "source": "gemini-live-v1",
+                "turns": [
+                    {"speaker": "examiner", "text": "What is speed?"},
+                    {"speaker": "student", "text": "private spoken words"},
+                ],
+            },
         },
     )
     assert response.status_code == 200, response.text
+    written = world.api(student).post(f"/api/v1/viva/{session_id}/feedback")
+    assert written.json()["status"] == "ready", written.text
 
 
 def teacher(world):
@@ -336,6 +370,23 @@ def test_the_model_sees_pseudonyms_and_reports_never_names_or_transcripts(world,
         assert secret not in text
     riya = next(s for s in sent.students if "explained" in s.summary)
     assert riya.summary == f"{riya.ref} explained speed; {riya.ref} mixed up units."
+
+
+def test_the_model_reads_stages_and_misconceptions_and_never_a_score(world, viva):
+    finish(world, viva, "riya", starting=1)
+    finish(world, viva, "aman")
+    finish(world, viva, "zoya")
+
+    teacher(world).post(viva.insight)
+
+    [sent] = world.generator.inputs
+    assert sorted(s.progress.starting for s in sent.students) == [0, 0, 1]
+    assert all(s.progress.secure == 1 for s in sent.students)
+    assert sent.students[0].strong_points == ["Defined speed"]
+    assert sent.students[0].areas_of_improvement == [
+        "Velocity has a direction (misconception: Velocity is the same as speed)"
+    ]
+    assert "score" not in sent.model_dump_json()
 
 
 def test_a_classmate_named_in_a_report_gets_their_own_ref_or_none(world, viva):

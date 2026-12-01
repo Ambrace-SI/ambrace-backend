@@ -61,6 +61,17 @@ variable "class_insight_model" {
   }
 }
 
+variable "evaluation_model" {
+  type        = string
+  description = "Model that writes students' viva reports from transcripts, as provider:model."
+  default     = "google_genai:gemini-3.5-flash-lite"
+
+  validation {
+    condition     = can(regex("^[a-z_]+:\\S+$", var.evaluation_model))
+    error_message = "Evaluation model must look like provider:model, e.g. google_genai:gemini-3.5-flash-lite."
+  }
+}
+
 variable "viva_session_duration_minutes" {
   type        = number
   description = "Fixed viva duration, configured per environment."
