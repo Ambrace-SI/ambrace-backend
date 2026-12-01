@@ -37,6 +37,9 @@ from app.db.database import get_repository, init_db
 from app.db.group_repository import GroupRepository
 from app.db.insight_repository import InsightRepository
 from app.db.profile_repository import ProfileRepository
+from app.db.transcript_repository import TranscriptRepository
+from app.evaluation import build_evaluator
+from app.evaluation.ports import VivaEvaluator
 from app.interfaces.insight_generator import ClassInsightGenerator
 from app.interfaces.llm_client import LLMClient
 from app.services.assignment_service import (
@@ -48,6 +51,7 @@ from app.services.gemini_service import GeminiService
 from app.services.group_service import GroupService
 from app.services.insights.registry import build_generator
 from app.services.profile_service import ProfileService
+from app.services.viva_feedback_service import VivaFeedbackService
 from app.services.viva_service import VivaService
 
 
@@ -87,11 +91,42 @@ async def get_viva_service(
     """
     await init_db()
     sessions = get_repository()
-    # A viva started from an assignment hands its report to whoever set it.
+    return VivaService(
+        llm_client=llm_service,
+        repository=sessions,
+        # The board comes from the student's profile.
+        profiles=ProfileRepository(sessions.client, sessions.table_name),
+        transcripts=TranscriptRepository(sessions.client, sessions.table_name),
+    )
+
+
+# ----------------------------------------------------------------------
+# Viva Feedback Providers
+# ----------------------------------------------------------------------
+def get_evaluator() -> VivaEvaluator:
+    """Chosen by EVALUATION_MODEL, built per request, deliberately not cached.
+
+    Model clients hold async HTTP connections bound to the event loop that
+    created them; a cached one fails with RuntimeError on any other loop.
+    Building one costs milliseconds next to a model call of seconds.
+    """
+    return build_evaluator(
+        settings.EVALUATION_MODEL, google_api_key=settings.GOOGLE_API_KEY
+    )
+
+
+async def get_viva_feedback_service(
+    current_user: CurrentUser,
+    evaluator: Annotated[VivaEvaluator, Depends(get_evaluator)],
+) -> VivaFeedbackService:
+    await init_db()
+    sessions = get_repository()
+    # A viva started from an assignment hands its feedback to whoever set it.
     results = AssignmentResultRecorder(
         AssignmentRepository(sessions.client, sessions.table_name)
     )
-    return VivaService(llm_client=llm_service, repository=sessions, results=results)
+    transcripts = TranscriptRepository(sessions.client, sessions.table_name)
+    return VivaFeedbackService(sessions, transcripts, evaluator, results)
 
 
 # ----------------------------------------------------------------------

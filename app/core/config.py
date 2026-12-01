@@ -46,6 +46,13 @@ class Settings(BaseSettings):
         default="gemini-3.5-flash-lite", min_length=1, pattern=r"^\S+$"
     )
 
+    # The transcript evaluation agent (see app/evaluation/models.py), as
+    # "provider:model". Switching model or provider is a settings change;
+    # prompts never change.
+    EVALUATION_MODEL: str = Field(
+        default="google_genai:gemini-3.5-flash-lite", pattern=r"^[a-z_]+:\S+$"
+    )
+
     # Production Frontend URL (optional, for CORS)
     FRONTEND_URL: str | None = Field(
         default=None, description="Production frontend URL for CORS"

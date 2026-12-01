@@ -1,14 +1,45 @@
 """Session domain values, independent of the persistence provider."""
 
 import datetime
-from typing import Literal
+import logging
+from typing import Annotated, Any, Literal
 from uuid import uuid4
 
-from pydantic import AliasChoices, BaseModel, Field
+from pydantic import (
+    AliasChoices,
+    BaseModel,
+    Field,
+    ValidationError,
+    ValidatorFunctionWrapHandler,
+    WrapValidator,
+)
 
 from app.domain.curriculum import CurriculumSelection
+from app.evaluation.contracts import VivaReport
+
+logger = logging.getLogger(__name__)
 
 SESSION_ID_PATTERN = r"^[0-9]{20}-[a-f0-9]{32}$"
+
+
+def _unreadable_as_absent(value: Any, handler: ValidatorFunctionWrapHandler) -> Any:
+    try:
+        return handler(value)
+    except ValidationError:
+        version = value.get("schema_version") if isinstance(value, dict) else None
+        # The version only: the validation error would quote the student's report.
+        logger.warning(
+            "event=viva_feedback_unreadable schema_version=%s",
+            version if isinstance(version, int) else "none",
+        )
+        return None
+
+
+# Stored feedback, read tolerantly. A report from an older schema version is
+# converted here when one exists (see VivaReport). Feedback that still cannot
+# be read (written before AMBRACE-91, with a score) counts as no feedback and
+# is logged, so one old item cannot break a page that lists many.
+ReadableFeedback = Annotated[VivaReport | None, WrapValidator(_unreadable_as_absent)]
 
 
 def utc_now() -> datetime.datetime:
@@ -22,15 +53,6 @@ def new_session_id(created_at: datetime.datetime) -> str:
     equal timestamps have arbitrary suffix order. Clients must treat IDs as opaque.
     """
     return f"{created_at.astimezone(datetime.UTC):%Y%m%d%H%M%S%f}-{uuid4().hex}"
-
-
-class VivaFeedback(BaseModel):
-    score: int = Field(ge=0, le=10)
-    summary: str
-    strong_points: list[str] = Field(default_factory=list)
-    areas_of_improvement: list[str] = Field(default_factory=list)
-    next_steps: list[str] = Field(default_factory=list)
-    coverage_note: str | None = None
 
 
 class AssignmentRef(BaseModel):
@@ -60,6 +82,10 @@ class VivaSession(BaseModel):
     expires_at: datetime.datetime | None = None
     status: Literal["in_progress", "completed", "abandoned"] = "in_progress"
     assignment: AssignmentRef | None = None
-    feedback: VivaFeedback | None = None
-    transcript: str | None = None
+    # The student's board when the viva started, from their profile, e.g. "CBSE".
+    board: str | None = None
+    # Written by the evaluation agent from the transcript after the viva ends.
+    feedback: ReadableFeedback = None
+    # While in the future, one request is writing the feedback.
+    feedback_lease_until: datetime.datetime | None = None
     revision: int = 0

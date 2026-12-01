@@ -14,6 +14,7 @@ import pytest
 from google.genai import errors
 
 from app.domain.class_insight import InsightDraft, InsightInput, StudentEvidence
+from app.evaluation.contracts import StageCounts
 from app.interfaces.insight_generator import InsightGenerationFailed
 from app.services.insights import registry
 from app.services.insights.heuristic import HeuristicInsightGenerator
@@ -28,10 +29,11 @@ from app.services.insights.prompt import (
 )
 
 
-def evidence(ref, score, strong=(), gaps=()):
+def evidence(ref, starting, strong=(), gaps=()):
+    """A student's report with `starting` concepts still at the starting stage."""
     return StudentEvidence(
         ref=ref,
-        score=score,
+        progress=StageCounts(starting=starting, secure=1),
         summary=f"{ref} took the viva.",
         strong_points=list(strong),
         areas_of_improvement=list(gaps),
@@ -44,9 +46,9 @@ CLASS = InsightInput(
     chapter="Motion",
     topics=["Speed and velocity"],
     students=[
-        evidence("S1", 8, ["Defines speed clearly"], ["Velocity needs a direction"]),
-        evidence("S2", 6, ["Defines speed"], ["Forgets that velocity has a direction"]),
-        evidence("S3", 3, [], ["Velocity has a direction", "Unit conversion"]),
+        evidence("S1", 0, ["Defines speed clearly"], ["Velocity needs a direction"]),
+        evidence("S2", 0, ["Defines speed"], ["Forgets that velocity has a direction"]),
+        evidence("S3", 2, [], ["Velocity has a direction", "Unit conversion"]),
     ],
 )
 
@@ -60,7 +62,9 @@ VALID_OUTPUT = {
             "student_refs": ["S1", "S2", "S3"],
         }
     ],
-    "students_to_support": [{"student_ref": "S3", "reason": "Scored 3"}],
+    "students_to_support": [
+        {"student_ref": "S3", "reason": "Velocity is not secure yet"}
+    ],
     "suggestions": [{"action": "Draw two paths", "addresses": "Velocity"}],
     "coverage_note": "One short viva.",
 }
@@ -88,9 +92,43 @@ def test_the_heuristic_groups_repeated_gaps_across_students():
 
     top = insight.gaps[0]
     assert sorted(top.student_refs) == ["S1", "S2", "S3"]
-    assert [s.student_ref for s in insight.students_to_support] == ["S3"]
     assert insight.suggestions
     assert "without an AI model" in insight.coverage_note
+
+
+def test_the_heuristic_lists_students_with_a_gap_that_stayed_most_first():
+    students = [
+        evidence("S1", 1, gaps=["Units of speed"]),
+        evidence("S2", 0, gaps=["Velocity has a direction"]),
+        evidence("S3", 2, gaps=["Velocity has a direction"]),
+    ]
+
+    insight = asyncio.run(
+        HeuristicInsightGenerator().generate(
+            CLASS.model_copy(update={"students": students})
+        )
+    )
+
+    assert [(s.student_ref, s.reason) for s in insight.students_to_support] == [
+        ("S3", "2 concepts not secure yet: Velocity has a direction"),
+        ("S1", "1 concept not secure yet: Units of speed"),
+    ]
+
+
+def test_the_heuristic_overview_counts_students_without_any_average():
+    insight = asyncio.run(HeuristicInsightGenerator().generate(CLASS))
+
+    assert insight.overview.startswith("3 students finished the viva on Motion.")
+    assert "out of 10" not in insight.overview
+    assert HeuristicInsightGenerator.id == "heuristic:v3"
+
+
+def test_the_prompt_explains_stages_and_never_asks_about_scores():
+    assert PROMPT_VERSION == "v3"
+    assert "There are no scores" in SYSTEM_INSTRUCTION
+    assert "starting" in SYSTEM_INSTRUCTION
+    assert '"progress"' in build_prompt(CLASS)
+    assert '"score"' not in build_prompt(CLASS)
 
 
 def test_the_heuristic_describes_a_single_student_too():

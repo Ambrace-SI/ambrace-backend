@@ -7,7 +7,15 @@ import pytest
 
 from app.db.models import VivaSession, utc_now
 from app.db.session_repository import SessionConflict
+from app.evaluation.contracts import Transcript
+from app.schemas.viva import VivaStartRequest
 from app.services.viva_service import VivaService
+from tests.fakes import InMemoryTranscriptStore
+
+TRANSCRIPT = Transcript(
+    source="gemini-live-v1",
+    turns=[{"speaker": "student", "text": "Plants make food in leaves."}],
+)
 
 
 def session(**changes):
@@ -30,7 +38,10 @@ def test_token_failure_never_creates_record():
         repository,
     )
     with pytest.raises(RuntimeError):
-        asyncio.run(service.start_new_viva_session(SimpleNamespace(), "owner"))
+        request = VivaStartRequest(
+            student_name="Student", topic="Plants", class_level="7"
+        )
+        asyncio.run(service.start_new_viva_session(request, "owner"))
     repository.create_session.assert_not_awaited()
 
 
@@ -49,7 +60,7 @@ def test_abandon_preserves_terminal_results(state):
     repository.update_session.assert_not_awaited()
 
 
-def test_abandon_marks_active_session_without_feedback():
+def test_abandon_marks_active_session_without_a_report():
     saved = session()
     repository = SimpleNamespace(
         get_session_for_user=AsyncMock(return_value=saved), update_session=AsyncMock()
@@ -87,12 +98,7 @@ def test_conclusion_does_not_complete_after_abandon_wins():
     )
     with pytest.raises(SessionConflict, match="no longer active"):
         asyncio.run(
-            VivaService(SimpleNamespace(), repository).conclude_viva_session(
-                saved.id,
-                8,
-                "feedback",
-                [],
-                [],
-                "owner",
-            )
+            VivaService(
+                SimpleNamespace(), repository, transcripts=InMemoryTranscriptStore()
+            ).conclude_viva_session(saved.id, TRANSCRIPT, "owner")
         )

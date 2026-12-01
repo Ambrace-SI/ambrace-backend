@@ -6,25 +6,29 @@ from typing import Protocol
 
 from app.db.models import (
     AssignmentRef,
-    VivaFeedback,
     VivaSession,
     new_session_id,
     utc_now,
 )
+from app.db.profile_repository import UserProfile
 from app.db.session_repository import SessionConflict, SessionRepository
 from app.domain.curriculum import CurriculumSelection
+from app.evaluation.contracts import Transcript
 from app.interfaces.llm_client import LLMClient
+from app.interfaces.transcript_store import TranscriptStore
 from app.schemas.viva import VivaStartRequest
 
 SESSION_EXPIRY_GRACE = datetime.timedelta(minutes=2)
 
+# How a profile's board reads in prompts. "Other" names nothing, so the
+# examiner and the evaluator fall back to the class level alone.
+BOARD_NAMES = {"CBSE": "CBSE", "ICSE": "ICSE", "STATE_BOARD": "State board"}
+
 logger = logging.getLogger(__name__)
 
 
-class ResultRecorder(Protocol):
-    """Passes a finished viva on to the assignment it was started from."""
-
-    async def record(self, session: VivaSession) -> None: ...
+class ProfileReader(Protocol):
+    async def get(self, user_id: str) -> UserProfile | None: ...
 
 
 class VivaService:
@@ -34,12 +38,26 @@ class VivaService:
         self,
         llm_client: LLMClient,
         repository: SessionRepository,
-        results: ResultRecorder | None = None,
+        profiles: ProfileReader | None = None,
+        transcripts: TranscriptStore | None = None,
     ) -> None:
         """Inject provider provisioning and storage without coupling routes to either implementation."""
         self.llm_client = llm_client
         self.repository = repository
-        self.results = results
+        self.profiles = profiles
+        self.transcripts = transcripts
+
+    def _transcript_store(self) -> TranscriptStore:
+        if self.transcripts is None:
+            raise RuntimeError("VivaService needs a TranscriptStore for transcripts")
+        return self.transcripts
+
+    async def _board(self, user_id: str) -> str | None:
+        """The student's board, from their profile, for the examiner and the report."""
+        if self.profiles is None:
+            return None
+        profile = await self.profiles.get(user_id)
+        return BOARD_NAMES.get(profile.board) if profile and profile.board else None
 
     async def start_new_viva_session(
         self,
@@ -48,6 +66,10 @@ class VivaService:
         assignment: AssignmentRef | None = None,
     ) -> dict:
         """Provision a usable credential before persisting the viva and its original deadline."""
+        # The board comes from the profile, never from the client.
+        viva_request = viva_request.model_copy(
+            update={"board": await self._board(user_id)}
+        )
         # A failed token request must not leave a session that was never usable.
         token_data = await self.llm_client.create_ephemeral_token(viva_request)
         now = utc_now()
@@ -69,6 +91,7 @@ class VivaService:
             started_at=now,
             updated_at=now,
             assignment=assignment,
+            board=viva_request.board,
             expires_at=now
             + datetime.timedelta(minutes=token_data["session_duration_minutes"])
             + SESSION_EXPIRY_GRACE,
@@ -123,77 +146,37 @@ class VivaService:
 
     @staticmethod
     def _completion_response(session: VivaSession) -> dict:
-        """Return the committed report; reject attempts to conclude abandoned sessions."""
-        if session.status != "completed" or session.feedback is None:
+        """Confirm the saved conclusion; reject attempts to conclude abandoned sessions."""
+        if session.status != "completed":
             raise SessionConflict("Session is no longer active")
-        return {
-            "status": "completed",
-            "score": session.feedback.score,
-            "final_feedback": session.feedback.summary,
-        }
+        return {"status": "completed"}
 
     async def conclude_viva_session(
-        self,
-        viva_session_id: str,
-        score: int,
-        summary: str,
-        strong_points: list[str],
-        areas_of_improvement: list[str],
-        user_id: str,
-        next_steps: list[str] | None = None,
-        coverage_note: str | None = None,
-        transcript: str | None = None,
+        self, viva_session_id: str, transcript: Transcript, user_id: str
     ) -> dict:
-        """Persist the first successful completion and return it on duplicate delivery.
+        """Save the finished conversation once; the feedback is written from it later.
 
-        A late completion cannot revive abandonment or expiry. On a write race,
-        re-read the winning state rather than overwrite its assessment.
+        Two writes, in an order that works for any transcript store:
+        1. Save the transcript. The store keeps the first one, so a retry or a
+           racing duplicate reuses it.
+        2. Complete the session with a conditional update.
+        If step 2 loses (abandoned or expired meanwhile), the saved transcript
+        is left on an unfinished session; deleting the session removes it.
+        A late conclusion cannot revive an abandoned or expired session.
         """
         session = await self._get_session_with_ownership_check(viva_session_id, user_id)
         if session.status != "in_progress":
-            response = self._completion_response(session)
-            # A repeat delivery retries a result that failed to record before.
-            await self._pass_on_result(session)
-            return response
-        session.feedback = VivaFeedback(
-            score=score,
-            summary=summary,
-            strong_points=strong_points,
-            areas_of_improvement=areas_of_improvement,
-            next_steps=next_steps or [],
-            coverage_note=coverage_note,
-        )
-        session.transcript = transcript
+            return self._completion_response(session)
+        await self._transcript_store().save(user_id, viva_session_id, transcript)
         session.status = "completed"
         session.ended_at = utc_now()
         try:
             await self.repository.update_session(session)
         except SessionConflict:
-            # A concurrent completion keeps its original assessment; an abandon
-            # or expiry winner cannot be revived by a late browser request.
             session = await self.repository.get_session_for_user(
                 user_id, viva_session_id
             )
-        response = self._completion_response(session)
-        await self._pass_on_result(session)
-        return response
-
-    async def _pass_on_result(self, session: VivaSession) -> None:
-        """Give a set viva's report to whoever set it, without risking the student's.
-
-        The browser sends a conclusion once and does not retry it, so a
-        failure here is logged and swallowed: the student's own report is
-        already saved and must still be shown.
-        """
-        if self.results is None or session.assignment is None:
-            return
-        try:
-            await self.results.record(session)
-        except Exception as error:
-            logger.error(
-                "event=assignment_result_record_failed error_type=%s",
-                type(error).__name__,
-            )
+        return self._completion_response(session)
 
     async def abandon_viva_session(self, session_id: str, user_id: str) -> dict:
         """End an active viva without overwriting a concurrent completion or prior abandonment."""
@@ -210,8 +193,14 @@ class VivaService:
         return {"status": session.status}
 
     async def get_viva_session_details(self, session_id: str, user_id: str) -> dict:
-        """Return owned report fields after reconciling any expired active session."""
+        """Return the owned session after reconciling any expired active session."""
         session = await self._get_session_with_ownership_check(session_id, user_id)
+        # Only a concluded viva has a transcript item; skip the read otherwise.
+        transcript = (
+            await self._transcript_store().get(user_id, session_id)
+            if session.status == "completed"
+            else None
+        )
         return {
             "viva_session_id": session.id,
             **session.model_dump(
@@ -224,9 +213,9 @@ class VivaService:
                     "ended_at",
                     "status",
                     "feedback",
-                    "transcript",
                 }
             ),
+            "transcript": transcript,
         }
 
     async def get_user_history(
@@ -268,5 +257,8 @@ class VivaService:
     async def delete_session(self, session_id: str, user_id: str) -> dict:
         """Verify ownership before removing the session and its saved report."""
         session = await self.repository.get_session_for_user(user_id, session_id)
+        # Transcript first: a failure part-way can leave a session without its
+        # transcript, but never a child's transcript without its session.
+        await self._transcript_store().delete(user_id, session_id)
         await self.repository.delete_session(session)
         return {"status": "success", "message": "Session deleted successfully"}

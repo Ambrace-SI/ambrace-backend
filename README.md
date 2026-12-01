@@ -288,6 +288,8 @@ The one-time account setup is in [infra/bootstrap/README.md](infra/bootstrap/REA
 | `GOOGLE_API_KEY` | SSM (`google_api_key`) | Gemini API key |
 | `GEMINI_LIVE_MODEL` | Terraform | Gemini Live model name |
 | `VIVA_SESSION_DURATION_MINUTES` | Terraform | 5, 10 or 15 |
+| `EVALUATION_MODEL` | Terraform | model that writes viva reports from transcripts, as `provider:model` |
+| `LANGSMITH_TRACING`, `LANGCHAIN_TRACING_V2` | Terraform (`false`) | never send transcripts to LangSmith |
 | `CORS_ORIGINS` | Terraform | exact browser origins, comma-separated, no wildcards |
 | `COGNITO_USER_POOL_ID`, `COGNITO_APP_CLIENT_ID` | Terraform (from the user pool it creates) | set together, or both empty (fail closed) |
 
