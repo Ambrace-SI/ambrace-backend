@@ -315,6 +315,7 @@ def test_an_educator_completes_onboarding_with_a_name_and_kind_only(repository):
         {**EDUCATOR, "account_type": "principal"},
         {**VALID, "account_type": "admin"},
         {**EDUCATOR, "educator_kind": "teacher"},  # the old two-field shape
+        {**EDUCATOR, "account_type": "parent"},  # stored ones load; none are new
     ],
 )
 def test_profile_fields_must_fit_the_account_type(repository, body):
@@ -325,7 +326,6 @@ def test_profile_fields_must_fit_the_account_type(repository, body):
 
 
 TEACHER = stored(**EDUCATOR, class_level=None)
-PARENT_BODY = {**EDUCATOR, "account_type": "parent"}
 
 
 @pytest.mark.parametrize(
@@ -333,7 +333,6 @@ PARENT_BODY = {**EDUCATOR, "account_type": "parent"}
     [
         (stored(), EDUCATOR, TEACHER),
         (TEACHER, VALID, stored()),
-        (TEACHER, PARENT_BODY, stored(**PARENT_BODY, class_level=None)),
     ],
 )
 def test_the_account_type_can_be_changed_when_nothing_depends_on_it(
@@ -356,7 +355,7 @@ def test_a_student_in_a_group_must_leave_before_becoming_a_teacher(repository):
 
     assert response.status_code == 409
     assert response.json()["detail"] == (
-        "Leave your groups before switching to a teacher or parent account."
+        "Leave your groups before switching to a teacher account."
     )
     repository.save.assert_not_awaited()
 
@@ -376,20 +375,22 @@ def test_a_teacher_with_groups_must_delete_them_before_becoming_a_student(
     repository.save.assert_not_awaited()
 
 
-def test_a_teacher_with_groups_can_become_a_parent_and_students_see_it(
+def test_a_stored_parent_with_groups_becomes_a_teacher_and_students_see_it(
     repository,
 ):
-    repository.get.return_value = TEACHER
-    repository.save.return_value = stored(**PARENT_BODY, class_level=None)
+    repository.get.return_value = stored(
+        **{**EDUCATOR, "account_type": "parent"}, class_level=None
+    )
+    repository.save.return_value = TEACHER
     repository.groups.list_owned_group_ids.return_value = ["g1", "g2"]
 
-    response = TestClient(app).put("/api/v1/me", json=PARENT_BODY)
+    response = TestClient(app).put("/api/v1/me", json=EDUCATOR)
 
     assert response.status_code == 200
     updated = repository.groups.update_owner_details.await_args_list
     assert [call.args for call in updated] == [
-        ("g1", "owner", "Meera Sharma", "parent"),
-        ("g2", "owner", "Meera Sharma", "parent"),
+        ("g1", "owner", "Meera Sharma", "teacher"),
+        ("g2", "owner", "Meera Sharma", "teacher"),
     ]
 
 

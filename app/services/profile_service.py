@@ -13,11 +13,11 @@ from app.schemas.profile import MeResponse, ProfileResponse, ProfileUpdateReques
 class AccountTypeChangeBlocked(Exception):
     """Switching sides now would break a group: the message says what to do first.
 
-    Teacher and parent are interchangeable (wording only). Moving between
-    student and teacher or parent is allowed only when nothing depends on the
-    current side: a student must have left their groups, and a teacher or
-    parent must have deleted theirs. Otherwise a teacher would sit in a class
-    list, or a student would own one.
+    A stored parent can always become a teacher (same side). Moving between
+    student and teacher is allowed only when nothing depends on the current
+    side: a student must have left their groups, and a teacher must have
+    deleted theirs. Otherwise a teacher would sit in a class list, or a
+    student would own one.
     """
 
 
@@ -51,7 +51,7 @@ class ProfileService:
                 )
         elif await self.groups.list_memberships(user_id):
             raise AccountTypeChangeBlocked(
-                "Leave your groups before switching to a teacher or parent account."
+                "Leave your groups before switching to a teacher account."
             )
 
     async def _refresh_groups(self, user_id: str, profile: UserProfile) -> None:

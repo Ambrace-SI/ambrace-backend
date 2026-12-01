@@ -75,11 +75,10 @@ a profile cannot be read or written for anyone else.
 Profile fields:
 
 - `name`: required, up to 100 characters.
-- `account_type`: `student` (the default), `teacher` or `parent`. Teachers and parents have exactly the same permissions (`is_educator`); the type only changes wording.
-  - Switching between teacher and parent is always allowed.
-  - Switching between student and teacher or parent returns `409`, with a message saying what to do first, while anything depends on the current side. A student must have left their groups first; a teacher or parent must have deleted theirs.
+- `account_type`: `student` (the default) or `teacher`. `parent` is refused with `422`: it is reserved for a future role with its own permissions. A profile already stored as `parent` still loads with a teacher's permissions (`is_educator`) and can switch to `teacher` at any time.
+  - Switching between student and teacher returns `409`, with a message saying what to do first, while anything depends on the current side. A student must have left their groups first; a teacher must have deleted theirs.
   - Saving a profile also updates the copies of the name (and type) that groups keep for their lists.
-- `class_level`: a whole number from 5 to 12. Required for a student, refused for a teacher or parent. Their classes belong to their groups.
+- `class_level`: a whole number from 5 to 12. Required for a student, refused for a teacher. Their classes belong to their groups.
 - `board`: optional, one of `CBSE`, `ICSE`, `STATE_BOARD` or `OTHER`.
 - `school_name` and `school_address`: optional.
 
@@ -92,9 +91,9 @@ The profile is one item in the sessions table (`pk = USER#<id>`,
 `/api/v1/viva/start` request is unchanged: the web app passes the name and
 class from the profile.
 
-## Groups (teachers and parents)
+## Groups (teachers)
 
-A teacher or parent (an "educator") creates groups. Students join a group with its six-character code
+A teacher (an "educator") creates groups. Students join a group with its six-character code
 or link. Joining is the student's consent to share their results with the
 group's owner, so an educator can never add a student directly.
 

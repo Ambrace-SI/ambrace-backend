@@ -53,7 +53,7 @@ StudentIdPath = Annotated[str, Path(pattern=r"^[A-Za-z0-9-]{1,128}$")]
 CodePath = Annotated[str, Path(min_length=1, max_length=16)]
 
 _SIDE_MESSAGES = {
-    "educator": "Only a teacher or parent account can do this.",
+    "educator": "Only a teacher account can do this.",
     "student": "Only a student account can join a group.",
 }
 
