@@ -190,7 +190,22 @@ class StageCounts(BaseModel):
         )
 
 
+REPORT_SCHEMA_VERSION: Literal[1] = 1
+
+
 class VivaReport(ReportDraft):
+    """A stored report. Its shape changes only by the rules below, or it is versioned.
+
+    - Add fields only as optional, with a default.
+    - Fixed sets of values (stages, statuses) may gain values, never lose them.
+    - Never rename or remove a field, or change what one means. If that is
+      unavoidable, bump `schema_version` and convert older reports where they
+      are read (`app/db/models.py`), so stored reports are never rewritten or lost.
+    """
+
+    # Missing on a stored report means 1. A Literal, not an int, so code that
+    # predates a newer version treats it as unreadable instead of misreading it.
+    schema_version: Literal[1] = REPORT_SCHEMA_VERSION
     evidence_status: Literal["assessed", "insufficient_evidence"]
     progress: StageCounts
     # e.g. "google_genai:gemini-3.8-flash:prompt-v1", so reports from different

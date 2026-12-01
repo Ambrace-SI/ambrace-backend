@@ -1,6 +1,7 @@
 import asyncio
 import datetime
 import json
+import logging
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock
 
@@ -21,7 +22,12 @@ from app.db.session_repository import (
     session_item,
 )
 from app.db.transcript_repository import TranscriptRepository
-from app.evaluation.contracts import Transcript
+from app.evaluation.contracts import (
+    REPORT_SCHEMA_VERSION,
+    StageCounts,
+    Transcript,
+    VivaReport,
+)
 from app.schemas.viva import VivaStartRequest
 from app.services.viva_service import VivaService
 
@@ -424,3 +430,73 @@ def test_an_old_session_loads_with_no_feedback_and_history_still_lists(repositor
         }
 
     asyncio.run(exercise())
+
+
+REPORT = VivaReport(
+    overview="You explained why leaves need light.",
+    next_goal="Explain why a plant kept in the dark turns pale.",
+    concepts=[],
+    strengths=[],
+    areas_to_work_on=[],
+    next_steps=[],
+    coverage_note="One short session on photosynthesis.",
+    evidence_status="assessed",
+    progress=StageCounts(secure=1),
+    generator_id="fake-model:prompt-v4",
+)
+
+
+def test_a_report_is_stored_with_its_schema_version(repository):
+    async def exercise():
+        done = session(status="completed", feedback=REPORT)
+        await repository.create_session(done)
+
+        item = repository.client.get_item(
+            TableName=repository.table_name,
+            Key={key: session_item(done)[key] for key in ("pk", "sk")},
+        )["Item"]
+        stored = json.loads(item["data"]["S"])["feedback"]
+        assert stored["schema_version"] == REPORT_SCHEMA_VERSION == 1
+        loaded = await repository.get_session_for_user("owner", done.id)
+        assert loaded.feedback == REPORT
+
+    asyncio.run(exercise())
+
+
+def test_a_stored_report_without_a_version_reads_as_version_1():
+    stored = REPORT.model_dump(mode="json")
+    del stored["schema_version"]
+
+    loaded = VivaSession.model_validate(
+        session(status="completed").model_dump() | {"feedback": stored}
+    )
+
+    assert loaded.feedback is not None
+    assert loaded.feedback.schema_version == 1
+
+
+def test_a_report_from_a_newer_version_is_hidden_and_logged_without_contents(
+    caplog,
+):
+    stored = REPORT.model_dump(mode="json") | {"schema_version": 2}
+    caplog.set_level(logging.WARNING)
+
+    loaded = VivaSession.model_validate(
+        session(status="completed").model_dump() | {"feedback": stored}
+    )
+
+    assert loaded.feedback is None
+    assert "event=viva_feedback_unreadable schema_version=2" in caplog.text
+    assert "leaves" not in caplog.text
+
+
+def test_unreadable_old_feedback_is_logged_without_contents(caplog):
+    caplog.set_level(logging.WARNING)
+
+    loaded = VivaSession.model_validate(
+        session(status="completed").model_dump() | {"feedback": OLD_FEEDBACK}
+    )
+
+    assert loaded.feedback is None
+    assert "event=viva_feedback_unreadable schema_version=none" in caplog.text
+    assert "raw materials" not in caplog.text

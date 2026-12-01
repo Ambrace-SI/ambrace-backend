@@ -530,8 +530,15 @@ the principles that decided each choice, aimed at a design we do not have to rew
 Stored JSON is read by Pydantic models that ignore unknown fields, so:
 - Only **add** fields, always with a default. Old items then still load (backward compatibility), and
   old code ignores new fields (forward compatibility), which matters during a rolling deploy.
-- Never rename, retype or reuse a field name for a different meaning. To change meaning, add a new
-  field and migrate with a script.
+- Fixed sets of values (stages, statuses, question patterns) may gain values, never lose them.
+- Never rename, retype or reuse a field name for a different meaning. If that is unavoidable, bump the
+  report's `schema_version` and convert older reports where feedback is read (`ReadableFeedback` in
+  `app/db/models.py`). Stored reports are never rewritten, and no student loses a report.
+- `schema_version` is `Literal[1]` today; a missing version means 1. Code that predates a newer version
+  treats that report as unreadable rather than misreading it.
+- Feedback that still cannot be read counts as no feedback and logs
+  `event=viva_feedback_unreadable schema_version=…` (never the report's text), so a dropped report is
+  visible in the logs. This is meant for corrupt data, not as the way to change the shape.
 - The prototype reset (section 14) is a one-off before the first deploy of this design, not a habit.
 
 ### Moving transcripts to S3 later (when audio arrives or transcripts outgrow 64 KiB)

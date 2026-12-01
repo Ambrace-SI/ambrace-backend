@@ -1,6 +1,7 @@
 """Session domain values, independent of the persistence provider."""
 
 import datetime
+import logging
 from typing import Annotated, Any, Literal
 from uuid import uuid4
 
@@ -16,6 +17,8 @@ from pydantic import (
 from app.domain.curriculum import CurriculumSelection
 from app.evaluation.contracts import VivaReport
 
+logger = logging.getLogger(__name__)
+
 SESSION_ID_PATTERN = r"^[0-9]{20}-[a-f0-9]{32}$"
 
 
@@ -23,12 +26,19 @@ def _unreadable_as_absent(value: Any, handler: ValidatorFunctionWrapHandler) -> 
     try:
         return handler(value)
     except ValidationError:
+        version = value.get("schema_version") if isinstance(value, dict) else None
+        # The version only: the validation error would quote the student's report.
+        logger.warning(
+            "event=viva_feedback_unreadable schema_version=%s",
+            version if isinstance(version, int) else "none",
+        )
         return None
 
 
-# Stored feedback, read tolerantly: feedback in a shape this code cannot read
-# (written before AMBRACE-91, with a score) counts as no feedback, so one old
-# item cannot break a page that lists many. Nothing renders the old shape.
+# Stored feedback, read tolerantly. A report from an older schema version is
+# converted here when one exists (see VivaReport). Feedback that still cannot
+# be read (written before AMBRACE-91, with a score) counts as no feedback and
+# is logged, so one old item cannot break a page that lists many.
 ReadableFeedback = Annotated[VivaReport | None, WrapValidator(_unreadable_as_absent)]
 
 
