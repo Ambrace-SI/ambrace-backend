@@ -1,0 +1,157 @@
+"""Choose the evaluation model from a "provider:model" spec, through LangChain.
+
+Everything model-specific lives here: the client, credentials, timeouts,
+sampling and how structured output is requested. Prompts and the graph never
+change when the model does.
+
+Spec example: "google_genai:gemini-3.5-flash-lite" (Google AI Studio).
+
+To add a provider: install its LangChain package and add one `Provider` to
+PROVIDERS.
+"""
+
+import logging
+import os
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from typing import Any
+
+from langchain_core.language_models import BaseChatModel
+from langchain_core.messages import HumanMessage, SystemMessage
+
+from app.evaluation.ports import EvaluationFailed, SchemaT
+
+logger = logging.getLogger(__name__)
+
+# Per model call; the caller's own deadline bounds the whole evaluation.
+REQUEST_TIMEOUT_SECONDS = 20
+MAX_RETRIES = 1
+
+
+class LangChainStructuredModel:
+    """Any LangChain chat model as a `StructuredModel`, via native structured output."""
+
+    def __init__(
+        self,
+        chat_model: BaseChatModel,
+        model_id: str,
+        structured_output: dict[str, Any] | None = None,
+    ):
+        self._chat = chat_model
+        self._id = model_id
+        # Provider-specific arguments to `with_structured_output`, e.g. method.
+        self._structured_output = structured_output or {}
+
+    @property
+    def id(self) -> str:
+        return self._id
+
+    async def generate(
+        self, schema: type[SchemaT], *, system: str, prompt: str
+    ) -> SchemaT:
+        runnable = self._chat.with_structured_output(
+            _model_facing_schema(schema), **self._structured_output
+        )
+        try:
+            answer = await runnable.ainvoke(
+                [SystemMessage(content=system), HumanMessage(content=prompt)]
+            )
+            return schema.model_validate(answer)
+        except Exception as error:
+            # Type names only: provider errors and validation errors can echo
+            # transcript text back.
+            raise EvaluationFailed(
+                f"{self._id} failed for {schema.__name__}: {type(error).__name__}"
+            ) from None
+
+
+_SIZE_KEYWORDS = frozenset(
+    {"pattern", "minLength", "maxLength", "minItems", "maxItems"}
+)
+
+
+def _model_facing_schema(schema: type[SchemaT]) -> dict[str, Any]:
+    """A self-contained schema without size limits; Pydantic enforces them later.
+
+    The lowest common denominator across providers:
+    - Size limits are dropped: Gemini rejects nested item and length limits as
+      "too many states for serving".
+    - `$ref`s are inlined and `$defs` removed: not every provider resolves
+      references, and a flat schema is the safest common shape.
+    Shapes, enums and descriptions are kept.
+    """
+    raw = schema.model_json_schema()
+    definitions = raw.pop("$defs", {})
+
+    def clean(node: Any) -> Any:
+        if isinstance(node, dict):
+            ref = node.get("$ref")
+            if isinstance(ref, str) and ref.startswith("#/$defs/"):
+                return clean(definitions[ref.removeprefix("#/$defs/")])
+            return {k: clean(v) for k, v in node.items() if k not in _SIZE_KEYWORDS}
+        if isinstance(node, list):
+            return [clean(v) for v in node]
+        return node
+
+    return clean(raw)
+
+
+def _sampling(options: dict[str, Any]) -> dict[str, Any]:
+    """Sampling stays at the model's default unless a temperature is passed.
+
+    Google and OpenAI both advise defaults for their current reasoning models,
+    and newer models reject custom values.
+    """
+    return {"temperature": options["temperature"]} if "temperature" in options else {}
+
+
+def _credential(options: dict[str, Any], name: str) -> str:
+    value = options.get(name)
+    if not value:
+        raise ValueError(f"This model provider needs the '{name}' option")
+    return str(value)
+
+
+def _google_genai(model: str, options: dict[str, Any]) -> BaseChatModel:
+    from langchain_google_genai import ChatGoogleGenerativeAI
+
+    return ChatGoogleGenerativeAI(
+        model=model,
+        google_api_key=_credential(options, "google_api_key"),
+        timeout=REQUEST_TIMEOUT_SECONDS,
+        max_retries=MAX_RETRIES,
+        **_sampling(options),
+    )
+
+
+@dataclass(frozen=True)
+class Provider:
+    build: Callable[[str, dict[str, Any]], BaseChatModel]
+    structured_output: dict[str, Any] = field(default_factory=dict)
+
+
+PROVIDERS: dict[str, Provider] = {
+    "google_genai": Provider(_google_genai),
+}
+
+
+def build_structured_model(spec: str, **options: Any) -> LangChainStructuredModel:
+    """Build e.g. "google_genai:gemini-3.5-flash-lite".
+
+    `options` carries credentials and tuning for every provider (e.g.
+    google_api_key, temperature); each provider reads only
+    its own. Raises ValueError for an unknown spec or a missing credential.
+    """
+    name, _, model = spec.partition(":")
+    if not model or name not in PROVIDERS:
+        raise ValueError(
+            f"Model spec must be 'provider:model' with provider in {sorted(PROVIDERS)}"
+        )
+    # Transcripts are children's speech: never send them to LangSmith unless a
+    # developer explicitly opts in for synthetic data.
+    os.environ.setdefault("LANGSMITH_TRACING", "false")
+    os.environ.setdefault("LANGCHAIN_TRACING_V2", "false")
+    provider = PROVIDERS[name]
+    return LangChainStructuredModel(
+        provider.build(model, options), spec, provider.structured_output
+    )

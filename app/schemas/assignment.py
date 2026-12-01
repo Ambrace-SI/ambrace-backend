@@ -5,9 +5,9 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, field_validator
 
-from app.db.models import VivaFeedback
 from app.db.profile_repository import EducatorType
 from app.domain.curriculum import CurriculumSelection
+from app.evaluation.contracts import StageCounts, VivaReport
 from app.schemas.viva import CurriculumSelectionRequest
 
 
@@ -55,8 +55,7 @@ class StudentAssignmentResponse(BaseModel):
     due_on: datetime.date | None
     created_at: datetime.datetime
     status: Literal["pending", "done"]
-    # Present once done: their score, and the session whose report they can open.
-    score: int | None = None
+    # Present once done: the session whose report they can open.
     session_id: str | None = None
 
 
@@ -70,7 +69,8 @@ class StudentResultRow(BaseModel):
     name: str
     status: Literal["done", "not_started"]
     in_group: bool
-    score: int | None = None
+    # Concepts at each stage in their feedback, once they have done it.
+    progress: StageCounts | None = None
     completed_at: datetime.datetime | None = None
 
 
@@ -88,24 +88,16 @@ class StudentReportResponse(BaseModel):
     assignment_id: str
     title: str
     curriculum_selection: CurriculumSelection
-    feedback: VivaFeedback
+    feedback: VivaReport
     completed_at: datetime.datetime
-
-
-class ScoreBands(BaseModel):
-    """How many results fell in each band: 0-4, 5-7 and 8-10."""
-
-    low: int = 0
-    middle: int = 0
-    high: int = 0
 
 
 class StudentSummary(BaseModel):
     student_id: str
     name: str
     completed: int
-    average_score: float | None
-    latest_score: int | None
+    # Concepts at each stage across their reports.
+    progress: StageCounts
     # Vivas past their due day that the student has not done.
     overdue: int
     needs_attention: bool
@@ -116,7 +108,7 @@ class AssignmentSummary(BaseModel):
     title: str
     due_on: datetime.date | None
     completed: int
-    average_score: float | None
+    progress: StageCounts
 
 
 class ClassSummaryResponse(BaseModel):
@@ -127,7 +119,7 @@ class ClassSummaryResponse(BaseModel):
     # Finished vivas by current members, out of members x vivas set.
     completed: int
     expected: int
-    average_score: float | None
-    score_bands: ScoreBands
+    # Concepts at each stage across every report: where the class is, not a mark.
+    progress: StageCounts
     students: list[StudentSummary]
     assignments: list[AssignmentSummary]

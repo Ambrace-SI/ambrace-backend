@@ -20,9 +20,9 @@ from botocore.exceptions import BotoCoreError, ClientError
 from pydantic import BaseModel
 
 from app.db.insight_repository import insight_key
-from app.db.models import VivaFeedback
 from app.db.session_repository import RepositoryUnavailable
 from app.domain.curriculum import CurriculumSelection
+from app.evaluation.contracts import VivaReport
 
 _TRANSACTION_LIMIT = 100
 
@@ -50,7 +50,7 @@ class AssignmentResult(BaseModel):
     # Their name when they took it, so the result still reads after they leave.
     student_name: str | None = None
     session_id: str
-    feedback: VivaFeedback
+    feedback: VivaReport
     completed_at: datetime.datetime
 
 
@@ -60,7 +60,6 @@ class Completion(BaseModel):
     group_id: str
     assignment_id: str
     session_id: str
-    score: int
     completed_at: datetime.datetime
 
 
@@ -213,7 +212,6 @@ class AssignmentRepository:
             group_id=group_id,
             assignment_id=result.assignment_id,
             session_id=result.session_id,
-            score=result.feedback.score,
             completed_at=result.completed_at,
         )
         exists = "attribute_exists(pk)"

@@ -3,34 +3,36 @@
 Pure arithmetic, no I/O, so every number a teacher sees is easy to check.
 The picture is of the class as it is now: results of students who have left
 stay in each viva's results, but not in these totals.
+
+There is no score. Progress is counted from the reports' concept stages
+(starting, building, secure, extending).
 """
 
 import datetime
 from collections import defaultdict
-from statistics import fmean
+from collections.abc import Iterable
 
 from app.db.assignment_repository import Assignment, AssignmentResult
 from app.db.group_repository import GroupMember
+from app.evaluation.contracts import STAGES, StageCounts
 from app.schemas.assignment import (
     AssignmentSummary,
     ClassSummaryResponse,
-    ScoreBands,
     StudentSummary,
 )
 
-# An average below this, out of 10, asks for a closer look.
-NEEDS_ATTENTION_BELOW = 5.0
 
-
-def average(scores: list[int]) -> float | None:
-    """A mean to one decimal place, or None when there is nothing to average."""
-    return round(fmean(scores), 1) if scores else None
-
-
-def _band(score: int) -> str:
-    if score <= 4:
-        return "low"
-    return "middle" if score <= 7 else "high"
+def total(results: Iterable[AssignmentResult]) -> StageCounts:
+    """Concepts at each stage, added up across reports."""
+    counts = StageCounts()
+    for result in results:
+        for stage in STAGES:
+            setattr(
+                counts,
+                stage,
+                getattr(counts, stage) + getattr(result.feedback.progress, stage),
+            )
+    return counts
 
 
 def summarise(
@@ -48,13 +50,10 @@ def summarise(
     ]
 
     by_student: dict[str, list[AssignmentResult]] = defaultdict(list)
-    by_assignment: dict[str, list[int]] = defaultdict(list)
-    bands = ScoreBands()
+    by_assignment: dict[str, list[AssignmentResult]] = defaultdict(list)
     for r in current:
         by_student[r.student_id].append(r)
-        by_assignment[r.assignment_id].append(r.feedback.score)
-        band = _band(r.feedback.score)
-        setattr(bands, band, getattr(bands, band) + 1)
+        by_assignment[r.assignment_id].append(r)
 
     students = [
         _student(m, by_student[m.student_id], assignments, today) for m in members
@@ -67,8 +66,7 @@ def summarise(
         assignment_count=len(assignments),
         completed=len(current),
         expected=len(members) * len(assignments),
-        average_score=average([r.feedback.score for r in current]),
-        score_bands=bands,
+        progress=total(current),
         students=students,
         assignments=[
             AssignmentSummary(
@@ -76,7 +74,7 @@ def summarise(
                 title=a.title,
                 due_on=a.due_on,
                 completed=len(by_assignment[a.assignment_id]),
-                average_score=average(by_assignment[a.assignment_id]),
+                progress=total(by_assignment[a.assignment_id]),
             )
             for a in assignments
         ],
@@ -99,15 +97,14 @@ def _student(
         and joined <= a.due_on < today
         and a.assignment_id not in done_ids
     )
-    mean = average([r.feedback.score for r in done])
     latest = max(done, key=lambda r: (r.completed_at, r.assignment_id), default=None)
+    # A concept still at "starting" in their latest viva: a gap that stayed.
+    gap_in_latest = latest is not None and latest.feedback.progress.starting > 0
     return StudentSummary(
         student_id=member.student_id,
         name=member.name,
         completed=len(done),
-        average_score=mean,
-        latest_score=latest.feedback.score if latest else None,
+        progress=total(done),
         overdue=overdue,
-        needs_attention=overdue > 0
-        or (mean is not None and mean < NEEDS_ATTENTION_BELOW),
+        needs_attention=overdue > 0 or gap_in_latest,
     )

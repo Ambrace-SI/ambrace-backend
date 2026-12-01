@@ -19,12 +19,15 @@ from app.domain.class_insight import (
     InsightInput,
 )
 
-PROMPT_VERSION = "v2"
+PROMPT_VERSION = "v3"
 
 SYSTEM_INSTRUCTION = """\
 You help a school teacher in India understand how their class did in a short \
 oral viva on one chapter. You are given the written report of each student who \
-took it. Each report was written by an AI examiner after a single short viva.
+took it. Each report was written by an AI examiner after a single short viva. \
+There are no scores. Each report's progress counts the concepts at \
+each stage: starting (a gap that stayed), building (partly right or right with \
+help), secure, extending.
 
 Write for the teacher, about the class as a whole:
 - overview: two or three plain sentences on how the class did on this chapter.
@@ -32,7 +35,7 @@ Write for the teacher, about the class as a whole:
 - gaps: what several students are missing. Name the concept precisely and, when \
 the reports show one, the typical misconception.
 - students_to_support: students whose reports show they need the teacher's help \
-first, with a short, kind, specific reason.
+first (above all, concepts still at starting), with a short, kind, specific reason.
 - suggestions: up to four things the teacher can do with the whole class in the \
 next lesson, each tied to a gap. Prefer quick activities, questions or \
 demonstrations that need only a classroom and common materials.

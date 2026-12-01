@@ -13,13 +13,12 @@ from app.domain.class_insight import (
     GapDraft,
     InsightDraft,
     InsightInput,
+    StudentEvidence,
     SuggestionDraft,
     SupportDraft,
     ThemeDraft,
 )
 
-# Below this score, out of 10, a student is listed for support.
-SUPPORT_BELOW = 5
 # Two phrases are the same point when this share of their words overlap.
 SAME_POINT = 0.5
 
@@ -64,12 +63,23 @@ def _group(points: Iterable[tuple[str, str]]) -> list[tuple[str, list[str]]]:
     return [(min(phrases, key=len), refs) for phrases, _, refs in ranked]
 
 
+def _starting(student: StudentEvidence) -> int:
+    return student.progress.starting
+
+
+def _support_reason(student: StudentEvidence) -> str:
+    count = _starting(student)
+    concepts = "1 concept" if count == 1 else f"{count} concepts"
+    gap = student.areas_of_improvement[0] if student.areas_of_improvement else None
+    return f"{concepts} not secure yet" + (f": {gap}" if gap else ".")
+
+
 def _students(count: int) -> str:
     return "1 student" if count == 1 else f"{count} students"
 
 
 class HeuristicInsightGenerator:
-    id = "heuristic:v2"
+    id = "heuristic:v3"
 
     async def generate(self, data: InsightInput) -> InsightDraft:
         students = data.students
@@ -83,12 +93,7 @@ class HeuristicInsightGenerator:
         min_shared = 1 if len(students) <= 2 else 2
         shared_gaps = [(label, refs) for label, refs in gaps if len(refs) >= min_shared]
         top_gaps = (shared_gaps or gaps)[:MAX_THEMES]
-        average = sum(s.score for s in students) / len(students) if students else 0
-
-        overview = (
-            f"{_students(len(students))} finished the viva on {data.chapter}, "
-            f"averaging {average:.1f} out of 10."
-        )
+        overview = f"{_students(len(students))} finished the viva on {data.chapter}."
         if top_gaps:
             label, refs = top_gaps[0]
             overview += f' The most common gap ({_students(len(refs))}): "{label}".'
@@ -101,10 +106,12 @@ class HeuristicInsightGenerator:
                 if len(refs) >= min_shared
             ],
             gaps=[GapDraft(point=label, student_refs=refs) for label, refs in top_gaps],
+            # Listed when a concept was still at "starting" by the end of their
+            # viva: a gap or misconception that stayed. Most such concepts first.
             students_to_support=[
-                SupportDraft(student_ref=s.ref, reason=f"Scored {s.score} out of 10.")
-                for s in sorted(students, key=lambda s: s.score)
-                if s.score < SUPPORT_BELOW
+                SupportDraft(student_ref=s.ref, reason=_support_reason(s))
+                for s in sorted(students, key=_starting, reverse=True)
+                if _starting(s) > 0
             ],
             suggestions=[
                 SuggestionDraft(

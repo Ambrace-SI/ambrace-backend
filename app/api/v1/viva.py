@@ -8,7 +8,7 @@ from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request
 from slowapi import Limiter
 from slowapi.util import get_remote_address
 
-from app.api.deps import CurrentUser, get_viva_service
+from app.api.deps import CurrentUser, get_viva_feedback_service, get_viva_service
 from app.db.models import SESSION_ID_PATTERN
 from app.db.session_repository import (
     RepositoryUnavailable,
@@ -19,6 +19,7 @@ from app.db.session_repository import (
 from app.schemas.viva import (
     ConcludeVivaRequest,
     ConcludeVivaResponse,
+    FeedbackResponse,
     HistoryResponse,
     RenameSessionRequest,
     VivaSessionDetailResponse,
@@ -26,12 +27,18 @@ from app.schemas.viva import (
     VivaStartResponse,
 )
 from app.services.gemini_service import GeminiTokenUnavailable
+from app.services.viva_feedback_service import (
+    FeedbackFailed,
+    FeedbackUnavailable,
+    VivaFeedbackService,
+)
 from app.services.viva_service import VivaService
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
 limiter = Limiter(key_func=get_remote_address)
 Service = Annotated[VivaService, Depends(get_viva_service)]
+FeedbackService = Annotated[VivaFeedbackService, Depends(get_viva_feedback_service)]
 SessionIdPath = Annotated[str, Path(pattern=SESSION_ID_PATTERN, max_length=53)]
 
 
@@ -48,6 +55,16 @@ async def _run[T](operation: Awaitable[T], event: str, failure: str) -> T:
     except SessionConflict:
         raise HTTPException(
             409, "Session changed or is no longer active. Refresh and retry."
+        ) from None
+    except FeedbackUnavailable:
+        raise HTTPException(
+            409, "This session has no transcript to write feedback from."
+        ) from None
+    except FeedbackFailed:
+        raise HTTPException(
+            503,
+            "Your feedback could not be written this time. Please retry.",
+            headers={"Retry-After": "2"},
         ) from None
     except SessionTooLarge:
         raise HTTPException(413, "Session data exceeds the supported size.") from None
@@ -95,10 +112,32 @@ async def conclude_viva(
 ):
     return await _run(
         service.conclude_viva_session(
-            **request.model_dump(), user_id=current_user.user_id
+            viva_session_id=request.viva_session_id,
+            transcript=request.transcript,
+            user_id=current_user.user_id,
         ),
         "viva_conclude_failed",
         "Failed to conclude session. Please try again.",
+    )
+
+
+@router.post("/{session_id}/feedback", response_model=FeedbackResponse)
+@limiter.limit("10/minute")
+async def generate_feedback(
+    request: Request,
+    session_id: SessionIdPath,
+    service: FeedbackService,
+    current_user: CurrentUser,
+):
+    """Write the feedback from the saved transcript, or return it if already written.
+
+    Safe to repeat: "pending" means another request is writing it, so ask again
+    shortly; a 503 means this attempt failed, and asking again retries.
+    """
+    return await _run(
+        service.generate(session_id, current_user.user_id),
+        "viva_feedback_failed",
+        "Failed to write your feedback. Please try again.",
     )
 
 

@@ -4,37 +4,21 @@ These schemas act as the data contracts for API requests and responses.
 """
 
 import datetime
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import (
     BaseModel,
     ConfigDict,
     Field,
     StringConstraints,
-    field_validator,
     model_validator,
 )
 
 from app.db.models import SESSION_ID_PATTERN
 from app.domain import curriculum as curriculum_domain
+from app.evaluation.contracts import Transcript, VivaReport
 
 SessionId = Annotated[str, StringConstraints(pattern=SESSION_ID_PATTERN, max_length=53)]
-
-ReportPoint = Annotated[
-    str, StringConstraints(strip_whitespace=True, min_length=1, max_length=600)
-]
-
-
-# --- Shared Models ---
-class VivaFeedback(BaseModel):
-    """Written assessment returned with a completed viva, separate from spoken closing audio."""
-
-    score: int
-    summary: str
-    strong_points: list[str]
-    areas_of_improvement: list[str]
-    next_steps: list[str] = Field(default_factory=list)
-    coverage_note: str | None = None
 
 
 # == Viva Start Schemas ==
@@ -146,6 +130,9 @@ class VivaStartRequest(BaseModel):
     enable_thinking: bool | None = Field(default=True)
     thinking_budget: int | None = Field(default=1024)
     curriculum_selection: CurriculumSelectionRequest | None = None
+    # Set by the server from the student's profile; any value a client sends
+    # is replaced before the examiner sees it.
+    board: str | None = Field(default=None, exclude=True)
 
     @model_validator(mode="after")
     def validate_selection_class(self):
@@ -192,32 +179,24 @@ class VivaStartResponse(BaseModel):
 
 
 class ConcludeVivaRequest(BaseModel):
-    """Bounded assessment payload accepted by the terminal session write."""
+    """The finished conversation. The report is written from it afterwards."""
 
+    model_config = ConfigDict(extra="forbid")
     viva_session_id: SessionId
-    score: int = Field(..., ge=0, le=10)
-    summary: str = Field(..., min_length=1, max_length=2000)
-    strong_points: list[ReportPoint] = Field(..., max_length=5)
-    areas_of_improvement: list[ReportPoint] = Field(..., max_length=5)
-    next_steps: list[ReportPoint] = Field(default_factory=list, max_length=3)
-    coverage_note: ReportPoint | None = None
-    transcript: str | None = Field(default=None, max_length=65536)
-
-    @field_validator("transcript")
-    @classmethod
-    def bounded_transcript(cls, value: str | None) -> str | None:
-        """Limit UTF-8 bytes as well as characters so multibyte text fits the storage budget."""
-        if value is not None and len(value.encode("utf-8")) > 65536:
-            raise ValueError("Transcript exceeds 64 KiB")
-        return value
+    transcript: Transcript
 
 
 class ConcludeVivaResponse(BaseModel):
-    """Authoritative completion result, including the report that won any write race."""
+    """The viva is saved; its feedback follows from POST /viva/{id}/feedback."""
 
     status: str = "completed"
-    score: int
-    final_feedback: str
+
+
+class FeedbackResponse(BaseModel):
+    """The feedback when ready; "pending" means ask again shortly."""
+
+    status: Literal["ready", "pending"]
+    feedback: VivaReport | None = None
 
 
 # == History & Retrieval Schemas ==
@@ -246,8 +225,9 @@ class VivaSessionDetailResponse(BaseModel):
     started_at: datetime.datetime
     ended_at: datetime.datetime | None = None
     status: str
-    feedback: VivaFeedback | None = None
-    transcript: str | None = None
+    # None until written; ask POST /viva/{id}/feedback for it.
+    feedback: VivaReport | None = None
+    transcript: Transcript | None = None
 
 
 class HistoryResponse(BaseModel):

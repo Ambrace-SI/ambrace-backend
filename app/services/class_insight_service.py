@@ -186,22 +186,7 @@ class ClassInsightService:
             chapter=assignment.title,
             topics=[t.name for c in selection.chapters for t in c.topics],
             students=[
-                StudentEvidence(
-                    ref=student_to_ref[r.student_id],
-                    score=r.feedback.score,
-                    summary=clean(r.feedback.summary, r.student_id),
-                    strong_points=[
-                        clean(p, r.student_id) for p in r.feedback.strong_points
-                    ],
-                    areas_of_improvement=[
-                        clean(p, r.student_id) for p in r.feedback.areas_of_improvement
-                    ],
-                    next_steps=[clean(p, r.student_id) for p in r.feedback.next_steps],
-                    coverage_note=clean(r.feedback.coverage_note, r.student_id)
-                    if r.feedback.coverage_note
-                    else None,
-                )
-                for r in results
+                _evidence(r, student_to_ref[r.student_id], clean) for r in results
             ],
         )
 
@@ -394,4 +379,29 @@ def _ground(
         generator_id=generator_id,
         source_session_ids=source_session_ids,
         generated_at=utc_now(),
+    )
+
+
+def _evidence(
+    result: AssignmentResult, ref: str, clean: Callable[[str, str], str]
+) -> StudentEvidence:
+    """One report as the insight reads it, with names taken out."""
+    sid = result.student_id
+    report = result.feedback
+    return StudentEvidence(
+        ref=ref,
+        progress=report.progress,
+        summary=clean(report.overview, sid),
+        strong_points=[clean(p.point, sid) for p in report.strengths],
+        areas_of_improvement=[
+            clean(
+                f"{a.point} (misconception: {a.misconception})"
+                if a.misconception
+                else a.point,
+                sid,
+            )
+            for a in report.areas_to_work_on
+        ],
+        next_steps=[clean(n.action, sid) for n in report.next_steps],
+        coverage_note=clean(report.coverage_note, sid),
     )

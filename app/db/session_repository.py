@@ -1,4 +1,8 @@
-"""Owner-scoped session access using a single table, without scans or indexes."""
+"""Owner-scoped session access using a single table, without scans or indexes.
+
+Sessions are USER#<uid> / SESSION#<sid> items. Their transcripts are separate
+items (app/db/transcript_repository.py), so a session item stays small.
+"""
 
 import asyncio
 import re
@@ -8,10 +12,8 @@ from botocore.exceptions import BotoCoreError, ClientError
 
 from app.db.models import SESSION_ID_PATTERN, VivaSession, utc_now
 
+# Per item, well below DynamoDB's 400 KB limit.
 MAX_ITEM_BYTES = 256 * 1024
-# Bound both write capacity and payload growth; large archives belong in a
-# separate storage design rather than silently increasing this session limit.
-MAX_TRANSCRIPT_BYTES = 64 * 1024
 
 
 class SessionNotFound(ValueError):
@@ -57,11 +59,6 @@ def session_item(session: VivaSession) -> dict[str, Any]:
     Only owner and session ID are queried, so nested domain fields need no AWS
     attribute mapping. Keeping revision separate permits atomic stale-write checks.
     """
-    if (
-        session.transcript
-        and len(session.transcript.encode("utf-8")) > MAX_TRANSCRIPT_BYTES
-    ):
-        raise SessionTooLarge("Transcript exceeds 64 KiB")
     item = {
         "pk": {"S": f"USER#{session.user_id}"},
         "sk": {"S": f"SESSION#{validate_session_id(session.id)}"},

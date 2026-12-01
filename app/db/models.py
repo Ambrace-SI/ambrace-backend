@@ -7,6 +7,7 @@ from uuid import uuid4
 from pydantic import AliasChoices, BaseModel, Field
 
 from app.domain.curriculum import CurriculumSelection
+from app.evaluation.contracts import VivaReport
 
 SESSION_ID_PATTERN = r"^[0-9]{20}-[a-f0-9]{32}$"
 
@@ -22,15 +23,6 @@ def new_session_id(created_at: datetime.datetime) -> str:
     equal timestamps have arbitrary suffix order. Clients must treat IDs as opaque.
     """
     return f"{created_at.astimezone(datetime.UTC):%Y%m%d%H%M%S%f}-{uuid4().hex}"
-
-
-class VivaFeedback(BaseModel):
-    score: int = Field(ge=0, le=10)
-    summary: str
-    strong_points: list[str] = Field(default_factory=list)
-    areas_of_improvement: list[str] = Field(default_factory=list)
-    next_steps: list[str] = Field(default_factory=list)
-    coverage_note: str | None = None
 
 
 class AssignmentRef(BaseModel):
@@ -60,6 +52,10 @@ class VivaSession(BaseModel):
     expires_at: datetime.datetime | None = None
     status: Literal["in_progress", "completed", "abandoned"] = "in_progress"
     assignment: AssignmentRef | None = None
-    feedback: VivaFeedback | None = None
-    transcript: str | None = None
+    # The student's board when the viva started, from their profile, e.g. "CBSE".
+    board: str | None = None
+    # Written by the evaluation agent from the transcript after the viva ends.
+    feedback: VivaReport | None = None
+    # While in the future, one request is writing the feedback.
+    feedback_lease_until: datetime.datetime | None = None
     revision: int = 0
