@@ -20,9 +20,9 @@ from botocore.exceptions import BotoCoreError, ClientError
 from pydantic import BaseModel
 
 from app.db.insight_repository import insight_key
+from app.db.models import ReadableFeedback
 from app.db.session_repository import RepositoryUnavailable
 from app.domain.curriculum import CurriculumSelection
-from app.evaluation.contracts import VivaReport
 
 _TRANSACTION_LIMIT = 100
 
@@ -50,7 +50,8 @@ class AssignmentResult(BaseModel):
     # Their name when they took it, so the result still reads after they leave.
     student_name: str | None = None
     session_id: str
-    feedback: VivaReport
+    # None only for a result whose stored feedback cannot be read.
+    feedback: ReadableFeedback = None
     completed_at: datetime.datetime
 
 

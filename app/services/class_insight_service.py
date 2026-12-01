@@ -235,10 +235,11 @@ class ClassInsightService:
         """The group now, and its members' results. Leavers are not the class."""
         members = await self.groups.list_members(group_id)
         in_group = {m.student_id for m in members}
+        # Only readable feedback can inform the insight.
         results = [
             r
             for r in await self.assignments.list_results(group_id, assignment_id)
-            if r.student_id in in_group
+            if r.student_id in in_group and r.feedback is not None
         ]
         return members, results
 
@@ -388,6 +389,8 @@ def _evidence(
     """One report as the insight reads it, with names taken out."""
     sid = result.student_id
     report = result.feedback
+    if report is None:  # _class_results keeps only readable feedback
+        raise ValueError("A result without readable feedback cannot be evidence")
     return StudentEvidence(
         ref=ref,
         progress=report.progress,

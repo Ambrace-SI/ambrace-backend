@@ -8,6 +8,7 @@ model are faked.
 
 import asyncio
 import datetime
+import json
 import logging
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
@@ -604,3 +605,62 @@ def test_results_for_a_removed_viva_are_gone(world, group):
     for path in (f"/assignments/{aid}/results", f"/assignments/{aid}/results/riya"):
         response = world.api("teacher").get(f"/api/v1/groups/{group}{path}")
         assert response.status_code == 404
+
+
+def test_an_old_result_still_lists_as_done_without_feedback(world, group):
+    """A result written before AMBRACE-91 counts as done; its old report is not shown."""
+    aid = set_viva(world, group)["assignment_id"]
+    old_result = {
+        "assignment_id": aid,
+        "student_id": "riya",
+        "student_name": "Riya Verma",
+        "session_id": "old-session",
+        "feedback": {"score": 3, "summary": "Clear on speed.", "strong_points": []},
+        "completed_at": "2026-11-01T00:00:00Z",
+    }
+    client = world.assignments.client
+    client.put_item(
+        TableName=TABLE,
+        Item={
+            "pk": {"S": f"GROUP#{group}"},
+            "sk": {"S": f"RESULT#{aid}#riya"},
+            "student_id": {"S": "riya"},
+            "data": {"S": json.dumps(old_result)},
+        },
+    )
+    client.put_item(
+        TableName=TABLE,
+        Item={
+            "pk": {"S": "USER#riya"},
+            "sk": {"S": f"DONE#{group}#{aid}"},
+            "data": {
+                "S": json.dumps(
+                    {
+                        "group_id": group,
+                        "assignment_id": aid,
+                        "session_id": "old-session",
+                        "score": 3,
+                        "completed_at": "2026-11-01T00:00:00Z",
+                    }
+                )
+            },
+        },
+    )
+    teacher = world.api("teacher")
+
+    results = teacher.get(f"/api/v1/groups/{group}/assignments/{aid}/results")
+    report = teacher.get(f"/api/v1/groups/{group}/assignments/{aid}/results/riya")
+    summary = teacher.get(f"/api/v1/groups/{group}/summary")
+    assigned = world.api("riya").get("/api/v1/groups/assigned")
+
+    assert all(r.status_code == 200 for r in (results, report, summary, assigned))
+    rows = {s["name"]: s for s in results.json()["students"]}
+    assert (rows["Riya Verma"]["status"], rows["Riya Verma"]["progress"]) == (
+        "done",
+        None,
+    )
+    assert report.json()["feedback"] is None
+    assert summary.json()["completed"] == 1
+    assert assigned.json()[0]["status"] == "done"
+    for body in (results.json(), report.json(), summary.json(), assigned.json()):
+        assert not has_score(body)

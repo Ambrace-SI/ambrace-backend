@@ -47,7 +47,7 @@ def _result_row(
         name=name,
         in_group=in_group,
         status="done" if result else "not_started",
-        progress=result.feedback.progress if result else None,
+        progress=result.feedback.progress if result and result.feedback else None,
         completed_at=result.completed_at if result else None,
     )
 

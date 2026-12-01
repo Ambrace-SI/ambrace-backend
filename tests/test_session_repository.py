@@ -1,5 +1,6 @@
 import asyncio
 import datetime
+import json
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock
 
@@ -384,5 +385,42 @@ def test_the_board_comes_from_the_profile_not_the_client(repository, board, expe
             "owner", response["viva_session_id"]
         )
         assert stored.board == expected
+
+    asyncio.run(exercise())
+
+
+# Feedback written before AMBRACE-91, exactly as the old code stored it.
+OLD_FEEDBACK = {
+    "score": 7,
+    "summary": "Explained the cause after a hint.",
+    "strong_points": ["Named the raw materials."],
+    "areas_of_improvement": ["Why leaves are broad."],
+    "next_steps": ["Look at a leaf."],
+    "coverage_note": None,
+}
+
+
+def test_an_old_session_loads_with_no_feedback_and_history_still_lists(repository):
+    """One old item must not break a page that lists many."""
+
+    async def exercise():
+        old = session(status="completed")
+        item = session_item(old)
+        data = json.loads(item["data"]["S"])
+        data |= {"feedback": OLD_FEEDBACK, "transcript": "Teacher: Why?"}
+        item["data"]["S"] = json.dumps(data)
+        repository.client.put_item(TableName=repository.table_name, Item=item)
+        new = session(created_at=utc_now() + datetime.timedelta(seconds=1))
+        await repository.create_session(new)
+
+        loaded = await repository.get_session_for_user("owner", old.id)
+        assert loaded.feedback is None
+        history = await VivaService(SimpleNamespace(), repository).get_user_history(
+            "owner"
+        )
+        assert {s["viva_session_id"] for s in history["sessions"]} == {
+            old.id,
+            new.id,
+        }
 
     asyncio.run(exercise())

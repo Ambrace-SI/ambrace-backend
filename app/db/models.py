@@ -1,15 +1,35 @@
 """Session domain values, independent of the persistence provider."""
 
 import datetime
-from typing import Literal
+from typing import Annotated, Any, Literal
 from uuid import uuid4
 
-from pydantic import AliasChoices, BaseModel, Field
+from pydantic import (
+    AliasChoices,
+    BaseModel,
+    Field,
+    ValidationError,
+    ValidatorFunctionWrapHandler,
+    WrapValidator,
+)
 
 from app.domain.curriculum import CurriculumSelection
 from app.evaluation.contracts import VivaReport
 
 SESSION_ID_PATTERN = r"^[0-9]{20}-[a-f0-9]{32}$"
+
+
+def _unreadable_as_absent(value: Any, handler: ValidatorFunctionWrapHandler) -> Any:
+    try:
+        return handler(value)
+    except ValidationError:
+        return None
+
+
+# Stored feedback, read tolerantly: feedback in a shape this code cannot read
+# (written before AMBRACE-91, with a score) counts as no feedback, so one old
+# item cannot break a page that lists many. Nothing renders the old shape.
+ReadableFeedback = Annotated[VivaReport | None, WrapValidator(_unreadable_as_absent)]
 
 
 def utc_now() -> datetime.datetime:
@@ -55,7 +75,7 @@ class VivaSession(BaseModel):
     # The student's board when the viva started, from their profile, e.g. "CBSE".
     board: str | None = None
     # Written by the evaluation agent from the transcript after the viva ends.
-    feedback: VivaReport | None = None
+    feedback: ReadableFeedback = None
     # While in the future, one request is writing the feedback.
     feedback_lease_until: datetime.datetime | None = None
     revision: int = 0

@@ -26,6 +26,8 @@ def total(results: Iterable[AssignmentResult]) -> StageCounts:
     """Concepts at each stage, added up across reports."""
     counts = StageCounts()
     for result in results:
+        if result.feedback is None:
+            continue
         for stage in STAGES:
             setattr(
                 counts,
@@ -99,7 +101,11 @@ def _student(
     )
     latest = max(done, key=lambda r: (r.completed_at, r.assignment_id), default=None)
     # A concept still at "starting" in their latest viva: a gap that stayed.
-    gap_in_latest = latest is not None and latest.feedback.progress.starting > 0
+    gap_in_latest = (
+        latest is not None
+        and latest.feedback is not None
+        and latest.feedback.progress.starting > 0
+    )
     return StudentSummary(
         student_id=member.student_id,
         name=member.name,

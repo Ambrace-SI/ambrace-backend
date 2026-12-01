@@ -88,7 +88,8 @@ class StudentReportResponse(BaseModel):
     assignment_id: str
     title: str
     curriculum_selection: CurriculumSelection
-    feedback: VivaReport
+    # None when the stored feedback cannot be read (written before AMBRACE-91).
+    feedback: VivaReport | None
     completed_at: datetime.datetime
 
 
