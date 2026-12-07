@@ -8,13 +8,13 @@ Gemini and does not supply an independent VAD policy. The start response's
 
 ## Candidate policy
 
-`balanced-v1` is defined by `GeminiVadProfile` in
-`app/services/gemini_service.py`. It enables automatic activity detection and
+`balanced-v2` is defined by `GeminiVadProfile` in
+`app/services/gemini_live_config.py`. It enables automatic activity detection and
 explicitly uses:
 
 | Setting | Value | Initial rationale |
 | --- | --- | --- |
-| Start sensitivity | `START_SENSITIVITY_HIGH` | Detect soft and short answers; watch for fan and keyboard false starts. |
+| Start sensitivity | `START_SENSITIVITY_LOW` | `balanced-v1` used HIGH; on the Android app (AMBRACE-101), whose microphone has echo cancellation but no noise suppression, small room noises interrupted the examiner. Watch for missed soft or short answers. |
 | End sensitivity | `END_SENSITIVITY_LOW` | End speech less often during hesitation; may increase response delay. |
 | Prefix padding | 40 ms | Modest speech-start confirmation while retaining short utterances; tune against clipped first phonemes and false starts. |
 | Silence duration | 700 ms | Inside Google's documented 500–800 ms conversational starting range; compare with the approximate 800 ms implicit default. |

@@ -14,9 +14,11 @@ from google.genai import types
 class GeminiVadProfile:
     """Single backend-owned server VAD policy for a Live token."""
 
-    name: str = "balanced-v1"
+    name: str = "balanced-v2"
+    # High sensitivity let a cough or a moved chair cut the examiner off,
+    # worst on phones, whose microphone has no noise suppression.
     start_sensitivity: types.StartSensitivity = (
-        types.StartSensitivity.START_SENSITIVITY_HIGH
+        types.StartSensitivity.START_SENSITIVITY_LOW
     )
     end_sensitivity: types.EndSensitivity = types.EndSensitivity.END_SENSITIVITY_LOW
     prefix_padding_ms: int = 40

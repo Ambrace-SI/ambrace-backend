@@ -86,7 +86,7 @@ def test_token_uses_current_live_contract_and_requested_voice(monkeypatch, caplo
     assert detection.disabled is False
     assert (
         detection.start_of_speech_sensitivity
-        == types.StartSensitivity.START_SENSITIVITY_HIGH
+        == types.StartSensitivity.START_SENSITIVITY_LOW
     )
     assert (
         detection.end_of_speech_sensitivity == types.EndSensitivity.END_SENSITIVITY_LOW
@@ -125,7 +125,7 @@ def test_token_uses_current_live_contract_and_requested_voice(monkeypatch, caplo
     }
     assert "event=gemini_ephemeral_token_attempt" in caplog.text
     assert "event=gemini_ephemeral_token_created" in caplog.text
-    assert "vad_profile=balanced-v1" in caplog.text
+    assert "vad_profile=balanced-v2" in caplog.text
     assert "duration_ms=" in caplog.text
     for private_value in (
         "test_google_api_key",
@@ -224,7 +224,7 @@ def test_pinned_sdk_serializes_effective_vad_token_setup(monkeypatch):
     detection = setup["realtimeInputConfig"]["automatic_activity_detection"]
     assert detection == {
         "disabled": False,
-        "start_of_speech_sensitivity": "START_SENSITIVITY_HIGH",
+        "start_of_speech_sensitivity": "START_SENSITIVITY_LOW",
         "end_of_speech_sensitivity": "END_SENSITIVITY_LOW",
         "prefix_padding_ms": 40,
         "silence_duration_ms": 700,
@@ -273,7 +273,7 @@ def test_start_response_exposes_only_safe_vad_profile_metadata(monkeypatch):
 
     assert response.status_code == 200
     body = response.json()
-    assert body["vad_profile"] == "balanced-v1"
+    assert body["vad_profile"] == "balanced-v2"
     assert body["google_model"] == GEMINI_LIVE_CONFIG.model
     assert body["ephemeral_token"] == "auth_tokens/test-secret"
     assert "realtime_input_config" not in body
