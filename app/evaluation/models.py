@@ -1,8 +1,8 @@
 """Choose the evaluation model from a "provider:model" spec, through LangChain.
 
 Everything model-specific lives here: the client, credentials, timeouts,
-sampling and how structured output is requested. Prompts and the graph never
-change when the model does.
+sampling, retries and how structured output is requested. Prompts and the
+evaluator never change when the model does.
 
 Spec example: "google_genai:gemini-3.5-flash-lite" (Google AI Studio).
 
@@ -23,9 +23,14 @@ from app.evaluation.ports import EvaluationFailed, SchemaT
 
 logger = logging.getLogger(__name__)
 
-# Per model call; the caller's own deadline bounds the whole evaluation.
+# Per attempt; the caller's own deadline bounds the whole evaluation.
 REQUEST_TIMEOUT_SECONDS = 20
-MAX_RETRIES = 1
+# Attempts in all, the first included: one retry. Google's SDK counts attempts,
+# not retries (`max_retries=1` means none), and retries only transient answers
+# (408, 429, 5xx) after about a second. A 503 "high demand" is the common
+# case: it comes back in a second or two, so the retry fits the deadline. A
+# slow failure does not, and the student's Retry button covers it.
+ATTEMPTS = 2
 
 
 class LangChainStructuredModel:
@@ -58,11 +63,29 @@ class LangChainStructuredModel:
             )
             return schema.model_validate(answer)
         except Exception as error:
-            # Type names only: provider errors and validation errors can echo
-            # transcript text back.
+            # Type names and status only: provider errors and validation errors
+            # can echo transcript text back.
+            status = _http_status(error)
             raise EvaluationFailed(
-                f"{self._id} failed for {schema.__name__}: {type(error).__name__}"
+                f"{self._id} failed for {schema.__name__}: {type(error).__name__}",
+                status=status,
             ) from None
+
+
+def _http_status(error: BaseException) -> int | None:
+    """The provider's HTTP status, if any, from the error or the one it wraps.
+
+    LangChain re-raises provider errors as its own types, keeping the
+    original as the cause; providers name the field `code` or `status_code`.
+    """
+    current: BaseException | None = error
+    while current is not None:
+        for name in ("code", "status_code"):
+            value = getattr(current, name, None)
+            if isinstance(value, int) and 100 <= value <= 599:
+                return value
+        current = current.__cause__
+    return None
 
 
 _SIZE_KEYWORDS = frozenset(
@@ -119,19 +142,45 @@ def _google_genai(model: str, options: dict[str, Any]) -> BaseChatModel:
         model=model,
         google_api_key=_credential(options, "google_api_key"),
         timeout=REQUEST_TIMEOUT_SECONDS,
-        max_retries=MAX_RETRIES,
+        max_retries=ATTEMPTS,
         **_sampling(options),
+    )
+
+
+# Room for the evidence list and the report; a cut-off answer fails the schema.
+MAX_OUTPUT_TOKENS = 16_000
+
+
+def _anthropic(model: str, options: dict[str, Any]) -> BaseChatModel:
+    from langchain_anthropic import ChatAnthropic
+
+    # Current Claude models think adaptively and reject sampling settings, so
+    # depth is set through effort; "low" keeps a report call to seconds.
+    return ChatAnthropic(
+        model=model,
+        api_key=_credential(options, "anthropic_api_key"),
+        max_tokens=MAX_OUTPUT_TOKENS,
+        effort=options.get("effort", "low"),
+        default_request_timeout=REQUEST_TIMEOUT_SECONDS,
+        # Anthropic's SDK counts retries, not attempts.
+        max_retries=ATTEMPTS - 1,
     )
 
 
 @dataclass(frozen=True)
 class Provider:
     build: Callable[[str, dict[str, Any]], BaseChatModel]
+    # The LangChain package `build` imports, loaded ahead by preload_model_library.
+    module: str
     structured_output: dict[str, Any] = field(default_factory=dict)
 
 
 PROVIDERS: dict[str, Provider] = {
-    "google_genai": Provider(_google_genai),
+    "google_genai": Provider(_google_genai, "langchain_google_genai"),
+    # Native structured outputs: "function_calling" forces a tool choice, which
+    # cannot be combined with thinking (on for Claude 5 models, and turned on
+    # here by `effort`) and which Sonnet and Opus 5.5 refuse outright.
+    "anthropic": Provider(_anthropic, "langchain_anthropic", {"method": "json_schema"}),
 }
 
 
@@ -139,7 +188,7 @@ def build_structured_model(spec: str, **options: Any) -> LangChainStructuredMode
     """Build e.g. "google_genai:gemini-3.5-flash-lite".
 
     `options` carries credentials and tuning for every provider (e.g.
-    google_api_key, temperature); each provider reads only
+    google_api_key, anthropic_api_key, temperature, effort); each provider reads only
     its own. Raises ValueError for an unknown spec or a missing credential.
     """
     name, _, model = spec.partition(":")

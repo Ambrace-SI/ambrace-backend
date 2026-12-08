@@ -1,14 +1,20 @@
 """Deterministic checks that keep the report tied to what the student actually said.
 
-Model answers cite turns as T1, T2, ... These functions number the turns, then
-reject evidence whose citations or quotes cannot be found. Code, not a model,
-has the last word on whether evidence exists.
+The model cites turns as T1, T2, ... These functions number the turns, keep
+only evidence whose citations and quotes are found in the transcript, and keep
+only report findings that cite that evidence. Code, not a model, has the last
+word on what the student said.
 """
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
-from app.evaluation.contracts import EvaluationInput, Exchange, ReportDraft
+from app.evaluation.contracts import (
+    EvaluationInput,
+    EvidencedPoint,
+    Exchange,
+    ReportDraft,
+)
 
 # Below this, there is not enough of the student's own explanation to judge.
 MIN_STUDENT_TURNS = 2
@@ -58,29 +64,62 @@ def grounded_exchanges(
     return kept
 
 
-def report_problems(report: ReportDraft, turns: list[NumberedTurn]) -> list[str]:
-    """Describe every citation the writer must fix; empty when the report is grounded."""
-    speakers = {t.ref: t.speaker for t in turns}
-    problems: list[str] = []
+@dataclass
+class Grounded:
+    """A report cut down to the findings its evidence supports, and what was cut."""
 
-    def check(where: str, refs: list[str], needs_evidence: bool) -> None:
-        if needs_evidence and not refs:
-            problems.append(f"{where} has no turn_refs; cite the student's answer.")
-        for ref in refs:
-            if ref not in speakers:
-                problems.append(f"{where} cites {ref}, which does not exist.")
-            elif speakers[ref] != "student":
-                problems.append(
-                    f"{where} cites {ref}, an examiner turn; cite the student's own answer."
-                )
+    report: ReportDraft
+    dropped: dict[str, int] = field(default_factory=dict)
 
-    for c in report.concepts:
-        check(f"Concept '{c.concept}'", c.turn_refs, c.stage is not None)
-    for s in report.strengths:
-        check(f"Strength '{s.point[:60]}'", s.turn_refs, True)
-    for g in report.areas_to_work_on:
-        check(f"Area to work on '{g.point[:60]}'", g.turn_refs, True)
-    return problems
+    @property
+    def has_findings(self) -> bool:
+        """Whether anything the student did is still shown, with its evidence."""
+        r = self.report
+        assessed = [c for c in r.concepts if c.stage is not None]
+        return bool(assessed or r.strengths or r.areas_to_work_on)
+
+
+def ground_report(report: ReportDraft, evidence: list[Exchange]) -> Grounded:
+    """Keep only findings that cite the student's answers in the checked evidence.
+
+    A finding is a claim about what the student said, so it stands only on a
+    turn the evidence check has already matched to the student's own words.
+    Citations to anything else are removed; a finding left with none is
+    removed with them, rather than shown unsupported. A concept that was in
+    scope but not tested (`stage` null) needs no citation.
+    """
+    allowed = {ref for exchange in evidence for ref in exchange.answer_turns}
+    dropped: dict[str, int] = {}
+
+    def cited(refs: list[str]) -> list[str]:
+        return [ref for ref in refs if ref in allowed]
+
+    def keep[T: EvidencedPoint](where: str, points: list[T]) -> list[T]:
+        kept = [
+            p.model_copy(update={"turn_refs": cited(p.turn_refs)})
+            for p in points
+            if cited(p.turn_refs)
+        ]
+        if len(kept) < len(points):
+            dropped[where] = len(points) - len(kept)
+        return kept
+
+    concepts = [
+        c.model_copy(update={"turn_refs": cited(c.turn_refs)})
+        for c in report.concepts
+        if c.stage is None or cited(c.turn_refs)
+    ]
+    if len(concepts) < len(report.concepts):
+        dropped["concepts"] = len(report.concepts) - len(concepts)
+
+    grounded = report.model_copy(
+        update={
+            "concepts": concepts,
+            "strengths": keep("strengths", report.strengths),
+            "areas_to_work_on": keep("areas_to_work_on", report.areas_to_work_on),
+        }
+    )
+    return Grounded(report=grounded, dropped=dropped)
 
 
 def _normalise(text: str) -> str:

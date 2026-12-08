@@ -1,8 +1,8 @@
 """Write a concluded viva's feedback from its transcript, once, within a request.
 
 Why a separate call from concluding: API Gateway and the Lambda both stop at
-30 s, and evaluating a transcript takes two or three model calls. Saving the
-transcript must never wait on that. The browser asks for the feedback next;
+30 s, and evaluating a transcript is a model call that can be slow or fail.
+Saving the transcript must never wait on that. The browser asks for the feedback next;
 the call is safe to repeat, and is what a server-side worker or a backfill
 would call later.
 
@@ -132,13 +132,20 @@ class VivaFeedbackService:
             )
         except Exception as error:
             # Never the message: errors can carry transcript or feedback text.
-            # `kind` says whether the provider or grounding failed.
-            kind = error.kind if isinstance(error, EvaluationFailed) else "other"
+            # `kind` says whether the provider or grounding failed; `status` is
+            # the provider's HTTP status (503 overloaded, 429 quota), if any.
+            kind, status = (
+                (error.kind, error.status)
+                if isinstance(error, EvaluationFailed)
+                else ("other", None)
+            )
             logger.error(
-                "event=viva_feedback_failed generator=%s error_type=%s kind=%s",
+                "event=viva_feedback_failed generator=%s error_type=%s kind=%s "
+                "status=%s",
                 self.evaluator.id,
                 type(error).__name__,
                 kind,
+                status,
             )
             return None
 

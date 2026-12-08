@@ -68,6 +68,11 @@ output "google_api_key_parameter" {
   value       = aws_ssm_parameter.google_api_key.name
 }
 
+output "anthropic_api_key_parameter" {
+  description = "SSM parameter an operator must fill with the real Anthropic API key."
+  value       = aws_ssm_parameter.anthropic_api_key.name
+}
+
 output "google_oauth_parameter" {
   description = "SSM parameter an operator fills with the Google client id and secret (JSON)."
   value       = aws_ssm_parameter.google_oauth.name

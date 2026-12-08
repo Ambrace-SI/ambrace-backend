@@ -10,6 +10,7 @@ Responsibilities:
 4. Validate that all required parameters are present and non-empty (fail-closed).
 5. Map parameters to the existing application Settings contract keys:
    - GOOGLE_API_KEY
+   - ANTHROPIC_API_KEY
 6. Never log or leak secret values, connection strings, or full AWS API responses.
 7. Use bounded connection/read timeouts and bounded retry attempts.
 """
@@ -25,14 +26,17 @@ logger = logging.getLogger(__name__)
 
 # Exact parameter suffixes expected under AMBRACE_SSM_PARAMETER_PREFIX
 PARAM_GOOGLE_API_KEY = "google_api_key"
+PARAM_ANTHROPIC_API_KEY = "anthropic_api_key"
 
 REQUIRED_PARAM_SUFFIXES = [
     PARAM_GOOGLE_API_KEY,
+    PARAM_ANTHROPIC_API_KEY,
 ]
 
 # Mapping from SSM parameter suffix to Settings field name
 SUFFIX_TO_SETTINGS_KEY = {
     PARAM_GOOGLE_API_KEY: "GOOGLE_API_KEY",
+    PARAM_ANTHROPIC_API_KEY: "ANTHROPIC_API_KEY",
 }
 
 

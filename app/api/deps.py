@@ -111,7 +111,9 @@ def get_evaluator() -> VivaEvaluator:
     Building one costs milliseconds next to a model call of seconds.
     """
     return build_evaluator(
-        settings.EVALUATION_MODEL, google_api_key=settings.GOOGLE_API_KEY
+        settings.EVALUATION_MODEL,
+        google_api_key=settings.GOOGLE_API_KEY,
+        anthropic_api_key=settings.ANTHROPIC_API_KEY,
     )
 
 

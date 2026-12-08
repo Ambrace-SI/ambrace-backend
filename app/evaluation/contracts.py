@@ -96,7 +96,7 @@ class EvaluationInput(BaseModel):
     student_name: str | None = None
 
 
-# --- Evidence ledger (first model answer) -----------------------------------
+# --- Evidence -----------------------------------------------------------------
 
 
 class Exchange(BaseModel):
@@ -127,11 +127,7 @@ class Exchange(BaseModel):
     note: Annotated[Text, StringConstraints(max_length=400)]
 
 
-class EvidenceLedger(BaseModel):
-    exchanges: Annotated[list[Exchange], keep_first(20)]
-
-
-# --- Report (second model answer) -------------------------------------------
+# --- Report -------------------------------------------------------------------
 
 
 class ConceptFinding(BaseModel):
@@ -169,6 +165,18 @@ class ReportDraft(BaseModel):
     areas_to_work_on: Annotated[list[GapPoint], keep_first(4)]
     next_steps: Annotated[list[NextStep], keep_first(3)]
     coverage_note: Annotated[Text, StringConstraints(max_length=600)]
+
+
+class Assessment(BaseModel):
+    """The model's one answer: the evidence first, then the report written from it.
+
+    The order is the method: the model records what the student said before
+    it writes about it. Code then checks both against the transcript
+    (`grounding.py`), so neither is trusted as written.
+    """
+
+    evidence: Annotated[list[Exchange], keep_first(20)]
+    report: ReportDraft
 
 
 class StageCounts(BaseModel):

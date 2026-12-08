@@ -27,6 +27,25 @@ resource "aws_ssm_parameter" "google_api_key" {
   }
 }
 
+# Same pattern for the Anthropic key used by an "anthropic:" evaluation model.
+resource "aws_ssm_parameter" "anthropic_api_key" {
+  name             = "${local.ssm_parameter_prefix}/anthropic_api_key"
+  description      = "Anthropic API key for the Ambrace ${var.environment} viva reports. Placeholder until an operator sets the real value."
+  type             = "SecureString"
+  tier             = "Standard"
+  key_id           = "alias/aws/ssm"
+  value_wo         = "AMBRACE_REPLACE_ME"
+  value_wo_version = 1
+
+  lifecycle {
+    prevent_destroy = true
+    ignore_changes = [
+      value_wo,
+      value_wo_version,
+    ]
+  }
+}
+
 # ------------------------------------------------------------------------------
 # Google sign-in credentials
 # ------------------------------------------------------------------------------

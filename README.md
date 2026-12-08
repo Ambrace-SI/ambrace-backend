@@ -274,7 +274,14 @@ The one-time account setup is in [infra/bootstrap/README.md](infra/bootstrap/REA
    `/ambrace/<env>/google_api_key` with a placeholder. Replace the value in the
    AWS console (Systems Manager → Parameter Store), keeping type SecureString.
    Lambda reads it at cold start, so redeploy or wait for a new instance.
-2. **Add the API DNS record** shown in the deploy log
+2. **Set the real Anthropic API key** the same way, in
+   `/ambrace/<env>/anthropic_api_key`. Viva reports are written by Claude
+   (`EVALUATION_MODEL`); until it is set, every report fails with a 401.
+   The deploy that creates this parameter also switches reports to Claude,
+   so on an environment that already serves reports, set the key right after
+   that apply, or keep `evaluation_model` on Gemini in its tfvars until it is
+   set.
+3. **Add the API DNS record** shown in the deploy log
    ([docs/domains-and-dns.md](docs/domains-and-dns.md)). Until then the API is
    reachable on its default `execute-api` URL.
 
@@ -285,9 +292,10 @@ The one-time account setup is in [infra/bootstrap/README.md](infra/bootstrap/REA
 | `DYNAMODB_TABLE_NAME` | Terraform | sessions table |
 | `AMBRACE_SSM_PARAMETER_PREFIX` | Terraform | where to read secrets; unset locally |
 | `GOOGLE_API_KEY` | SSM (`google_api_key`) | Gemini API key |
+| `ANTHROPIC_API_KEY` | SSM (`anthropic_api_key`) | Claude API key, needed when `EVALUATION_MODEL` is `anthropic:…` |
 | `GEMINI_LIVE_MODEL` | Terraform | Gemini Live model name |
 | `VIVA_SESSION_DURATION_MINUTES` | Terraform | 5, 10 or 15 |
-| `EVALUATION_MODEL` | Terraform | model that writes viva reports from transcripts, as `provider:model` |
+| `EVALUATION_MODEL` | Terraform | model that writes viva reports from transcripts, as `provider:model` (default `anthropic:claude-haiku-5-5`) |
 | `LANGSMITH_TRACING`, `LANGCHAIN_TRACING_V2` | Terraform (`false`) | never send transcripts to LangSmith |
 | `CORS_ORIGINS` | Terraform | exact browser origins, comma-separated, no wildcards |
 | `COGNITO_USER_POOL_ID`, `COGNITO_APP_CLIENT_ID` | Terraform (from the user pool it creates) | set together, or both empty (fail closed) |
