@@ -12,6 +12,7 @@ import pytest
 from langchain_core.runnables import RunnableLambda
 from pydantic import ValidationError
 
+from app.evaluation import preload_model_library
 from app.evaluation.contracts import (
     Assessment,
     EvaluationInput,
@@ -30,6 +31,7 @@ from app.evaluation.grounding import (
 from app.evaluation.models import (
     ATTEMPTS,
     MAX_OUTPUT_TOKENS,
+    PROVIDERS,
     LangChainStructuredModel,
     build_structured_model,
 )
@@ -398,6 +400,20 @@ def test_no_answered_question_gives_an_insufficient_report():
     assert report.evidence_status == "insufficient_evidence"
 
 
+def test_a_viva_with_only_unanswered_questions_gives_an_insufficient_report():
+    """Seen on dev: every exchange was no_answer and the report cited nothing.
+
+    That is the session, not a model fault, so the student gets the
+    insufficient-evidence report instead of "Try again".
+    """
+    unanswered = [item | {"outcome": "no_answer"} for item in EVIDENCE]
+    empty_report = answer(
+        evidence=unanswered, concepts=[], strengths=[], areas_to_work_on=[]
+    )
+    report = evaluate(ScriptedModel(empty_report))
+    assert report.evidence_status == "insufficient_evidence"
+
+
 def test_evidence_that_matches_nothing_said_is_a_grounding_failure():
     """Listed answers that the student never gave are the model's fault, not theirs."""
     invented = [EVIDENCE[0] | {"student_quote": "chlorophyll is green"}]
@@ -469,6 +485,21 @@ def test_claude_is_retried_once_with_native_structured_output():
     assert payload["output_config"]["effort"] == "low"
     assert payload["output_config"]["format"]["type"] == "json_schema"
     assert "tool_choice" not in payload
+
+
+def test_the_chosen_model_library_is_loaded_at_start_up():
+    """Lambda's init phase, not a student's report request, pays for the import."""
+    import sys
+
+    import app.main  # noqa: F401
+    from app.core.config import settings
+
+    name = settings.EVALUATION_MODEL.partition(":")[0]
+    assert PROVIDERS[name].module in sys.modules
+
+
+def test_preloading_an_unknown_provider_is_left_to_build_evaluator():
+    preload_model_library("openai_unknown:gpt")
 
 
 def test_claude_needs_its_own_key():

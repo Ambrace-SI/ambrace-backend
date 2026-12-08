@@ -73,8 +73,12 @@ class TranscriptEvaluator:
             Assessment, system=SYSTEM, prompt=build_prompt(data, turns)
         )
 
-        if not answer.evidence:
-            # The model found no answer to assess: that is the session, not a fault.
+        if all(e.outcome == "no_answer" for e in answer.evidence):
+            # The model found no answer to assess (no evidence, or only
+            # questions the student did not answer): that is the session, not a
+            # fault. Its report would have nothing to cite and could only fail
+            # grounding, showing the student "Try again" for a viva with no
+            # answers in it.
             return self._insufficient()
         # Counts only, in every log line below: the items quote the student.
         evidence = grounded_exchanges(answer.evidence, turns)

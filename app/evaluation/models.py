@@ -170,15 +170,17 @@ def _anthropic(model: str, options: dict[str, Any]) -> BaseChatModel:
 @dataclass(frozen=True)
 class Provider:
     build: Callable[[str, dict[str, Any]], BaseChatModel]
+    # The LangChain package `build` imports, loaded ahead by preload_model_library.
+    module: str
     structured_output: dict[str, Any] = field(default_factory=dict)
 
 
 PROVIDERS: dict[str, Provider] = {
-    "google_genai": Provider(_google_genai),
+    "google_genai": Provider(_google_genai, "langchain_google_genai"),
     # Native structured outputs: "function_calling" forces a tool choice, which
     # cannot be combined with thinking (on for Claude 5 models, and turned on
     # here by `effort`) and which Sonnet and Opus 5.5 refuse outright.
-    "anthropic": Provider(_anthropic, {"method": "json_schema"}),
+    "anthropic": Provider(_anthropic, "langchain_anthropic", {"method": "json_schema"}),
 }
 
 
