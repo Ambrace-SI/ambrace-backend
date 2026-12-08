@@ -558,3 +558,63 @@ Stored JSON is read by Pydantic models that ignore unknown fields, so:
 - Provider reliability: in local runs `gemini-3.5-flash-lite` returned API errors on roughly a third of
   calls; the webapp must retry on 503, and quota or model choice should be checked before launch.
 
+## 16. One model call per report (prompt v5, local, uncommitted)
+
+### What went wrong
+On dev (2026-12-01 to 12-08) 36 of 57 feedback requests failed with `kind=provider`. Reproduced
+locally: `gemini-3.5-flash-lite` answers **503 UNAVAILABLE, "This model is currently experiencing high
+demand"** on roughly one call in six (more under concurrency), in 1-2 s. Not our rate limit (no 429),
+not a Lambda timeout. Two things turned that into a ~60% report failure rate:
+- **2-3 model calls in a row** (extract, write, repair): any one failing fails the report, so the risk
+  compounds.
+- **No retry at all**: `MAX_RETRIES = 1` was meant as one retry, but Google's SDK counts *attempts*,
+  first included, so 1 meant none.
+The webapp then retried six times with backoff (about a minute) behind a spinner, which read as stuck.
+
+### First principles
+- The model call is the only step that fails for reasons outside our control; every extra call in a
+  row multiplies that risk and the wait. So: as few calls as the job needs, which is one.
+- The grounding never depended on the model checking itself. It is code (`grounding.py`): quotes must
+  be the student's words, citations must point at them. That costs nothing and works on any answer.
+- Evidence-first still matters for quality, and it survives in one call: the structured output
+  `Assessment` has `evidence` before `report`, and models write fields in schema order.
+- A transient provider error deserves exactly one quick retry; anything more belongs to the student,
+  who can see what happened and press Try again, instead of watching a spinner.
+
+### Design
+```
+enough student speech? ─ no ──────────────────────────► insufficient report (no model call)
+   │ yes
+one call ─► Assessment { evidence[], report }      (retried once by the SDK on 408/429/5xx)
+   │
+grounded_exchanges: keep evidence whose quote is in the cited student turns
+   │ none listed ─────────────────────────────────────► insufficient report
+   │ listed, none found ──────────────────────────────► EvaluationFailed(kind="grounding")
+ground_report: keep only findings citing answer_turns of that evidence; drop the rest
+   │ nothing left ────────────────────────────────────► EvaluationFailed(kind="grounding")
+   └─► VivaReport (progress counted in code from the surviving concepts)
+```
+- **No repair call.** A finding whose citations do not hold is removed, not re-asked for: the student
+  sees fewer, true findings rather than waiting on another call. Dropped counts are logged
+  (`event=evaluation_findings_dropped strengths=1`), never the text.
+- **Stricter citations than v4.** A finding must cite a student turn the evidence check already
+  matched, not just any student turn.
+- **LangGraph removed.** One call and plain functions need no state graph; `langgraph` and four
+  transitive packages leave the Lambda zip. The `VivaEvaluator` port and the LangChain tool wrapper are
+  unchanged, so callers did not change.
+- **Status in logs.** `EvaluationFailed.status` carries the provider's HTTP status, so a failure logs
+  `kind=provider status=503` instead of an opaque `kind=provider`.
+- **Webapp:** one request per round. A 503 or no answer shows "We couldn't prepare your feedback yet"
+  with Try again at once. Only `pending` (another tab holds the 40 s lease) is asked again, every 2 s,
+  for at most 50 s.
+- The stored `VivaReport` shape is unchanged (`schema_version` 1); only `generator_id` reads
+  `prompt-v5`.
+
+### Live eval, prompt v5 (`gemini-3.5-flash-lite`, free tier, 2 runs × 5 synthetic cases)
+8 reports written in one call each, typically 5-11 s; `too_short` correctly insufficient both times
+without a call; 1 failure where the first attempt and the retry were both 503; 1 case took 35 s (first
+attempt timed out, the retry succeeded), which the 24 s server deadline turns into a Try again.
+`gemini-3.5-flash-lite` is still the newest Flash-Lite text model (no shutdown date announced);
+`gemini-3.1-flash-lite` 503'd more often in the same test and shuts down 2027-05-07;
+`gemini-2.5-flash-lite` is not available to new keys.
+
