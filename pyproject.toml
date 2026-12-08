@@ -21,6 +21,7 @@ dependencies = [
     "boto3==1.43.93",
     "langchain-core>=1.8.5,<2",
     "langchain-google-genai>=4.4.3,<5",
+    "langchain-anthropic>=1,<2",
 ]
 
 [dependency-groups]

@@ -82,6 +82,7 @@ data "aws_iam_policy_document" "lambda_ssm_read" {
     actions = ["ssm:GetParameters"]
     resources = [
       "arn:aws:ssm:${local.aws_region}:${local.account_id}:parameter${local.ssm_parameter_prefix}/google_api_key",
+      "arn:aws:ssm:${local.aws_region}:${local.account_id}:parameter${local.ssm_parameter_prefix}/anthropic_api_key",
     ]
   }
 
@@ -154,8 +155,9 @@ resource "aws_lambda_function" "backend" {
     aws_iam_role_policy.lambda_logging,
     aws_iam_role_policy.lambda_ssm_read,
     aws_iam_role_policy.lambda_sessions,
-    # The app reads this parameter at import time and fails closed without it.
+    # The app reads these parameters at import time and fails closed without them.
     aws_ssm_parameter.google_api_key,
+    aws_ssm_parameter.anthropic_api_key,
   ]
 }
 

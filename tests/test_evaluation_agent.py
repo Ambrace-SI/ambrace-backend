@@ -29,6 +29,7 @@ from app.evaluation.grounding import (
 )
 from app.evaluation.models import (
     ATTEMPTS,
+    MAX_OUTPUT_TOKENS,
     LangChainStructuredModel,
     build_structured_model,
 )
@@ -442,6 +443,37 @@ def test_a_failed_model_call_is_retried_once():
     )
     assert ATTEMPTS == 2
     assert model._chat.max_retries == ATTEMPTS
+
+
+def test_claude_is_retried_once_with_native_structured_output():
+    """Anthropic's SDK counts retries, so one retry is max_retries=1. A forced
+    tool choice cannot be combined with thinking, so the schema goes through
+    native structured outputs, at low effort to keep a report to seconds.
+    Checked on the request itself, so a library change cannot drop either."""
+    model = build_structured_model(
+        "anthropic:claude-haiku-5-5", anthropic_api_key="test-key"
+    )
+    assert model.id == "anthropic:claude-haiku-5-5"
+    assert model._chat.model == "claude-haiku-5-5"
+    assert model._chat.max_retries == ATTEMPTS - 1
+    assert model._chat.effort == "low"
+    assert model._chat.max_tokens == MAX_OUTPUT_TOKENS
+    assert model._structured_output == {"method": "json_schema"}
+
+    bound = model._chat.with_structured_output(
+        Assessment, **model._structured_output
+    ).first  # type: ignore[attr-defined]
+    payload = bound.bound._get_request_payload([("human", "hi")], **bound.kwargs)
+    assert payload["model"] == "claude-haiku-5-5"
+    assert payload["max_tokens"] == MAX_OUTPUT_TOKENS
+    assert payload["output_config"]["effort"] == "low"
+    assert payload["output_config"]["format"]["type"] == "json_schema"
+    assert "tool_choice" not in payload
+
+
+def test_claude_needs_its_own_key():
+    with pytest.raises(ValueError, match="anthropic_api_key"):
+        build_structured_model("anthropic:claude-haiku-5-5", google_api_key="k")
 
 
 @pytest.mark.parametrize("spec", ["gemini-3.8-flash", "openai_unknown:gpt", ":model"])

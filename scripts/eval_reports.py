@@ -27,7 +27,11 @@ from app.evaluation.ports import EvaluationFailed  # noqa: E402
 async def _run(cases: list[dict], specs: list[str], out: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
     for spec in specs:
-        evaluator = build_evaluator(spec, google_api_key=settings.GOOGLE_API_KEY)
+        evaluator = build_evaluator(
+            spec,
+            google_api_key=settings.GOOGLE_API_KEY,
+            anthropic_api_key=settings.ANTHROPIC_API_KEY,
+        )
         for case in cases:
             data = EvaluationInput.model_validate(case["input"])
             started = time.perf_counter()

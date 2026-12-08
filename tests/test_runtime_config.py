@@ -96,6 +96,7 @@ def ssm_response(prefix="/ambrace/dev"):
     return {
         "Parameters": [
             {"Name": f"{prefix}/google_api_key", "Value": "google-secret"},
+            {"Name": f"{prefix}/anthropic_api_key", "Value": "anthropic-secret"},
         ]
     }
 
@@ -119,12 +120,13 @@ def test_exact_environment_secrets_and_bounded_timeouts(monkeypatch, environment
     with patch("boto3.client", return_value=client) as factory:
         assert load_runtime_config() == {
             "GOOGLE_API_KEY": "google-secret",
+            "ANTHROPIC_API_KEY": "anthropic-secret",
         }
         config = factory.call_args.kwargs["config"]
         assert config.connect_timeout == config.read_timeout == 5
         assert config.retries == {"max_attempts": 2}
     client.get_parameters.assert_called_once_with(
-        Names=[f"{prefix}/google_api_key"],
+        Names=[f"{prefix}/google_api_key", f"{prefix}/anthropic_api_key"],
         WithDecryption=True,
     )
 
@@ -134,6 +136,11 @@ def test_exact_environment_secrets_and_bounded_timeouts(monkeypatch, environment
     [
         {"Parameters": []},
         {"InvalidParameters": ["/ambrace/dev/google_api_key"]},
+        {
+            "Parameters": [
+                {"Name": "/ambrace/dev/google_api_key", "Value": "google-secret"},
+            ]
+        },
         {
             "Parameters": [
                 {"Name": "/ambrace/dev/google_api_key", "Value": "  "},
@@ -195,4 +202,6 @@ def test_ssm_overrides_stale_environment_without_logging_values(monkeypatch, cap
     with patch("boto3.client", return_value=client), caplog.at_level(logging.INFO):
         settings = Settings(_env_file=None, DYNAMODB_TABLE_NAME="dev-sessions")
     assert settings.GOOGLE_API_KEY == "google-secret"
+    assert settings.ANTHROPIC_API_KEY == "anthropic-secret"
     assert "google-secret" not in caplog.text
+    assert "anthropic-secret" not in caplog.text

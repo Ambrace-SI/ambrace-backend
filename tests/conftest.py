@@ -16,6 +16,7 @@ if str(REPO_ROOT) not in sys.path:
 # Set test environment variables immediately so module-level Settings() initialization succeeds
 os.environ.setdefault("DYNAMODB_TABLE_NAME", "ambrace-test-sessions")
 os.environ.setdefault("GOOGLE_API_KEY", "test_google_api_key")
+os.environ.setdefault("ANTHROPIC_API_KEY", "test_anthropic_api_key")
 # Tests never inherit a developer's real pool; auth is exercised explicitly.
 os.environ["COGNITO_USER_POOL_ID"] = ""
 os.environ["COGNITO_APP_CLIENT_ID"] = ""

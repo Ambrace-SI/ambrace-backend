@@ -50,8 +50,10 @@ class Settings(BaseSettings):
     # "provider:model". Switching model or provider is a settings change;
     # prompts never change.
     EVALUATION_MODEL: str = Field(
-        default="google_genai:gemini-3.5-flash-lite", pattern=r"^[a-z_]+:\S+$"
+        default="anthropic:claude-haiku-5-5", pattern=r"^[a-z_]+:\S+$"
     )
+    # Anthropic API key, for an "anthropic:" EVALUATION_MODEL.
+    ANTHROPIC_API_KEY: str | None = Field(default=None, description="Anthropic API key")
 
     # Production Frontend URL (optional, for CORS)
     FRONTEND_URL: str | None = Field(

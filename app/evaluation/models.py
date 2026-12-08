@@ -147,6 +147,26 @@ def _google_genai(model: str, options: dict[str, Any]) -> BaseChatModel:
     )
 
 
+# Room for the evidence list and the report; a cut-off answer fails the schema.
+MAX_OUTPUT_TOKENS = 16_000
+
+
+def _anthropic(model: str, options: dict[str, Any]) -> BaseChatModel:
+    from langchain_anthropic import ChatAnthropic
+
+    # Current Claude models think adaptively and reject sampling settings, so
+    # depth is set through effort; "low" keeps a report call to seconds.
+    return ChatAnthropic(
+        model=model,
+        api_key=_credential(options, "anthropic_api_key"),
+        max_tokens=MAX_OUTPUT_TOKENS,
+        effort=options.get("effort", "low"),
+        default_request_timeout=REQUEST_TIMEOUT_SECONDS,
+        # Anthropic's SDK counts retries, not attempts.
+        max_retries=ATTEMPTS - 1,
+    )
+
+
 @dataclass(frozen=True)
 class Provider:
     build: Callable[[str, dict[str, Any]], BaseChatModel]
@@ -155,6 +175,10 @@ class Provider:
 
 PROVIDERS: dict[str, Provider] = {
     "google_genai": Provider(_google_genai),
+    # Native structured outputs: "function_calling" forces a tool choice, which
+    # cannot be combined with thinking (on for Claude 5 models, and turned on
+    # here by `effort`) and which Sonnet and Opus 5.5 refuse outright.
+    "anthropic": Provider(_anthropic, {"method": "json_schema"}),
 }
 
 
@@ -162,7 +186,7 @@ def build_structured_model(spec: str, **options: Any) -> LangChainStructuredMode
     """Build e.g. "google_genai:gemini-3.5-flash-lite".
 
     `options` carries credentials and tuning for every provider (e.g.
-    google_api_key, temperature); each provider reads only
+    google_api_key, anthropic_api_key, temperature, effort); each provider reads only
     its own. Raises ValueError for an unknown spec or a missing credential.
     """
     name, _, model = spec.partition(":")

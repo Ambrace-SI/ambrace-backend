@@ -618,3 +618,39 @@ attempt timed out, the retry succeeded), which the 24 s server deadline turns in
 `gemini-3.1-flash-lite` 503'd more often in the same test and shuts down 2027-05-07;
 `gemini-2.5-flash-lite` is not available to new keys.
 
+
+## 17. Reports written by Claude Haiku 5.5 (local, uncommitted)
+
+**Why.** On dev after v5 shipped (2026-12-08), one viva's report failed every time: Gemini answered
+`504 DEADLINE_EXCEEDED` about 22 s in, because the 20 s per-attempt timeout is passed to Gemini as
+its server deadline, and the retry then ran past the 24 s evaluation deadline. A thinking-level
+sweep did not help: on the free tier, `low` was no faster than the default (median 12.9 s vs 8.9 s,
+max 23.8 s), and about half of all calls got 503 at every level. Flash-Lite on the free tier is
+overloaded, not misconfigured.
+
+**Change.** `anthropic` is a second provider beside `google_genai`, and the default
+`EVALUATION_MODEL` is `anthropic:claude-haiku-5-5`. Gemini stays one setting away.
+- `ChatAnthropic` with `effort="low"`: current Claude models think adaptively and reject sampling
+  settings, so effort is the only depth control.
+- Structured output by `method="json_schema"` (native structured outputs). The default
+  `function_calling` forces a tool choice, which cannot be combined with thinking (on for Claude 5
+  models, and turned on here by `effort`) and which Sonnet and Opus 5.5 refuse outright.
+- `max_retries=ATTEMPTS - 1`: Anthropic's SDK counts retries; Google's counts attempts. Same single
+  retry, same 20 s per attempt.
+- `max_tokens=16000`: room for the evidence list and the report; a cut-off answer fails the schema.
+- Key: `ANTHROPIC_API_KEY`, from SSM `/ambrace/<env>/anthropic_api_key` (Terraform creates it with a
+  placeholder; the Lambda may read it). Settings refuse to start with an `anthropic:` model and no key.
+- Prompts, schema, grounding and the stored `VivaReport` are unchanged; `generator_id` reads
+  `anthropic:claude-haiku-5-5:prompt-v5`.
+
+### Live eval (synthetic cases, 4 per round, excluding `too_short`)
+| Model, effort | Reports | Median | Max |
+|---|---|---|---|
+| `gemini-3.5-flash-lite`, default (free tier) | 5 of 12 (rest 503/429) | 8.9 s | 18.0 s |
+| `claude-haiku-5-5`, low | 16 of 16 | 9.1 s | 11.5 s |
+| `claude-haiku-5-5`, medium | 4 of 4 | 13.8 s | 19.4 s |
+| `claude-sonnet-5-5`, low | 16 of 16 | 10.3 s | 12.8 s |
+
+No Claude call failed or lost findings to grounding. Haiku and Sonnet wrote reports of similar
+quality; Haiku is the fastest and costs $0.10 / $0.50 per million input / output tokens, 20 times less
+than Sonnet. `too_short` stays insufficient without a model call.
