@@ -63,7 +63,7 @@ def test_token_uses_current_live_contract_and_requested_voice(monkeypatch, caplo
 
     config = create.await_args.kwargs["config"]
     live = config["live_connect_constraints"]["config"]
-    assert config["live_connect_constraints"]["model"] == "gemini-3.8-live"
+    assert config["live_connect_constraints"]["model"] == "gemini-4-live"
     assert client_args["http_options"]["api_version"] == "v1beta"
     assert "http_options" not in config
     assert config["uses"] == 1
@@ -106,9 +106,11 @@ def test_token_uses_current_live_contract_and_requested_voice(monkeypatch, caplo
     assert live["tools"][0]["function_declarations"][0]["behavior"] == "BLOCKING"
     assert (
         live["speech_config"]["voice_config"]["prebuilt_voice_config"]["voice_name"]
-        == "Aoede"
+        == "en-in-tutor-3"
     )
-    assert response["voice_name"] == "Aoede"
+    assert live["speech_config"]["language_code"] == "en-IN"
+    # The backend owns the voice: a client's requested voice is ignored.
+    assert response["voice_name"] == "en-in-tutor-3"
     assert response["token"] == "ephemeral-secret-token"
     assert response["model_name"] == GEMINI_LIVE_CONFIG.model
     assert response["vad_profile"] == GEMINI_LIVE_CONFIG.vad_profile.name
@@ -154,7 +156,7 @@ def test_default_voice_and_failure_logs_only_safe_metadata(monkeypatch, caplog):
         >= 0
     )
     assert (
-        "Speak in English throughout the viva"
+        "Speak only in English, with an Indian English accent"
         in GeminiService().generate_system_instruction(request())
     )
     with pytest.raises(GeminiTokenCreationError) as raised:
@@ -184,9 +186,9 @@ def test_default_voice_and_failure_logs_only_safe_metadata(monkeypatch, caplog):
     ]
     assert (
         live["speech_config"]["voice_config"]["prebuilt_voice_config"]["voice_name"]
-        == "Kore"
+        == "en-in-tutor-3"
     )
-    assert response["voice_name"] == "Kore"
+    assert response["voice_name"] == "en-in-tutor-3"
 
 
 def test_pinned_sdk_serializes_effective_vad_token_setup(monkeypatch):
@@ -206,7 +208,7 @@ def test_pinned_sdk_serializes_effective_vad_token_setup(monkeypatch):
     assert "sessionResumption" not in payload["fieldMask"]
     assert "newSessionExpireTime" in payload
     setup = payload["bidiGenerateContentSetup"]
-    assert setup["model"] == "models/gemini-3.8-live"
+    assert setup["model"] == "models/gemini-4-live"
     assert payload["uses"] == 1
     assert "expireTime" in payload
     assert setup["generationConfig"]["responseModalities"] == ["AUDIO"]
@@ -214,7 +216,8 @@ def test_pinned_sdk_serializes_effective_vad_token_setup(monkeypatch):
     assert setup["outputAudioTranscription"] == {}
     assert "sessionResumption" not in setup
     voice = setup["generationConfig"]["speechConfig"]["voice_config"]
-    assert voice["prebuilt_voice_config"]["voice_name"] == "Kore"
+    assert voice["prebuilt_voice_config"]["voice_name"] == "en-in-tutor-3"
+    assert setup["generationConfig"]["speechConfig"]["language_code"] == "en-IN"
     assert setup["tools"][0]["functionDeclarations"][0]["behavior"] == "BLOCKING"
     # A signal only: the report is written later from the transcript, so the
     # live model sends no report fields and no score.

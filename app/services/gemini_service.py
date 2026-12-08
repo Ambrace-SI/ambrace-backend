@@ -67,7 +67,8 @@ class GeminiService:
     # and the browser opens the report page.
     _CONCLUDE_VIVA_TOOL = {
         "name": "conclude_viva",
-        # 3.8 defaults to non-blocking calls; conclusion must follow spoken closing.
+        # Live defaults to non-blocking calls; conclusion must follow spoken closing.
+        # BLOCKING needs the default (MINIMAL) thinking level, so none is set.
         "behavior": "BLOCKING",
         "description": (
             "Ends the viva. Call it once, right after the closing turn that tells "
@@ -123,7 +124,6 @@ class GeminiService:
                 self._config,
                 instruction,
                 [self._CONCLUDE_VIVA_TOOL],
-                request.voice_name,
                 datetime.datetime.now(tz=datetime.UTC),
             )
             try:

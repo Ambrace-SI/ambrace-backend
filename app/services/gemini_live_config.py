@@ -45,7 +45,7 @@ class GeminiVadProfile:
 class GeminiLiveConfig:
     """Backend-owned settings for the existing Gemini Live contract."""
 
-    model: str = "gemini-3.8-live"
+    model: str = "gemini-4-live"
     api_version: str = "v1beta"
     token_uses: int = 1
     session_duration_minutes: int = 5
@@ -53,7 +53,11 @@ class GeminiLiveConfig:
     session_resumption: bool = True
     input_audio_transcription: bool = True
     output_audio_transcription: bool = True
-    response_fallback_voice_name: str = "Kore"
+    # The examiner's voice and spoken language. The backend owns both, so web and
+    # mobile get the same examiner without a client release. Voice IDs come from
+    # GET /v1beta/voices; Indian voices need gemini-4-live.
+    voice_name: str = "en-in-tutor-3"
+    language_code: str = "en-IN"
     vad_profile: GeminiVadProfile = GeminiVadProfile()
 
     @property
@@ -67,7 +71,6 @@ def build_live_token_config(
     config: GeminiLiveConfig,
     system_instruction: str,
     tool_declarations: list[dict],
-    voice_name: str | None,
     now: datetime.datetime,
 ) -> tuple[dict, str]:
     """Build locked setup and lifetimes, returning the effective voice for the UI."""
@@ -87,10 +90,11 @@ def build_live_token_config(
     if config.session_duration_minutes == 15:
         live_config["context_window_compression"] = {"sliding_window": {}}
 
-    # The token owns the effective voice, including the fallback.
-    effective_voice = voice_name or config.response_fallback_voice_name
+    # The token owns the voice; a client's voice_name is ignored.
+    effective_voice = config.voice_name
     live_config["speech_config"] = {
-        "voice_config": {"prebuilt_voice_config": {"voice_name": effective_voice}}
+        "voice_config": {"prebuilt_voice_config": {"voice_name": effective_voice}},
+        "language_code": config.language_code,
     }
 
     expires_at = now + datetime.timedelta(minutes=config.token_ttl_minutes)

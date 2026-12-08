@@ -31,7 +31,7 @@ variable "aws_region" {
 variable "gemini_live_model" {
   type        = string
   description = "Gemini Live model used to constrain ephemeral credentials."
-  default     = "gemini-3.8-live"
+  default     = "gemini-4-live"
 
   validation {
     condition     = can(regex("^\\S+$", var.gemini_live_model))

@@ -35,7 +35,7 @@ class Settings(BaseSettings):
     # Google AI Studio API Key
     GOOGLE_API_KEY: str = Field(..., description="Google AI Studio API Key")
     GEMINI_LIVE_MODEL: str = Field(
-        default="gemini-3.8-live", min_length=1, pattern=r"^\S+$"
+        default="gemini-4-live", min_length=1, pattern=r"^\S+$"
     )
     VIVA_SESSION_DURATION_MINUTES: Literal[5, 10, 15] = 5
 
