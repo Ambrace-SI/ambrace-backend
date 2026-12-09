@@ -43,6 +43,7 @@ def access_token(key, **overrides):
     now = int(time.time())
     claims = {
         "sub": "user-123",
+        "username": "Google_118234567890",
         "iss": ISSUER,
         "client_id": CLIENT_ID,
         "token_use": "access",
@@ -60,6 +61,8 @@ def test_valid_access_token_yields_the_subject(service, pool_key):
     assert user is not None
     assert user.user_id == "user-123"
     assert user.session_id == "session-abc"
+    # Account deletion names the Cognito user by it; Google users look like this.
+    assert user.username == "Google_118234567890"
 
 
 @pytest.mark.parametrize(

@@ -199,6 +199,22 @@ class AssignmentRepository:
             return None
         return AssignmentResult.model_validate_json(response["Item"]["data"]["S"])
 
+    async def delete_student_result(
+        self, group_id: str, assignment_id: str, student_id: str
+    ) -> None:
+        """For account deletion: the owner's copy of the report, and the class
+        insight built from it, which may describe the student. The insight is a
+        cache; the owner can generate it again from the results left.
+
+        The student's own DONE# note is left to the caller, which sweeps the
+        student's partition last so that a retry can still find this result.
+        """
+        for key in (
+            _result_key(group_id, assignment_id, student_id),
+            insight_key(group_id, assignment_id),
+        ):
+            await self._call("delete_item", TableName=self.table_name, Key=key)
+
     async def list_completions(self, student_id: str) -> list[Completion]:
         items = await self._query(f"USER#{student_id}", "DONE#")
         return [Completion.model_validate_json(i["data"]["S"]) for i in items]

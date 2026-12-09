@@ -91,6 +91,22 @@ data "aws_iam_policy_document" "runtime_boundary" {
       "arn:aws:cognito-idp:${local.aws_region}:${local.account_id}:userpool/*",
     ]
   }
+
+  # Account deletion (DELETE /api/v1/me, AMBRACE-109): the backend revokes the
+  # user's refresh tokens and deletes the user. Users are deleted server-side
+  # because Google users cannot call the client-side DeleteUser. The app role
+  # narrows this to its own environment's pool ARN.
+  statement {
+    sid    = "DeleteUsersOnRequest"
+    effect = "Allow"
+    actions = [
+      "cognito-idp:AdminUserGlobalSignOut",
+      "cognito-idp:AdminDeleteUser",
+    ]
+    resources = [
+      "arn:aws:cognito-idp:${local.aws_region}:${local.account_id}:userpool/*",
+    ]
+  }
 }
 
 resource "aws_iam_policy" "runtime_boundary" {

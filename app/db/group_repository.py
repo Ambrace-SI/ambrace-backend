@@ -500,12 +500,13 @@ class GroupRepository:
             pass  # Removed meanwhile: nothing left to keep in step.
 
     async def delete_group(self, group: Group) -> None:
-        """Delete a group, its code, its owner's entry and every membership.
+        """Delete a group, its code, every membership, then its owner's entry.
 
-        The group, owner entry and code go first, in one transaction, so the
-        group vanishes and its code stops working at once. Its contents are
-        then removed in batches. If that is interrupted, what is left behind
-        only points at a group that no longer exists, which every list skips.
+        The group and its code go first, in one transaction, so the group
+        vanishes and its code stops working at once. Its contents are then
+        removed in batches, and the owner's OWNS# entry last: if that is
+        interrupted, the entry still points at what is left, and
+        `delete_group_remains` finishes the job.
         """
         try:
             await self._transact(
@@ -519,22 +520,26 @@ class GroupRepository:
                             },
                         }
                     },
-                    {
-                        "Delete": {
-                            "Key": {
-                                "pk": {"S": f"USER#{group.owner_id}"},
-                                "sk": {"S": f"OWNS#{group.group_id}"},
-                            }
-                        }
-                    },
                     {"Delete": {"Key": _code_key(group.join_code)}},
                 ]
             )
         except _Cancelled:
             raise GroupNotFound from None
+        await self._delete_contents_and_entry(group.owner_id, group.group_id)
 
+    async def delete_group_remains(self, owner_id: str, group_id: str) -> None:
+        """Finish a deletion that was interrupted after the group itself went.
+
+        Only for an id from the owner's own OWNS# entries. Does nothing while
+        the group still exists: that is a job for `delete_group`.
+        """
+        if await self.get_group(group_id) is not None:
+            return
+        await self._delete_contents_and_entry(owner_id, group_id)
+
+    async def _delete_contents_and_entry(self, owner_id: str, group_id: str) -> None:
         deletes: list[dict[str, Any]] = []
-        for item in await self._query_all(f"GROUP#{group.group_id}"):
+        for item in await self._query_all(f"GROUP#{group_id}"):
             deletes.append({"Delete": {"Key": {"pk": item["pk"], "sk": item["sk"]}}})
             if item["sk"]["S"].startswith("RESULT#"):
                 # The student's own note of finishing it goes too.
@@ -545,7 +550,7 @@ class GroupRepository:
                         "Delete": {
                             "Key": {
                                 "pk": {"S": f"USER#{student_id}"},
-                                "sk": {"S": f"DONE#{group.group_id}#{assignment_id}"},
+                                "sk": {"S": f"DONE#{group_id}#{assignment_id}"},
                             }
                         }
                     }
@@ -553,7 +558,26 @@ class GroupRepository:
             if item["sk"]["S"].startswith("MEMBER#"):
                 student_id = item["sk"]["S"].removeprefix("MEMBER#")
                 deletes.append(
-                    {"Delete": {"Key": _membership_key(student_id, group.group_id)}}
+                    {"Delete": {"Key": _membership_key(student_id, group_id)}}
                 )
-        for start in range(0, len(deletes), _TRANSACTION_LIMIT):
-            await self._transact(deletes[start : start + _TRANSACTION_LIMIT])
+        try:
+            for start in range(0, len(deletes), _TRANSACTION_LIMIT):
+                await self._transact(deletes[start : start + _TRANSACTION_LIMIT])
+        except _Cancelled:
+            # These deletes have no conditions: only throttling or a conflicting
+            # write cancels them. The OWNS# entry is still there, so retry.
+            raise RepositoryUnavailable("Group could not be deleted") from None
+        await self._call(
+            "delete_item",
+            TableName=self.table_name,
+            Key={"pk": {"S": f"USER#{owner_id}"}, "sk": {"S": f"OWNS#{group_id}"}},
+        )
+
+    async def delete_member_entry(self, group_id: str, student_id: str) -> None:
+        """For account deletion: a roster entry whose group is already gone,
+        which `remove_member` cannot remove because it updates the group."""
+        await self._call(
+            "delete_item",
+            TableName=self.table_name,
+            Key=_member_key(group_id, student_id),
+        )

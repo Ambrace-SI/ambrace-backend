@@ -4,11 +4,20 @@ import logging
 from collections.abc import Awaitable
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Response
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from slowapi import Limiter
+from slowapi.util import get_remote_address
 
-from app.api.deps import CurrentUser, get_profile_service
+from app.api.deps import (
+    CurrentUser,
+    TokenUser,
+    get_account_service,
+    get_profile_service,
+)
+from app.core.auth.cognito_admin import UserDirectoryUnavailable
 from app.db.session_repository import RepositoryUnavailable
 from app.schemas.profile import MeResponse, ProfileUpdateRequest
+from app.services.account_service import AccountService
 from app.services.profile_service import AccountTypeChangeBlocked, ProfileService
 
 logger = logging.getLogger(__name__)
@@ -20,7 +29,10 @@ def _never_cache(response: Response) -> None:
 
 
 router = APIRouter(dependencies=[Depends(_never_cache)])
+limiter = Limiter(key_func=get_remote_address)
+_RETRY_DELETE = "Your account could not be deleted just now. Please retry."
 Service = Annotated[ProfileService, Depends(get_profile_service)]
+Accounts = Annotated[AccountService, Depends(get_account_service)]
 
 
 async def _run(operation: Awaitable[MeResponse], event: str) -> MeResponse:
@@ -58,3 +70,38 @@ async def save_profile(
     return await _run(
         service.save_profile(current_user.user_id, request), "profile_save_failed"
     )
+
+
+@router.delete("", status_code=204)
+@limiter.limit("5/minute")
+async def delete_me(
+    request: Request, accounts: Accounts, current_user: TokenUser
+) -> Response:
+    """Delete the account and everything stored about it (Google Play's rule).
+
+    Any valid token may call this, including one whose account is already
+    marked deleted: a retry after a failure part-way must finish the job.
+    Clients retry on 503 or 504 until they get 204; nothing is lost by stopping.
+    """
+    if not current_user.username:
+        # Every Cognito access token carries it; without it the user cannot be named.
+        logger.error("event=account_delete_failed error_type=MissingUsername")
+        raise HTTPException(500, "Something went wrong. Please try again.")
+    try:
+        await accounts.delete_account(current_user.user_id, current_user.username)
+    except RepositoryUnavailable:
+        logger.error("event=account_delete_failed error_type=RepositoryUnavailable")
+        raise HTTPException(503, _RETRY_DELETE) from None
+    except UserDirectoryUnavailable as error:
+        # The AWS error code says what went wrong and holds no personal data.
+        logger.error(
+            "event=account_delete_failed error_type=UserDirectoryUnavailable code=%s",
+            error.code,
+        )
+        if error.retryable:
+            raise HTTPException(503, _RETRY_DELETE) from None
+        raise HTTPException(500, "Something went wrong. Please try again.") from None
+    except Exception as error:
+        logger.error("event=account_delete_failed error_type=%s", type(error).__name__)
+        raise HTTPException(500, "Something went wrong. Please try again.") from None
+    return Response(status_code=204)

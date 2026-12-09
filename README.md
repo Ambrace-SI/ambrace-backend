@@ -80,6 +80,31 @@ a profile cannot be read or written for anyone else.
 |---|---|
 | `GET /api/v1/me` | Always `200`. Returns `user_id`, `onboarding_complete` and `profile` (`null` until onboarding is done). |
 | `PUT /api/v1/me` | Creates or replaces the profile and returns the same shape. |
+| `DELETE /api/v1/me` | Deletes the account: `204`. A `503` means "retry". |
+
+Deleting an account (Google Play requires it) removes everything under
+`USER#<uid>`, the user's member entries, results and the class insights built
+from them in other people's groups, and every group a teacher owns. After that
+it signs the user out of Cognito and deletes the Cognito user (`AdminDeleteUser`,
+so it works for Google users too). Data goes first, and each step treats
+"already gone" as done, so a second call, or one after a failure part-way,
+finishes the job. A `DELETED#<sha256(uid)>` item is written first and kept. With
+it, an access token issued before the deletion gets `401 ACCOUNT_DELETED`
+everywhere except `DELETE /me` (access tokens are checked offline and stay valid
+for up to an hour). Only counts are logged (`event=account_deleted`).
+
+What a client (web or app) must do:
+
+- Retry on `503` or `504` until the call returns `204`. A large account can take
+  more than one 30-second request on the table's small write capacity; each call
+  continues where the last one stopped.
+- Treat `401` with code `ACCOUNT_DELETED` on any other route as "deletion not
+  finished": call `DELETE /api/v1/me` again with the same token, then sign out.
+  Until that call returns `204`, the Cognito user may still exist.
+- `429` means more than 5 calls a minute; wait and retry.
+
+Before deploying this, apply `infra/bootstrap` (the runtime boundary allows the
+two Cognito admin actions), then the app stack.
 
 Profile fields:
 
