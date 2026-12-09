@@ -2,11 +2,14 @@
 
 FastAPI service behind the Ambrace AI viva (oral assessment) product. It starts a
 viva session, mints a short-lived, constrained Gemini Live token for the browser,
-and stores the session and its result. The browser talks to Gemini directly; this
-service never proxies audio.
+stores the session and its transcript, and writes the student's feedback from
+the transcript. It also runs the teacher side: groups, set vivas, results and
+the class insight. The browser talks to Gemini directly; this service never
+proxies audio.
 
-Ported from the Veenoe prototype. The viva logic (prompt, token constraints,
-session lifecycle) is unchanged.
+Ported from the Veenoe prototype, which used Clerk for sign-in; Ambrace uses
+Amazon Cognito. Since AMBRACE-91 the live examiner no longer writes the report
+or a score: a separate evaluation agent writes feedback, and there is no score.
 
 ## How it runs
 
@@ -23,15 +26,21 @@ session lifecycle) is unchanged.
 
 ```
 app/
-  api/            HTTP routes
+  api/            HTTP routes (viva, me, groups, assignments)
   core/auth/      Cognito token verification and FastAPI auth dependencies
   core/           settings and SSM runtime configuration
-  services/       viva lifecycle, Gemini Live token and prompt construction, user profile
-  db/             DynamoDB repositories (sessions, user profile)
+  services/       viva lifecycle, Gemini Live token and prompt, profile, groups,
+                  set vivas, class summary, feedback, class insight (insights/)
+  evaluation/     the feedback agent: one structured model call, then citation checks in code
+  interfaces/     protocols the services depend on (LLM client, transcript store,
+                  insight generator)
+  domain/         curriculum and class-insight rules
+  db/             DynamoDB repositories (sessions, transcripts, profiles, groups,
+                  assignments, insights)
 infra/
   bootstrap/      applied once per account by an admin (state, GitHub OIDC, deploy role)
   app/            everything else, applied only by GitHub Actions
-scripts/          Lambda packaging
+scripts/          Lambda packaging, class insight evaluation
 tests/            pytest suite (no AWS access needed)
 docs/             Gemini Live contract, QA notes, domains and DNS
 ```
@@ -75,6 +84,9 @@ a profile cannot be read or written for anyone else.
 Profile fields:
 
 - `name`: required, up to 100 characters.
+- `phone_number`: required (a WhatsApp number), stored as E.164. A bare
+  10-digit number is read as an Indian mobile. Profiles saved before it existed
+  load with `null`, and the web app asks for it. Never logged or copied into groups.
 - `account_type`: `student` (the default) or `teacher`. `parent` is refused with `422`: it is reserved for a future role with its own permissions. A profile already stored as `parent` still loads with a teacher's permissions (`is_educator`) and can switch to `teacher` at any time.
   - Switching between student and teacher returns `409`, with a message saying what to do first, while anything depends on the current side. A student must have left their groups first; a teacher must have deleted theirs.
   - Saving a profile also updates the copies of the name (and type) that groups keep for their lists.
@@ -102,7 +114,7 @@ manages it. This leaves room for schools, with organisation admins, later.
 
 | Route | Who | Purpose |
 |---|---|---|
-| `POST /api/v1/groups` | educator | Create a group (`name`, optional `class_level`). |
+| `POST /api/v1/groups` | educator | Create a group (`name`, `class_level`; the class is required for a teacher). |
 | `GET /api/v1/groups` | educator | My groups, with member count and join code. |
 | `GET /api/v1/groups/{id}` | owner | The group and its roster. |
 | `PATCH /api/v1/groups/{id}` | owner | Rename. |
@@ -139,18 +151,17 @@ on the server from the assignment, so a student cannot change its scope.
 | Route | Who | Purpose |
 |---|---|---|
 | `POST /api/v1/groups/{id}/assignments` | owner | Set a viva: `curriculum_selection` (one chapter) and optional `due_on`. The class must match the group's class, if it has one. |
-| `GET /api/v1/groups/{id}/assignments` | owner | The group's vivas, newest first, with `completed_count` (current members who finished) and `average_score` (every result, including students who have since left). |
+| `GET /api/v1/groups/{id}/assignments` | owner | The group's vivas, newest first, with `completed_count` (current members who finished). |
 | `DELETE /api/v1/groups/{id}/assignments/{aid}` | owner | Remove a viva and every result recorded for it. |
-| `GET /api/v1/groups/assigned` | student | Vivas set in all my groups: not done first, soonest due first, with my score once done. |
+| `GET /api/v1/groups/assigned` | student | Vivas set in all my groups: not done first, soonest due first, with the `session_id` of my report once done. |
 | `POST /api/v1/groups/{id}/assignments/{aid}/start` | student in the group | Start it. Returns the same answer as `/viva/start`, so the browser's voice engine is unchanged. 5 per minute. |
 
-When a viva started from an assignment concludes, the **first** finished
-attempt is recorded for the owner: the report only, never the transcript.
-Later attempts are the student's own practice. Nothing is recorded once the
-viva has been removed or the student has left the group. The browser sends a
-conclusion once, so a failure to record is logged
-(`event=assignment_result_record_failed`) and never fails the student's own
-report.
+When the feedback for a viva started from an assignment is written, the
+**first** finished attempt is recorded for the owner: the report only, never
+the transcript. Later attempts are the student's own practice. Nothing is
+recorded once the viva has been removed or the student has left the group. A
+failure to record is logged (`event=assignment_result_record_failed`) and never
+fails the student's own feedback; asking for the feedback again retries it.
 
 Storage stays in the sessions table:
 
@@ -162,18 +173,57 @@ Storage stays in the sessions table:
 ## Results and the class summary
 
 Only the group's owner reads these; anyone else gets 404. They hold the report
-only: there is no transcript to return.
+only: there is no transcript to return. There is no score anywhere: progress is
+counted from the reports' concept stages (`starting`, `building`, `secure`,
+`extending`).
 
 | Route | Purpose |
 |---|---|
-| `GET /api/v1/groups/{id}/assignments/{aid}/results` | Every student against one viva (`done` with the score, or `not_started`), and the average. A student who left after finishing stays, with `in_group: false`. |
-| `GET /api/v1/groups/{id}/assignments/{aid}/results/{student}` | That student's report: score, summary, strengths, areas to work on, next steps. 404 until they finish. |
-| `GET /api/v1/groups/{id}/summary` | The class at a glance: completion (`completed` of `expected`), average, score bands (0-4, 5-7, 8-10), each viva's average, and each student's average, latest score and overdue count. |
+| `GET /api/v1/groups/{id}/assignments/{aid}/results` | Every student against one viva (`done` with their stage counts, or `not_started`). A student who left after finishing stays, with `in_group: false`. |
+| `GET /api/v1/groups/{id}/assignments/{aid}/results/{student}` | That student's feedback report (see "Viva and feedback"). 404 until they finish. |
+| `GET /api/v1/groups/{id}/summary` | The class at a glance: completion (`completed` of `expected`), stage totals for the class, for each viva and for each student, and each student's overdue count. |
+| `GET /api/v1/groups/{id}/assignments/{aid}/insight` | The saved class insight, or how many results are still needed before one can be written. |
+| `POST /api/v1/groups/{id}/assignments/{aid}/insight` | Write the class insight now. 5 per minute. |
 
 The summary is plain arithmetic (`app/services/class_summary.py`) over the
 group's current members, so every number can be checked. A student
-`needs_attention` when their average is below 5 or a viva is past its due day
-and not done. A viva due before someone joined is never overdue for them.
+`needs_attention` when a viva is past its due day and not done, or when their
+latest report still has a concept at `starting`. A viva due before someone
+joined is never overdue for them.
+
+The class insight is written only when the teacher asks, once 3 students have
+finished (or everyone, in a group smaller than 3). It is saved as
+`GROUP#<id>/INSIGHT#<aid>` and reused until the results change. The generator
+is chosen by `CLASS_INSIGHT_PROVIDER` (`gemini`, or `heuristic`, which needs no
+model) and `CLASS_INSIGHT_MODEL`; `scripts/eval_insights.py` compares providers.
+
+## Viva and feedback
+
+| Route | Purpose |
+|---|---|
+| `POST /api/v1/viva/start` | Start a viva; returns the session and a constrained Gemini Live token. 5 per minute. |
+| `POST /api/v1/viva/conclude-viva` | End a viva with its transcript. The transcript is saved once (first wins), then the session is completed. |
+| `POST /api/v1/viva/{id}/feedback` | Write the feedback from the saved transcript, or return it if already written. Safe to repeat: `pending` means another request is writing it; `503` with `Retry-After` means this attempt failed. 10 per minute. |
+| `GET /api/v1/viva/history` | My vivas, paged with `limit` and `cursor`. |
+| `GET /api/v1/viva/{id}` | One viva with its feedback. |
+| `PATCH /api/v1/viva/{id}/rename`, `POST /api/v1/viva/{id}/abandon`, `DELETE /api/v1/viva/{id}` | Manage my own vivas. |
+
+The live examiner only examines: its `conclude_viva` tool takes no arguments,
+and the viva ends once the chosen scope is covered. The board comes from the
+student's profile.
+
+Feedback is written by the agent in `app/evaluation/`: one structured model
+call returns the evidence and then the report written from it, retried once on
+a transient provider error. Code then keeps only evidence quoting the student's
+own words and only findings that cite it. The whole evaluation has a 24-second
+deadline. The model is `EVALUATION_MODEL`, as
+`provider:model`. A report holds an overview, a next goal, up to six concepts
+each at a growth stage, strengths, areas to work on, next steps, a coverage
+note and the stage counts (`progress`). It is written to the student alone.
+
+The transcript is its own write-once item, `USER#<id>/TRANSCRIPT#<session>`,
+behind the `TranscriptStore` interface so it can move to S3 later. Educators
+never see it.
 
 ## Local development
 
@@ -294,7 +344,8 @@ The one-time account setup is in [infra/bootstrap/README.md](infra/bootstrap/REA
 | `GOOGLE_API_KEY` | SSM (`google_api_key`) | Gemini API key |
 | `ANTHROPIC_API_KEY` | SSM (`anthropic_api_key`) | Claude API key, needed when `EVALUATION_MODEL` is `anthropic:…` |
 | `GEMINI_LIVE_MODEL` | Terraform | Gemini Live model name |
-| `VIVA_SESSION_DURATION_MINUTES` | Terraform | 5, 10 or 15 |
+| `VIVA_SESSION_DURATION_MINUTES` | Terraform | 5, 10 or 15 (default 5) |
+| `CLASS_INSIGHT_PROVIDER`, `CLASS_INSIGHT_MODEL` | Terraform | class insight generator (`gemini` or `heuristic`) and its model |
 | `EVALUATION_MODEL` | Terraform | model that writes viva reports from transcripts, as `provider:model` (default `anthropic:claude-haiku-5-5`) |
 | `LANGSMITH_TRACING`, `LANGCHAIN_TRACING_V2` | Terraform (`false`) | never send transcripts to LangSmith |
 | `CORS_ORIGINS` | Terraform | exact browser origins, comma-separated, no wildcards |
@@ -303,5 +354,5 @@ The one-time account setup is in [infra/bootstrap/README.md](infra/bootstrap/REA
 ## Privacy
 
 Candidate audio never reaches this service. Transcripts, prompts and profile
-details (name, school, address) are never logged; logs carry event names and
+details (name, school, address, phone number) are never logged; logs carry event names and
 safe metadata only.
