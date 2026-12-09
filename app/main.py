@@ -23,6 +23,7 @@ from app.api.api import api_router
 from app.core.config import settings
 from app.db.database import close_db, init_db, verify_connection
 from app.db.session_repository import RepositoryUnavailable
+from app.evaluation import preload_model_library
 
 # Configure logging
 logging.basicConfig(
@@ -30,6 +31,10 @@ logging.basicConfig(
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
 )
 logger = logging.getLogger(__name__)
+
+# Static initialization, once per Lambda execution environment: load the
+# report model's library now, so no student's report request pays for it.
+preload_model_library(settings.EVALUATION_MODEL)
 
 # ---------------------------------------------------------------------------
 # Rate Limiting Configuration

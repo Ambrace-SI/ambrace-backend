@@ -35,7 +35,7 @@ class Settings(BaseSettings):
     # Google AI Studio API Key
     GOOGLE_API_KEY: str = Field(..., description="Google AI Studio API Key")
     GEMINI_LIVE_MODEL: str = Field(
-        default="gemini-3.8-live", min_length=1, pattern=r"^\S+$"
+        default="gemini-4-live", min_length=1, pattern=r"^\S+$"
     )
     VIVA_SESSION_DURATION_MINUTES: Literal[5, 10, 15] = 5
 
@@ -50,8 +50,10 @@ class Settings(BaseSettings):
     # "provider:model". Switching model or provider is a settings change;
     # prompts never change.
     EVALUATION_MODEL: str = Field(
-        default="google_genai:gemini-3.5-flash-lite", pattern=r"^[a-z_]+:\S+$"
+        default="anthropic:claude-haiku-5-5", pattern=r"^[a-z_]+:\S+$"
     )
+    # Anthropic API key, for an "anthropic:" EVALUATION_MODEL.
+    ANTHROPIC_API_KEY: str | None = Field(default=None, description="Anthropic API key")
 
     # Production Frontend URL (optional, for CORS)
     FRONTEND_URL: str | None = Field(

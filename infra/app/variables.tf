@@ -31,7 +31,7 @@ variable "aws_region" {
 variable "gemini_live_model" {
   type        = string
   description = "Gemini Live model used to constrain ephemeral credentials."
-  default     = "gemini-3.8-live"
+  default     = "gemini-4-live"
 
   validation {
     condition     = can(regex("^\\S+$", var.gemini_live_model))
@@ -64,11 +64,11 @@ variable "class_insight_model" {
 variable "evaluation_model" {
   type        = string
   description = "Model that writes students' viva reports from transcripts, as provider:model."
-  default     = "google_genai:gemini-3.5-flash-lite"
+  default     = "anthropic:claude-haiku-5-5"
 
   validation {
     condition     = can(regex("^[a-z_]+:\\S+$", var.evaluation_model))
-    error_message = "Evaluation model must look like provider:model, e.g. google_genai:gemini-3.5-flash-lite."
+    error_message = "Evaluation model must look like provider:model, e.g. anthropic:claude-haiku-5-5."
   }
 }
 

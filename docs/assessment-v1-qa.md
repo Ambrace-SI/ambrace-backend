@@ -65,8 +65,9 @@ extra fields are ignored when reading; no saved report is deleted.
 
 Timer expiry requests the spoken closing and existing tool once. Final audio drains
 before disconnect; duplicate calls do not overwrite the first saved report.
-Language stays English unless the student explicitly requests Hindi or English;
-unsupported languages and incidental/background speech never trigger a switch.
+Language is English only, with an Indian English voice (`en-IN`). A request for
+another language, including Hindi, gets one kind sentence and the viva continues
+in English; incidental/background speech never triggers a switch.
 
 Restart the backend and start a fresh session to receive the updated token-bound
 prompt/tool declaration. Live behavioral verification remains pending.

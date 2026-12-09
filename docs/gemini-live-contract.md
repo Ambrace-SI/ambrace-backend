@@ -2,8 +2,8 @@
 
 ## Tested contract
 
-- Date: 2026-09-26
-- Model: `gemini-3.8-live`
+- Date: 2026-09-26 (`gemini-3.8-live`); model switched on 2026-12-05 (AMBRACE-93)
+- Model: `gemini-4-live`
 - Live API version: `v1beta`
 - JavaScript SDK: `@google/genai` 2.24.0
 - Python SDK: `google-genai` 2.25.0
@@ -14,9 +14,12 @@ The backend provisions a constrained ephemeral token. The browser receives the t
 
 ## Compatibility decisions
 
-- `conclude_viva` is `BLOCKING` because Gemini 3.8 Live defaults to non-blocking function calls. This preserves the required order: Gemini speaks the final summary, then invokes the tool. Ambrace's client sends the result to its own backend and finishes after audio playback; it does not send a Gemini function response.
+- Gemini 4 Live is a drop-in replacement for 3.8 Live: same token pricing, same `v1beta` Live API and ephemeral-token constraints. Google's migration note is to change the model name and leave `thinking_level` unset (the fast default, `MINIMAL`); Ambrace does both.
+- No `thinking_level` is set. With `LOW`, `MEDIUM` or `HIGH`, Gemini 4 Live allows only `NON_BLOCKING` function calls, which would break the conclusion order below.
+- Affective dialog is not supported and proactive audio is always on in Gemini 4 Live (sending `proactive_audio: false` is an error). Ambrace sets neither; `proactivity` is locked as absent in the token.
+- `conclude_viva` is `BLOCKING` because Gemini Live defaults to non-blocking function calls. This preserves the required order: Gemini speaks the final summary, then invokes the tool. Ambrace's client sends the result to its own backend and finishes after audio playback; it does not send a Gemini function response.
 - Text input uses a structured `user` content turn with `turnComplete: true`.
-- Existing Puck client voice and Kore fallback response metadata remain unchanged.
+- The backend owns the examiner's voice and language: every token uses the voice `en-in-tutor-3` (Indian English, from `GET /v1beta/voices`) with `speech_config.language_code` `en-IN`. A client's `voice_name` is ignored, so web and mobile need no release to change it. The examiner speaks English only for now.
 - AUDIO responses, input/output transcription, and session resumption stay in the backend token constraints.
 
 ## Verification

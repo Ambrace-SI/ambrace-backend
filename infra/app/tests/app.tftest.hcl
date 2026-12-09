@@ -113,6 +113,10 @@ run "bootstrap_contract" {
     error_message = "Parameters must live under /ambrace/<env>/."
   }
   assert {
+    condition     = aws_ssm_parameter.anthropic_api_key.name == "/ambrace/dev/anthropic_api_key" && aws_ssm_parameter.anthropic_api_key.type == "SecureString"
+    error_message = "The Anthropic key must be a SecureString under /ambrace/<env>/."
+  }
+  assert {
     condition     = aws_cloudwatch_log_group.lambda.name == "/aws/lambda/ambrace-dev-backend"
     error_message = "Log group must match the log scope of the deploy role."
   }

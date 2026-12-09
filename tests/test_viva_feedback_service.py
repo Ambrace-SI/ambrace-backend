@@ -205,7 +205,7 @@ def test_a_failed_evaluation_clears_the_lease_and_asking_again_retries(
     session = saved(repository, concluded())
 
     async def fail():
-        raise EvaluationFailed("private transcript words", kind="grounding")
+        raise EvaluationFailed("private transcript words", kind="provider", status=503)
 
     caplog.set_level(logging.ERROR)
     with pytest.raises(FeedbackFailed):
@@ -221,8 +221,9 @@ def test_a_failed_evaluation_clears_the_lease_and_asking_again_retries(
     assert stored.feedback_lease_until is None
     assert "event=viva_feedback_failed" in caplog.text
     assert "error_type=EvaluationFailed" in caplog.text
-    # Whether the provider or grounding failed, without the message.
-    assert "kind=grounding" in caplog.text
+    # Whether the provider or grounding failed, and the provider's status,
+    # without the message.
+    assert "kind=provider status=503" in caplog.text
     assert "private transcript words" not in caplog.text
 
     retried = asyncio.run(
