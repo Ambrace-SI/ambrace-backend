@@ -91,7 +91,14 @@ so it works for Google users too). Data goes first, and each step treats
 finishes the job. A `DELETED#<sha256(uid)>` item is written first and kept. With
 it, an access token issued before the deletion gets `401 ACCOUNT_DELETED`
 everywhere except `DELETE /me` (access tokens are checked offline and stay valid
-for up to an hour). Only counts are logged (`event=account_deleted`).
+for up to an hour). That check reads strongly consistently. A request that
+was already past it when deletion began is stopped at its writes: every write
+that creates something for a user (starting or concluding a viva, saving the
+profile, joining or creating a group) is a transaction that also checks the
+`DELETED#` item is absent. Group-side writes (setting a viva, recording a
+result, saving a class insight) check that the group still exists. Two
+overlapping deletes are safe: one may get `503`, and its retry finishes. Only
+counts are logged (`event=account_deleted`).
 
 What a client (web or app) must do:
 

@@ -10,11 +10,11 @@ and it is kept: a Cognito `sub` is never reused, so it never needs to expire.
 """
 
 import asyncio
-import hashlib
 from typing import Any
 
 from botocore.exceptions import BotoCoreError, ClientError
 
+from app.db.account_fence import deleted_account_key
 from app.db.models import utc_now
 from app.db.session_repository import RepositoryUnavailable
 
@@ -25,11 +25,6 @@ _BATCH_WRITE_ATTEMPTS = 5
 _BACKOFF_SECONDS = 0.2
 
 Key = dict[str, Any]
-
-
-def _deleted_key(user_id: str) -> Key:
-    digest = hashlib.sha256(user_id.encode("utf-8")).hexdigest()
-    return {"pk": {"S": f"DELETED#{digest}"}, "sk": {"S": "DELETED"}}
 
 
 class AccountRepository:
@@ -49,19 +44,21 @@ class AccountRepository:
             "put_item",
             TableName=self.table_name,
             Item={
-                **_deleted_key(user_id),
+                **deleted_account_key(user_id),
                 "deleted_at": {"S": utc_now().isoformat()},
             },
         )
 
     async def is_deleted(self, user_id: str) -> bool:
-        # Eventually consistent is enough: deletion takes far longer than the
-        # replication lag, and the request that deletes holds no other token.
+        # Strongly consistent: from the moment the item is written, no request
+        # gets through. Writes are fenced as well (app/db/account_fence.py), so
+        # this decides who may read, and stops a request early.
         response = await self._call(
             "get_item",
             TableName=self.table_name,
-            Key=_deleted_key(user_id),
+            Key=deleted_account_key(user_id),
             ProjectionExpression="pk",
+            ConsistentRead=True,
         )
         return "Item" in response
 

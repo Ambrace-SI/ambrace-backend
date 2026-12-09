@@ -19,6 +19,8 @@ from typing import Any
 from botocore.exceptions import BotoCoreError, ClientError
 from pydantic import BaseModel
 
+from app.db.account_fence import cancellation_reasons
+from app.db.group_repository import GroupNotFound, group_exists_check
 from app.db.insight_repository import insight_key
 from app.db.models import ReadableFeedback
 from app.db.session_repository import RepositoryUnavailable
@@ -120,15 +122,33 @@ class AssignmentRepository:
     # ---------------------------------------------------------- assignments
 
     async def create_assignment(self, assignment: Assignment) -> None:
-        await self._call(
-            "put_item",
-            TableName=self.table_name,
-            Item={
-                **_assignment_key(assignment.group_id, assignment.assignment_id),
-                "data": {"S": assignment.model_dump_json()},
+        """Set the viva only while its group exists, so a group (or an account)
+        deleted meanwhile is not left with an orphan assignment."""
+        items = [
+            {
+                "Put": {
+                    "TableName": self.table_name,
+                    "Item": {
+                        **_assignment_key(
+                            assignment.group_id, assignment.assignment_id
+                        ),
+                        "data": {"S": assignment.model_dump_json()},
+                    },
+                    "ConditionExpression": "attribute_not_exists(pk)",
+                }
             },
-            ConditionExpression="attribute_not_exists(pk)",
-        )
+            group_exists_check(self.table_name, assignment.group_id),
+        ]
+        try:
+            await asyncio.to_thread(
+                self.client.transact_write_items, TransactItems=items
+            )
+        except ClientError as error:
+            if cancellation_reasons(error)[1:2] == ["ConditionalCheckFailed"]:
+                raise GroupNotFound from None
+            raise RepositoryUnavailable("Assignment storage is unavailable") from None
+        except BotoCoreError:
+            raise RepositoryUnavailable("Assignment storage is unavailable") from None
 
     async def get_assignment(self, group_id: str, assignment_id: str) -> Assignment:
         response = await self._call(
@@ -240,6 +260,9 @@ class AssignmentRepository:
                     "ConditionExpression": exists,
                 }
             },
+            # The group too: deleting it removes this item before reading
+            # what else to delete, so a result can never land unseen.
+            group_exists_check(self.table_name, group_id),
             {
                 "ConditionCheck": {
                     "Key": {

@@ -68,6 +68,19 @@ async def get_account_repository(user: TokenUser) -> AccountRepository:
     return AccountRepository(sessions.client, sessions.table_name)
 
 
+def account_deleted_error() -> HTTPException:
+    """The answer to a token whose account was deleted, wherever it is noticed."""
+    return HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail={
+            "error": "unauthorized",
+            "message": "This account has been deleted.",
+            "code": "ACCOUNT_DELETED",
+        },
+        headers={"WWW-Authenticate": "Bearer"},
+    )
+
+
 async def get_active_user(
     user: TokenUser,
     accounts: Annotated[AccountRepository, Depends(get_account_repository)],
@@ -76,18 +89,12 @@ async def get_active_user(
 
     Access tokens are verified offline, so one issued before the account was
     deleted stays valid until it expires (up to an hour). A profile check would
-    not do: a new user has no profile until onboarding.
+    not do: a new user has no profile until onboarding. A request that got
+    past this just before the deletion is stopped at its writes instead
+    (AccountClosed, app/db/account_fence.py).
     """
     if await accounts.is_deleted(user.user_id):
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail={
-                "error": "unauthorized",
-                "message": "This account has been deleted.",
-                "code": "ACCOUNT_DELETED",
-            },
-            headers={"WWW-Authenticate": "Bearer"},
-        )
+        raise account_deleted_error()
     return user
 
 

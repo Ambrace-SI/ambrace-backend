@@ -15,6 +15,8 @@ from typing import Any
 from botocore.exceptions import BotoCoreError, ClientError
 from pydantic import BaseModel, ValidationError
 
+from app.db.account_fence import cancellation_reasons
+from app.db.group_repository import GroupNotFound, group_exists_check
 from app.db.session_repository import RepositoryUnavailable
 
 logger = logging.getLogger(__name__)
@@ -86,11 +88,49 @@ class InsightRepository:
             return None
 
     async def save(self, group_id: str, insight: StoredInsight) -> None:
-        await self._call(
-            "put_item",
-            TableName=self.table_name,
-            Item={
-                **insight_key(group_id, insight.assignment_id),
-                "data": {"S": insight.model_dump_json()},
+        """Save only while the group and its viva still exist.
+
+        Writing an insight takes a model call of several seconds; the group
+        (or its owner's account) may be deleted meanwhile. The insight names
+        students, so it must not outlive them.
+        """
+        items = [
+            {
+                "Put": {
+                    "TableName": self.table_name,
+                    "Item": {
+                        **insight_key(group_id, insight.assignment_id),
+                        "data": {"S": insight.model_dump_json()},
+                    },
+                }
             },
-        )
+            group_exists_check(self.table_name, group_id),
+            {
+                "ConditionCheck": {
+                    "TableName": self.table_name,
+                    # The set viva (see AssignmentRepository); deleting it
+                    # deletes its insight too.
+                    "Key": {
+                        "pk": {"S": f"GROUP#{group_id}"},
+                        "sk": {"S": f"ASSIGN#{insight.assignment_id}"},
+                    },
+                    "ConditionExpression": "attribute_exists(pk)",
+                }
+            },
+        ]
+        try:
+            await asyncio.to_thread(
+                self.client.transact_write_items, TransactItems=items
+            )
+        except ClientError as error:
+            reasons = cancellation_reasons(error)
+            if reasons[1:2] == ["ConditionalCheckFailed"]:
+                raise GroupNotFound from None
+            if reasons[2:3] == ["ConditionalCheckFailed"]:
+                # Imported here: the assignment repository imports this module.
+                from app.db.assignment_repository import AssignmentNotFound
+
+                raise AssignmentNotFound from None
+            raise RepositoryUnavailable("Insight storage is unavailable") from None
+        except BotoCoreError:
+            raise RepositoryUnavailable("Insight storage is unavailable") from None

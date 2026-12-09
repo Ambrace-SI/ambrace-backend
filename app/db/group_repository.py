@@ -22,6 +22,7 @@ from typing import Any
 from botocore.exceptions import BotoCoreError, ClientError
 from pydantic import BaseModel
 
+from app.db.account_fence import AccountClosed, account_open_check
 from app.db.profile_repository import EducatorType
 from app.db.session_repository import RepositoryUnavailable
 
@@ -85,6 +86,22 @@ class Membership(BaseModel):
 
 def _group_key(group_id: str) -> dict[str, Any]:
     return {"pk": {"S": f"GROUP#{group_id}"}, "sk": {"S": "META"}}
+
+
+def group_exists_check(table_name: str, group_id: str) -> dict[str, Any]:
+    """A transaction item that fails once the group is gone.
+
+    Deleting a group removes this item first, then reads what is left to
+    delete. A write fenced by this check either lands before that read (and is
+    deleted with the rest) or is refused, so nothing is left behind.
+    """
+    return {
+        "ConditionCheck": {
+            "TableName": table_name,
+            "Key": _group_key(group_id),
+            "ConditionExpression": "attribute_exists(pk)",
+        }
+    }
 
 
 def _code_key(code: str) -> dict[str, Any]:
@@ -314,9 +331,13 @@ class GroupRepository:
                             "ConditionExpression": "attribute_not_exists(pk)",
                         }
                     },
+                    # No new group for an account that is being deleted.
+                    account_open_check(self.table_name, group.owner_id),
                 ]
             )
         except _Cancelled as cancelled:
+            if cancelled.failed(3):
+                raise AccountClosed from None
             if cancelled.failed(2):
                 raise JoinCodeTaken from None
             raise RepositoryUnavailable("Group could not be created") from None
@@ -421,9 +442,14 @@ class GroupRepository:
                             "ConditionExpression": "attribute_not_exists(pk)",
                         }
                     },
+                    # A join still running when the account is deleted must not
+                    # put the student back on the roster.
+                    account_open_check(self.table_name, member.student_id),
                 ]
             )
         except _Cancelled as cancelled:
+            if cancelled.failed(3):
+                raise AccountClosed from None
             if cancelled.failed(1) or cancelled.failed(2):
                 return False
             group = await self.get_group(group_id)

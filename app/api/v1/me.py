@@ -11,10 +11,12 @@ from slowapi.util import get_remote_address
 from app.api.deps import (
     CurrentUser,
     TokenUser,
+    account_deleted_error,
     get_account_service,
     get_profile_service,
 )
 from app.core.auth.cognito_admin import UserDirectoryUnavailable
+from app.db.account_fence import AccountClosed
 from app.db.session_repository import RepositoryUnavailable
 from app.schemas.profile import MeResponse, ProfileUpdateRequest
 from app.services.account_service import AccountService
@@ -43,6 +45,9 @@ async def _run(operation: Awaitable[MeResponse], event: str) -> MeResponse:
     """
     try:
         return await operation
+    except AccountClosed:
+        # Deleted while this request was running: its writes were refused.
+        raise account_deleted_error() from None
     except AccountTypeChangeBlocked as blocked:
         # The message is ours and says what to do; it contains no profile data.
         raise HTTPException(409, str(blocked)) from None

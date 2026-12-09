@@ -21,7 +21,7 @@ from typing import Protocol
 
 from app.db.account_repository import AccountRepository
 from app.db.assignment_repository import AssignmentRepository
-from app.db.group_repository import GroupRepository, MemberNotFound
+from app.db.group_repository import GroupNotFound, GroupRepository, MemberNotFound
 from app.services.group_service import GroupService
 
 logger = logging.getLogger(__name__)
@@ -51,8 +51,14 @@ class AccountService:
 
         owned = await self.groups.list_owned_group_ids(user_id)
         for group_id in owned:
-            # Also finishes a group whose delete an earlier attempt interrupted.
-            await self.group_service.delete_group(user_id, group_id)
+            try:
+                # Also finishes a group whose delete an earlier attempt interrupted.
+                await self.group_service.delete_group(user_id, group_id)
+            except GroupNotFound:
+                # Another deletion running at the same moment got to it first.
+                # Before answering 204, make sure what it has not finished yet
+                # is gone too; a clash with it is a 503, and the retry finishes.
+                await self.groups.delete_group_remains(user_id, group_id)
 
         # Results stay with the teacher after a student leaves a group, so they
         # are found from the student's completions, not their memberships.

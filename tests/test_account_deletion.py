@@ -655,3 +655,212 @@ def test_every_signed_in_route_refuses_deleted_accounts():
 
     assert unchecked == ["DELETE app.api.v1.me"]
     assert checked > 20
+
+
+# ------------------------------------- Codex review: late writes, concurrency
+
+
+def _transcript():
+    from app.evaluation.contracts import Transcript
+
+    return Transcript(
+        source="gemini-live-v1",
+        turns=[{"speaker": "student", "text": "Light gives energy to make food."}],
+    )
+
+
+def _viva_session(user_id: str):
+    from app.db.models import VivaSession
+
+    return VivaSession(
+        user_id=user_id,
+        student_name="Riya",
+        title="Photosynthesis",
+        topic="Photosynthesis",
+        class_level="9",
+    )
+
+
+def test_writes_still_running_when_the_account_is_deleted_are_refused(classroom):
+    """Each request here passed the deleted-account check before deletion began
+    and writes afterwards: starting a viva, concluding one, saving the profile,
+    joining a group, creating a group."""
+    from app.db.account_fence import AccountClosed
+    from app.db.group_repository import Group
+    from app.db.session_repository import SessionRepository
+    from app.db.transcript_repository import TranscriptRepository
+
+    world = classroom
+    world.add_cognito_user("teacher-username")
+    session = _viva_session("riya")
+    assert (
+        world.as_user("riya", "riya-username").delete("/api/v1/me").status_code == 204
+    )
+    assert (
+        world.as_user("teacher", "teacher-username").delete("/api/v1/me").status_code
+        == 204
+    )
+
+    late_writes = [
+        SessionRepository(world.client, TABLE).create_session(session),
+        TranscriptRepository(world.client, TABLE).save(
+            "riya", session.id, _transcript()
+        ),
+        world.profiles.save("riya", UserProfile(name="Riya", phone_number=PHONE)),
+        world.groups.add_member(
+            GROUP_C,
+            "Z9Y8X7",
+            GroupMember(student_id="riya", name="Riya", class_level=9, joined_at=NOW),
+            200,
+        ),
+        world.groups.create_group(
+            Group(
+                group_id=GROUP_C,
+                name="New class",
+                owner_id="teacher",
+                owner_name="Meera",
+                owner_type="teacher",
+                class_level=9,
+                join_code="Z9Y8X7",
+                created_at=NOW,
+            )
+        ),
+    ]
+    for write in late_writes:
+        with pytest.raises(AccountClosed):
+            run(write)
+
+    assert user_keys(world, "riya") == set()
+    assert user_keys(world, "teacher") == set()
+    assert not any(pk == f"GROUP#{GROUP_C}" for pk, _ in world.keys())
+
+
+def test_group_side_writes_still_running_when_the_group_goes_are_refused(classroom):
+    """Setting a viva, recording a result and saving a class insight (a model
+    call of several seconds) all check that the group still exists."""
+    from app.db.assignment_repository import Assignment
+    from app.db.group_repository import GroupNotFound
+    from app.db.insight_repository import InsightRepository, StoredInsight
+
+    world = classroom
+    world.add_cognito_user("teacher-username")
+    assert (
+        world.as_user("teacher", "teacher-username").delete("/api/v1/me").status_code
+        == 204
+    )
+
+    with pytest.raises(GroupNotFound):
+        run(
+            world.assignments.create_assignment(
+                Assignment.model_construct(
+                    assignment_id="v2",
+                    group_id=GROUP_A,
+                    title="Life",
+                    # Not what is checked here, so built without validation.
+                    curriculum_selection=None,
+                    created_at=NOW,
+                )
+            )
+        )
+    with pytest.raises(GroupNotFound):
+        run(
+            InsightRepository(world.client, TABLE).save(
+                GROUP_A,
+                StoredInsight(
+                    assignment_id="v1",
+                    overview="",
+                    strengths=[],
+                    gaps=[],
+                    students_to_support=[],
+                    suggestions=[],
+                    coverage_note="",
+                    generator_id="test",
+                    source_session_ids=[],
+                    generated_at=NOW,
+                ),
+            )
+        )
+    result = AssignmentResult(
+        assignment_id="v1",
+        student_id="aman",
+        session_id="s-late",
+        completed_at=NOW,
+    )
+    assert run(world.assignments.record_result(GROUP_A, result)) is False
+
+    assert not any(pk == f"GROUP#{GROUP_A}" for pk, _ in world.keys())
+    assert ("USER#aman", f"DONE#{GROUP_A}#v1") not in world.keys()
+
+
+def test_a_request_that_slipped_past_the_check_gets_401_and_writes_nothing(
+    classroom, monkeypatch
+):
+    """The HTTP view of the fence: the check is made to miss (as a request that
+    passed it just before deletion did), and the write itself refuses."""
+    world = classroom
+    api = world.as_user("riya", "riya-username")
+    assert api.delete("/api/v1/me").status_code == 204
+
+    async def not_deleted(user_id):
+        return False
+
+    monkeypatch.setattr(world.service.accounts, "is_deleted", not_deleted)
+
+    # Saving the profile would otherwise bring the account back.
+    response = api.put(
+        "/api/v1/me", json={"name": "Riya", "phone_number": PHONE, "class_level": 9}
+    )
+    assert response.status_code == 401
+    assert response.json()["detail"]["code"] == "ACCOUNT_DELETED"
+    # Joining is refused before any write here (no student profile is left);
+    # a join already past that point is stopped by the fence (test above).
+    assert api.post("/api/v1/groups/join", json={"code": "K7QX2M"}).status_code in (
+        401,
+        403,
+    )
+
+    assert user_keys(world, "riya") == set()
+    assert (f"GROUP#{GROUP_A}", "MEMBER#riya") not in world.keys()
+
+
+def test_the_deleted_account_check_reads_consistently(world, monkeypatch):
+    calls = []
+    real = world.client.get_item
+
+    def spy(**kwargs):
+        calls.append(kwargs)
+        return real(**kwargs)
+
+    monkeypatch.setattr(world.client, "get_item", spy)
+    run(world.service.accounts.is_deleted("anyone"))
+
+    assert calls[0]["ConsistentRead"] is True
+
+
+def test_two_overlapping_deletes_leave_nothing_behind(classroom):
+    """Both run at once over the same owned groups. A run may lose a
+    transaction to the other (503, retried); neither can leave data behind."""
+    world = classroom
+    world.add_cognito_user("teacher-username")
+
+    async def both():
+        return await asyncio.gather(
+            world.service.delete_account("teacher", "teacher-username"),
+            world.service.delete_account("teacher", "teacher-username"),
+            return_exceptions=True,
+        )
+
+    outcomes = run(both())
+    for outcome in outcomes:
+        assert outcome is None or isinstance(outcome, RepositoryUnavailable), outcome
+    if all(isinstance(outcome, RepositoryUnavailable) for outcome in outcomes):
+        run(world.service.delete_account("teacher", "teacher-username"))
+
+    remaining = world.keys()
+    assert user_keys(world, "teacher") == set()
+    assert not any(pk.startswith(("GROUP#", "JOINCODE#")) for pk, _ in remaining)
+    for student in ("riya", "aman"):
+        assert not any(
+            sk.startswith(("MEMBEROF#", "DONE#")) for _, sk in user_keys(world, student)
+        )
+    assert not world.cognito_user_exists("teacher-username")

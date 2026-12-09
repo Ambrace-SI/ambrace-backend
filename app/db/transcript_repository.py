@@ -13,6 +13,11 @@ from typing import Any
 
 from botocore.exceptions import BotoCoreError, ClientError
 
+from app.db.account_fence import (
+    account_open_check,
+    cancellation_reasons,
+    raise_if_account_closed,
+)
 from app.db.session_repository import (
     MAX_ITEM_BYTES,
     RepositoryUnavailable,
@@ -57,9 +62,29 @@ class TranscriptRepository:
         }
         if item_size_bytes(item) > MAX_ITEM_BYTES:
             raise SessionTooLarge("Transcript exceeds 256 KiB")
-        await self._call(
-            "put_item", Item=item, ConditionExpression="attribute_not_exists(pk)"
-        )
+        # Only while the account is open: a viva concluding while its account
+        # is deleted must not leave the child's words behind.
+        items = [
+            {
+                "Put": {
+                    "TableName": self.table_name,
+                    "Item": item,
+                    "ConditionExpression": "attribute_not_exists(pk)",
+                }
+            },
+            account_open_check(self.table_name, user_id),
+        ]
+        try:
+            await asyncio.to_thread(
+                self.client.transact_write_items, TransactItems=items
+            )
+        except ClientError as error:
+            raise_if_account_closed(error, 1)
+            if cancellation_reasons(error)[:1] == ["ConditionalCheckFailed"]:
+                return  # Saved already: the first transcript is kept.
+            raise RepositoryUnavailable("Transcript storage is unavailable") from None
+        except BotoCoreError:
+            raise RepositoryUnavailable("Transcript storage is unavailable") from None
 
     async def get(self, user_id: str, session_id: str) -> Transcript | None:
         response = await self._call(
