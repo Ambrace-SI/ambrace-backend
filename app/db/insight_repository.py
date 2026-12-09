@@ -53,6 +53,10 @@ class StoredInsight(BaseModel):
     generated_at: datetime.datetime
 
 
+class InsightSourcesChanged(Exception):
+    """A result was removed, or the viva deleted, while the insight was built."""
+
+
 def insight_key(group_id: str, assignment_id: str) -> dict[str, Any]:
     return {"pk": {"S": f"GROUP#{group_id}"}, "sk": {"S": f"INSIGHT#{assignment_id}"}}
 
@@ -87,13 +91,33 @@ class InsightRepository:
             )
             return None
 
-    async def save(self, group_id: str, insight: StoredInsight) -> None:
-        """Save only while the group and its viva still exist.
+    async def save(
+        self, group_id: str, insight: StoredInsight, *, result_removals: int
+    ) -> None:
+        """Save only if what it was built from is still there.
 
-        Writing an insight takes a model call of several seconds; the group
-        (or its owner's account) may be deleted meanwhile. The insight names
-        students, so it must not outlive them.
+        `result_removals` is the assignment's removal count as read before the
+        results were (Assignment.result_removals). Building an insight takes a
+        model call of several seconds. If a result was removed meanwhile (its
+        student deleted their account), the insight may describe them, so it
+        is refused. So it is if the group or the viva went.
         """
+        if result_removals:
+            unchanged = "result_removals = :seen"
+            values = {":seen": {"N": str(result_removals)}}
+        else:
+            unchanged = "attribute_exists(pk) AND attribute_not_exists(result_removals)"
+            values = {}
+        check: dict[str, Any] = {
+            "TableName": self.table_name,
+            "Key": {
+                "pk": {"S": f"GROUP#{group_id}"},
+                "sk": {"S": f"ASSIGN#{insight.assignment_id}"},
+            },
+            "ConditionExpression": unchanged,
+        }
+        if values:
+            check["ExpressionAttributeValues"] = values
         items = [
             {
                 "Put": {
@@ -105,18 +129,7 @@ class InsightRepository:
                 }
             },
             group_exists_check(self.table_name, group_id),
-            {
-                "ConditionCheck": {
-                    "TableName": self.table_name,
-                    # The set viva (see AssignmentRepository); deleting it
-                    # deletes its insight too.
-                    "Key": {
-                        "pk": {"S": f"GROUP#{group_id}"},
-                        "sk": {"S": f"ASSIGN#{insight.assignment_id}"},
-                    },
-                    "ConditionExpression": "attribute_exists(pk)",
-                }
-            },
+            {"ConditionCheck": check},
         ]
         try:
             await asyncio.to_thread(
@@ -127,10 +140,7 @@ class InsightRepository:
             if reasons[1:2] == ["ConditionalCheckFailed"]:
                 raise GroupNotFound from None
             if reasons[2:3] == ["ConditionalCheckFailed"]:
-                # Imported here: the assignment repository imports this module.
-                from app.db.assignment_repository import AssignmentNotFound
-
-                raise AssignmentNotFound from None
+                raise InsightSourcesChanged from None
             raise RepositoryUnavailable("Insight storage is unavailable") from None
         except BotoCoreError:
             raise RepositoryUnavailable("Insight storage is unavailable") from None

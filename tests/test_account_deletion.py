@@ -584,23 +584,6 @@ def test_a_roster_entry_of_a_group_already_gone_is_removed(classroom):
     assert (f"GROUP#{GROUP_A}", "MEMBER#riya") not in world.keys()
 
 
-def test_a_write_in_flight_during_deletion_is_swept(classroom, monkeypatch):
-    """A viva that passed the check before the tombstone, saved after the sweep."""
-    world = classroom
-    real = world.directory.sign_out_and_delete
-
-    async def late_write(username):
-        world.add_viva("riya", "late")
-        await real(username)
-
-    monkeypatch.setattr(world.directory, "sign_out_and_delete", late_write)
-
-    assert (
-        world.as_user("riya", "riya-username").delete("/api/v1/me").status_code == 204
-    )
-    assert user_keys(world, "riya") == set()
-
-
 def test_a_cognito_configuration_fault_is_a_500_not_a_retry(classroom, monkeypatch):
     world = classroom
 
@@ -684,7 +667,8 @@ def _viva_session(user_id: str):
 def test_writes_still_running_when_the_account_is_deleted_are_refused(classroom):
     """Each request here passed the deleted-account check before deletion began
     and writes afterwards: starting a viva, concluding one, saving the profile,
-    joining a group, creating a group."""
+    joining a group, creating a group, finishing a set viva. Nothing sweeps
+    again after deletion, so each must be refused by the write itself."""
     from app.db.account_fence import AccountClosed
     from app.db.group_repository import Group
     from app.db.session_repository import SessionRepository
@@ -726,6 +710,18 @@ def test_writes_still_running_when_the_account_is_deleted_are_refused(classroom)
             )
         ),
     ]
+    late_writes.append(
+        # Her viva for the set assignment, concluding as she deletes.
+        world.assignments.record_result(
+            GROUP_A,
+            AssignmentResult(
+                assignment_id="v1",
+                student_id="riya",
+                session_id=session.id,
+                completed_at=NOW,
+            ),
+        )
+    )
     for write in late_writes:
         with pytest.raises(AccountClosed):
             run(write)
@@ -778,6 +774,7 @@ def test_group_side_writes_still_running_when_the_group_goes_are_refused(classro
                     source_session_ids=[],
                     generated_at=NOW,
                 ),
+                result_removals=0,
             )
         )
     result = AssignmentResult(

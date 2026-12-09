@@ -8,8 +8,14 @@ Items, all in the sessions table:
     USER#<sid>  / DONE#<gid>#<aid>         the same completion, for the student
 
 A result is written from both sides in one transaction, and only while the
-assignment still exists and the student is still in the group. The owner's
-copy holds the report, never the transcript.
+assignment still exists, the student is still in the group and their account
+is open. The owner's copy holds the report, never the transcript.
+
+The ASSIGN item also counts results removed so far (`result_removals`). The
+class insight is derived from the results, so it may describe a student whose
+result has since been removed; it is saved only if no result was removed after
+it read the results (InsightRepository.save). New results do not count: an
+insight built without them leaks nothing, and is marked stale until rebuilt.
 """
 
 import asyncio
@@ -17,9 +23,13 @@ import datetime
 from typing import Any
 
 from botocore.exceptions import BotoCoreError, ClientError
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
-from app.db.account_fence import cancellation_reasons
+from app.db.account_fence import (
+    account_open_check,
+    cancellation_reasons,
+    raise_if_account_closed,
+)
 from app.db.group_repository import GroupNotFound, group_exists_check
 from app.db.insight_repository import insight_key
 from app.db.models import ReadableFeedback
@@ -33,6 +43,10 @@ class AssignmentNotFound(Exception):
     pass
 
 
+class _AssignmentGone(Exception):
+    """The removal count could not be kept: the assignment was deleted."""
+
+
 class Assignment(BaseModel):
     assignment_id: str
     group_id: str
@@ -42,6 +56,9 @@ class Assignment(BaseModel):
     # A calendar day, not a moment: "due Friday" means the whole of Friday.
     due_on: datetime.date | None = None
     created_at: datetime.datetime
+    # How many results have been removed; read with the assignment, never
+    # written with it (its own attribute on the item, see the module notes).
+    result_removals: int = Field(default=0, exclude=True)
 
 
 class AssignmentResult(BaseModel):
@@ -75,6 +92,14 @@ def _result_key(group_id: str, assignment_id: str, student_id: str) -> dict[str,
         "pk": {"S": f"GROUP#{group_id}"},
         "sk": {"S": f"RESULT#{assignment_id}#{student_id}"},
     }
+
+
+def _decode_assignment(item: dict[str, Any]) -> Assignment:
+    assignment = Assignment.model_validate_json(item["data"]["S"])
+    removals = item.get("result_removals")
+    if removals is not None:
+        assignment.result_removals = int(removals["N"])
+    return assignment
 
 
 def _completion_key(
@@ -159,12 +184,12 @@ class AssignmentRepository:
         )
         if "Item" not in response:
             raise AssignmentNotFound
-        return Assignment.model_validate_json(response["Item"]["data"]["S"])
+        return _decode_assignment(response["Item"])
 
     async def list_assignments(self, group_id: str) -> list[Assignment]:
         """Newest first: ids sort by creation time."""
         items = await self._query(f"GROUP#{group_id}", "ASSIGN#")
-        assignments = [Assignment.model_validate_json(i["data"]["S"]) for i in items]
+        assignments = [_decode_assignment(i) for i in items]
         return sorted(assignments, key=lambda a: a.assignment_id, reverse=True)
 
     async def delete_assignment(self, group_id: str, assignment_id: str) -> None:
@@ -226,14 +251,48 @@ class AssignmentRepository:
         insight built from it, which may describe the student. The insight is a
         cache; the owner can generate it again from the results left.
 
+        One transaction also counts the removal on the assignment, so an
+        insight being generated from the old results cannot be saved after it.
+
         The student's own DONE# note is left to the caller, which sweeps the
         student's partition last so that a retry can still find this result.
         """
-        for key in (
-            _result_key(group_id, assignment_id, student_id),
-            insight_key(group_id, assignment_id),
-        ):
-            await self._call("delete_item", TableName=self.table_name, Key=key)
+        deletes: list[dict[str, Any]] = [
+            {"Delete": {"TableName": self.table_name, "Key": key}}
+            for key in (
+                _result_key(group_id, assignment_id, student_id),
+                insight_key(group_id, assignment_id),
+            )
+        ]
+        count_removal = {
+            "Update": {
+                "TableName": self.table_name,
+                "Key": _assignment_key(group_id, assignment_id),
+                "UpdateExpression": "ADD result_removals :one",
+                # Never create the item: the assignment may be gone.
+                "ConditionExpression": "attribute_exists(pk)",
+                "ExpressionAttributeValues": {":one": {"N": "1"}},
+            }
+        }
+        try:
+            await self._transact([*deletes, count_removal])
+        except _AssignmentGone:
+            # No insight can be saved without the assignment, so there is
+            # nothing to fence: what is left of it only needs deleting.
+            await self._transact(deletes)
+
+    async def _transact(self, items: list[dict[str, Any]]) -> None:
+        try:
+            await asyncio.to_thread(
+                self.client.transact_write_items, TransactItems=items
+            )
+        except ClientError as error:
+            reasons = cancellation_reasons(error)
+            if len(items) > 2 and reasons[2:3] == ["ConditionalCheckFailed"]:
+                raise _AssignmentGone from None
+            raise RepositoryUnavailable("Assignment storage is unavailable") from None
+        except BotoCoreError:
+            raise RepositoryUnavailable("Assignment storage is unavailable") from None
 
     async def list_completions(self, student_id: str) -> list[Completion]:
         items = await self._query(f"USER#{student_id}", "DONE#")
@@ -295,6 +354,8 @@ class AssignmentRepository:
                     "ConditionExpression": absent,
                 }
             },
+            # A viva concluding while its account is deleted leaves nothing.
+            account_open_check(self.table_name, result.student_id),
         ]
         for item in items:
             next(iter(item.values()))["TableName"] = self.table_name
@@ -303,6 +364,7 @@ class AssignmentRepository:
                 self.client.transact_write_items, TransactItems=items
             )
         except ClientError as error:
+            raise_if_account_closed(error, len(items) - 1)
             if (
                 error.response.get("Error", {}).get("Code")
                 == "TransactionCanceledException"

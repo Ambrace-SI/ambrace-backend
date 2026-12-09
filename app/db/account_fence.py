@@ -1,12 +1,19 @@
 """The write fence that keeps a deleted account deleted.
 
 Deleting an account writes DELETED#<sha256(uid)> before anything else
-(app/db/account_repository.py). A request that passed the deleted-account check
-just before that can still be running. Any write of such a request that would
-create an item for the user does so in a transaction that also checks this
-item is absent. A condition is checked with a strongly consistent read when
-the transaction commits, so once the account is marked deleted no such write
-can land, however long the request ran.
+(app/db/account_repository.py), then deletes the user's data. A request that
+passed the deleted-account check just before that can still be running, and
+on Lambda it can even be paused and finish later. So no write may depend on
+timing: each one that could leave the user's data behind carries a condition
+that DynamoDB checks, strongly consistently, when it commits.
+
+- The user's own items (profile, a viva, its transcript, a membership, a group
+  they create, a finished set viva): the transaction also checks that the
+  DELETED# item is absent (account_open_check, below).
+- Copies in someone else's group (roster entry, result): written in those
+  same fenced transactions.
+- What is derived from many students (the class insight): checked against
+  the results it was built from (InsightRepository.save).
 
 Kept apart from the repositories so each of them can use it without importing
 the others.

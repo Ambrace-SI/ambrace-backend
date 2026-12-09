@@ -95,9 +95,13 @@ class FakeGenerator:
     def __init__(self):
         self.inputs: list[InsightInput] = []
         self.result: InsightDraft | Exception = draft()
+        # Runs while the model "thinks": what other requests do meanwhile.
+        self.meanwhile = None
 
     async def generate(self, data: InsightInput) -> InsightDraft:
         self.inputs.append(data)
+        if self.meanwhile is not None:
+            await self.meanwhile()
         if isinstance(self.result, Exception):
             raise self.result
         return self.result
@@ -159,7 +163,12 @@ def world():
             return TestClient(app)
 
         yield SimpleNamespace(
-            api=as_user, generator=generator, insights=insights, evaluator=evaluator
+            api=as_user,
+            generator=generator,
+            insights=insights,
+            evaluator=evaluator,
+            assignments=assignments,
+            client=client,
         )
         app.dependency_overrides.clear()
 
@@ -566,3 +575,114 @@ def test_removing_the_viva_removes_its_insight(world, viva):
     assert teacher(world).get(viva.insight).status_code == 404
     stored = asyncio.run(world.insights.get(viva.group_id, viva.assignment_id))
     assert stored is None
+
+
+# ------------------------------- results removed while the insight is written
+
+
+def stored_insight(world, viva):
+    return asyncio.run(world.insights.get(viva.group_id, viva.assignment_id))
+
+
+def test_a_result_removed_while_the_insight_is_written_stops_the_save(world, viva):
+    """The account-deletion race: the teacher's insight read Dev's report; Dev
+    deleted their account during the model call. The insight may describe
+    Dev, so it must not be saved after Dev's data is gone."""
+    for student in ("riya", "aman", "zoya", "dev"):
+        finish(world, viva, student)
+
+    async def dev_deletes_their_account():
+        # What account deletion does to each of Dev's results.
+        await world.assignments.delete_student_result(
+            viva.group_id, viva.assignment_id, "dev"
+        )
+
+    world.generator.meanwhile = dev_deletes_their_account
+
+    response = teacher(world).post(viva.insight)
+
+    assert response.status_code == 503
+    assert stored_insight(world, viva) is None
+
+    # Asking again builds it from the results that are left.
+    world.generator.meanwhile = None
+    response = teacher(world).post(viva.insight)
+    assert response.status_code == 200
+    assert len(world.generator.inputs[-1].students) == 3
+    assert len(stored_insight(world, viva).source_session_ids) == 3
+
+
+def test_a_result_added_while_the_insight_is_written_does_not_stop_it(world, viva):
+    """New results leak nothing: the insight is saved, and later marked stale."""
+    for student in ("riya", "aman", "zoya"):
+        finish(world, viva, student)
+    world.generator.meanwhile = lambda: asyncio.to_thread(finish, world, viva, "dev")
+
+    response = teacher(world).post(viva.insight)
+
+    assert response.status_code == 200
+    assert stored_insight(world, viva) is not None
+    assert teacher(world).get(viva.insight).json()["is_stale"] is True
+
+
+def test_the_viva_deleted_while_the_insight_is_written_is_a_404(world, viva):
+    for student in ("riya", "aman", "zoya"):
+        finish(world, viva, student)
+
+    async def teacher_deletes_the_viva():
+        await world.assignments.delete_assignment(viva.group_id, viva.assignment_id)
+
+    world.generator.meanwhile = teacher_deletes_the_viva
+
+    assert teacher(world).post(viva.insight).status_code == 404
+    assert stored_insight(world, viva) is None
+
+
+def test_removals_are_counted_and_an_insight_from_before_cannot_be_saved(world, viva):
+    for student in ("riya", "aman", "zoya", "dev"):
+        finish(world, viva, student)
+    before = asyncio.run(
+        world.assignments.get_assignment(viva.group_id, viva.assignment_id)
+    )
+    assert before.result_removals == 0
+
+    for student in ("dev", "dev"):  # A retried deletion counts again: harmless.
+        asyncio.run(
+            world.assignments.delete_student_result(
+                viva.group_id, viva.assignment_id, student
+            )
+        )
+
+    after = asyncio.run(
+        world.assignments.get_assignment(viva.group_id, viva.assignment_id)
+    )
+    assert after.result_removals == 2
+    # The count is the item's own attribute, never part of the stored viva.
+    assert "result_removals" not in after.model_dump_json()
+
+    # Generated once the removals are done, it saves against the new count.
+    assert teacher(world).post(viva.insight).status_code == 200
+
+
+def test_a_result_of_a_viva_already_gone_is_still_removed(world, viva):
+    """Account deletion after a half-finished viva delete: nothing to fence."""
+    for student in ("riya", "aman", "zoya"):
+        finish(world, viva, student)
+    assignment_key = {
+        "pk": {"S": f"GROUP#{viva.group_id}"},
+        "sk": {"S": f"ASSIGN#{viva.assignment_id}"},
+    }
+    world.client.delete_item(TableName=TABLE, Key=assignment_key)
+
+    asyncio.run(
+        world.assignments.delete_student_result(
+            viva.group_id, viva.assignment_id, "riya"
+        )
+    )
+
+    result = asyncio.run(
+        world.assignments.get_result(viva.group_id, viva.assignment_id, "riya")
+    )
+    assert result is None
+    # And the removal did not bring the viva back as an empty item.
+    assert "Item" not in world.client.get_item(TableName=TABLE, Key=assignment_key)

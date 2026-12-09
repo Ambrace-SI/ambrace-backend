@@ -78,11 +78,11 @@ class AccountService:
         keys = await self.accounts.list_user_keys(user_id)
         await self.accounts.delete_items(keys)
 
+        # Last, so a failure before it leaves the user able to sign in and
+        # retry. Nothing can be written for them after the sweep above: every
+        # write that creates their data is fenced on the DELETED# item
+        # (app/db/account_fence.py), so no second sweep is needed.
         await self.directory.sign_out_and_delete(username)
-        # A request that passed the deleted-account check just before step 1
-        # (a viva starting or concluding) may have written since the sweep.
-        # No new tokens can be issued now, so one more sweep closes that gap.
-        await self.accounts.delete_items(await self.accounts.list_user_keys(user_id))
         logger.info(
             "event=account_deleted items=%d groups=%d results=%d",
             len(keys),
