@@ -21,3 +21,8 @@ auth_logout_urls = [
   "https://app-dev.ambrace.in/sign-in",
   "http://localhost:3000/sign-in",
 ]
+
+# The mobile app ("Ambrace Dev", scheme ambrace-dev://) has its own app client. Cognito
+# sends the user back to the app itself after Google sign-in and sign-out.
+mobile_callback_urls = ["ambrace-dev://"]
+mobile_logout_urls   = ["ambrace-dev://"]

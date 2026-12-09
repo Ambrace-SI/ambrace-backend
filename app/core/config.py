@@ -67,13 +67,15 @@ class Settings(BaseSettings):
         description="Additional CORS origins (comma-separated)",
     )
 
-    # Amazon Cognito user pool that issues access tokens for this API. These are
-    # identifiers, not secrets. Leave both unset to run with authentication
-    # disabled-closed: public routes work, every protected route returns 401.
+    # Amazon Cognito user pool that issues access tokens for this API, and the
+    # app clients whose tokens it accepts (comma-separated: the web app and the
+    # mobile app each have their own). These are identifiers, not secrets. Leave
+    # both unset to run with authentication disabled-closed: public routes work,
+    # every protected route returns 401.
     COGNITO_USER_POOL_ID: str | None = Field(
         default=None, pattern=r"^[\w-]+_[0-9a-zA-Z]+$"
     )
-    COGNITO_APP_CLIENT_ID: str | None = Field(default=None, min_length=1)
+    COGNITO_APP_CLIENT_IDS: str | None = Field(default=None, min_length=1)
 
     # Configure the settings to load from a .env file
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
@@ -86,20 +88,37 @@ class Settings(BaseSettings):
         # Convert only strings so numeric inputs are never truncated into valid durations.
         return int(value) if isinstance(value, str) else value
 
-    @field_validator("COGNITO_USER_POOL_ID", "COGNITO_APP_CLIENT_ID", mode="before")
+    @field_validator("COGNITO_USER_POOL_ID", "COGNITO_APP_CLIENT_IDS", mode="before")
     @classmethod
     def blank_identifier_is_unset(cls, value: Any) -> Any:
         """Treat empty deployment values as not configured."""
         return None if isinstance(value, str) and not value.strip() else value
 
+    @field_validator("COGNITO_APP_CLIENT_IDS")
+    @classmethod
+    def client_ids_have_no_empty_entries(cls, value: str | None) -> str | None:
+        """A stray comma is a deployment mistake; refuse it rather than guess."""
+        if value is not None and any(not part.strip() for part in value.split(",")):
+            raise ValueError("COGNITO_APP_CLIENT_IDS has an empty entry")
+        return value
+
     @model_validator(mode="after")
     def cognito_identifiers_come_as_a_pair(self) -> "Settings":
         """A pool without a client (or the reverse) is a misconfiguration."""
-        if bool(self.COGNITO_USER_POOL_ID) != bool(self.COGNITO_APP_CLIENT_ID):
+        if bool(self.COGNITO_USER_POOL_ID) != bool(self.COGNITO_APP_CLIENT_IDS):
             raise ValueError(
-                "COGNITO_USER_POOL_ID and COGNITO_APP_CLIENT_ID must be set together"
+                "COGNITO_USER_POOL_ID and COGNITO_APP_CLIENT_IDS must be set together"
             )
         return self
+
+    @property
+    def cognito_app_client_ids(self) -> frozenset[str]:
+        """The app clients whose access tokens this API accepts."""
+        if not self.COGNITO_APP_CLIENT_IDS:
+            return frozenset()
+        return frozenset(
+            part.strip() for part in self.COGNITO_APP_CLIENT_IDS.split(",")
+        )
 
     def __init__(self, **values):
         """Apply explicit settings overrides after resolving runtime configuration."""

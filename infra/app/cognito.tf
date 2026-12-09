@@ -147,3 +147,52 @@ resource "aws_cognito_user_pool_client" "web" {
     refresh_token = "days"
   }
 }
+
+# The Android app (ambrace-mobile). A separate client rather than more addresses
+# on the web one, so the web client keeps its https-only rules and each app's
+# redirects can be reviewed on their own.
+#
+# Google sign-in opens the hosted pages in a Chrome Custom Tab and Cognito sends
+# the user back to the app's own scheme (ambrace:// or ambrace-dev://). Another
+# app could register the same scheme, so the code it carries is only useful
+# with the PKCE verifier the app holds. Google itself only ever sees the
+# Cognito domain, so the Google OAuth client needs no change for this client.
+#
+# Everything else matches the web client: same scopes, sign-in methods and
+# token lifetimes.
+resource "aws_cognito_user_pool_client" "mobile" {
+  name         = "${local.name_prefix}-mobile"
+  user_pool_id = aws_cognito_user_pool.main.id
+
+  generate_secret = false
+
+  allowed_oauth_flows_user_pool_client = true
+  allowed_oauth_flows                  = ["code"]
+  allowed_oauth_scopes                 = ["openid", "email", "profile"]
+
+  supported_identity_providers = [
+    "COGNITO",
+    aws_cognito_identity_provider.google.provider_name,
+  ]
+
+  callback_urls = var.mobile_callback_urls
+  logout_urls   = var.mobile_logout_urls
+
+  explicit_auth_flows = [
+    "ALLOW_USER_SRP_AUTH",
+    "ALLOW_REFRESH_TOKEN_AUTH",
+  ]
+
+  prevent_user_existence_errors = "ENABLED"
+  enable_token_revocation       = true
+
+  access_token_validity  = 60
+  id_token_validity      = 60
+  refresh_token_validity = 30
+
+  token_validity_units {
+    access_token  = "minutes"
+    id_token      = "minutes"
+    refresh_token = "days"
+  }
+}

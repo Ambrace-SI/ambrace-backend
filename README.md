@@ -51,8 +51,18 @@ Protected routes require a Cognito **access token** as `Authorization: Bearer â€
 The token's signature, expiry, issuer, `token_use` and `client_id` are checked.
 
 Each environment has its own Cognito user pool (`infra/app/cognito.tf`). People
-sign in with an email and password or with Google, and the web app sends the
-resulting access token to this API.
+sign in with an email and password or with Google, and the web app or the
+mobile app sends the resulting access token to this API.
+
+- **Two app clients:** `web` for ambrace-webapp (https callbacks only) and
+  `mobile` for ambrace-mobile (the app's own scheme: `ambrace-dev://` in dev,
+  `ambrace://` in prod, set by `mobile_callback_urls` / `mobile_logout_urls`).
+  Both are public clients (no secret) using the code flow with PKCE, SRP for
+  passwords, the same scopes and token lifetimes. The API accepts tokens from
+  exactly these two (`COGNITO_APP_CLIENT_IDS`). The mobile app's client id is
+  the `cognito_mobile_app_client_id` output, and goes into the app's
+  `EXPO_PUBLIC_COGNITO_CLIENT_ID`. Google needs no change for the mobile
+  client: it only ever sees the Cognito domain.
 
 - **Cost:** the pool uses the Lite feature plan (free up to 10,000 monthly
   active users, Google sign-ins included), Cognito's built-in email sender
@@ -67,8 +77,11 @@ resulting access token to this API.
 - **Not linked:** the same email used once with Google and once with a password
   is two separate accounts for now.
 
-When run locally without `COGNITO_USER_POOL_ID` and `COGNITO_APP_CLIENT_ID`, the
+When run locally without `COGNITO_USER_POOL_ID` and `COGNITO_APP_CLIENT_IDS`, the
 API fails closed: `/` and `/health` work, every protected route returns `401`.
+Since AMBRACE-112 the setting is `COGNITO_APP_CLIENT_IDS` (plural, comma-separated).
+A local `.env` that still has `COGNITO_APP_CLIENT_ID` next to a pool id stops the
+API at startup with "must be set together": rename the key and list both ids.
 
 ## User profile and onboarding
 
@@ -390,7 +403,7 @@ The one-time account setup is in [infra/bootstrap/README.md](infra/bootstrap/REA
 | `EVALUATION_MODEL` | Terraform | model that writes viva reports from transcripts, as `provider:model` (default `anthropic:claude-haiku-5-5`) |
 | `LANGSMITH_TRACING`, `LANGCHAIN_TRACING_V2` | Terraform (`false`) | never send transcripts to LangSmith |
 | `CORS_ORIGINS` | Terraform | exact browser origins, comma-separated, no wildcards |
-| `COGNITO_USER_POOL_ID`, `COGNITO_APP_CLIENT_ID` | Terraform (from the user pool it creates) | set together, or both empty (fail closed) |
+| `COGNITO_USER_POOL_ID`, `COGNITO_APP_CLIENT_IDS` | Terraform (from the user pool and its web and mobile app clients) | set together, or both empty (fail closed); client ids comma-separated, no empty entries |
 
 ## Privacy
 

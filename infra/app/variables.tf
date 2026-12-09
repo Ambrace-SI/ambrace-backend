@@ -199,6 +199,32 @@ variable "auth_callback_urls" {
   }
 }
 
+variable "mobile_callback_urls" {
+  type        = list(string)
+  description = "Exact app addresses Cognito may send a user back to after Google sign-in in the mobile app: the app's own scheme (ambrace-mobile/app.config.ts)."
+
+  validation {
+    condition = length(var.mobile_callback_urls) > 0 && alltrue([
+      for url in var.mobile_callback_urls :
+      can(regex("^ambrace(-dev)?://[a-z/-]*$", url)) && startswith(url, var.environment == "prod" ? "ambrace://" : "ambrace-dev://")
+    ])
+    error_message = "Each mobile callback must use the app's scheme for this environment: ambrace-dev:// for dev, ambrace:// for prod. Lower-case path only, no query or wildcard."
+  }
+}
+
+variable "mobile_logout_urls" {
+  type        = list(string)
+  description = "Exact app addresses Cognito may send a user back to after signing out of the hosted pages in the mobile app."
+
+  validation {
+    condition = length(var.mobile_logout_urls) > 0 && alltrue([
+      for url in var.mobile_logout_urls :
+      can(regex("^ambrace(-dev)?://[a-z/-]*$", url)) && startswith(url, var.environment == "prod" ? "ambrace://" : "ambrace-dev://")
+    ])
+    error_message = "Each mobile sign-out URL must use the app's scheme for this environment: ambrace-dev:// for dev, ambrace:// for prod. Lower-case path only, no query or wildcard."
+  }
+}
+
 variable "auth_logout_urls" {
   type        = list(string)
   description = "Exact web app URLs Cognito may send a user to after sign-out. The web app always asks for its sign-in page (redirectSignOut in ambrace-webapp/lib/auth/config.ts), and Cognito refuses any address that is not listed here in full."

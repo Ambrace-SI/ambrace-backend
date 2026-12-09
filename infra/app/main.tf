@@ -162,11 +162,15 @@ resource "aws_lambda_function" "backend" {
       CLASS_INSIGHT_MODEL           = var.class_insight_model
       EVALUATION_MODEL              = var.evaluation_model
       # Transcripts are children's speech: never trace them to LangSmith.
-      LANGSMITH_TRACING     = "false"
-      LANGCHAIN_TRACING_V2  = "false"
-      CORS_ORIGINS          = join(",", var.cors_allowed_origins)
-      COGNITO_USER_POOL_ID  = aws_cognito_user_pool.main.id
-      COGNITO_APP_CLIENT_ID = aws_cognito_user_pool_client.web.id
+      LANGSMITH_TRACING    = "false"
+      LANGCHAIN_TRACING_V2 = "false"
+      CORS_ORIGINS         = join(",", var.cors_allowed_origins)
+      COGNITO_USER_POOL_ID = aws_cognito_user_pool.main.id
+      # Tokens from either app are accepted; any other client is refused.
+      COGNITO_APP_CLIENT_IDS = join(",", [
+        aws_cognito_user_pool_client.web.id,
+        aws_cognito_user_pool_client.mobile.id,
+      ])
     }
   }
 

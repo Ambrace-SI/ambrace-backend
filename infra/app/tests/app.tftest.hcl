@@ -45,6 +45,8 @@ variables {
   cognito_domain_prefix = "ambrace-dev"
   auth_callback_urls    = ["https://app-dev.ambrace.in/auth/callback", "http://localhost:3000/auth/callback"]
   auth_logout_urls      = ["https://app-dev.ambrace.in/sign-in", "http://localhost:3000/sign-in"]
+  mobile_callback_urls  = ["ambrace-dev://"]
+  mobile_logout_urls    = ["ambrace-dev://"]
 }
 
 run "dev_sessions" {
@@ -81,6 +83,8 @@ run "prod_sessions" {
     cors_allowed_origins = ["https://app.ambrace.in"]
     web_app_url          = "https://app.ambrace.in"
     custom_domain_name   = "api.ambrace.in"
+    mobile_callback_urls = ["ambrace://"]
+    mobile_logout_urls   = ["ambrace://"]
   }
 
   assert {
@@ -348,4 +352,183 @@ run "sign_out_returns_to_the_sign_in_page" {
     condition     = aws_cognito_user_pool_client.web.logout_urls == toset(["https://app-dev.ambrace.in/sign-in", "http://localhost:3000/sign-in"])
     error_message = "The web client must allow sign-out to return to the sign-in page."
   }
+}
+
+run "mobile_client_is_a_public_pkce_client_like_the_web_one" {
+  command = plan
+
+  assert {
+    condition     = aws_cognito_user_pool_client.mobile.generate_secret == false
+    error_message = "An app on a phone cannot keep a secret."
+  }
+  assert {
+    condition     = toset(aws_cognito_user_pool_client.mobile.allowed_oauth_flows) == toset(["code"])
+    error_message = "The mobile client must use the authorization-code flow (with PKCE), never implicit."
+  }
+  assert {
+    condition     = toset(aws_cognito_user_pool_client.mobile.allowed_oauth_scopes) == toset(aws_cognito_user_pool_client.web.allowed_oauth_scopes)
+    error_message = "The mobile client must not get scopes the web client lacks."
+  }
+  assert {
+    condition     = toset(aws_cognito_user_pool_client.mobile.supported_identity_providers) == toset(["COGNITO", "Google"])
+    error_message = "The mobile client offers email and password plus Google."
+  }
+  assert {
+    condition     = toset(aws_cognito_user_pool_client.mobile.explicit_auth_flows) == toset(["ALLOW_USER_SRP_AUTH", "ALLOW_REFRESH_TOKEN_AUTH"])
+    error_message = "Password sign-in must stay SRP only, plus token refresh."
+  }
+  assert {
+    condition = (
+      aws_cognito_user_pool_client.mobile.access_token_validity == aws_cognito_user_pool_client.web.access_token_validity &&
+      aws_cognito_user_pool_client.mobile.id_token_validity == aws_cognito_user_pool_client.web.id_token_validity &&
+      aws_cognito_user_pool_client.mobile.refresh_token_validity == aws_cognito_user_pool_client.web.refresh_token_validity &&
+      aws_cognito_user_pool_client.mobile.enable_token_revocation == true &&
+      aws_cognito_user_pool_client.mobile.prevent_user_existence_errors == "ENABLED"
+    )
+    error_message = "The mobile client must keep the web client's token lifetimes, revocation and user-existence protection."
+  }
+  assert {
+    condition     = aws_cognito_user_pool_client.mobile.callback_urls == toset(["ambrace-dev://"]) && aws_cognito_user_pool_client.mobile.logout_urls == toset(["ambrace-dev://"])
+    error_message = "The dev mobile client returns to the dev app only."
+  }
+  assert {
+    condition     = toset(aws_cognito_user_pool_client.web.callback_urls) == toset(["https://app-dev.ambrace.in/auth/callback", "http://localhost:3000/auth/callback"])
+    error_message = "The web client must keep its own https-only addresses."
+  }
+}
+
+run "api_accepts_tokens_from_both_app_clients" {
+  command = plan
+
+  override_resource {
+    target          = aws_cognito_user_pool_client.web
+    values          = { id = "webclientid" }
+    override_during = plan
+  }
+  override_resource {
+    target          = aws_cognito_user_pool_client.mobile
+    values          = { id = "mobileclientid" }
+    override_during = plan
+  }
+
+  assert {
+    condition     = aws_lambda_function.backend.environment[0].variables.COGNITO_APP_CLIENT_IDS == "webclientid,mobileclientid"
+    error_message = "The API must accept the web and mobile app clients, and nothing else."
+  }
+  assert {
+    condition     = !contains(keys(aws_lambda_function.backend.environment[0].variables), "COGNITO_APP_CLIENT_ID")
+    error_message = "The single-client setting was replaced by COGNITO_APP_CLIENT_IDS."
+  }
+}
+
+run "rejects_the_prod_app_scheme_for_dev_sign_in" {
+  command = plan
+
+  variables {
+    mobile_callback_urls = ["ambrace://"]
+  }
+
+  expect_failures = [var.mobile_callback_urls]
+}
+
+run "rejects_the_prod_app_scheme_for_dev_sign_out" {
+  command = plan
+
+  variables {
+    mobile_logout_urls = ["ambrace://"]
+  }
+
+  expect_failures = [var.mobile_logout_urls]
+}
+
+run "rejects_the_dev_app_scheme_for_prod_sign_in" {
+  command = plan
+
+  variables {
+    environment          = "prod"
+    aws_account_id       = "074259854866"
+    cors_allowed_origins = ["https://app.ambrace.in"]
+    web_app_url          = "https://app.ambrace.in"
+    custom_domain_name   = "api.ambrace.in"
+    mobile_callback_urls = ["ambrace-dev://"]
+    mobile_logout_urls   = ["ambrace://"]
+  }
+
+  expect_failures = [var.mobile_callback_urls]
+}
+
+run "rejects_the_dev_app_scheme_for_prod_sign_out" {
+  command = plan
+
+  variables {
+    environment          = "prod"
+    aws_account_id       = "074259854866"
+    cors_allowed_origins = ["https://app.ambrace.in"]
+    web_app_url          = "https://app.ambrace.in"
+    custom_domain_name   = "api.ambrace.in"
+    mobile_logout_urls   = ["ambrace-dev://"]
+    mobile_callback_urls = ["ambrace://"]
+  }
+
+  expect_failures = [var.mobile_logout_urls]
+}
+
+run "rejects_a_web_address_on_the_mobile_client" {
+  command = plan
+
+  variables {
+    mobile_callback_urls = ["https://app-dev.ambrace.in/auth/callback"]
+  }
+
+  expect_failures = [var.mobile_callback_urls]
+}
+
+run "rejects_a_wildcard_on_the_mobile_client" {
+  command = plan
+
+  variables {
+    mobile_callback_urls = ["ambrace-dev://*"]
+  }
+
+  expect_failures = [var.mobile_callback_urls]
+}
+
+run "rejects_a_query_on_the_mobile_client" {
+  command = plan
+
+  variables {
+    mobile_logout_urls = ["ambrace-dev://?next=x"]
+  }
+
+  expect_failures = [var.mobile_logout_urls]
+}
+
+run "rejects_an_upper_case_path_on_the_mobile_client" {
+  command = plan
+
+  variables {
+    mobile_callback_urls = ["ambrace-dev://Callback"]
+  }
+
+  expect_failures = [var.mobile_callback_urls]
+}
+
+run "rejects_no_mobile_callback" {
+  command = plan
+
+  variables {
+    mobile_callback_urls = []
+  }
+
+  expect_failures = [var.mobile_callback_urls]
+}
+
+run "rejects_no_mobile_sign_out_address" {
+  command = plan
+
+  variables {
+    mobile_logout_urls = []
+  }
+
+  expect_failures = [var.mobile_logout_urls]
 }

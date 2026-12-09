@@ -8,7 +8,8 @@ steps (https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-
    the token's `kid`. Only RS256 is accepted.
 2. `exp` must be in the future and `iss` must be this user pool.
 3. `token_use` must be `access` (ID tokens are rejected).
-4. `client_id` must be this application's app client.
+4. `client_id` must be one of this application's app clients (the web app and
+   the mobile app each have their own).
 
 Identity comes only from the verified `sub` claim. Nothing supplied by the
 client is trusted.
@@ -64,11 +65,15 @@ class AuthProvider(Protocol):
 
 
 class CognitoAuthService:
-    """Verifies access tokens issued by one Cognito user pool for one app client."""
+    """Verifies access tokens issued by one Cognito user pool for our app clients."""
 
-    def __init__(self, region: str, user_pool_id: str, app_client_id: str) -> None:
+    def __init__(
+        self, region: str, user_pool_id: str, app_client_ids: frozenset[str]
+    ) -> None:
+        if not app_client_ids:
+            raise ValueError("At least one app client id is required")
         self._issuer = f"https://cognito-idp.{region}.amazonaws.com/{user_pool_id}"
-        self._app_client_id = app_client_id
+        self._app_client_ids = app_client_ids
         # Keys are fetched on first use and cached; an unknown `kid` triggers one
         # refresh, which is how Cognito key rotation is picked up.
         self._jwks_client = PyJWKClient(
@@ -99,7 +104,8 @@ class CognitoAuthService:
             logger.debug("event=token_rejected reason=not_access_token")
             return None
 
-        if claims.get("client_id") != self._app_client_id:
+        client_id = claims.get("client_id")
+        if not isinstance(client_id, str) or client_id not in self._app_client_ids:
             logger.debug("event=token_rejected reason=client_mismatch")
             return None
 
@@ -125,12 +131,12 @@ class UnconfiguredAuthService:
 @lru_cache(maxsize=1)
 def get_auth_service() -> AuthProvider:
     """Return the process-wide authentication provider."""
-    if settings.COGNITO_USER_POOL_ID and settings.COGNITO_APP_CLIENT_ID:
+    if settings.COGNITO_USER_POOL_ID and settings.cognito_app_client_ids:
         logger.info("event=auth_provider_ready provider=cognito")
         return CognitoAuthService(
             region=settings.AWS_REGION,
             user_pool_id=settings.COGNITO_USER_POOL_ID,
-            app_client_id=settings.COGNITO_APP_CLIENT_ID,
+            app_client_ids=settings.cognito_app_client_ids,
         )
 
     logger.warning(
