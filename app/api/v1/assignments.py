@@ -14,9 +14,11 @@ from slowapi.util import get_remote_address
 
 from app.api.deps import (
     CurrentUser,
+    account_deleted_error,
     get_assignment_service,
     get_class_insight_service,
 )
+from app.db.account_fence import AccountClosed
 from app.db.assignment_repository import AssignmentNotFound
 from app.db.group_repository import GroupNotFound
 from app.db.models import SESSION_ID_PATTERN
@@ -64,6 +66,9 @@ StudentIdPath = Annotated[str, Path(pattern=r"^[0-9A-Za-z-]{1,64}$")]
 async def _run[T](operation: Awaitable[T], event: str) -> T:
     try:
         return await operation
+    except AccountClosed:
+        # Deleted while this request was running: its writes were refused.
+        raise account_deleted_error() from None
     except GroupNotFound:
         raise HTTPException(404, "Group not found") from None
     except AssignmentNotFound:

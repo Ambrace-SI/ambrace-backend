@@ -60,6 +60,8 @@ data "aws_iam_policy_document" "lambda_sessions" {
       "dynamodb:UpdateItem",
       "dynamodb:Query",
       "dynamodb:DeleteItem",
+      # Account deletion removes a user's items 25 at a time.
+      "dynamodb:BatchWriteItem",
       # A set viva's result is recorded only while the viva and the student's
       # membership still exist: two condition checks in one transaction.
       "dynamodb:ConditionCheckItem",

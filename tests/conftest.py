@@ -21,3 +21,26 @@ os.environ.setdefault("ANTHROPIC_API_KEY", "test_anthropic_api_key")
 os.environ["COGNITO_USER_POOL_ID"] = ""
 os.environ["COGNITO_APP_CLIENT_ID"] = ""
 os.environ.setdefault("CORS_ORIGINS", "https://app.ambrace.in")
+
+
+import pytest  # noqa: E402
+
+
+class _NoDeletedAccounts:
+    async def is_deleted(self, user_id: str) -> bool:
+        return False
+
+
+@pytest.fixture(autouse=True)
+def _accounts_are_not_deleted():
+    """Tests fake the token but have no table for the deleted-account check.
+
+    Tests of account deletion (test_account_deletion.py) replace this with the
+    real repository over moto.
+    """
+    from app.api.deps import get_account_repository
+    from app.main import app
+
+    app.dependency_overrides[get_account_repository] = _NoDeletedAccounts
+    yield
+    app.dependency_overrides.pop(get_account_repository, None)

@@ -9,6 +9,9 @@ What this service guarantees, whichever generator is plugged in:
   dropped and every count is computed here.
 - A saved insight is reused until the results it was built from change, so
   asking twice costs one model call.
+- It is never saved after a result it may describe was removed (a student
+  deleting their account while it was being written): the save is checked
+  against the removal count read before the results were.
 """
 
 import asyncio
@@ -22,6 +25,7 @@ from app.db.assignment_repository import AssignmentRepository, AssignmentResult
 from app.db.group_repository import Group, GroupMember, GroupNotFound, GroupRepository
 from app.db.insight_repository import (
     InsightRepository,
+    InsightSourcesChanged,
     StoredInsight,
     StoredSuggestion,
     StoredSupport,
@@ -88,7 +92,8 @@ class NotEnoughResults(Exception):
 
 
 class InsightUnavailable(Exception):
-    """The generator failed or ran out of time. Nothing was saved; retry later."""
+    """Nothing was saved; retry. The generator failed or ran out of time, or a
+    result it was given was removed meanwhile."""
 
 
 class _Redactor:
@@ -164,6 +169,7 @@ class ClassInsightService:
         self, user_id: str, group_id: str, assignment_id: str
     ) -> ClassInsightResponse:
         await self._owned_group(user_id, group_id)
+        # Read first: its removal count is what the save is checked against.
         assignment = await self.assignments.get_assignment(group_id, assignment_id)
         members, results = await self._class_results(group_id, assignment_id)
         needed = results_needed(len(members))
@@ -198,7 +204,16 @@ class ClassInsightService:
             generator_id=self.generator.id,
             source_session_ids=sorted(r.session_id for r in results),
         )
-        await self.insights.save(group_id, insight)
+        try:
+            await self.insights.save(
+                group_id, insight, result_removals=assignment.result_removals
+            )
+        except InsightSourcesChanged:
+            # Raises AssignmentNotFound if it was the viva that went.
+            await self.assignments.get_assignment(group_id, assignment_id)
+            logger.info("event=class_insight_discarded reason=result_removed")
+            # A retry builds it again from the results that are left.
+            raise InsightUnavailable from None
         return self._response(members, results, insight)
 
     async def _draft(self, data: InsightInput) -> InsightDraft:

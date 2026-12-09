@@ -12,7 +12,8 @@ from fastapi import APIRouter, Depends, HTTPException, Path, Request, Response
 from slowapi import Limiter
 from slowapi.util import get_remote_address
 
-from app.api.deps import CurrentUser, get_group_service
+from app.api.deps import CurrentUser, account_deleted_error, get_group_service
+from app.db.account_fence import AccountClosed
 from app.db.group_repository import (
     GroupFull,
     GroupNotFound,
@@ -61,6 +62,9 @@ _SIDE_MESSAGES = {
 async def _run[T](operation: Awaitable[T], event: str) -> T:
     try:
         return await operation
+    except AccountClosed:
+        # Deleted while this request was running: its writes were refused.
+        raise account_deleted_error() from None
     except (GroupNotFound, MemberNotFound):
         raise HTTPException(404, "Group not found") from None
     except JoinCodeNotFound:

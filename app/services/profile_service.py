@@ -45,7 +45,10 @@ class ProfileService:
         if is_educator(current) == is_educator(wanted):
             return
         if is_educator(current):
-            if await self.groups.list_owned_group_ids(user_id):
+            # Only groups that still exist: an interrupted delete may have
+            # left an OWNS# entry behind, and it must not block the switch.
+            owned = await self.groups.list_owned_group_ids(user_id)
+            if await self.groups.get_groups(owned):
                 raise AccountTypeChangeBlocked(
                     "Delete your groups before switching to a student account."
                 )

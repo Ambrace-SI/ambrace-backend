@@ -11,6 +11,7 @@ from typing import Any, Literal, TypeIs
 from botocore.exceptions import BotoCoreError, ClientError
 from pydantic import BaseModel
 
+from app.db.account_fence import account_open_check, raise_if_account_closed
 from app.db.models import utc_now
 from app.db.session_repository import RepositoryUnavailable
 
@@ -96,22 +97,44 @@ class ProfileRepository:
         The first save records when the profile was created; later saves keep
         that time and only move updated_at. The latest save wins: a profile has
         a single owner, so there is no concurrent editor to protect against.
+
+        The write is refused once the account is deleted, so a save that was
+        already running cannot bring the profile back.
         """
         now = utc_now().isoformat()
-        response = await self._call(
-            "update_item",
-            Key=self._key(user_id),
-            UpdateExpression=(
-                "SET #data = :data, updated_at = :now, "
-                "created_at = if_not_exists(created_at, :now)"
-            ),
-            ExpressionAttributeNames={"#data": "data"},
-            ExpressionAttributeValues={
-                ":data": {
-                    "S": profile.model_dump_json(exclude={"created_at", "updated_at"})
-                },
-                ":now": {"S": now},
+        items = [
+            {
+                "Update": {
+                    "TableName": self.table_name,
+                    "Key": self._key(user_id),
+                    "UpdateExpression": (
+                        "SET #data = :data, updated_at = :now, "
+                        "created_at = if_not_exists(created_at, :now)"
+                    ),
+                    "ExpressionAttributeNames": {"#data": "data"},
+                    "ExpressionAttributeValues": {
+                        ":data": {
+                            "S": profile.model_dump_json(
+                                exclude={"created_at", "updated_at"}
+                            )
+                        },
+                        ":now": {"S": now},
+                    },
+                }
             },
-            ReturnValues="ALL_NEW",
-        )
-        return self._decode(response["Attributes"])
+            account_open_check(self.table_name, user_id),
+        ]
+        try:
+            await asyncio.to_thread(
+                self.client.transact_write_items, TransactItems=items
+            )
+        except ClientError as error:
+            raise_if_account_closed(error, 1)
+            raise RepositoryUnavailable("Profile storage is unavailable") from None
+        except BotoCoreError:
+            raise RepositoryUnavailable("Profile storage is unavailable") from None
+        # A transaction returns no item: read back what was saved.
+        saved = await self.get(user_id)
+        if saved is None:
+            raise RepositoryUnavailable("Profile storage is unavailable")
+        return saved

@@ -35,6 +35,8 @@ def repository():
     # No groups unless a test says otherwise.
     repository.groups = SimpleNamespace(
         list_owned_group_ids=AsyncMock(return_value=[]),
+        # Every listed group still exists unless a test says otherwise.
+        get_groups=AsyncMock(side_effect=lambda ids: list(ids)),
         list_memberships=AsyncMock(return_value=[]),
         update_owner_details=AsyncMock(),
         update_member_details=AsyncMock(),

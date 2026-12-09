@@ -44,11 +44,14 @@ class AuthenticatedUser:
         user_id: Cognito `sub` (stable, unique per user in the pool).
         email: Not present in access tokens; kept for interface compatibility.
         session_id: Token family identifier (`origin_jti`), when present.
+        username: Cognito user name (`username`), which admin calls such as
+            account deletion need; `Google_<id>` for Google users.
     """
 
     user_id: str
     email: str | None = None
     session_id: str | None = None
+    username: str | None = None
 
 
 @runtime_checkable
@@ -104,9 +107,11 @@ class CognitoAuthService:
         if not isinstance(user_id, str) or not user_id:
             return None
 
+        username = claims.get("username")
         return AuthenticatedUser(
             user_id=user_id,
             session_id=claims.get("origin_jti"),
+            username=username if isinstance(username, str) and username else None,
         )
 
 

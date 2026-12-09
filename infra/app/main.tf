@@ -102,6 +102,26 @@ data "aws_iam_policy_document" "lambda_ssm_read" {
   }
 }
 
+# Account deletion (DELETE /api/v1/me): sign the user out everywhere, then delete
+# them. Only these two actions, only on this environment's user pool.
+resource "aws_iam_role_policy" "lambda_cognito_delete_user" {
+  name   = "${local.name_prefix}-lambda-cognito-delete-user"
+  role   = aws_iam_role.lambda_runtime.id
+  policy = data.aws_iam_policy_document.lambda_cognito_delete_user.json
+}
+
+data "aws_iam_policy_document" "lambda_cognito_delete_user" {
+  statement {
+    sid    = "DeleteUsersOfThisPool"
+    effect = "Allow"
+    actions = [
+      "cognito-idp:AdminUserGlobalSignOut",
+      "cognito-idp:AdminDeleteUser",
+    ]
+    resources = [aws_cognito_user_pool.main.arn]
+  }
+}
+
 # ==============================================================================
 # Lambda function (FastAPI behind the AWS Lambda Web Adapter)
 # ==============================================================================
@@ -155,6 +175,7 @@ resource "aws_lambda_function" "backend" {
     aws_iam_role_policy.lambda_logging,
     aws_iam_role_policy.lambda_ssm_read,
     aws_iam_role_policy.lambda_sessions,
+    aws_iam_role_policy.lambda_cognito_delete_user,
     # The app reads these parameters at import time and fails closed without them.
     aws_ssm_parameter.google_api_key,
     aws_ssm_parameter.anthropic_api_key,
