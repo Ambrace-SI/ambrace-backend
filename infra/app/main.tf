@@ -171,6 +171,10 @@ resource "aws_lambda_function" "backend" {
         aws_cognito_user_pool_client.web.id,
         aws_cognito_user_pool_client.mobile.id,
       ])
+      # Legacy name, web client only: keeps the previous code release
+      # starting if a deploy or rollback runs it against this configuration.
+      # Remove in a later release, once AMBRACE-112 has been live a while.
+      COGNITO_APP_CLIENT_ID = aws_cognito_user_pool_client.web.id
     }
   }
 

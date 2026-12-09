@@ -416,8 +416,8 @@ run "api_accepts_tokens_from_both_app_clients" {
     error_message = "The API must accept the web and mobile app clients, and nothing else."
   }
   assert {
-    condition     = !contains(keys(aws_lambda_function.backend.environment[0].variables), "COGNITO_APP_CLIENT_ID")
-    error_message = "The single-client setting was replaced by COGNITO_APP_CLIENT_IDS."
+    condition     = aws_lambda_function.backend.environment[0].variables.COGNITO_APP_CLIENT_ID == "webclientid"
+    error_message = "The legacy single-client setting stays (web only) so the previous release still starts during a deploy or rollback."
   }
 }
 

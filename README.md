@@ -80,8 +80,11 @@ mobile app sends the resulting access token to this API.
 When run locally without `COGNITO_USER_POOL_ID` and `COGNITO_APP_CLIENT_IDS`, the
 API fails closed: `/` and `/health` work, every protected route returns `401`.
 Since AMBRACE-112 the setting is `COGNITO_APP_CLIENT_IDS` (plural, comma-separated).
-A local `.env` that still has `COGNITO_APP_CLIENT_ID` next to a pool id stops the
-API at startup with "must be set together": rename the key and list both ids.
+The old `COGNITO_APP_CLIENT_ID` (one id) is still read when the plural one is
+unset, so a deploy or rollback that briefly pairs old code with new settings, or
+new code with old settings, still starts. A local `.env` with only the old key
+therefore accepts web tokens only: switch to `COGNITO_APP_CLIENT_IDS=<web>,<mobile>`.
+Terraform sets both for now; drop the old key in a later release.
 
 ## User profile and onboarding
 
@@ -404,6 +407,7 @@ The one-time account setup is in [infra/bootstrap/README.md](infra/bootstrap/REA
 | `LANGSMITH_TRACING`, `LANGCHAIN_TRACING_V2` | Terraform (`false`) | never send transcripts to LangSmith |
 | `CORS_ORIGINS` | Terraform | exact browser origins, comma-separated, no wildcards |
 | `COGNITO_USER_POOL_ID`, `COGNITO_APP_CLIENT_IDS` | Terraform (from the user pool and its web and mobile app clients) | set together, or both empty (fail closed); client ids comma-separated, no empty entries |
+| `COGNITO_APP_CLIENT_ID` | Terraform (web client id) | legacy, read only when `COGNITO_APP_CLIENT_IDS` is unset; to be removed after AMBRACE-112 |
 
 ## Privacy
 

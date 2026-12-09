@@ -20,6 +20,7 @@ os.environ.setdefault("ANTHROPIC_API_KEY", "test_anthropic_api_key")
 # Tests never inherit a developer's real pool; auth is exercised explicitly.
 os.environ["COGNITO_USER_POOL_ID"] = ""
 os.environ["COGNITO_APP_CLIENT_IDS"] = ""
+os.environ["COGNITO_APP_CLIENT_ID"] = ""
 os.environ.setdefault("CORS_ORIGINS", "https://app.ambrace.in")
 
 

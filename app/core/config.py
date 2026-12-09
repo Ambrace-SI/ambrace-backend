@@ -76,6 +76,10 @@ class Settings(BaseSettings):
         default=None, pattern=r"^[\w-]+_[0-9a-zA-Z]+$"
     )
     COGNITO_APP_CLIENT_IDS: str | None = Field(default=None, min_length=1)
+    # Legacy single web client, read only when COGNITO_APP_CLIENT_IDS is unset,
+    # so old code and new code each start with either Lambda configuration
+    # while a deployment or rollback is half done. Remove after AMBRACE-112.
+    COGNITO_APP_CLIENT_ID: str | None = Field(default=None, min_length=1)
 
     # Configure the settings to load from a .env file
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
@@ -88,7 +92,12 @@ class Settings(BaseSettings):
         # Convert only strings so numeric inputs are never truncated into valid durations.
         return int(value) if isinstance(value, str) else value
 
-    @field_validator("COGNITO_USER_POOL_ID", "COGNITO_APP_CLIENT_IDS", mode="before")
+    @field_validator(
+        "COGNITO_USER_POOL_ID",
+        "COGNITO_APP_CLIENT_IDS",
+        "COGNITO_APP_CLIENT_ID",
+        mode="before",
+    )
     @classmethod
     def blank_identifier_is_unset(cls, value: Any) -> Any:
         """Treat empty deployment values as not configured."""
@@ -105,7 +114,7 @@ class Settings(BaseSettings):
     @model_validator(mode="after")
     def cognito_identifiers_come_as_a_pair(self) -> "Settings":
         """A pool without a client (or the reverse) is a misconfiguration."""
-        if bool(self.COGNITO_USER_POOL_ID) != bool(self.COGNITO_APP_CLIENT_IDS):
+        if bool(self.COGNITO_USER_POOL_ID) != bool(self.cognito_app_client_ids):
             raise ValueError(
                 "COGNITO_USER_POOL_ID and COGNITO_APP_CLIENT_IDS must be set together"
             )
@@ -113,12 +122,18 @@ class Settings(BaseSettings):
 
     @property
     def cognito_app_client_ids(self) -> frozenset[str]:
-        """The app clients whose access tokens this API accepts."""
-        if not self.COGNITO_APP_CLIENT_IDS:
-            return frozenset()
-        return frozenset(
-            part.strip() for part in self.COGNITO_APP_CLIENT_IDS.split(",")
-        )
+        """The app clients whose access tokens this API accepts.
+
+        COGNITO_APP_CLIENT_IDS wins when set; otherwise the legacy single
+        COGNITO_APP_CLIENT_ID is used as is (one id, never split).
+        """
+        if self.COGNITO_APP_CLIENT_IDS:
+            return frozenset(
+                part.strip() for part in self.COGNITO_APP_CLIENT_IDS.split(",")
+            )
+        if self.COGNITO_APP_CLIENT_ID:
+            return frozenset({self.COGNITO_APP_CLIENT_ID.strip()})
+        return frozenset()
 
     def __init__(self, **values):
         """Apply explicit settings overrides after resolving runtime configuration."""

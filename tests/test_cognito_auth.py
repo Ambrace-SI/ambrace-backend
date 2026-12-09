@@ -256,3 +256,71 @@ def test_app_client_ids_are_read_as_a_comma_separated_set(monkeypatch):
         _env_file=None, COGNITO_USER_POOL_ID=None, COGNITO_APP_CLIENT_IDS=None
     )
     assert unconfigured.cognito_app_client_ids == frozenset()
+
+
+def _cognito_settings(**values):
+    from app.core.config import Settings
+
+    return Settings(_env_file=None, COGNITO_USER_POOL_ID=POOL_ID, **values)
+
+
+def test_legacy_single_client_setting_still_starts_the_api(monkeypatch):
+    """New code against the previous Lambda configuration (deploy or rollback window)."""
+    monkeypatch.delenv("AMBRACE_SSM_PARAMETER_PREFIX", raising=False)
+    configured = _cognito_settings(
+        COGNITO_APP_CLIENT_IDS=None, COGNITO_APP_CLIENT_ID=f" {WEB_CLIENT_ID} "
+    )
+    assert configured.cognito_app_client_ids == frozenset({WEB_CLIENT_ID})
+
+
+def test_plural_setting_wins_over_the_legacy_one(monkeypatch):
+    monkeypatch.delenv("AMBRACE_SSM_PARAMETER_PREFIX", raising=False)
+    configured = _cognito_settings(
+        COGNITO_APP_CLIENT_IDS=f"{WEB_CLIENT_ID},{MOBILE_CLIENT_ID}",
+        COGNITO_APP_CLIENT_ID="some-other-client",
+    )
+    assert configured.cognito_app_client_ids == CLIENT_IDS
+
+
+def test_legacy_setting_is_one_id_and_never_split(monkeypatch):
+    """A comma in the old key is not a list: it matches no real client, so it fails closed."""
+    monkeypatch.delenv("AMBRACE_SSM_PARAMETER_PREFIX", raising=False)
+    configured = _cognito_settings(
+        COGNITO_APP_CLIENT_IDS=None,
+        COGNITO_APP_CLIENT_ID=f"{WEB_CLIENT_ID},{MOBILE_CLIENT_ID}",
+    )
+    assert configured.cognito_app_client_ids == frozenset(
+        {f"{WEB_CLIENT_ID},{MOBILE_CLIENT_ID}"}
+    )
+
+
+@pytest.mark.parametrize("legacy", [None, "", "   "], ids=["unset", "empty", "blank"])
+def test_pool_without_either_client_setting_is_a_startup_error(monkeypatch, legacy):
+    from pydantic import ValidationError
+
+    monkeypatch.delenv("AMBRACE_SSM_PARAMETER_PREFIX", raising=False)
+    with pytest.raises(ValidationError):
+        _cognito_settings(COGNITO_APP_CLIENT_IDS=None, COGNITO_APP_CLIENT_ID=legacy)
+
+
+def test_bad_plural_setting_is_not_rescued_by_the_legacy_one(monkeypatch):
+    """A malformed new value is a deployment mistake even when the old key is present."""
+    from pydantic import ValidationError
+
+    monkeypatch.delenv("AMBRACE_SSM_PARAMETER_PREFIX", raising=False)
+    with pytest.raises(ValidationError):
+        _cognito_settings(
+            COGNITO_APP_CLIENT_IDS=f"{WEB_CLIENT_ID},",
+            COGNITO_APP_CLIENT_ID=WEB_CLIENT_ID,
+        )
+
+
+def test_legacy_client_alone_reaches_the_verifier(monkeypatch):
+    cognito.get_auth_service.cache_clear()
+    monkeypatch.setattr(cognito.settings, "COGNITO_USER_POOL_ID", POOL_ID)
+    monkeypatch.setattr(cognito.settings, "COGNITO_APP_CLIENT_IDS", None)
+    monkeypatch.setattr(cognito.settings, "COGNITO_APP_CLIENT_ID", WEB_CLIENT_ID)
+    service = cognito.get_auth_service()
+    assert isinstance(service, CognitoAuthService)
+    assert service._app_client_ids == frozenset({WEB_CLIENT_ID})
+    cognito.get_auth_service.cache_clear()
