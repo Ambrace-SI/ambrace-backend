@@ -227,6 +227,18 @@ resource "aws_apigatewayv2_stage" "default" {
     throttling_burst_limit = var.api_throttling_burst_limit
     throttling_rate_limit  = var.api_throttling_rate_limit
   }
+
+  # Native Google sign-in: see google_sign_in.tf.
+  dynamic "route_settings" {
+    for_each = aws_apigatewayv2_route.google_sign_in
+
+    content {
+      route_key = route_settings.value.route_key
+      # Room for a class signing in together, still half the API's ceiling.
+      throttling_burst_limit = 20
+      throttling_rate_limit  = 10
+    }
+  }
 }
 
 resource "aws_lambda_permission" "api_gateway" {

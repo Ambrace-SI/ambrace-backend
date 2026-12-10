@@ -86,7 +86,6 @@ data "aws_iam_policy_document" "runtime_boundary" {
     sid    = "LinkFederatedUsers"
     effect = "Allow"
     actions = [
-      "cognito-idp:ListUsers",
       "cognito-idp:AdminGetUser",
       "cognito-idp:AdminLinkProviderForUser",
       "cognito-idp:AdminCreateUser",

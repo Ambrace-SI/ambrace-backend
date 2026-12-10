@@ -117,9 +117,27 @@ resource "aws_lambda_permission" "google_sign_in_cognito" {
   source_arn    = aws_cognito_user_pool.main.arn
 }
 
+# The endpoint is public (the caller is not signed in yet) and can create
+# users, so it gets its own, lower ceiling inside the API-wide one. API Gateway
+# enforces it for every Lambda instance together, which the in-process limiter
+# in the app (per instance, per address) cannot. A route's settings need the
+# route to exist by name; it goes to the same Lambda as every other path.
+locals {
+  google_sign_in_route_key = "POST /api/v1/auth/google"
+}
+
+resource "aws_apigatewayv2_route" "google_sign_in" {
+  count = local.native_google_enabled ? 1 : 0
+
+  api_id    = aws_apigatewayv2_api.http_api.id
+  route_key = local.google_sign_in_route_key
+  target    = "integrations/${aws_apigatewayv2_integration.lambda.id}"
+}
+
 # The API side (POST /api/v1/auth/google): find the user a Google account
 # belongs to, or create one and link Google to it. Only on this environment's
-# user pool.
+# user pool. It reads one user at a time and cannot search the pool or delete
+# anyone (account deletion has its own policy).
 resource "aws_iam_role_policy" "lambda_cognito_google_sign_in" {
   count = local.native_google_enabled ? 1 : 0
 
@@ -133,7 +151,6 @@ data "aws_iam_policy_document" "lambda_cognito_google_sign_in" {
     sid    = "PrepareGoogleUsersOfThisPool"
     effect = "Allow"
     actions = [
-      "cognito-idp:ListUsers",
       "cognito-idp:AdminGetUser",
       "cognito-idp:AdminCreateUser",
       "cognito-idp:AdminSetUserPassword",

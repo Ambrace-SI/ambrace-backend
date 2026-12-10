@@ -418,6 +418,10 @@ run "native_google_sign_in_is_off_until_android_clients_are_listed" {
     error_message = "Without Android client ids the user pool must have no triggers."
   }
   assert {
+    condition     = length(aws_apigatewayv2_route.google_sign_in) == 0 && length(aws_apigatewayv2_stage.default.route_settings) == 0
+    error_message = "Without Android client ids the sign-in route and its throttle must not exist."
+  }
+  assert {
     condition     = toset(aws_cognito_user_pool_client.mobile.explicit_auth_flows) == toset(["ALLOW_USER_SRP_AUTH", "ALLOW_REFRESH_TOKEN_AUTH"])
     error_message = "Without Android client ids the mobile client must not allow the custom flow."
   }
@@ -487,6 +491,22 @@ run "native_google_sign_in_is_wired_for_the_mobile_client_only" {
   assert {
     condition     = aws_cognito_user_pool.main.user_pool_tier == "LITE"
     error_message = "Custom sign-in triggers are part of the Lite plan; the plan must not change."
+  }
+  assert {
+    condition = (
+      aws_apigatewayv2_route.google_sign_in[0].route_key == "POST /api/v1/auth/google" &&
+      one(aws_apigatewayv2_stage.default.route_settings).route_key == "POST /api/v1/auth/google" &&
+      one(aws_apigatewayv2_stage.default.route_settings).throttling_rate_limit < var.api_throttling_rate_limit &&
+      one(aws_apigatewayv2_stage.default.route_settings).throttling_burst_limit < var.api_throttling_burst_limit
+    )
+    error_message = "The public sign-in route needs its own, lower throttle inside the API-wide one."
+  }
+  assert {
+    condition = (
+      toset(data.aws_iam_policy_document.lambda_cognito_google_sign_in.statement[0].actions) ==
+      toset(["cognito-idp:AdminGetUser", "cognito-idp:AdminCreateUser", "cognito-idp:AdminSetUserPassword", "cognito-idp:AdminLinkProviderForUser"])
+    )
+    error_message = "Sign-in may read, create and link single users: never search the pool or delete a user."
   }
 }
 
