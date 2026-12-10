@@ -73,7 +73,19 @@ class Settings(BaseSettings):
     COGNITO_USER_POOL_ID: str | None = Field(
         default=None, pattern=r"^[\w-]+_[0-9a-zA-Z]+$"
     )
+    # The web app's client.
     COGNITO_APP_CLIENT_ID: str | None = Field(default=None, min_length=1)
+    # The Android app's own client, on the same pool. Its tokens are accepted
+    # as well; unset, only the web app's are.
+    COGNITO_MOBILE_APP_CLIENT_ID: str | None = Field(default=None, min_length=1)
+
+    # Native Google sign-in in the Android app (AMBRACE-119). Public
+    # identifiers: the Google *web* OAuth client the user pool already uses
+    # (tokens are issued for it), and the Google *Android* OAuth clients
+    # allowed to ask for them (comma-separated, one per app signing key).
+    # Leave either unset to switch the feature off.
+    GOOGLE_OAUTH_WEB_CLIENT_ID: str | None = Field(default=None, min_length=1)
+    GOOGLE_ANDROID_CLIENT_IDS: str | None = Field(default=None, min_length=1)
 
     # Configure the settings to load from a .env file
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
@@ -86,7 +98,14 @@ class Settings(BaseSettings):
         # Convert only strings so numeric inputs are never truncated into valid durations.
         return int(value) if isinstance(value, str) else value
 
-    @field_validator("COGNITO_USER_POOL_ID", "COGNITO_APP_CLIENT_ID", mode="before")
+    @field_validator(
+        "COGNITO_USER_POOL_ID",
+        "COGNITO_APP_CLIENT_ID",
+        "COGNITO_MOBILE_APP_CLIENT_ID",
+        "GOOGLE_OAUTH_WEB_CLIENT_ID",
+        "GOOGLE_ANDROID_CLIENT_IDS",
+        mode="before",
+    )
     @classmethod
     def blank_identifier_is_unset(cls, value: Any) -> Any:
         """Treat empty deployment values as not configured."""
@@ -100,6 +119,27 @@ class Settings(BaseSettings):
                 "COGNITO_USER_POOL_ID and COGNITO_APP_CLIENT_ID must be set together"
             )
         return self
+
+    @property
+    def cognito_app_client_ids(self) -> frozenset[str]:
+        """The app clients whose access tokens this API accepts."""
+        return frozenset(
+            client_id.strip()
+            for client_id in (
+                self.COGNITO_APP_CLIENT_ID,
+                self.COGNITO_MOBILE_APP_CLIENT_ID,
+            )
+            if client_id
+        )
+
+    @property
+    def google_android_client_ids(self) -> frozenset[str]:
+        """The Google Android clients whose ID tokens are accepted."""
+        return frozenset(
+            part.strip()
+            for part in (self.GOOGLE_ANDROID_CLIENT_IDS or "").split(",")
+            if part.strip()
+        )
 
     def __init__(self, **values):
         """Apply explicit settings overrides after resolving runtime configuration."""

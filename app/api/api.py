@@ -15,7 +15,7 @@ By structuring routers this way, the application:
 
 from fastapi import APIRouter
 
-from app.api.v1 import assignments, groups, me, viva
+from app.api.v1 import assignments, auth, groups, me, viva
 
 # ----------------------------------------------------------------------
 # Main API Router
@@ -38,6 +38,14 @@ api_router.include_router(
     viva.router,
     prefix="/v1/viva",
     tags=["viva"],
+)
+
+# Native Google sign-in for the Android app (public):
+#   POST /v1/auth/google
+api_router.include_router(
+    auth.router,
+    prefix="/v1/auth",
+    tags=["auth"],
 )
 
 # The signed-in user's own profile:

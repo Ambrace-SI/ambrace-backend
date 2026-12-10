@@ -13,7 +13,9 @@ from app.core.auth.cognito import CognitoAuthService, UnconfiguredAuthService
 
 REGION = "ap-south-1"
 POOL_ID = "ap-south-1_TestPool1"
-CLIENT_ID = "test-app-client"
+WEB_CLIENT_ID = "test-web-client"
+MOBILE_CLIENT_ID = "test-mobile-client"
+CLIENT_IDS = frozenset({WEB_CLIENT_ID, MOBILE_CLIENT_ID})
 ISSUER = f"https://cognito-idp.{REGION}.amazonaws.com/{POOL_ID}"
 
 
@@ -30,7 +32,7 @@ def other_key():
 @pytest.fixture
 def service(pool_key, monkeypatch):
     """A verifier whose JWKS lookup returns the test pool's public key."""
-    svc = CognitoAuthService(REGION, POOL_ID, CLIENT_ID)
+    svc = CognitoAuthService(REGION, POOL_ID, CLIENT_IDS)
     monkeypatch.setattr(
         svc._jwks_client,
         "get_signing_key_from_jwt",
@@ -45,7 +47,7 @@ def access_token(key, **overrides):
         "sub": "user-123",
         "username": "Google_118234567890",
         "iss": ISSUER,
-        "client_id": CLIENT_ID,
+        "client_id": WEB_CLIENT_ID,
         "token_use": "access",
         "origin_jti": "session-abc",
         "iat": now,
@@ -63,6 +65,34 @@ def test_valid_access_token_yields_the_subject(service, pool_key):
     assert user.session_id == "session-abc"
     # Account deletion names the Cognito user by it; Google users look like this.
     assert user.username == "Google_118234567890"
+
+
+@pytest.mark.parametrize(
+    "client_id", [WEB_CLIENT_ID, MOBILE_CLIENT_ID], ids=["web", "mobile"]
+)
+def test_tokens_from_each_allowed_app_client_are_accepted(service, pool_key, client_id):
+    user = service.verify_token(access_token(pool_key, client_id=client_id))
+    assert user is not None
+    assert user.user_id == "user-123"
+
+
+def test_token_from_an_unknown_app_client_is_rejected(service, pool_key):
+    token = access_token(pool_key, client_id="unknown-app-client")
+    assert service.verify_token(token) is None
+
+
+def test_client_id_must_match_exactly(service, pool_key):
+    """No prefix, suffix, case or list tricks: only an exact allowed id passes."""
+    for client_id in (
+        f"{WEB_CLIENT_ID} ",
+        WEB_CLIENT_ID.upper(),
+        f"{WEB_CLIENT_ID},{MOBILE_CLIENT_ID}",
+        "",
+    ):
+        assert service.verify_token(access_token(pool_key, client_id=client_id)) is None
+    assert (
+        service.verify_token(access_token(pool_key, client_id=[WEB_CLIENT_ID])) is None
+    )
 
 
 @pytest.mark.parametrize(
@@ -101,7 +131,7 @@ def test_unsigned_and_hmac_tokens_are_rejected(service):
     claims = {
         "sub": "user-123",
         "iss": ISSUER,
-        "client_id": CLIENT_ID,
+        "client_id": WEB_CLIENT_ID,
         "token_use": "access",
         "iat": now,
         "exp": now + 300,
@@ -121,7 +151,7 @@ def test_malformed_token_is_rejected(service):
 
 def test_jwks_failure_rejects_instead_of_raising(pool_key):
     """An unreachable or unknown key must deny access, never crash the request."""
-    svc = CognitoAuthService(REGION, POOL_ID, CLIENT_ID)
+    svc = CognitoAuthService(REGION, POOL_ID, CLIENT_IDS)
 
     def unreachable(token):
         raise jwt.PyJWKClientError("jwks endpoint unreachable")
@@ -145,13 +175,29 @@ def test_provider_selection_follows_configuration(monkeypatch):
     cognito.get_auth_service.cache_clear()
     monkeypatch.setattr(cognito.settings, "COGNITO_USER_POOL_ID", None)
     monkeypatch.setattr(cognito.settings, "COGNITO_APP_CLIENT_ID", None)
+    monkeypatch.setattr(cognito.settings, "COGNITO_MOBILE_APP_CLIENT_ID", None)
     assert isinstance(cognito.get_auth_service(), UnconfiguredAuthService)
 
     cognito.get_auth_service.cache_clear()
     monkeypatch.setattr(cognito.settings, "COGNITO_USER_POOL_ID", POOL_ID)
-    monkeypatch.setattr(cognito.settings, "COGNITO_APP_CLIENT_ID", CLIENT_ID)
-    assert isinstance(cognito.get_auth_service(), CognitoAuthService)
+    monkeypatch.setattr(cognito.settings, "COGNITO_APP_CLIENT_ID", WEB_CLIENT_ID)
+    service = cognito.get_auth_service()
+    assert isinstance(service, CognitoAuthService)
+    assert service._app_client_ids == frozenset({WEB_CLIENT_ID})
+
     cognito.get_auth_service.cache_clear()
+    monkeypatch.setattr(
+        cognito.settings, "COGNITO_MOBILE_APP_CLIENT_ID", MOBILE_CLIENT_ID
+    )
+    service = cognito.get_auth_service()
+    assert isinstance(service, CognitoAuthService)
+    assert service._app_client_ids == CLIENT_IDS
+    cognito.get_auth_service.cache_clear()
+
+
+def test_verifier_refuses_to_start_without_an_app_client():
+    with pytest.raises(ValueError):
+        CognitoAuthService(REGION, POOL_ID, frozenset())
 
 
 def test_protected_route_returns_401_when_auth_is_unconfigured(pool_key):
@@ -169,7 +215,8 @@ def test_protected_route_returns_401_when_auth_is_unconfigured(pool_key):
 
 @pytest.mark.parametrize(
     "pool_id, client_id",
-    [(POOL_ID, None), (None, CLIENT_ID), (POOL_ID, "  ")],
+    [(POOL_ID, None), (None, WEB_CLIENT_ID), (POOL_ID, "  ")],
+    ids=["no-client", "no-pool", "blank-client"],
 )
 def test_half_configured_cognito_is_a_startup_error(monkeypatch, pool_id, client_id):
     from pydantic import ValidationError
@@ -183,3 +230,42 @@ def test_half_configured_cognito_is_a_startup_error(monkeypatch, pool_id, client
             COGNITO_USER_POOL_ID=pool_id,
             COGNITO_APP_CLIENT_ID=client_id,
         )
+
+
+def test_the_mobile_client_cannot_stand_in_for_the_web_one(monkeypatch):
+    from pydantic import ValidationError
+
+    from app.core.config import Settings
+
+    monkeypatch.delenv("AMBRACE_SSM_PARAMETER_PREFIX", raising=False)
+    with pytest.raises(ValidationError):
+        Settings(
+            _env_file=None,
+            COGNITO_USER_POOL_ID=POOL_ID,
+            COGNITO_APP_CLIENT_ID=None,
+            COGNITO_MOBILE_APP_CLIENT_ID=MOBILE_CLIENT_ID,
+        )
+
+
+@pytest.mark.parametrize(
+    "mobile, accepted",
+    [
+        (f" {MOBILE_CLIENT_ID} ", CLIENT_IDS),
+        (None, frozenset({WEB_CLIENT_ID})),
+        ("  ", frozenset({WEB_CLIENT_ID})),
+    ],
+    ids=["web-and-mobile", "web-only", "blank-mobile"],
+)
+def test_the_accepted_clients_are_the_web_one_and_the_mobile_one(
+    monkeypatch, mobile, accepted
+):
+    from app.core.config import Settings
+
+    monkeypatch.delenv("AMBRACE_SSM_PARAMETER_PREFIX", raising=False)
+    configured = Settings(
+        _env_file=None,
+        COGNITO_USER_POOL_ID=POOL_ID,
+        COGNITO_APP_CLIENT_ID=WEB_CLIENT_ID,
+        COGNITO_MOBILE_APP_CLIENT_ID=mobile,
+    )
+    assert configured.cognito_app_client_ids == accepted

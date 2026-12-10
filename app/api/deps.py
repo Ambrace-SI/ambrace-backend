@@ -39,6 +39,7 @@ from app.db.profile_repository import ProfileRepository
 from app.db.transcript_repository import TranscriptRepository
 from app.evaluation import build_evaluator
 from app.evaluation.ports import VivaEvaluator
+from app.google_sign_in.id_token import GoogleIdTokenVerifier
 from app.interfaces.insight_generator import ClassInsightGenerator
 from app.interfaces.llm_client import LLMClient
 from app.services.account_service import AccountService
@@ -48,6 +49,7 @@ from app.services.assignment_service import (
 )
 from app.services.class_insight_service import ClassInsightService
 from app.services.gemini_service import GeminiService
+from app.services.google_sign_in_service import GoogleSignInService
 from app.services.group_service import GroupService
 from app.services.insights.registry import build_generator
 from app.services.profile_service import ProfileService
@@ -267,4 +269,24 @@ async def get_class_insight_service(
         AssignmentRepository(sessions.client, sessions.table_name),
         InsightRepository(sessions.client, sessions.table_name),
         generator,
+    )
+
+
+# ----------------------------------------------------------------------
+# Native Google sign-in (Android app)
+# ----------------------------------------------------------------------
+@lru_cache(maxsize=1)
+def get_google_sign_in_service() -> GoogleSignInService | None:
+    """None until the Google client ids and the user pool are configured."""
+    if not (
+        settings.COGNITO_USER_POOL_ID
+        and settings.GOOGLE_OAUTH_WEB_CLIENT_ID
+        and settings.google_android_client_ids
+    ):
+        return None
+    return GoogleSignInService(
+        GoogleIdTokenVerifier(
+            settings.GOOGLE_OAUTH_WEB_CLIENT_ID, settings.google_android_client_ids
+        ),
+        get_user_directory(),
     )
