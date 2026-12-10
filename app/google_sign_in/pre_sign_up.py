@@ -24,10 +24,9 @@ if the link was made. If Cognito says no to the link (another sign-in linked
 it a moment ago, or something is set up wrong) the attempt is refused, never
 turned into a second user.
 
-Cognito's known behaviour after a link made here: that one sign-in ends in an
-error ("Already found an entry for username") and the next one signs in to
-the linked account. So the person sees a failed sign-in once, unless the web
-app starts it again for them.
+Seen on the dev pool: the sign-in that makes the link also lands in the linked
+account, so the web app needs no retry. Older reports of Cognito ending that
+one sign-in in an error ("Already found an entry for username") did not show.
 
 If Cognito cannot be asked (busy, or this function's permissions are wrong)
 the sign-up is refused, because a second user made now could not be merged
