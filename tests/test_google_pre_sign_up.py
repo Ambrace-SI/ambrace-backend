@@ -202,21 +202,13 @@ def test_an_account_that_is_not_in_normal_standing_is_not_linked(run, user):
     assert run(FakeCognito(user)).links == []
 
 
-def test_a_refused_link_lets_the_sign_up_go_ahead(run):
-    cognito = run(
-        FakeCognito(
-            password_user(), link_error=cognito_error("InvalidParameterException")
-        )
-    )
-
-    assert len(cognito.links) == 1
-
-
 @pytest.mark.parametrize(
     "busy",
     [
         {"get_error": cognito_error("TooManyRequestsException")},
         {"link_error": cognito_error("InternalErrorException")},
+        # A link Cognito says no to must not end in a second user.
+        {"link_error": cognito_error("InvalidParameterException")},
         # A permissions fault must show, not hide as duplicate accounts.
         {"get_error": cognito_error("AccessDeniedException")},
         {"link_error": cognito_error("ResourceNotFoundException")},

@@ -80,7 +80,11 @@ mobile app sends the resulting access token to this API.
   Google Workspace address cannot be recognised here and still gets its own
   account), and only when that user is confirmed, enabled and has no Google
   account linked. Cognito ends the sign-in that made the link with an error;
-  the next one reaches the linked account. Every sign-up in the pool passes
+  the next one reaches the linked account. If the link cannot be made, or
+  Cognito cannot be asked, that sign-in is refused instead of making a second
+  user. So for a moment during the first APPLY, after the trigger is attached
+  and before its role may read the pool, a first-time Google sign-in on the
+  web fails and works when tried again. Every sign-up in the pool passes
   through this trigger. Not covered: signing up with a password for an address
   that already has a Google account still makes a second account.
 - **Google sign-in in the Android app (AMBRACE-119):** the app gets a Google ID

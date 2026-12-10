@@ -19,6 +19,11 @@ Linked only when all of this holds:
 Everything else goes ahead exactly as before this trigger existed: Cognito
 makes the Google user. Email/password sign-ups pass straight through.
 
+Once an account is found that should be linked, the sign-up only goes ahead
+if the link was made. If Cognito says no to the link (another sign-in linked
+it a moment ago, or something is set up wrong) the attempt is refused, never
+turned into a second user.
+
 Cognito's known behaviour after a link made here: that one sign-in ends in an
 error ("Already found an entry for username") and the next one signs in to
 the linked account. So the person sees a failed sign-in once, unless the web
@@ -68,7 +73,9 @@ def _cognito() -> Any:
     )
 
 
-def _call(operation: str, *, none_on: str, **arguments: Any) -> dict[str, Any] | None:
+def _call(
+    operation: str, *, none_on: str = "", **arguments: Any
+) -> dict[str, Any] | None:
     """One Cognito call. None for the answer `none_on`; any other failure
     refuses the attempt."""
     try:
@@ -133,9 +140,8 @@ def _link(event: dict[str, Any]) -> str:
         return "no_account"
     if not _may_link(user, email):
         return "not_linkable"
-    linked = _call(
+    _call(
         "admin_link_provider_for_user",
-        none_on="InvalidParameterException",
         UserPoolId=pool,
         DestinationUser={
             "ProviderName": "Cognito",
@@ -147,7 +153,7 @@ def _link(event: dict[str, Any]) -> str:
             "ProviderAttributeValue": subject,
         },
     )
-    return "linked" if linked is not None else "refused"
+    return "linked"
 
 
 def handler(event: dict[str, Any], context: Any) -> dict[str, Any]:
