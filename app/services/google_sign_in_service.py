@@ -42,9 +42,15 @@ from app.google_sign_in.id_token import GoogleIdentity, GoogleIdTokenVerifier
 
 logger = logging.getLogger(__name__)
 
-# A user made by AdminCreateUser that has no password of its own yet: one this
-# service made and did not finish (or one an operator made by hand). Nobody
-# can have signed in to it.
+# A user made by AdminCreateUser that has no password of its own yet. Nothing
+# but this service makes one, and it suppresses the invitation, so nobody holds
+# the temporary password: it is a sign-in here that stopped half way, and the
+# next one must finish it (the Google flow refuses a user in this state).
+#
+# The one exception is a user an operator invites by hand in the console. If
+# that person uses Google before the password from their invitation, the
+# invitation stops working and "Forgot password" gives them a password again.
+# Only the owner of the mailbox can cause that, and only to themselves.
 _UNFINISHED = "FORCE_CHANGE_PASSWORD"
 
 
