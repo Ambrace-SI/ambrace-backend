@@ -1,11 +1,16 @@
 """POST /api/v1/auth/google: which Cognito user a Google account signs in as.
 
 The real service and endpoint run over an in-memory user directory that keeps
-Cognito's rules that matter here: one password user per email, and a Google
-account that has its own user cannot be linked to another.
+Cognito's rules that matter here: one user per email address, a Google
+account links to one user only, and one that has its own user cannot be
+linked at all. Every call yields first, so two sign-ins really interleave.
+
+These are mocked tests: no call here reaches Cognito or Google. The directory
+itself is tested over moto further down.
 """
 
 import asyncio
+import dataclasses
 import logging
 
 import boto3
@@ -27,21 +32,32 @@ from tests.google_tokens import EMAIL, SUBJECT, google_token, make_verifier
 
 URL = "/api/v1/auth/google"
 OTHER_SUBJECT = "999000111222333444555"
+NEW_EMAIL = "asha.rao@gmail.com"
 
 
 class FakeDirectory:
     def __init__(self):
         self.users: dict[str, DirectoryUser] = {}
         self.emails: dict[str, str] = {}
+        # Google accounts with a user of their own (made by a web sign-in).
         self.google_users: set[str] = set()
         self.calls: list[str] = []
         self.fail_on: str | None = None
+        # Something another request does just before the named call lands.
+        self.meanwhile: dict[str, object] = {}
+        # Whether a linked Google account is found by its id, as its own user
+        # is. Cognito's documentation does not say; both are covered.
+        self.finds_links_by_id = False
         self._next = 0
 
-    def _called(self, name: str) -> None:
+    async def _called(self, name: str) -> None:
+        await asyncio.sleep(0)
         self.calls.append(name)
         if self.fail_on == name:
             raise UserDirectoryUnavailable("InternalErrorException", True)
+        happen = self.meanwhile.pop(name, None)
+        if happen:
+            happen()
 
     def add(
         self, email=EMAIL, *, status="CONFIRMED", enabled=True, verified=True, google=()
@@ -54,39 +70,45 @@ class FakeDirectory:
         self.emails[email] = username
         return username
 
-    async def google_username(self, subject):
-        self._called("google_username")
-        return f"google_{subject}" if subject in self.google_users else None
+    def change(self, username, **fields):
+        self.users[username] = dataclasses.replace(self.users[username], **fields)
 
-    async def password_user_with_email(self, email):
-        self._called("password_user_with_email")
+    def _linked_to(self, subject):
+        return next(
+            (u for u in self.users.values() if subject in u.google_subjects), None
+        )
+
+    async def google_user(self, subject):
+        await self._called("google_user")
+        if subject in self.google_users:
+            return DirectoryUser(
+                f"google_{subject}", "EXTERNAL_PROVIDER", True, True, frozenset()
+            )
+        return self._linked_to(subject) if self.finds_links_by_id else None
+
+    async def user_with_email(self, email):
+        await self._called("user_with_email")
         username = self.emails.get(email)
         return self.users[username] if username else None
 
     async def create_user(self, email):
-        self._called("create_user")
+        await self._called("create_user")
         if email in self.emails:
             return None
-        return self.add(email)
+        return self.users[self.add(email, status="FORCE_CHANGE_PASSWORD")]
+
+    async def set_unknown_password(self, username):
+        await self._called("set_unknown_password")
+        self.change(username, status="CONFIRMED")
 
     async def link_google(self, username, subject):
-        self._called("link_google")
-        if subject in self.google_users:
+        await self._called("link_google")
+        if subject in self.google_users or self._linked_to(subject):
             return False
-        user = self.users[username]
-        self.users[username] = DirectoryUser(
-            username,
-            user.status,
-            user.enabled,
-            user.email_verified,
-            user.google_subjects | {subject},
+        self.change(
+            username, google_subjects=self.users[username].google_subjects | {subject}
         )
         return True
-
-    async def delete_user(self, username):
-        self._called("delete_user")
-        del self.users[username]
-        self.emails = {e: u for e, u in self.emails.items() if u != username}
 
 
 @pytest.fixture
@@ -95,8 +117,12 @@ def directory():
 
 
 @pytest.fixture
-def client(directory, monkeypatch):
-    service = GoogleSignInService(make_verifier(monkeypatch), directory)
+def service(directory, monkeypatch):
+    return GoogleSignInService(make_verifier(monkeypatch), directory)
+
+
+@pytest.fixture
+def client(service):
     app.dependency_overrides[get_google_sign_in_service] = lambda: service
     limiter.reset()
     yield TestClient(app)
@@ -107,91 +133,111 @@ def sign_in(client, **claims):
     return client.post(URL, json={"id_token": google_token(**claims)})
 
 
-def test_a_new_person_gets_a_user_with_google_linked(client, directory):
+def never_touched(directory):
+    """No user was created, changed or linked."""
+    return not {"create_user", "set_unknown_password", "link_google"} & set(
+        directory.calls
+    )
+
+
+# ------------------------------------------------------ who signs in as whom
+
+
+def test_a_new_person_gets_a_finished_user_with_google_linked(client, directory):
     response = sign_in(client)
     assert response.status_code == 200
-    username = response.json()["username"]
-    assert response.json() == {"username": username}
-    assert directory.users[username].google_subjects == {SUBJECT}
     assert response.headers["cache-control"] == "no-store"
+    (user,) = directory.users.values()
+    assert response.json() == {"username": user.username}
+    assert user == DirectoryUser(
+        user.username, "CONFIRMED", True, True, frozenset({SUBJECT})
+    )
 
 
-def test_signing_in_again_reuses_the_same_user(client, directory):
-    first = sign_in(client).json()["username"]
-    assert sign_in(client).json()["username"] == first
-    assert len(directory.users) == 1
-    assert directory.calls.count("create_user") == 1
-    assert directory.calls.count("link_google") == 1
+def test_signing_in_again_reuses_the_same_user_and_changes_nothing(client, directory):
+    first = sign_in(client).json()
+    directory.calls.clear()
+    assert sign_in(client).json() == first
+    assert len(directory.users) == 1 and never_touched(directory)
 
 
 def test_a_web_google_user_keeps_their_own_user(client, directory):
     directory.google_users.add(SUBJECT)
     assert sign_in(client).json() == {"username": f"google_{SUBJECT}"}
-    assert directory.users == {}
+    # Found by Google's account id alone: the email is never looked up.
+    assert directory.calls == ["google_user"]
 
 
 def test_a_password_user_with_the_same_verified_email_is_linked(client, directory):
-    existing = directory.add()
-    assert sign_in(client).json() == {"username": existing}
-    assert directory.users[existing].google_subjects == {SUBJECT}
-    # Their own password still works: it is never replaced.
-    assert "delete_user" not in directory.calls
-
-
-@pytest.mark.parametrize(
-    "user",
-    [
-        {"status": "UNCONFIRMED", "verified": False},
-        {"status": "FORCE_CHANGE_PASSWORD"},
-    ],
-    ids=["code-never-entered", "left-half-made"],
-)
-def test_a_user_that_never_signed_in_is_replaced_not_linked(client, directory, user):
-    """Whoever started it may not own the address; their password must die."""
-    squatter = directory.add(**user)
-    username = sign_in(client).json()["username"]
-    assert username != squatter
-    assert squatter not in directory.users
+    username = directory.add()
+    assert sign_in(client).json() == {"username": username}
     assert directory.users[username].google_subjects == {SUBJECT}
+    # Their password is theirs: it is not replaced.
+    assert "set_unknown_password" not in directory.calls
+    assert len(directory.users) == 1
+
+
+def test_someone_who_deleted_their_account_starts_again_as_a_new_person(
+    client, directory
+):
+    old = sign_in(client).json()["username"]
+    del directory.users[old]
+    directory.emails.clear()
+    new = sign_in(client).json()["username"]
+    assert new != old and directory.users[new].google_subjects == {SUBJECT}
 
 
 @pytest.mark.parametrize(
     "user",
     [
+        # A sign-up whose code was never entered: whoever started it may not
+        # own the address, and it must not be deleted either.
+        {"status": "UNCONFIRMED", "verified": False},
         {"enabled": False},
+        {"status": "FORCE_CHANGE_PASSWORD", "enabled": False},
+        {"status": "RESET_REQUIRED"},
+        {"status": "FORCE_CHANGE_PASSWORD", "verified": False},
         {"verified": False},
         {"google": [OTHER_SUBJECT]},
-        {"status": "RESET_REQUIRED"},
+        {"status": "EXTERNAL_PROVIDER"},
     ],
     ids=[
-        "switched-off",
-        "email-never-checked",
-        "another-google-account",
-        "reset-pending",
+        "never confirmed",
+        "switched off",
+        "switched off before it was finished",
+        "waiting for a password reset",
+        "made by an admin without a checked address",
+        "address never checked",
+        "another Google account's",
+        "not a password user",
     ],
 )
-def test_a_user_that_must_not_be_linked_is_sent_to_their_password(
+def test_an_account_that_must_not_be_linked_is_left_exactly_as_it_is(
     client, directory, user
 ):
-    existing = directory.add(**user)
+    username = directory.add(**user)
+    before = directory.users[username]
     response = sign_in(client)
     assert response.status_code == 409
     assert "email and password" in response.json()["detail"]
-    assert SUBJECT not in directory.users[existing].google_subjects
-    assert "link_google" not in directory.calls
+    assert directory.users == {username: before}
+    assert never_touched(directory)
 
 
-@pytest.mark.parametrize(
-    "claims", [{"email": "asha@school.example"}], ids=["not-googles-mailbox"]
-)
-def test_an_address_google_does_not_run_is_never_matched_by_email(
-    client, directory, claims
+def test_a_switched_off_account_stays_refused_even_with_google_linked(
+    client, directory
 ):
-    """Google's `email_verified` is old news there: the address may have a new owner."""
-    existing = directory.add("asha@school.example")
-    assert sign_in(client, **claims).status_code == 409
-    assert directory.users[existing].google_subjects == frozenset()
-    assert "create_user" not in directory.calls and "link_google" not in directory.calls
+    username = directory.add(google=[SUBJECT], enabled=False)
+    assert sign_in(client).status_code == 409
+    assert directory.users[username].enabled is False
+
+
+def test_an_address_google_does_not_run_is_never_matched_by_email(client, directory):
+    username = directory.add("asha@school.example")
+    response = sign_in(client, email="asha@school.example")
+    assert response.status_code == 409
+    assert directory.users[username].google_subjects == frozenset()
+    assert never_touched(directory)
 
 
 def test_nor_is_a_user_created_for_it(client, directory):
@@ -200,63 +246,195 @@ def test_nor_is_a_user_created_for_it(client, directory):
 
 
 def test_but_a_link_made_earlier_still_signs_in(client, directory):
-    existing = directory.add("asha@school.example", google=[SUBJECT])
+    username = directory.add("asha@school.example", google=[SUBJECT])
     response = sign_in(client, email="asha@school.example")
-    assert response.json() == {"username": existing}
+    assert response.json() == {"username": username}
 
 
 def test_a_workspace_address_is_googles_own(client, directory):
-    existing = directory.add("asha@school.example")
     response = sign_in(client, email="asha@school.example", hd="school.example")
-    assert response.json() == {"username": existing}
-
-
-def test_an_address_taken_mid_request_is_found_on_the_second_pass(client, directory):
-    create = directory.create_user
-
-    async def lose_the_race(email):
-        directory.add(email)
-        directory.create_user = create
-        return None
-
-    directory.create_user = lose_the_race
-    username = sign_in(client).json()["username"]
-    assert directory.users[username].google_subjects == {SUBJECT}
+    assert response.status_code == 200
     assert len(directory.users) == 1
 
 
-def test_a_web_sign_in_racing_the_link_wins(client, directory):
-    link = directory.link_google
-
-    async def google_user_appears(username, subject):
-        directory.google_users.add(subject)
-        return await link(username, subject)
-
-    directory.link_google = google_user_appears
-    assert sign_in(client).json() == {"username": f"google_{SUBJECT}"}
+# ---------------------------------------- a Google account whose email changed
 
 
-def test_a_refused_link_with_no_explanation_is_a_503(client, directory):
-    async def refuse(username, subject):
-        return False
-
-    directory.link_google = refuse
-    assert sign_in(client).status_code == 503
-    # The user made for this sign-in is not left holding the address.
-    assert directory.users == {}
-
-
-def test_a_refused_link_never_deletes_an_account_that_was_already_there(
+def test_a_changed_google_address_reaches_the_same_account_when_found_by_id(
     client, directory
 ):
-    existing = directory.add()
+    directory.finds_links_by_id = True
+    username = directory.add(google=[SUBJECT])
+    assert sign_in(client, email=NEW_EMAIL).json() == {"username": username}
+    assert directory.calls == ["google_user"] and len(directory.users) == 1
 
-    async def refuse(username, subject):
-        return False
 
-    directory.link_google = refuse
+def test_a_changed_google_address_never_reaches_someone_elses_account(
+    client, directory
+):
+    # Linked accounts are not found by id here, and the new address belongs
+    # to another person: Cognito refuses a second link, so does the answer.
+    mine = directory.add(google=[SUBJECT])
+    theirs = directory.add(NEW_EMAIL)
+    assert sign_in(client, email=NEW_EMAIL).status_code == 409
+    assert directory.users[theirs].google_subjects == frozenset()
+    assert directory.users[mine].google_subjects == {SUBJECT}
+
+
+# ------------------------------------------- half-finished and simultaneous
+
+
+@pytest.mark.parametrize(
+    "step", ["google_user", "user_with_email", "create_user", "link_google"]
+)
+def test_a_cognito_failure_is_a_503_and_the_next_try_finishes_the_job(
+    client, directory, step
+):
+    directory.fail_on = step
     assert sign_in(client).status_code == 503
-    assert existing in directory.users
+    directory.fail_on = None
+    response = sign_in(client)
+    assert response.status_code == 200
+    (user,) = directory.users.values()
+    assert response.json() == {"username": user.username}
+    assert user.status == "CONFIRMED" and user.google_subjects == {SUBJECT}
+
+
+def test_a_user_created_but_given_no_password_is_finished_not_replaced(
+    client, directory
+):
+    directory.fail_on = "set_unknown_password"
+    assert sign_in(client).status_code == 503
+    (unfinished,) = directory.users.values()
+    assert unfinished.status == "FORCE_CHANGE_PASSWORD"
+
+    directory.fail_on = None
+    assert sign_in(client).json() == {"username": unfinished.username}
+    (user,) = directory.users.values()
+    assert user.status == "CONFIRMED" and user.google_subjects == {SUBJECT}
+
+
+def test_a_user_given_a_password_but_no_link_is_linked_on_the_next_try(
+    client, directory
+):
+    directory.fail_on = "link_google"
+    assert sign_in(client).status_code == 503
+    (unlinked,) = directory.users.values()
+    assert unlinked.status == "CONFIRMED" and not unlinked.google_subjects
+
+    directory.fail_on = None
+    directory.calls.clear()
+    assert sign_in(client).json() == {"username": unlinked.username}
+    # Now an ordinary confirmed account: its password is not set again.
+    assert "set_unknown_password" not in directory.calls
+
+
+def test_a_link_that_succeeded_but_timed_out_is_recognised_on_the_next_try(
+    client, directory
+):
+    username = directory.add()
+
+    def link_lands_anyway():
+        directory.change(username, google_subjects=frozenset({SUBJECT}))
+        raise UserDirectoryUnavailable("ReadTimeoutError", True)
+
+    directory.meanwhile["link_google"] = link_lands_anyway
+    assert sign_in(client).status_code == 503
+    directory.calls.clear()
+    assert sign_in(client).json() == {"username": username}
+    assert never_touched(directory)
+
+
+def test_two_sign_ins_at_once_for_a_new_person_end_in_one_user(service, directory):
+    async def both():
+        return await asyncio.gather(
+            service.username_for(google_token()), service.username_for(google_token())
+        )
+
+    first, second = asyncio.run(both())
+    (user,) = directory.users.values()
+    assert first == second == user.username
+    assert user.status == "CONFIRMED" and user.google_subjects == {SUBJECT}
+
+
+def test_a_link_another_request_made_first_is_not_an_error(client, directory):
+    username = directory.add()
+    directory.meanwhile["link_google"] = lambda: directory.change(
+        username, google_subjects=frozenset({SUBJECT})
+    )
+    assert sign_in(client).json() == {"username": username}
+
+
+def test_a_second_request_finding_the_first_ones_unfinished_user_finishes_it(
+    client, directory
+):
+    # The first request has created the user and nothing more.
+    unfinished = directory.add(status="FORCE_CHANGE_PASSWORD")
+    assert sign_in(client).json() == {"username": unfinished}
+    (user,) = directory.users.values()
+    assert user.status == "CONFIRMED" and user.google_subjects == {SUBJECT}
+
+
+def test_many_sign_ins_at_once_still_end_in_one_user(service, directory):
+    async def all_of_them():
+        return await asyncio.gather(
+            *(service.username_for(google_token()) for _ in range(8))
+        )
+
+    usernames = set(asyncio.run(all_of_them()))
+    assert len(usernames) == 1 and len(directory.users) == 1
+
+
+def test_a_web_sign_in_racing_the_link_wins_and_nothing_is_deleted(client, directory):
+    directory.meanwhile["link_google"] = lambda: directory.google_users.add(SUBJECT)
+    assert sign_in(client).json() == {"username": f"google_{SUBJECT}"}
+    # The user made for this sign-in stays: an ordinary account its owner
+    # can reach with "Forgot password".
+    (left,) = directory.users.values()
+    assert left.status == "CONFIRMED" and not left.google_subjects
+
+
+def test_an_email_confirmed_during_the_sign_in_is_not_acted_on_until_read_again(
+    client, directory
+):
+    username = directory.add(status="UNCONFIRMED", verified=False)
+    directory.meanwhile["user_with_email"] = lambda: None
+    assert sign_in(client).status_code == 409
+    # The code is entered: the account is theirs and the next try links it.
+    directory.change(username, status="CONFIRMED", email_verified=True)
+    assert sign_in(client).json() == {"username": username}
+    assert len(directory.users) == 1
+
+
+def test_an_address_taken_between_the_lookup_and_the_create_is_used(client, directory):
+    directory.meanwhile["create_user"] = lambda: directory.add()
+    response = sign_in(client)
+    assert response.status_code == 200
+    (user,) = directory.users.values()
+    assert response.json() == {"username": user.username}
+
+
+def test_an_address_taken_by_an_unconfirmed_sign_up_meanwhile_is_left_alone(
+    client, directory
+):
+    directory.meanwhile["create_user"] = lambda: directory.add(
+        status="UNCONFIRMED", verified=False
+    )
+    assert sign_in(client).status_code == 409
+    (user,) = directory.users.values()
+    assert user.status == "UNCONFIRMED"
+
+
+def test_a_refused_link_nobody_can_explain_is_a_409_and_deletes_nothing(
+    client, directory
+):
+    username = directory.add()
+    directory.link_google = lambda *_: asyncio.sleep(0, result=False)
+    assert sign_in(client).status_code == 409
+    assert username in directory.users
+
+
+# ------------------------------------------------------------- the endpoint
 
 
 @pytest.mark.parametrize(
@@ -275,18 +453,10 @@ def test_a_malformed_request_is_refused(client, directory, body):
     assert directory.calls == []
 
 
-@pytest.mark.parametrize(
-    "step",
-    ["google_username", "password_user_with_email", "create_user", "link_google"],
-)
-def test_a_cognito_failure_is_a_retryable_503(client, directory, step):
-    directory.fail_on = step
-    response = sign_in(client)
-    assert response.status_code == 503
-    # A retry after the failure clears finishes the job with one user.
-    directory.fail_on = None
-    assert sign_in(client).status_code == 200
-    assert len(directory.users) == 1
+def test_a_malformed_request_is_not_echoed_into_the_logs(client, caplog):
+    with caplog.at_level(logging.DEBUG):
+        client.post(URL, json={"id_token": "s3cret-token" * 500})
+    assert "s3cret-token" not in caplog.text
 
 
 def test_it_is_absent_until_configured():
@@ -318,6 +488,7 @@ def test_no_email_or_google_id_is_logged(client, directory, caplog):
 
 
 # ------------------------------------------------------ the real directory
+# Over moto's Cognito: a stand-in for the service, not the service itself.
 
 
 @pytest.fixture
@@ -332,14 +503,19 @@ def pool():
         yield cognito, CognitoUserDirectory(cognito, pool_id), pool_id
 
 
-def test_create_then_find_over_cognito(pool):
+def test_a_created_user_is_unfinished_until_given_a_password(pool):
     cognito, directory, pool_id = pool
-    username = asyncio.run(directory.create_user(EMAIL))
-    found = asyncio.run(directory.password_user_with_email(EMAIL))
-    assert found == DirectoryUser(username, "CONFIRMED", True, True, frozenset())
-    # No temporary password is left behind and no invitation was sent.
-    user = cognito.admin_get_user(UserPoolId=pool_id, Username=username)
-    assert user["UserStatus"] == "CONFIRMED"
+    created = asyncio.run(directory.create_user(EMAIL))
+    assert created == DirectoryUser(
+        created.username, "FORCE_CHANGE_PASSWORD", True, True, frozenset()
+    )
+    # Found by the address, read straight from the user (not a search).
+    assert asyncio.run(directory.user_with_email(EMAIL)) == created
+
+    asyncio.run(directory.set_unknown_password(created.username))
+    asyncio.run(directory.set_unknown_password(created.username))
+    finished = asyncio.run(directory.user_with_email(EMAIL))
+    assert finished == dataclasses.replace(created, status="CONFIRMED")
 
 
 def test_a_taken_address_is_reported_not_raised(pool):
@@ -350,54 +526,35 @@ def test_a_taken_address_is_reported_not_raised(pool):
 
 def test_nobody_is_found_for_an_unknown_address_or_google_account(pool):
     _, directory, _ = pool
-    assert asyncio.run(directory.password_user_with_email(EMAIL)) is None
-    assert asyncio.run(directory.google_username(SUBJECT)) is None
+    assert asyncio.run(directory.user_with_email(EMAIL)) is None
+    assert asyncio.run(directory.google_user(SUBJECT)) is None
 
 
-def test_a_google_web_user_is_not_a_password_user(pool):
+def test_users_are_read_one_at_a_time_never_searched_for(pool):
     cognito, directory, pool_id = pool
-
-    def as_listed(**_):
-        return {
-            "Users": [
+    asked = []
+    cognito.list_users = lambda **_: pytest.fail("ListUsers is eventually consistent")
+    cognito.admin_get_user = lambda **kwargs: (
+        asked.append(kwargs)
+        or {
+            "Username": "abc",
+            "UserStatus": "CONFIRMED",
+            "Enabled": True,
+            "UserAttributes": [
+                {"Name": "email_verified", "Value": "true"},
                 {
-                    "Username": f"google_{SUBJECT}",
-                    "UserStatus": "EXTERNAL_PROVIDER",
-                    "Enabled": True,
-                    "Attributes": [{"Name": "email", "Value": EMAIL}],
-                }
-            ]
+                    "Name": "identities",
+                    "Value": '[{"providerName":"Google","userId":"42"},'
+                    '{"providerName":"Other","userId":"7"}]',
+                },
+            ],
         }
-
-    cognito.list_users = as_listed
-    assert asyncio.run(directory.password_user_with_email(EMAIL)) is None
-
-
-def test_linked_google_accounts_are_read_from_identities(pool):
-    cognito, directory, _ = pool
-
-    def as_listed(**_):
-        return {
-            "Users": [
-                {
-                    "Username": "abc",
-                    "UserStatus": "CONFIRMED",
-                    "Enabled": True,
-                    "Attributes": [
-                        {"Name": "email_verified", "Value": "true"},
-                        {
-                            "Name": "identities",
-                            "Value": '[{"providerName":"Google","userId":"42"},'
-                            '{"providerName":"Other","userId":"7"}]',
-                        },
-                    ],
-                }
-            ]
-        }
-
-    cognito.list_users = as_listed
-    found = asyncio.run(directory.password_user_with_email(EMAIL))
-    assert found is not None and found.google_subjects == {"42"}
+    )
+    by_email = asyncio.run(directory.user_with_email(EMAIL))
+    by_google_id = asyncio.run(directory.google_user(SUBJECT))
+    assert by_email == by_google_id
+    assert by_email == DirectoryUser("abc", "CONFIRMED", True, True, frozenset({"42"}))
+    assert [call["Username"] for call in asked] == [EMAIL, f"Google_{SUBJECT}"]
 
 
 def test_the_link_call_names_google_by_its_account_id(pool):
@@ -416,46 +573,30 @@ def test_the_link_call_names_google_by_its_account_id(pool):
     }
 
 
-def test_a_user_whose_password_cannot_be_set_is_not_left_behind(pool):
-    cognito, directory, pool_id = pool
-
+def _failing(code):
     def fail(**_):
-        raise ClientError({"Error": {"Code": "InternalErrorException"}}, "x")
+        raise ClientError({"Error": {"Code": code}}, "x")
 
-    cognito.admin_set_user_password = fail
-    with pytest.raises(UserDirectoryUnavailable):
-        asyncio.run(directory.create_user(EMAIL))
-    assert cognito.list_users(UserPoolId=pool_id)["Users"] == []
+    return fail
 
 
-def test_an_unproved_address_on_someone_elses_profile_is_not_the_account():
-    """A signed-in user can write any address into their own profile."""
-    import asyncio
+def test_a_refused_link_is_reported_not_raised(pool):
+    cognito, directory, _ = pool
+    cognito.admin_link_provider_for_user = _failing("InvalidParameterException")
+    assert asyncio.run(directory.link_google("abc", SUBJECT)) is False
 
-    from app.core.auth.cognito_admin import CognitoUserDirectory
 
-    def row(username, status, verified):
-        return {
-            "Username": username,
-            "UserStatus": status,
-            "Enabled": True,
-            "Attributes": [{"Name": "email_verified", "Value": verified}],
-        }
+@pytest.mark.parametrize(
+    ("code", "retryable"),
+    [("TooManyRequestsException", True), ("AccessDeniedException", False)],
+)
+def test_any_other_cognito_error_is_one_typed_failure(pool, code, retryable):
+    cognito, directory, _ = pool
+    cognito.admin_get_user = _failing(code)
+    with pytest.raises(UserDirectoryUnavailable) as raised:
+        asyncio.run(directory.user_with_email(EMAIL))
+    assert (raised.value.code, raised.value.retryable) == (code, retryable)
 
-    class Client:
-        def __init__(self, users):
-            self.users = users
 
-        def list_users(self, **_):
-            return {"Users": self.users}
-
-    def found(users):
-        directory = CognitoUserDirectory(Client(users), "pool")
-        user = asyncio.run(directory.password_user_with_email(EMAIL))
-        return user.username if user else None
-
-    claimant = row("claimant", "CONFIRMED", "false")
-    assert found([claimant]) is None
-    assert found([claimant, row("owner", "CONFIRMED", "true")]) == "owner"
-    assert found([row("google_1", "EXTERNAL_PROVIDER", "true")]) is None
-    assert found([row("signing-up", "UNCONFIRMED", "false")]) == "signing-up"
+def test_sign_in_never_deletes_a_user():
+    assert not hasattr(CognitoUserDirectory, "delete_user")

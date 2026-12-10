@@ -1,6 +1,7 @@
 """The Cognito custom sign-in triggers, driven with events shaped like Cognito's."""
 
 import json
+import time
 
 import pytest
 
@@ -35,8 +36,14 @@ def event(source, *, username=NATIVE_USERNAME, client=MOBILE_CLIENT, **request):
     }
 
 
-def linked(subject=SUBJECT, provider="Google"):
-    return {"identities": json.dumps([{"providerName": provider, "userId": subject}])}
+def linked(subject=SUBJECT, provider="Google", status="CONFIRMED"):
+    return {
+        "cognito:user_status": status,
+        "identities": json.dumps([{"providerName": provider, "userId": subject}]),
+    }
+
+
+WEB_USER = {"cognito:user_status": "EXTERNAL_PROVIDER"}
 
 
 def define(**request):
@@ -121,11 +128,15 @@ def test_a_user_with_this_google_account_linked_is_verified():
 
 @pytest.mark.parametrize("username", [f"google_{SUBJECT}", f"Google_{SUBJECT}"])
 def test_the_google_accounts_own_web_user_is_verified(username):
-    assert verify(google_token(), username=username) is True
+    assert verify(google_token(), username=username, userAttributes=WEB_USER) is True
 
 
 def test_the_same_email_is_not_enough():
-    attributes = {"email": "asha@gmail.com", "email_verified": "true"}
+    attributes = {
+        "cognito:user_status": "CONFIRMED",
+        "email": "asha@gmail.com",
+        "email_verified": "true",
+    }
     assert verify(google_token(), userAttributes=attributes) is False
 
 
@@ -136,15 +147,46 @@ def test_the_same_email_is_not_enough():
         linked(provider="Facebook"),
         {"identities": "not json"},
         {"identities": json.dumps({"providerName": "Google", "userId": SUBJECT})},
+        {"identities": json.dumps([{"providerName": "Google", "userId": 118}])},
+        {"identities": json.dumps(["Google", SUBJECT])},
+        {"identities": None},
         {},
     ],
 )
 def test_a_user_without_this_google_account_is_refused(attributes):
+    attributes = {"cognito:user_status": "CONFIRMED", **attributes}
     assert verify(google_token(), userAttributes=attributes) is False
 
 
 def test_another_google_accounts_web_user_is_refused():
-    assert verify(google_token(), username="google_999") is False
+    refused = verify(google_token(), username="google_999", userAttributes=WEB_USER)
+    assert refused is False
+
+
+@pytest.mark.parametrize(
+    "status",
+    ["UNCONFIRMED", "FORCE_CHANGE_PASSWORD", "RESET_REQUIRED", "ARCHIVED", "", None],
+)
+def test_only_a_user_in_normal_standing_is_signed_in(status):
+    """Even with the right Google account linked, and whatever the API did."""
+    assert verify(google_token(), userAttributes=linked(status=status)) is False
+    web_user = {"cognito:user_status": status}
+    assert (
+        verify(google_token(), username=f"google_{SUBJECT}", userAttributes=web_user)
+        is False
+    )
+
+
+def test_the_same_token_is_accepted_again_within_its_few_minutes():
+    """Documented, not wished away: a token is short-lived, not single-use."""
+    token = google_token()
+    assert verify(token, userAttributes=linked()) is True
+    assert verify(token, userAttributes=linked()) is True
+
+
+def test_a_token_too_old_to_be_this_sign_in_is_refused():
+    old = google_token(iat=int(time.time()) - 400)
+    assert verify(old, userAttributes=linked()) is False
 
 
 @pytest.mark.parametrize("answer", [None, "", "junk", google_token(azp="other")])

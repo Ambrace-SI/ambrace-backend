@@ -75,6 +75,14 @@ def test_google_vouches_only_for_mailboxes_it_runs(verifier, claims, owns_mailbo
         {"exp": int(time.time()) - 120},
         {"iat": int(time.time()) - MAX_TOKEN_AGE_SECONDS - 120},
         {"iat": None},
+        # Issued "in the future": not a token Google made just now.
+        {"iat": int(time.time()) + 600},
+        # No nonce: not a token our app asked for, perhaps one Google had cached.
+        {"nonce": None},
+        {"nonce": ""},
+        {"nonce": "short"},
+        {"nonce": "has spaces and is long enough to pass a length check"},
+        {"nonce": 12345678901234567890123456789012},
         {"sub": None},
         {"sub": "not-a-google-id"},
         {"sub": "1234 or 1=1"},

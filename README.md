@@ -81,13 +81,19 @@ mobile app sends the resulting access token to this API.
   account's own web user if it has one, else the email/password user with the
   same verified email (Google is linked to it), else a new user with Google
   linked. Accounts are matched by email only for Gmail and Google Workspace
-  addresses, where Google runs the mailbox; an unconfirmed sign-up is never
-  linked, it is replaced. Anyone else gets `409` and uses their email and
-  password. The app then signs in through Cognito's custom flow, whose three
+  addresses, where Google runs the mailbox. Sign-in never deletes or replaces
+  a user: an account that is unconfirmed, switched off, waiting for a password
+  reset or linked to another Google account is left as it is and answers
+  `409`, and the person uses their email and password. Every step can be
+  repeated, so a sign-in that failed half way is finished by the next one. The
+  app then signs in through Cognito's custom flow, whose three
   Lambda triggers (`app/google_sign_in/triggers.py`, function
-  `ambrace-<env>-google-sign-in`) check the token again and that its Google
-  account id belongs to that user. Only the `mobile` client allows the custom
-  flow; the web client and web sign-in are untouched. Switched on per
+  `ambrace-<env>-google-sign-in`) check the token again, that its Google
+  account id belongs to that user, and that the user is in normal standing.
+  The app asks Google for each token with a fresh nonce and a token is
+  accepted for five minutes; it is short-lived, not single-use. The route has
+  its own API Gateway throttle (10 requests a second). Only the `mobile` client
+  allows the custom flow; the web client and web sign-in are untouched. Switched on per
   environment by `google_android_client_ids` (the Google Cloud OAuth clients
   of type Android, one per app signing key); while that list is empty none of
   it is deployed and the endpoint answers `404`.

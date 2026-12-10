@@ -12,6 +12,8 @@ WEB_CLIENT_ID = "web-client.apps.googleusercontent.com"
 ANDROID_CLIENT_ID = "android-client.apps.googleusercontent.com"
 SUBJECT = "118234567890123456789"
 EMAIL = "asha@gmail.com"
+# What the app sends: 32 random bytes in URL-safe base64.
+NONCE = "pZ3nq8uK1x0dVbY7mC2sT5wEo4hJrG6aLfN9iQyXtU0"
 
 GOOGLE_KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)
 OTHER_KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)
@@ -26,6 +28,7 @@ def google_token(key=GOOGLE_KEY, **overrides) -> str:
         "sub": SUBJECT,
         "email": EMAIL,
         "email_verified": True,
+        "nonce": NONCE,
         "iat": now,
         "exp": now + 3600,
     }

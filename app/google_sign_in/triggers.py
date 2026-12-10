@@ -17,7 +17,9 @@ account id (`sub`), never by email, as Google asks:
 * any other user must have that Google account linked to it, which Cognito
   records in the user's `identities`.
 
-Anything unexpected refuses the sign-in. Nothing personal is logged.
+Only a user in normal standing is signed in: one whose password must still
+be set or reset, or whose email was never confirmed, is refused here even if
+the API was wrong about it. Anything unexpected refuses the sign-in. Nothing personal is logged.
 
 Configuration (environment, set by Terraform; all public identifiers):
   GOOGLE_OAUTH_WEB_CLIENT_ID, GOOGLE_ANDROID_CLIENT_IDS (comma-separated).
@@ -26,19 +28,20 @@ Only the mobile app client allows this flow at all (ALLOW_CUSTOM_AUTH in
 infra/app/cognito.tf); the web client never reaches these triggers.
 """
 
-import json
 import logging
 import os
 from functools import lru_cache
 from typing import Any
 
 from app.google_sign_in.id_token import GoogleIdentity, GoogleIdTokenVerifier
+from app.google_sign_in.identities import GOOGLE_PROVIDER, linked_google_subjects
 
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
 
-GOOGLE_PROVIDER = "Google"
 CHALLENGE = "CUSTOM_CHALLENGE"
+# An email/password user who has finished signing up, and a Google web user.
+_SIGN_IN_STATUSES = ("CONFIRMED", "EXTERNAL_PROVIDER")
 
 
 def _client_ids(raw: str) -> frozenset[str]:
@@ -89,16 +92,7 @@ def belongs_to_user(identity: GoogleIdentity, event: dict[str, Any]) -> bool:
     ):
         return True
     attributes = event["request"].get("userAttributes") or {}
-    try:
-        identities = json.loads(attributes.get("identities") or "[]")
-    except ValueError:
-        return False
-    return isinstance(identities, list) and any(
-        isinstance(linked, dict)
-        and linked.get("providerName") == GOOGLE_PROVIDER
-        and str(linked.get("userId")) == identity.subject
-        for linked in identities
-    )
+    return identity.subject in linked_google_subjects(attributes.get("identities"))
 
 
 def _verify(event: dict[str, Any]) -> None:
@@ -110,6 +104,10 @@ def _verify(event: dict[str, Any]) -> None:
         return
     if request.get("userNotFound"):
         logger.info("event=google_sign_in_refused reason=unknown_user")
+        return
+    attributes = request.get("userAttributes") or {}
+    if attributes.get("cognito:user_status") not in _SIGN_IN_STATUSES:
+        logger.info("event=google_sign_in_refused reason=user_status")
         return
     identity = verifier.verify(request.get("challengeAnswer"))
     if identity is None:
