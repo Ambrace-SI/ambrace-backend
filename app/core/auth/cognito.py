@@ -131,7 +131,7 @@ class UnconfiguredAuthService:
 @lru_cache(maxsize=1)
 def get_auth_service() -> AuthProvider:
     """Return the process-wide authentication provider."""
-    if settings.COGNITO_USER_POOL_ID and settings.cognito_app_client_ids:
+    if settings.COGNITO_USER_POOL_ID and settings.COGNITO_APP_CLIENT_ID:
         logger.info("event=auth_provider_ready provider=cognito")
         return CognitoAuthService(
             region=settings.AWS_REGION,

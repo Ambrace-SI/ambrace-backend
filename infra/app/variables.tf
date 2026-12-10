@@ -199,29 +199,17 @@ variable "auth_callback_urls" {
   }
 }
 
-variable "mobile_callback_urls" {
+variable "google_android_client_ids" {
   type        = list(string)
-  description = "Exact app addresses Cognito may send a user back to after Google sign-in in the mobile app: the app's own scheme (ambrace-mobile/app.config.ts)."
+  description = "Google Cloud OAuth client ids of type Android for this environment's app (one per signing key: debug, upload, Play signing), in the same Google project as the web client. Public identifiers. Empty switches Google sign-in in the app off."
+  default     = []
 
   validation {
-    condition = length(var.mobile_callback_urls) > 0 && alltrue([
-      for url in var.mobile_callback_urls :
-      can(regex("^ambrace(-dev)?://[a-z/-]*$", url)) && startswith(url, var.environment == "prod" ? "ambrace://" : "ambrace-dev://")
-    ])
-    error_message = "Each mobile callback must use the app's scheme for this environment: ambrace-dev:// for dev, ambrace:// for prod. Lower-case path only, no query or wildcard."
-  }
-}
-
-variable "mobile_logout_urls" {
-  type        = list(string)
-  description = "Exact app addresses Cognito may send a user back to after signing out of the hosted pages in the mobile app."
-
-  validation {
-    condition = length(var.mobile_logout_urls) > 0 && alltrue([
-      for url in var.mobile_logout_urls :
-      can(regex("^ambrace(-dev)?://[a-z/-]*$", url)) && startswith(url, var.environment == "prod" ? "ambrace://" : "ambrace-dev://")
-    ])
-    error_message = "Each mobile sign-out URL must use the app's scheme for this environment: ambrace-dev:// for dev, ambrace:// for prod. Lower-case path only, no query or wildcard."
+    condition = alltrue([
+      for id in var.google_android_client_ids :
+      can(regex("^[0-9]+-[a-z0-9]+\\.apps\\.googleusercontent\\.com$", id))
+    ]) && length(distinct(var.google_android_client_ids)) == length(var.google_android_client_ids)
+    error_message = "Each entry must be a Google OAuth client id, like 1234567890-abc123.apps.googleusercontent.com, listed once."
   }
 }
 

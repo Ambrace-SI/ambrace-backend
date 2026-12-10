@@ -45,8 +45,6 @@ variables {
   cognito_domain_prefix = "ambrace-dev"
   auth_callback_urls    = ["https://app-dev.ambrace.in/auth/callback", "http://localhost:3000/auth/callback"]
   auth_logout_urls      = ["https://app-dev.ambrace.in/sign-in", "http://localhost:3000/sign-in"]
-  mobile_callback_urls  = ["ambrace-dev://"]
-  mobile_logout_urls    = ["ambrace-dev://"]
 }
 
 run "dev_sessions" {
@@ -83,8 +81,6 @@ run "prod_sessions" {
     cors_allowed_origins = ["https://app.ambrace.in"]
     web_app_url          = "https://app.ambrace.in"
     custom_domain_name   = "api.ambrace.in"
-    mobile_callback_urls = ["ambrace://"]
-    mobile_logout_urls   = ["ambrace://"]
   }
 
   assert {
@@ -354,28 +350,16 @@ run "sign_out_returns_to_the_sign_in_page" {
   }
 }
 
-run "mobile_client_is_a_public_pkce_client_like_the_web_one" {
+run "mobile_client_has_no_browser_sign_in" {
   command = plan
 
   assert {
     condition     = aws_cognito_user_pool_client.mobile.generate_secret == false
-    error_message = "An app on a phone cannot keep a secret."
+    error_message = "An app cannot keep a client secret."
   }
   assert {
-    condition     = toset(aws_cognito_user_pool_client.mobile.allowed_oauth_flows) == toset(["code"])
-    error_message = "The mobile client must use the authorization-code flow (with PKCE), never implicit."
-  }
-  assert {
-    condition     = toset(aws_cognito_user_pool_client.mobile.allowed_oauth_scopes) == toset(aws_cognito_user_pool_client.web.allowed_oauth_scopes)
-    error_message = "The mobile client must not get scopes the web client lacks."
-  }
-  assert {
-    condition     = toset(aws_cognito_user_pool_client.mobile.supported_identity_providers) == toset(["COGNITO", "Google"])
-    error_message = "The mobile client offers email and password plus Google."
-  }
-  assert {
-    condition     = toset(aws_cognito_user_pool_client.mobile.explicit_auth_flows) == toset(["ALLOW_USER_SRP_AUTH", "ALLOW_REFRESH_TOKEN_AUTH"])
-    error_message = "Password sign-in must stay SRP only, plus token refresh."
+    condition     = aws_cognito_user_pool_client.mobile.allowed_oauth_flows_user_pool_client == false && length(aws_cognito_user_pool_client.mobile.allowed_oauth_flows) == 0 && length(aws_cognito_user_pool_client.mobile.callback_urls) == 0 && length(aws_cognito_user_pool_client.mobile.logout_urls) == 0
+    error_message = "The mobile client has no hosted pages and no redirect addresses: the app never opens a browser."
   }
   assert {
     condition = (
@@ -388,14 +372,11 @@ run "mobile_client_is_a_public_pkce_client_like_the_web_one" {
     error_message = "The mobile client must keep the web client's token lifetimes, revocation and user-existence protection."
   }
   assert {
-    condition     = aws_cognito_user_pool_client.mobile.callback_urls == toset(["ambrace-dev://"]) && aws_cognito_user_pool_client.mobile.logout_urls == toset(["ambrace-dev://"])
-    error_message = "The dev mobile client returns to the dev app only."
-  }
-  assert {
     condition     = toset(aws_cognito_user_pool_client.web.callback_urls) == toset(["https://app-dev.ambrace.in/auth/callback", "http://localhost:3000/auth/callback"])
     error_message = "The web client must keep its own https-only addresses."
   }
 }
+
 
 run "api_accepts_tokens_from_both_app_clients" {
   command = plan
@@ -412,123 +393,119 @@ run "api_accepts_tokens_from_both_app_clients" {
   }
 
   assert {
-    condition     = aws_lambda_function.backend.environment[0].variables.COGNITO_APP_CLIENT_IDS == "webclientid,mobileclientid"
-    error_message = "The API must accept the web and mobile app clients, and nothing else."
+    condition     = aws_lambda_function.backend.environment[0].variables.COGNITO_APP_CLIENT_ID == "webclientid"
+    error_message = "The web client's setting keeps its name and value."
   }
   assert {
-    condition     = aws_lambda_function.backend.environment[0].variables.COGNITO_APP_CLIENT_ID == "webclientid"
-    error_message = "The legacy single-client setting stays (web only) so the previous release still starts during a deploy or rollback."
+    condition     = aws_lambda_function.backend.environment[0].variables.COGNITO_MOBILE_APP_CLIENT_ID == "mobileclientid"
+    error_message = "The API must accept the mobile app's client as well."
   }
 }
 
-run "rejects_the_prod_app_scheme_for_dev_sign_in" {
+# ------------------------------------------------------------------------------
+# Native Google sign-in for the Android app (AMBRACE-119)
+# ------------------------------------------------------------------------------
+
+run "native_google_sign_in_is_off_until_android_clients_are_listed" {
   command = plan
 
-  variables {
-    mobile_callback_urls = ["ambrace://"]
+  assert {
+    condition     = length(aws_lambda_function.google_sign_in) == 0 && length(aws_iam_role.google_sign_in) == 0 && length(aws_iam_role_policy.lambda_cognito_google_sign_in) == 0
+    error_message = "Without Android client ids nothing for native Google sign-in may be created."
   }
-
-  expect_failures = [var.mobile_callback_urls]
+  assert {
+    condition     = length(aws_cognito_user_pool.main.lambda_config) == 0
+    error_message = "Without Android client ids the user pool must have no triggers."
+  }
+  assert {
+    condition     = toset(aws_cognito_user_pool_client.mobile.explicit_auth_flows) == toset(["ALLOW_USER_SRP_AUTH", "ALLOW_REFRESH_TOKEN_AUTH"])
+    error_message = "Without Android client ids the mobile client must not allow the custom flow."
+  }
+  assert {
+    condition     = !contains(keys(aws_lambda_function.backend.environment[0].variables), "GOOGLE_ANDROID_CLIENT_IDS")
+    error_message = "Without Android client ids the API must leave native Google sign-in switched off."
+  }
 }
 
-run "rejects_the_prod_app_scheme_for_dev_sign_out" {
+run "native_google_sign_in_is_wired_for_the_mobile_client_only" {
   command = plan
 
   variables {
-    mobile_logout_urls = ["ambrace://"]
+    google_android_client_ids = ["111-debug.apps.googleusercontent.com", "111-release.apps.googleusercontent.com"]
   }
 
-  expect_failures = [var.mobile_logout_urls]
+  assert {
+    condition     = contains(aws_cognito_user_pool_client.mobile.explicit_auth_flows, "ALLOW_CUSTOM_AUTH")
+    error_message = "The mobile client must allow the custom flow once native Google sign-in is configured."
+  }
+  assert {
+    condition     = toset(aws_cognito_user_pool_client.web.explicit_auth_flows) == toset(["ALLOW_USER_SRP_AUTH", "ALLOW_REFRESH_TOKEN_AUTH"])
+    error_message = "The web client must never allow the custom flow: the triggers trust that only the app reaches them."
+  }
+  assert {
+    condition     = !contains(aws_cognito_user_pool_client.mobile.explicit_auth_flows, "ALLOW_USER_PASSWORD_AUTH") && !contains(aws_cognito_user_pool_client.mobile.explicit_auth_flows, "ALLOW_ADMIN_USER_PASSWORD_AUTH")
+    error_message = "The mobile client must never send a password in the clear."
+  }
+  assert {
+    condition = (
+      aws_lambda_function.google_sign_in[0].function_name == "ambrace-dev-google-sign-in" &&
+      aws_lambda_function.google_sign_in[0].handler == "app.google_sign_in.triggers.handler" &&
+      aws_lambda_function.google_sign_in[0].runtime == "python3.13" &&
+      aws_lambda_function.google_sign_in[0].architectures == tolist(["arm64"]) &&
+      aws_lambda_function.google_sign_in[0].timeout <= 5 &&
+      aws_lambda_function.google_sign_in[0].layers == null
+    )
+    error_message = "The triggers run as a plain arm64 Python handler that answers within Cognito's five seconds."
+  }
+  assert {
+    condition = (
+      contains(keys(aws_lambda_function.google_sign_in[0].environment[0].variables), "GOOGLE_OAUTH_WEB_CLIENT_ID") &&
+      aws_lambda_function.google_sign_in[0].environment[0].variables.GOOGLE_ANDROID_CLIENT_IDS == "111-debug.apps.googleusercontent.com,111-release.apps.googleusercontent.com" &&
+      length(aws_lambda_function.google_sign_in[0].environment[0].variables) == 2
+    )
+    error_message = "The triggers get the Google web client the user pool uses, the Android clients, and nothing else (no secrets, no table)."
+  }
+  assert {
+    condition = (
+      contains(keys(aws_lambda_function.backend.environment[0].variables), "GOOGLE_OAUTH_WEB_CLIENT_ID") &&
+      aws_lambda_function.backend.environment[0].variables.GOOGLE_ANDROID_CLIENT_IDS == "111-debug.apps.googleusercontent.com,111-release.apps.googleusercontent.com"
+    )
+    error_message = "The API must check Google tokens against the same clients as the triggers."
+  }
+  assert {
+    condition     = aws_iam_role.google_sign_in[0].permissions_boundary == "arn:aws:iam::798299234172:policy/ambrace-dev-runtime-boundary"
+    error_message = "The trigger role must carry the runtime boundary."
+  }
+  assert {
+    condition     = aws_cloudwatch_log_group.google_sign_in[0].name == "/aws/lambda/ambrace-dev-google-sign-in" && aws_cloudwatch_log_group.google_sign_in[0].retention_in_days == 14
+    error_message = "The trigger log group must be managed here, with retention."
+  }
+  assert {
+    condition     = aws_lambda_permission.google_sign_in_cognito[0].principal == "cognito-idp.amazonaws.com" && aws_lambda_permission.google_sign_in_cognito[0].action == "lambda:InvokeFunction"
+    error_message = "Only Cognito may invoke the triggers."
+  }
+  assert {
+    condition     = aws_cognito_user_pool.main.user_pool_tier == "LITE"
+    error_message = "Custom sign-in triggers are part of the Lite plan; the plan must not change."
+  }
 }
 
-run "rejects_the_dev_app_scheme_for_prod_sign_in" {
+run "rejects_an_android_client_id_that_is_not_one" {
   command = plan
 
   variables {
-    environment          = "prod"
-    aws_account_id       = "074259854866"
-    cors_allowed_origins = ["https://app.ambrace.in"]
-    web_app_url          = "https://app.ambrace.in"
-    custom_domain_name   = "api.ambrace.in"
-    mobile_callback_urls = ["ambrace-dev://"]
-    mobile_logout_urls   = ["ambrace://"]
+    google_android_client_ids = ["in.ambrace.app.dev"]
   }
 
-  expect_failures = [var.mobile_callback_urls]
+  expect_failures = [var.google_android_client_ids]
 }
 
-run "rejects_the_dev_app_scheme_for_prod_sign_out" {
+run "rejects_an_android_client_id_listed_twice" {
   command = plan
 
   variables {
-    environment          = "prod"
-    aws_account_id       = "074259854866"
-    cors_allowed_origins = ["https://app.ambrace.in"]
-    web_app_url          = "https://app.ambrace.in"
-    custom_domain_name   = "api.ambrace.in"
-    mobile_logout_urls   = ["ambrace-dev://"]
-    mobile_callback_urls = ["ambrace://"]
+    google_android_client_ids = ["111-debug.apps.googleusercontent.com", "111-debug.apps.googleusercontent.com"]
   }
 
-  expect_failures = [var.mobile_logout_urls]
-}
-
-run "rejects_a_web_address_on_the_mobile_client" {
-  command = plan
-
-  variables {
-    mobile_callback_urls = ["https://app-dev.ambrace.in/auth/callback"]
-  }
-
-  expect_failures = [var.mobile_callback_urls]
-}
-
-run "rejects_a_wildcard_on_the_mobile_client" {
-  command = plan
-
-  variables {
-    mobile_callback_urls = ["ambrace-dev://*"]
-  }
-
-  expect_failures = [var.mobile_callback_urls]
-}
-
-run "rejects_a_query_on_the_mobile_client" {
-  command = plan
-
-  variables {
-    mobile_logout_urls = ["ambrace-dev://?next=x"]
-  }
-
-  expect_failures = [var.mobile_logout_urls]
-}
-
-run "rejects_an_upper_case_path_on_the_mobile_client" {
-  command = plan
-
-  variables {
-    mobile_callback_urls = ["ambrace-dev://Callback"]
-  }
-
-  expect_failures = [var.mobile_callback_urls]
-}
-
-run "rejects_no_mobile_callback" {
-  command = plan
-
-  variables {
-    mobile_callback_urls = []
-  }
-
-  expect_failures = [var.mobile_callback_urls]
-}
-
-run "rejects_no_mobile_sign_out_address" {
-  command = plan
-
-  variables {
-    mobile_logout_urls = []
-  }
-
-  expect_failures = [var.mobile_logout_urls]
+  expect_failures = [var.google_android_client_ids]
 }

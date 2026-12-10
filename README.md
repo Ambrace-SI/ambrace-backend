@@ -54,16 +54,14 @@ Each environment has its own Cognito user pool (`infra/app/cognito.tf`). People
 sign in with an email and password or with Google, and the web app or the
 mobile app sends the resulting access token to this API.
 
-- **Two app clients:** `web` for ambrace-webapp (https callbacks only) and
-  `mobile` for ambrace-mobile (the app's own scheme: `ambrace-dev://` in dev,
-  `ambrace://` in prod, set by `mobile_callback_urls` / `mobile_logout_urls`).
-  Both are public clients (no secret) using the code flow with PKCE, SRP for
-  passwords, the same scopes and token lifetimes. The API accepts tokens from
-  exactly these two (`COGNITO_APP_CLIENT_IDS`). The mobile app's client id is
-  the `cognito_mobile_app_client_id` output, and goes into the app's
-  `EXPO_PUBLIC_COGNITO_CLIENT_ID`. Google needs no change for the mobile
-  client: it only ever sees the Cognito domain.
-
+- **Two app clients:** `web` for ambrace-webapp (hosted pages, https
+  callbacks, code flow with PKCE) and `mobile` for ambrace-mobile. Both are
+  public clients (no secret) with SRP for passwords and the same token
+  lifetimes. The mobile client has no hosted pages or redirect addresses: the
+  app never opens a browser. The API accepts tokens from exactly these two:
+  `COGNITO_APP_CLIENT_ID` (web, unchanged) and `COGNITO_MOBILE_APP_CLIENT_ID`.
+  The mobile client's id is the `cognito_mobile_app_client_id` output and goes
+  into the app's `EXPO_PUBLIC_COGNITO_CLIENT_ID`.
 - **Cost:** the pool uses the Lite feature plan (free up to 10,000 monthly
   active users, Google sign-ins included), Cognito's built-in email sender
   (50 emails a day per AWS account) and no MFA text messages.
@@ -74,17 +72,28 @@ mobile app sends the resulting access token to this API.
   values to Cognito. Until then Google sign-in does not work and the deployment
   log shows a warning; email and password sign-in works regardless. A malformed
   value stops the deployment with a clear error. Rotation is the same two steps.
-- **Not linked:** the same email used once with Google and once with a password
-  is two separate accounts for now.
+- **Not linked on the web:** the same email used once with Google and once with
+  a password on the web is two separate accounts for now (AMBRACE-118).
+- **Google sign-in in the Android app (AMBRACE-119):** the app gets a Google ID
+  token from Android's own account sheet; no browser opens.
+  `POST /api/v1/auth/google` (public, `app/services/google_sign_in_service.py`)
+  checks the token and answers with the Cognito user to sign in as: the Google
+  account's own web user if it has one, else the email/password user with the
+  same verified email (Google is linked to it), else a new user with Google
+  linked. Accounts are matched by email only for Gmail and Google Workspace
+  addresses, where Google runs the mailbox; an unconfirmed sign-up is never
+  linked, it is replaced. Anyone else gets `409` and uses their email and
+  password. The app then signs in through Cognito's custom flow, whose three
+  Lambda triggers (`app/google_sign_in/triggers.py`, function
+  `ambrace-<env>-google-sign-in`) check the token again and that its Google
+  account id belongs to that user. Only the `mobile` client allows the custom
+  flow; the web client and web sign-in are untouched. Switched on per
+  environment by `google_android_client_ids` (the Google Cloud OAuth clients
+  of type Android, one per app signing key); while that list is empty none of
+  it is deployed and the endpoint answers `404`.
 
-When run locally without `COGNITO_USER_POOL_ID` and `COGNITO_APP_CLIENT_IDS`, the
+When run locally without `COGNITO_USER_POOL_ID` and `COGNITO_APP_CLIENT_ID`, the
 API fails closed: `/` and `/health` work, every protected route returns `401`.
-Since AMBRACE-112 the setting is `COGNITO_APP_CLIENT_IDS` (plural, comma-separated).
-The old `COGNITO_APP_CLIENT_ID` (one id) is still read when the plural one is
-unset, so a deploy or rollback that briefly pairs old code with new settings, or
-new code with old settings, still starts. A local `.env` with only the old key
-therefore accepts web tokens only: switch to `COGNITO_APP_CLIENT_IDS=<web>,<mobile>`.
-Terraform sets both for now; drop the old key in a later release.
 
 ## User profile and onboarding
 
@@ -406,8 +415,9 @@ The one-time account setup is in [infra/bootstrap/README.md](infra/bootstrap/REA
 | `EVALUATION_MODEL` | Terraform | model that writes viva reports from transcripts, as `provider:model` (default `anthropic:claude-haiku-5-5`) |
 | `LANGSMITH_TRACING`, `LANGCHAIN_TRACING_V2` | Terraform (`false`) | never send transcripts to LangSmith |
 | `CORS_ORIGINS` | Terraform | exact browser origins, comma-separated, no wildcards |
-| `COGNITO_USER_POOL_ID`, `COGNITO_APP_CLIENT_IDS` | Terraform (from the user pool and its web and mobile app clients) | set together, or both empty (fail closed); client ids comma-separated, no empty entries |
-| `COGNITO_APP_CLIENT_ID` | Terraform (web client id) | legacy, read only when `COGNITO_APP_CLIENT_IDS` is unset; to be removed after AMBRACE-112 |
+| `COGNITO_USER_POOL_ID`, `COGNITO_APP_CLIENT_ID` | Terraform (from the user pool and its web app client) | set together, or both empty (fail closed) |
+| `COGNITO_MOBILE_APP_CLIENT_ID` | Terraform (the mobile app client) | optional; its tokens are accepted as well |
+| `GOOGLE_OAUTH_WEB_CLIENT_ID`, `GOOGLE_ANDROID_CLIENT_IDS` | Terraform (the user pool's Google client, and `google_android_client_ids`) | public ids; either unset switches native Google sign-in off |
 
 ## Privacy
 

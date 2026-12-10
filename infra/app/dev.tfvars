@@ -22,7 +22,7 @@ auth_logout_urls = [
   "http://localhost:3000/sign-in",
 ]
 
-# The mobile app ("Ambrace Dev", scheme ambrace-dev://) has its own app client. Cognito
-# sends the user back to the app itself after Google sign-in and sign-out.
-mobile_callback_urls = ["ambrace-dev://"]
-mobile_logout_urls   = ["ambrace-dev://"]
+# Google sign-in in the Android app (Android's own account sheet). List the Google Cloud
+# OAuth client ids of type Android for in.ambrace.app.dev, one per signing key.
+# Public identifiers. Empty = off.
+google_android_client_ids = ["652030700316-12kscn37l79at311mbesck2kat0bknge.apps.googleusercontent.com"]

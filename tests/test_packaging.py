@@ -34,8 +34,8 @@ def test_settings_environment_variable_contract():
         "DYNAMODB_TABLE_NAME",
         "GOOGLE_API_KEY",
         "COGNITO_USER_POOL_ID",
-        "COGNITO_APP_CLIENT_IDS",
         "COGNITO_APP_CLIENT_ID",
+        "COGNITO_MOBILE_APP_CLIENT_ID",
     } <= fields
     assert not {"MONGO_URI", "MONGO_DB_NAME", "CLERK_SECRET_KEY"} & fields
 

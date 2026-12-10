@@ -144,7 +144,7 @@ resource "aws_lambda_function" "backend" {
   layers = [var.lambda_adapter_layer_arn]
 
   environment {
-    variables = {
+    variables = merge({
       # Lambda Web Adapter contract
       AWS_LAMBDA_EXEC_WRAPPER                = "/opt/bootstrap"
       PORT                                   = "8080"
@@ -166,16 +166,15 @@ resource "aws_lambda_function" "backend" {
       LANGCHAIN_TRACING_V2 = "false"
       CORS_ORIGINS         = join(",", var.cors_allowed_origins)
       COGNITO_USER_POOL_ID = aws_cognito_user_pool.main.id
-      # Tokens from either app are accepted; any other client is refused.
-      COGNITO_APP_CLIENT_IDS = join(",", [
-        aws_cognito_user_pool_client.web.id,
-        aws_cognito_user_pool_client.mobile.id,
-      ])
-      # Legacy name, web client only: keeps the previous code release
-      # starting if a deploy or rollback runs it against this configuration.
-      # Remove in a later release, once AMBRACE-112 has been live a while.
-      COGNITO_APP_CLIENT_ID = aws_cognito_user_pool_client.web.id
-    }
+      # Tokens from the web app and from the Android app are accepted; any
+      # other client is refused.
+      COGNITO_APP_CLIENT_ID        = aws_cognito_user_pool_client.web.id
+      COGNITO_MOBILE_APP_CLIENT_ID = aws_cognito_user_pool_client.mobile.id
+      },
+      # Native Google sign-in (google_sign_in.tf); absent until configured,
+      # and then POST /api/v1/auth/google answers 404.
+      local.native_google_enabled ? local.google_sign_in_environment : {},
+    )
   }
 
   depends_on = [
@@ -184,6 +183,7 @@ resource "aws_lambda_function" "backend" {
     aws_iam_role_policy.lambda_ssm_read,
     aws_iam_role_policy.lambda_sessions,
     aws_iam_role_policy.lambda_cognito_delete_user,
+    aws_iam_role_policy.lambda_cognito_google_sign_in,
     # The app reads these parameters at import time and fails closed without them.
     aws_ssm_parameter.google_api_key,
     aws_ssm_parameter.anthropic_api_key,

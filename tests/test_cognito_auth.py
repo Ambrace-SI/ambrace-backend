@@ -174,15 +174,20 @@ def test_unconfigured_service_rejects_everything(pool_key):
 def test_provider_selection_follows_configuration(monkeypatch):
     cognito.get_auth_service.cache_clear()
     monkeypatch.setattr(cognito.settings, "COGNITO_USER_POOL_ID", None)
-    monkeypatch.setattr(cognito.settings, "COGNITO_APP_CLIENT_IDS", None)
+    monkeypatch.setattr(cognito.settings, "COGNITO_APP_CLIENT_ID", None)
+    monkeypatch.setattr(cognito.settings, "COGNITO_MOBILE_APP_CLIENT_ID", None)
     assert isinstance(cognito.get_auth_service(), UnconfiguredAuthService)
 
     cognito.get_auth_service.cache_clear()
     monkeypatch.setattr(cognito.settings, "COGNITO_USER_POOL_ID", POOL_ID)
+    monkeypatch.setattr(cognito.settings, "COGNITO_APP_CLIENT_ID", WEB_CLIENT_ID)
+    service = cognito.get_auth_service()
+    assert isinstance(service, CognitoAuthService)
+    assert service._app_client_ids == frozenset({WEB_CLIENT_ID})
+
+    cognito.get_auth_service.cache_clear()
     monkeypatch.setattr(
-        cognito.settings,
-        "COGNITO_APP_CLIENT_IDS",
-        f"{WEB_CLIENT_ID},{MOBILE_CLIENT_ID}",
+        cognito.settings, "COGNITO_MOBILE_APP_CLIENT_ID", MOBILE_CLIENT_ID
     )
     service = cognito.get_auth_service()
     assert isinstance(service, CognitoAuthService)
@@ -209,25 +214,11 @@ def test_protected_route_returns_401_when_auth_is_unconfigured(pool_key):
 
 
 @pytest.mark.parametrize(
-    "pool_id, client_ids",
-    [
-        (POOL_ID, None),
-        (None, WEB_CLIENT_ID),
-        (POOL_ID, "  "),
-        (POOL_ID, f"{WEB_CLIENT_ID},"),
-        (POOL_ID, f"{WEB_CLIENT_ID},,{MOBILE_CLIENT_ID}"),
-        (POOL_ID, " , "),
-    ],
-    ids=[
-        "no-clients",
-        "no-pool",
-        "blank-clients",
-        "trailing-comma",
-        "empty-entry",
-        "only-commas",
-    ],
+    "pool_id, client_id",
+    [(POOL_ID, None), (None, WEB_CLIENT_ID), (POOL_ID, "  ")],
+    ids=["no-client", "no-pool", "blank-client"],
 )
-def test_half_configured_cognito_is_a_startup_error(monkeypatch, pool_id, client_ids):
+def test_half_configured_cognito_is_a_startup_error(monkeypatch, pool_id, client_id):
     from pydantic import ValidationError
 
     from app.core.config import Settings
@@ -237,90 +228,44 @@ def test_half_configured_cognito_is_a_startup_error(monkeypatch, pool_id, client
         Settings(
             _env_file=None,
             COGNITO_USER_POOL_ID=pool_id,
-            COGNITO_APP_CLIENT_IDS=client_ids,
+            COGNITO_APP_CLIENT_ID=client_id,
         )
 
 
-def test_app_client_ids_are_read_as_a_comma_separated_set(monkeypatch):
+def test_the_mobile_client_cannot_stand_in_for_the_web_one(monkeypatch):
+    from pydantic import ValidationError
+
+    from app.core.config import Settings
+
+    monkeypatch.delenv("AMBRACE_SSM_PARAMETER_PREFIX", raising=False)
+    with pytest.raises(ValidationError):
+        Settings(
+            _env_file=None,
+            COGNITO_USER_POOL_ID=POOL_ID,
+            COGNITO_APP_CLIENT_ID=None,
+            COGNITO_MOBILE_APP_CLIENT_ID=MOBILE_CLIENT_ID,
+        )
+
+
+@pytest.mark.parametrize(
+    "mobile, accepted",
+    [
+        (f" {MOBILE_CLIENT_ID} ", CLIENT_IDS),
+        (None, frozenset({WEB_CLIENT_ID})),
+        ("  ", frozenset({WEB_CLIENT_ID})),
+    ],
+    ids=["web-and-mobile", "web-only", "blank-mobile"],
+)
+def test_the_accepted_clients_are_the_web_one_and_the_mobile_one(
+    monkeypatch, mobile, accepted
+):
     from app.core.config import Settings
 
     monkeypatch.delenv("AMBRACE_SSM_PARAMETER_PREFIX", raising=False)
     configured = Settings(
         _env_file=None,
         COGNITO_USER_POOL_ID=POOL_ID,
-        COGNITO_APP_CLIENT_IDS=f" {WEB_CLIENT_ID} , {MOBILE_CLIENT_ID}",
+        COGNITO_APP_CLIENT_ID=WEB_CLIENT_ID,
+        COGNITO_MOBILE_APP_CLIENT_ID=mobile,
     )
-    assert configured.cognito_app_client_ids == CLIENT_IDS
-
-    unconfigured = Settings(
-        _env_file=None, COGNITO_USER_POOL_ID=None, COGNITO_APP_CLIENT_IDS=None
-    )
-    assert unconfigured.cognito_app_client_ids == frozenset()
-
-
-def _cognito_settings(**values):
-    from app.core.config import Settings
-
-    return Settings(_env_file=None, COGNITO_USER_POOL_ID=POOL_ID, **values)
-
-
-def test_legacy_single_client_setting_still_starts_the_api(monkeypatch):
-    """New code against the previous Lambda configuration (deploy or rollback window)."""
-    monkeypatch.delenv("AMBRACE_SSM_PARAMETER_PREFIX", raising=False)
-    configured = _cognito_settings(
-        COGNITO_APP_CLIENT_IDS=None, COGNITO_APP_CLIENT_ID=f" {WEB_CLIENT_ID} "
-    )
-    assert configured.cognito_app_client_ids == frozenset({WEB_CLIENT_ID})
-
-
-def test_plural_setting_wins_over_the_legacy_one(monkeypatch):
-    monkeypatch.delenv("AMBRACE_SSM_PARAMETER_PREFIX", raising=False)
-    configured = _cognito_settings(
-        COGNITO_APP_CLIENT_IDS=f"{WEB_CLIENT_ID},{MOBILE_CLIENT_ID}",
-        COGNITO_APP_CLIENT_ID="some-other-client",
-    )
-    assert configured.cognito_app_client_ids == CLIENT_IDS
-
-
-def test_legacy_setting_is_one_id_and_never_split(monkeypatch):
-    """A comma in the old key is not a list: it matches no real client, so it fails closed."""
-    monkeypatch.delenv("AMBRACE_SSM_PARAMETER_PREFIX", raising=False)
-    configured = _cognito_settings(
-        COGNITO_APP_CLIENT_IDS=None,
-        COGNITO_APP_CLIENT_ID=f"{WEB_CLIENT_ID},{MOBILE_CLIENT_ID}",
-    )
-    assert configured.cognito_app_client_ids == frozenset(
-        {f"{WEB_CLIENT_ID},{MOBILE_CLIENT_ID}"}
-    )
-
-
-@pytest.mark.parametrize("legacy", [None, "", "   "], ids=["unset", "empty", "blank"])
-def test_pool_without_either_client_setting_is_a_startup_error(monkeypatch, legacy):
-    from pydantic import ValidationError
-
-    monkeypatch.delenv("AMBRACE_SSM_PARAMETER_PREFIX", raising=False)
-    with pytest.raises(ValidationError):
-        _cognito_settings(COGNITO_APP_CLIENT_IDS=None, COGNITO_APP_CLIENT_ID=legacy)
-
-
-def test_bad_plural_setting_is_not_rescued_by_the_legacy_one(monkeypatch):
-    """A malformed new value is a deployment mistake even when the old key is present."""
-    from pydantic import ValidationError
-
-    monkeypatch.delenv("AMBRACE_SSM_PARAMETER_PREFIX", raising=False)
-    with pytest.raises(ValidationError):
-        _cognito_settings(
-            COGNITO_APP_CLIENT_IDS=f"{WEB_CLIENT_ID},",
-            COGNITO_APP_CLIENT_ID=WEB_CLIENT_ID,
-        )
-
-
-def test_legacy_client_alone_reaches_the_verifier(monkeypatch):
-    cognito.get_auth_service.cache_clear()
-    monkeypatch.setattr(cognito.settings, "COGNITO_USER_POOL_ID", POOL_ID)
-    monkeypatch.setattr(cognito.settings, "COGNITO_APP_CLIENT_IDS", None)
-    monkeypatch.setattr(cognito.settings, "COGNITO_APP_CLIENT_ID", WEB_CLIENT_ID)
-    service = cognito.get_auth_service()
-    assert isinstance(service, CognitoAuthService)
-    assert service._app_client_ids == frozenset({WEB_CLIENT_ID})
-    cognito.get_auth_service.cache_clear()
+    assert configured.cognito_app_client_ids == accepted
