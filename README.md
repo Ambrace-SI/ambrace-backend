@@ -72,8 +72,17 @@ mobile app sends the resulting access token to this API.
   values to Cognito. Until then Google sign-in does not work and the deployment
   log shows a warning; email and password sign-in works regardless. A malformed
   value stops the deployment with a clear error. Rotation is the same two steps.
-- **Not linked on the web:** the same email used once with Google and once with
-  a password on the web is two separate accounts for now (AMBRACE-118).
+- **One account on the web (AMBRACE-118):** the first time a Google account
+  signs in on the web, Cognito's pre sign-up trigger
+  (`app/google_sign_in/pre_sign_up.py`, function
+  `ambrace-<env>-google-web-link`) links it to the email/password user with
+  the same address, if there is one. Only for a verified Gmail address (a
+  Google Workspace address cannot be recognised here and still gets its own
+  account), and only when that user is confirmed, enabled and has no Google
+  account linked. Cognito ends the sign-in that made the link with an error;
+  the next one reaches the linked account. Every sign-up in the pool passes
+  through this trigger. Not covered: signing up with a password for an address
+  that already has a Google account still makes a second account.
 - **Google sign-in in the Android app (AMBRACE-119):** the app gets a Google ID
   token from Android's own account sheet; no browser opens.
   `POST /api/v1/auth/google` (public, `app/services/google_sign_in_service.py`)

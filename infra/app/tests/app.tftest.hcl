@@ -414,8 +414,12 @@ run "native_google_sign_in_is_off_until_android_clients_are_listed" {
     error_message = "Without Android client ids nothing for native Google sign-in may be created."
   }
   assert {
-    condition     = length(aws_cognito_user_pool.main.lambda_config) == 0
-    error_message = "Without Android client ids the user pool must have no triggers."
+    condition = (
+      aws_cognito_user_pool.main.lambda_config[0].define_auth_challenge == null &&
+      aws_cognito_user_pool.main.lambda_config[0].create_auth_challenge == null &&
+      aws_cognito_user_pool.main.lambda_config[0].verify_auth_challenge_response == null
+    )
+    error_message = "Without Android client ids the user pool must have no custom sign-in triggers."
   }
   assert {
     condition     = length(aws_apigatewayv2_route.google_sign_in) == 0 && length(aws_apigatewayv2_stage.default.route_settings) == 0
@@ -528,4 +532,53 @@ run "rejects_an_android_client_id_listed_twice" {
   }
 
   expect_failures = [var.google_android_client_ids]
+}
+
+# ------------------------------------------------------------------------------
+# One account per person on the web (AMBRACE-118)
+# ------------------------------------------------------------------------------
+
+run "a_first_google_sign_in_on_the_web_can_be_linked" {
+  command = plan
+
+  assert {
+    condition = (
+      aws_lambda_function.google_web_link.function_name == "ambrace-dev-google-web-link" &&
+      aws_lambda_function.google_web_link.handler == "app.google_sign_in.pre_sign_up.handler" &&
+      aws_lambda_function.google_web_link.runtime == "python3.13" &&
+      aws_lambda_function.google_web_link.architectures == tolist(["arm64"]) &&
+      aws_lambda_function.google_web_link.timeout <= 5 &&
+      aws_lambda_function.google_web_link.layers == null &&
+      length(aws_lambda_function.google_web_link.environment) == 0
+    )
+    error_message = "The pre sign-up trigger runs as a plain arm64 Python handler with no settings, within Cognito's five seconds."
+  }
+  assert {
+    condition     = length(aws_cognito_user_pool.main.lambda_config) == 1
+    error_message = "The user pool must call the pre sign-up trigger in every environment, with or without native Google sign-in."
+  }
+  assert {
+    condition = toset(data.aws_iam_policy_document.google_web_link_cognito.statement[0].actions) == toset([
+      "cognito-idp:AdminGetUser",
+      "cognito-idp:AdminLinkProviderForUser",
+    ])
+    error_message = "The trigger may read one user and link Google to it, and nothing else: no search, create, change or delete."
+  }
+  assert {
+    condition     = aws_iam_role.google_web_link.permissions_boundary == "arn:aws:iam::798299234172:policy/ambrace-dev-runtime-boundary"
+    error_message = "The trigger role must carry the runtime boundary."
+  }
+  assert {
+    condition     = aws_cloudwatch_log_group.google_web_link.name == "/aws/lambda/ambrace-dev-google-web-link" && aws_cloudwatch_log_group.google_web_link.retention_in_days == 14
+    error_message = "The trigger log group must be managed here, with retention."
+  }
+  assert {
+    condition = (
+      aws_lambda_permission.google_web_link_cognito.principal == "cognito-idp.amazonaws.com" &&
+      aws_lambda_permission.google_web_link_cognito.action == "lambda:InvokeFunction" &&
+      aws_lambda_permission.google_web_link_cognito.source_account == "798299234172" &&
+      aws_lambda_permission.google_web_link_cognito.source_arn == "arn:aws:cognito-idp:ap-south-1:798299234172:userpool/*"
+    )
+    error_message = "Only Cognito, for a user pool of this account, may invoke the trigger."
+  }
 }
