@@ -54,21 +54,26 @@ resource "aws_cognito_user_pool" "main" {
 
   mfa_configuration = "OFF"
 
-  # Native Google sign-in in the Android app (google_sign_in.tf). These three
-  # run only for the custom sign-in flow, which only the mobile client allows.
-  dynamic "lambda_config" {
-    for_each = local.native_google_enabled ? [1] : []
+  # Before a sign-up: link a first Google sign-in on the web to the
+  # email/password user with the same address (google_web_link.tf).
+  #
+  # The other three are native Google sign-in in the Android app
+  # (google_sign_in.tf). They run only for the custom sign-in flow, which only
+  # the mobile client allows, and exist only once that is configured.
+  lambda_config {
+    pre_sign_up = aws_lambda_function.google_web_link.arn
 
-    content {
-      define_auth_challenge          = aws_lambda_function.google_sign_in[0].arn
-      create_auth_challenge          = aws_lambda_function.google_sign_in[0].arn
-      verify_auth_challenge_response = aws_lambda_function.google_sign_in[0].arn
-    }
+    define_auth_challenge          = local.native_google_enabled ? aws_lambda_function.google_sign_in[0].arn : null
+    create_auth_challenge          = local.native_google_enabled ? aws_lambda_function.google_sign_in[0].arn : null
+    verify_auth_challenge_response = local.native_google_enabled ? aws_lambda_function.google_sign_in[0].arn : null
   }
 
   # Deleting the pool deletes every user account. Blocked in AWS and in
   # Terraform.
   deletion_protection = "ACTIVE"
+
+  # The pre sign-up trigger is set only once Cognito may invoke it.
+  depends_on = [aws_lambda_permission.google_web_link_cognito]
 
   lifecycle {
     prevent_destroy = true
