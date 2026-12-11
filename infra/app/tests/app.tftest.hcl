@@ -582,3 +582,37 @@ run "a_first_google_sign_in_on_the_web_can_be_linked" {
     error_message = "Only Cognito, for a user pool of this account, may invoke the trigger."
   }
 }
+
+run "content_reports_without_an_email" {
+  command = plan
+
+  assert {
+    condition     = aws_cloudwatch_log_metric_filter.content_reports.pattern == "\"event=ai_content_reported\""
+    error_message = "The filter must count the backend's report log line (app/services/content_report_service.py)."
+  }
+  assert {
+    condition     = aws_cloudwatch_log_metric_filter.content_reports.log_group_name == "/aws/lambda/ambrace-dev-backend"
+    error_message = "The filter must read the backend's own log group."
+  }
+  assert {
+    condition     = length(aws_sns_topic_subscription.content_reports_email) == 0
+    error_message = "No email is subscribed until one is set."
+  }
+}
+
+run "content_reports_email_someone" {
+  command = plan
+
+  variables {
+    content_report_alert_email = "alerts@example.com"
+  }
+
+  assert {
+    condition     = aws_sns_topic_subscription.content_reports_email[0].protocol == "email"
+    error_message = "A set address gets an email subscription."
+  }
+  assert {
+    condition     = aws_cloudwatch_metric_alarm.content_reports.threshold == 1 && aws_cloudwatch_metric_alarm.content_reports.treat_missing_data == "notBreaching"
+    error_message = "One report is enough to alarm, and quiet periods are not alarms."
+  }
+}

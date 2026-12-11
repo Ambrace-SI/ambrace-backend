@@ -32,6 +32,7 @@ from app.core.auth.cognito_admin import get_user_directory
 from app.core.config import settings
 from app.db.account_repository import AccountRepository
 from app.db.assignment_repository import AssignmentRepository
+from app.db.content_report_repository import ContentReportRepository
 from app.db.database import get_repository, init_db
 from app.db.group_repository import GroupRepository
 from app.db.insight_repository import InsightRepository
@@ -48,6 +49,7 @@ from app.services.assignment_service import (
     AssignmentService,
 )
 from app.services.class_insight_service import ClassInsightService
+from app.services.content_report_service import ContentReportService
 from app.services.gemini_service import GeminiService
 from app.services.google_sign_in_service import GoogleSignInService
 from app.services.group_service import GroupService
@@ -146,6 +148,17 @@ async def get_viva_service(
         # The board comes from the student's profile.
         profiles=ProfileRepository(sessions.client, sessions.table_name),
         transcripts=TranscriptRepository(sessions.client, sessions.table_name),
+    )
+
+
+async def get_content_report_service(
+    current_user: CurrentUser,
+) -> ContentReportService:
+    """Reports of what Ambrace said (AMBRACE-114), after authentication."""
+    await init_db()
+    sessions = get_repository()
+    return ContentReportService(
+        ContentReportRepository(sessions.client, sessions.table_name)
     )
 
 

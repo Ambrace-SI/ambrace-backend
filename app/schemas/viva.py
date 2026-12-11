@@ -246,3 +246,23 @@ class RenameSessionRequest(BaseModel):
         max_length=200,
         description="New title for the session (1-200 characters)",
     )
+
+
+class ReportProblemRequest(BaseModel):
+    """A student flags something Ambrace said (AMBRACE-114).
+
+    `where` is the live viva or its written report. `at_seconds` is how far
+    into the viva it was sent from the live screen, so the reviewer can find
+    the moment in the transcript.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    reason: Literal["wrong", "inappropriate", "unsafe", "other"]
+    where: Literal["live", "report"]
+    note: str | None = Field(default=None, max_length=500)
+    at_seconds: int | None = Field(default=None, ge=0, le=3600)
+
+
+class ReportProblemResponse(BaseModel):
+    status: Literal["received"] = "received"

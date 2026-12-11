@@ -160,6 +160,18 @@ data "aws_iam_policy_document" "deploy_app" {
     resources = ["*"]
   }
 
+  # Read-only listings Terraform uses to refresh the AI content report alarm
+  # (infra/app/content_reports.tf, AMBRACE-114).
+  statement {
+    sid    = "AlarmDiscovery"
+    effect = "Allow"
+    actions = [
+      "logs:DescribeMetricFilters",
+      "cloudwatch:DescribeAlarms",
+    ]
+    resources = ["*"]
+  }
+
   statement {
     sid    = "LambdaLogGroups"
     effect = "Allow"
@@ -175,6 +187,59 @@ data "aws_iam_policy_document" "deploy_app" {
     resources = [
       "arn:aws:logs:${local.aws_region}:${local.account_id}:log-group:/aws/lambda/${local.name_prefix}-*",
       "arn:aws:logs:${local.aws_region}:${local.account_id}:log-group:/aws/lambda/${local.name_prefix}-*:*",
+    ]
+  }
+
+  # The metric filter that counts AI content reports in the backend's logs.
+  statement {
+    sid    = "LambdaLogMetricFilters"
+    effect = "Allow"
+    actions = [
+      "logs:PutMetricFilter",
+      "logs:DeleteMetricFilter",
+    ]
+    resources = [
+      "arn:aws:logs:${local.aws_region}:${local.account_id}:log-group:/aws/lambda/${local.name_prefix}-*",
+      "arn:aws:logs:${local.aws_region}:${local.account_id}:log-group:/aws/lambda/${local.name_prefix}-*:*",
+    ]
+  }
+
+  statement {
+    sid    = "Alarms"
+    effect = "Allow"
+    actions = [
+      "cloudwatch:PutMetricAlarm",
+      "cloudwatch:DeleteAlarms",
+      "cloudwatch:ListTagsForResource",
+      "cloudwatch:TagResource",
+      "cloudwatch:UntagResource",
+    ]
+    resources = [
+      "arn:aws:cloudwatch:${local.aws_region}:${local.account_id}:alarm:${local.name_prefix}-*",
+    ]
+  }
+
+  # The topic the alarm emails through, and its email subscription. A
+  # subscription ARN is the topic ARN plus an id, so one pattern covers both.
+  statement {
+    sid    = "AlertTopics"
+    effect = "Allow"
+    actions = [
+      "sns:CreateTopic",
+      "sns:DeleteTopic",
+      "sns:GetTopicAttributes",
+      "sns:SetTopicAttributes",
+      "sns:ListSubscriptionsByTopic",
+      "sns:Subscribe",
+      "sns:Unsubscribe",
+      "sns:GetSubscriptionAttributes",
+      "sns:SetSubscriptionAttributes",
+      "sns:ListTagsForResource",
+      "sns:TagResource",
+      "sns:UntagResource",
+    ]
+    resources = [
+      "arn:aws:sns:${local.aws_region}:${local.account_id}:${local.name_prefix}-*",
     ]
   }
 

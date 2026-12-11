@@ -315,6 +315,56 @@ def test_a_google_user_is_deleted_by_their_cognito_username(world):
     assert not world.cognito_user_exists(username)
 
 
+def test_reports_of_what_ambrace_said_go_with_the_account(classroom):
+    """AMBRACE-114: a report is the student's data and may hold their own words."""
+    from app.db.content_report_repository import (
+        ContentReport,
+        ContentReportRepository,
+    )
+
+    world = classroom
+    reports = ContentReportRepository(world.client, TABLE)
+    for index, reason in enumerate(("wrong", "unsafe"), start=1):
+        session_id = f"2026120909000000000{index}-" + "a" * 32
+        world.add_viva("riya", session_id)
+        run(
+            reports.save(
+                ContentReport(
+                    user_id="riya",
+                    session_id=session_id,
+                    reason=reason,
+                    where="report",
+                    created_at=NOW,
+                    note="It said my school is closed",
+                )
+            )
+        )
+    world.add_viva("aman", "20261209090000000009-" + "b" * 32)
+    run(
+        reports.save(
+            ContentReport(
+                user_id="aman",
+                session_id="20261209090000000009-" + "b" * 32,
+                reason="other",
+                where="live",
+                created_at=NOW,
+            )
+        )
+    )
+
+    def flags(user_id):
+        return {key for key in user_keys(world, user_id) if key[1].startswith("FLAG#")}
+
+    assert len(flags("riya")) == 2
+
+    assert (
+        world.as_user("riya", "riya-username").delete("/api/v1/me").status_code == 204
+    )
+
+    assert flags("riya") == set()
+    assert len(flags("aman")) == 1
+
+
 # ------------------------------------------------------------- idempotency
 
 

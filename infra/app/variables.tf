@@ -225,3 +225,9 @@ variable "auth_logout_urls" {
     error_message = "Each sign-out URL must be the web app's sign-in page: https://<host>/sign-in, or http://localhost:<port>/sign-in for local development. The bare site address is refused by Cognito at sign-out."
   }
 }
+
+variable "content_report_alert_email" {
+  description = "Who is emailed when a student reports something Ambrace said (AMBRACE-114). Empty = no email; reports are still kept and counted."
+  type        = string
+  default     = ""
+}

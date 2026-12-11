@@ -292,6 +292,7 @@ model) and `CLASS_INSIGHT_MODEL`; `scripts/eval_insights.py` compares providers.
 | `GET /api/v1/viva/history` | My vivas, paged with `limit` and `cursor`. |
 | `GET /api/v1/viva/{id}` | One viva with its feedback. |
 | `PATCH /api/v1/viva/{id}/rename`, `POST /api/v1/viva/{id}/abandon`, `DELETE /api/v1/viva/{id}` | Manage my own vivas. |
+| `POST /api/v1/viva/{id}/report-problem` | Report something Ambrace said in this viva or its report: `201`. My own session only (else `404`); at most 5 per session (`429`). See [docs/content-reports.md](docs/content-reports.md). |
 
 The live examiner only examines: its `conclude_viva` tool takes no arguments,
 and the viva ends once the chosen scope is covered. The board comes from the

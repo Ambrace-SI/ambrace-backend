@@ -11,10 +11,12 @@ from slowapi.util import get_remote_address
 from app.api.deps import (
     CurrentUser,
     account_deleted_error,
+    get_content_report_service,
     get_viva_feedback_service,
     get_viva_service,
 )
 from app.db.account_fence import AccountClosed
+from app.db.content_report_repository import TooManyReports
 from app.db.models import SESSION_ID_PATTERN
 from app.db.session_repository import (
     RepositoryUnavailable,
@@ -28,10 +30,13 @@ from app.schemas.viva import (
     FeedbackResponse,
     HistoryResponse,
     RenameSessionRequest,
+    ReportProblemRequest,
+    ReportProblemResponse,
     VivaSessionDetailResponse,
     VivaStartRequest,
     VivaStartResponse,
 )
+from app.services.content_report_service import ContentReportService
 from app.services.gemini_service import GeminiTokenUnavailable
 from app.services.viva_feedback_service import (
     FeedbackFailed,
@@ -45,6 +50,7 @@ router = APIRouter()
 limiter = Limiter(key_func=get_remote_address)
 Service = Annotated[VivaService, Depends(get_viva_service)]
 FeedbackService = Annotated[VivaFeedbackService, Depends(get_viva_feedback_service)]
+ReportService = Annotated[ContentReportService, Depends(get_content_report_service)]
 SessionIdPath = Annotated[str, Path(pattern=SESSION_ID_PATTERN, max_length=53)]
 
 
@@ -74,6 +80,10 @@ async def _run[T](operation: Awaitable[T], event: str, failure: str) -> T:
             503,
             "Your feedback could not be written this time. Please retry.",
             headers={"Retry-After": "2"},
+        ) from None
+    except TooManyReports:
+        raise HTTPException(
+            429, "We already have your reports for this viva. Thank you."
         ) from None
     except SessionTooLarge:
         raise HTTPException(413, "Session data exceeds the supported size.") from None
@@ -148,6 +158,41 @@ async def generate_feedback(
         "viva_feedback_failed",
         "Failed to write your feedback. Please try again.",
     )
+
+
+@router.post(
+    "/{session_id}/report-problem",
+    response_model=ReportProblemResponse,
+    status_code=201,
+)
+# One scope for every session: by default slowapi counts each URL apart.
+@limiter.shared_limit("10/minute", scope="report-problem")
+async def report_problem(
+    request: Request,
+    session_id: SessionIdPath,
+    report: ReportProblemRequest,
+    service: ReportService,
+    current_user: CurrentUser,
+):
+    """Flag something Ambrace said in this viva or its report (AMBRACE-114).
+
+    Only the student's own session can be reported; any other is a 404. Each
+    session takes at most MAX_REPORTS_PER_SESSION, and all reports from one
+    address share 10 a minute, across every session.
+    """
+    await _run(
+        service.report(
+            user_id=current_user.user_id,
+            session_id=session_id,
+            reason=report.reason,
+            where=report.where,
+            note=report.note,
+            at_seconds=report.at_seconds,
+        ),
+        "viva_report_problem_failed",
+        "Your report could not be sent. Please try again.",
+    )
+    return ReportProblemResponse()
 
 
 @router.get("/history", response_model=HistoryResponse)
