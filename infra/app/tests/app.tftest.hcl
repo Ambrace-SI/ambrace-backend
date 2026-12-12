@@ -349,3 +349,236 @@ run "sign_out_returns_to_the_sign_in_page" {
     error_message = "The web client must allow sign-out to return to the sign-in page."
   }
 }
+
+run "mobile_client_has_no_browser_sign_in" {
+  command = plan
+
+  assert {
+    condition     = aws_cognito_user_pool_client.mobile.generate_secret == false
+    error_message = "An app cannot keep a client secret."
+  }
+  assert {
+    condition     = aws_cognito_user_pool_client.mobile.allowed_oauth_flows_user_pool_client == false && length(aws_cognito_user_pool_client.mobile.allowed_oauth_flows) == 0 && length(aws_cognito_user_pool_client.mobile.callback_urls) == 0 && length(aws_cognito_user_pool_client.mobile.logout_urls) == 0
+    error_message = "The mobile client has no hosted pages and no redirect addresses: the app never opens a browser."
+  }
+  assert {
+    condition = (
+      aws_cognito_user_pool_client.mobile.access_token_validity == aws_cognito_user_pool_client.web.access_token_validity &&
+      aws_cognito_user_pool_client.mobile.id_token_validity == aws_cognito_user_pool_client.web.id_token_validity &&
+      aws_cognito_user_pool_client.mobile.refresh_token_validity == aws_cognito_user_pool_client.web.refresh_token_validity &&
+      aws_cognito_user_pool_client.mobile.enable_token_revocation == true &&
+      aws_cognito_user_pool_client.mobile.prevent_user_existence_errors == "ENABLED"
+    )
+    error_message = "The mobile client must keep the web client's token lifetimes, revocation and user-existence protection."
+  }
+  assert {
+    condition     = toset(aws_cognito_user_pool_client.web.callback_urls) == toset(["https://app-dev.ambrace.in/auth/callback", "http://localhost:3000/auth/callback"])
+    error_message = "The web client must keep its own https-only addresses."
+  }
+}
+
+
+run "api_accepts_tokens_from_both_app_clients" {
+  command = plan
+
+  override_resource {
+    target          = aws_cognito_user_pool_client.web
+    values          = { id = "webclientid" }
+    override_during = plan
+  }
+  override_resource {
+    target          = aws_cognito_user_pool_client.mobile
+    values          = { id = "mobileclientid" }
+    override_during = plan
+  }
+
+  assert {
+    condition     = aws_lambda_function.backend.environment[0].variables.COGNITO_APP_CLIENT_ID == "webclientid"
+    error_message = "The web client's setting keeps its name and value."
+  }
+  assert {
+    condition     = aws_lambda_function.backend.environment[0].variables.COGNITO_MOBILE_APP_CLIENT_ID == "mobileclientid"
+    error_message = "The API must accept the mobile app's client as well."
+  }
+}
+
+# ------------------------------------------------------------------------------
+# Native Google sign-in for the Android app (AMBRACE-119)
+# ------------------------------------------------------------------------------
+
+run "native_google_sign_in_is_off_until_android_clients_are_listed" {
+  command = plan
+
+  assert {
+    condition     = length(aws_lambda_function.google_sign_in) == 0 && length(aws_iam_role.google_sign_in) == 0 && length(aws_iam_role_policy.lambda_cognito_google_sign_in) == 0
+    error_message = "Without Android client ids nothing for native Google sign-in may be created."
+  }
+  assert {
+    condition = (
+      aws_cognito_user_pool.main.lambda_config[0].define_auth_challenge == null &&
+      aws_cognito_user_pool.main.lambda_config[0].create_auth_challenge == null &&
+      aws_cognito_user_pool.main.lambda_config[0].verify_auth_challenge_response == null
+    )
+    error_message = "Without Android client ids the user pool must have no custom sign-in triggers."
+  }
+  assert {
+    condition     = length(aws_apigatewayv2_route.google_sign_in) == 0 && length(aws_apigatewayv2_stage.default.route_settings) == 0
+    error_message = "Without Android client ids the sign-in route and its throttle must not exist."
+  }
+  assert {
+    condition     = toset(aws_cognito_user_pool_client.mobile.explicit_auth_flows) == toset(["ALLOW_USER_SRP_AUTH", "ALLOW_REFRESH_TOKEN_AUTH"])
+    error_message = "Without Android client ids the mobile client must not allow the custom flow."
+  }
+  assert {
+    condition     = !contains(keys(aws_lambda_function.backend.environment[0].variables), "GOOGLE_ANDROID_CLIENT_IDS")
+    error_message = "Without Android client ids the API must leave native Google sign-in switched off."
+  }
+}
+
+run "native_google_sign_in_is_wired_for_the_mobile_client_only" {
+  command = plan
+
+  variables {
+    google_android_client_ids = ["111-debug.apps.googleusercontent.com", "111-release.apps.googleusercontent.com"]
+  }
+
+  assert {
+    condition     = contains(aws_cognito_user_pool_client.mobile.explicit_auth_flows, "ALLOW_CUSTOM_AUTH")
+    error_message = "The mobile client must allow the custom flow once native Google sign-in is configured."
+  }
+  assert {
+    condition     = toset(aws_cognito_user_pool_client.web.explicit_auth_flows) == toset(["ALLOW_USER_SRP_AUTH", "ALLOW_REFRESH_TOKEN_AUTH"])
+    error_message = "The web client must never allow the custom flow: the triggers trust that only the app reaches them."
+  }
+  assert {
+    condition     = !contains(aws_cognito_user_pool_client.mobile.explicit_auth_flows, "ALLOW_USER_PASSWORD_AUTH") && !contains(aws_cognito_user_pool_client.mobile.explicit_auth_flows, "ALLOW_ADMIN_USER_PASSWORD_AUTH")
+    error_message = "The mobile client must never send a password in the clear."
+  }
+  assert {
+    condition = (
+      aws_lambda_function.google_sign_in[0].function_name == "ambrace-dev-google-sign-in" &&
+      aws_lambda_function.google_sign_in[0].handler == "app.google_sign_in.triggers.handler" &&
+      aws_lambda_function.google_sign_in[0].runtime == "python3.13" &&
+      aws_lambda_function.google_sign_in[0].architectures == tolist(["arm64"]) &&
+      aws_lambda_function.google_sign_in[0].timeout <= 5 &&
+      aws_lambda_function.google_sign_in[0].layers == null
+    )
+    error_message = "The triggers run as a plain arm64 Python handler that answers within Cognito's five seconds."
+  }
+  assert {
+    condition = (
+      contains(keys(aws_lambda_function.google_sign_in[0].environment[0].variables), "GOOGLE_OAUTH_WEB_CLIENT_ID") &&
+      aws_lambda_function.google_sign_in[0].environment[0].variables.GOOGLE_ANDROID_CLIENT_IDS == "111-debug.apps.googleusercontent.com,111-release.apps.googleusercontent.com" &&
+      length(aws_lambda_function.google_sign_in[0].environment[0].variables) == 2
+    )
+    error_message = "The triggers get the Google web client the user pool uses, the Android clients, and nothing else (no secrets, no table)."
+  }
+  assert {
+    condition = (
+      contains(keys(aws_lambda_function.backend.environment[0].variables), "GOOGLE_OAUTH_WEB_CLIENT_ID") &&
+      aws_lambda_function.backend.environment[0].variables.GOOGLE_ANDROID_CLIENT_IDS == "111-debug.apps.googleusercontent.com,111-release.apps.googleusercontent.com"
+    )
+    error_message = "The API must check Google tokens against the same clients as the triggers."
+  }
+  assert {
+    condition     = aws_iam_role.google_sign_in[0].permissions_boundary == "arn:aws:iam::798299234172:policy/ambrace-dev-runtime-boundary"
+    error_message = "The trigger role must carry the runtime boundary."
+  }
+  assert {
+    condition     = aws_cloudwatch_log_group.google_sign_in[0].name == "/aws/lambda/ambrace-dev-google-sign-in" && aws_cloudwatch_log_group.google_sign_in[0].retention_in_days == 14
+    error_message = "The trigger log group must be managed here, with retention."
+  }
+  assert {
+    condition     = aws_lambda_permission.google_sign_in_cognito[0].principal == "cognito-idp.amazonaws.com" && aws_lambda_permission.google_sign_in_cognito[0].action == "lambda:InvokeFunction"
+    error_message = "Only Cognito may invoke the triggers."
+  }
+  assert {
+    condition     = aws_cognito_user_pool.main.user_pool_tier == "LITE"
+    error_message = "Custom sign-in triggers are part of the Lite plan; the plan must not change."
+  }
+  assert {
+    condition = (
+      aws_apigatewayv2_route.google_sign_in[0].route_key == "POST /api/v1/auth/google" &&
+      one(aws_apigatewayv2_stage.default.route_settings).route_key == "POST /api/v1/auth/google" &&
+      one(aws_apigatewayv2_stage.default.route_settings).throttling_rate_limit < var.api_throttling_rate_limit &&
+      one(aws_apigatewayv2_stage.default.route_settings).throttling_burst_limit < var.api_throttling_burst_limit
+    )
+    error_message = "The public sign-in route needs its own, lower throttle inside the API-wide one."
+  }
+  assert {
+    condition = (
+      toset(data.aws_iam_policy_document.lambda_cognito_google_sign_in.statement[0].actions) ==
+      toset(["cognito-idp:AdminGetUser", "cognito-idp:AdminCreateUser", "cognito-idp:AdminSetUserPassword", "cognito-idp:AdminLinkProviderForUser"])
+    )
+    error_message = "Sign-in may read, create and link single users: never search the pool or delete a user."
+  }
+}
+
+run "rejects_an_android_client_id_that_is_not_one" {
+  command = plan
+
+  variables {
+    google_android_client_ids = ["in.ambrace.app.dev"]
+  }
+
+  expect_failures = [var.google_android_client_ids]
+}
+
+run "rejects_an_android_client_id_listed_twice" {
+  command = plan
+
+  variables {
+    google_android_client_ids = ["111-debug.apps.googleusercontent.com", "111-debug.apps.googleusercontent.com"]
+  }
+
+  expect_failures = [var.google_android_client_ids]
+}
+
+# ------------------------------------------------------------------------------
+# One account per person on the web (AMBRACE-118)
+# ------------------------------------------------------------------------------
+
+run "a_first_google_sign_in_on_the_web_can_be_linked" {
+  command = plan
+
+  assert {
+    condition = (
+      aws_lambda_function.google_web_link.function_name == "ambrace-dev-google-web-link" &&
+      aws_lambda_function.google_web_link.handler == "app.google_sign_in.pre_sign_up.handler" &&
+      aws_lambda_function.google_web_link.runtime == "python3.13" &&
+      aws_lambda_function.google_web_link.architectures == tolist(["arm64"]) &&
+      aws_lambda_function.google_web_link.timeout <= 5 &&
+      aws_lambda_function.google_web_link.layers == null &&
+      length(aws_lambda_function.google_web_link.environment) == 0
+    )
+    error_message = "The pre sign-up trigger runs as a plain arm64 Python handler with no settings, within Cognito's five seconds."
+  }
+  assert {
+    condition     = length(aws_cognito_user_pool.main.lambda_config) == 1
+    error_message = "The user pool must call the pre sign-up trigger in every environment, with or without native Google sign-in."
+  }
+  assert {
+    condition = toset(data.aws_iam_policy_document.google_web_link_cognito.statement[0].actions) == toset([
+      "cognito-idp:AdminGetUser",
+      "cognito-idp:AdminLinkProviderForUser",
+    ])
+    error_message = "The trigger may read one user and link Google to it, and nothing else: no search, create, change or delete."
+  }
+  assert {
+    condition     = aws_iam_role.google_web_link.permissions_boundary == "arn:aws:iam::798299234172:policy/ambrace-dev-runtime-boundary"
+    error_message = "The trigger role must carry the runtime boundary."
+  }
+  assert {
+    condition     = aws_cloudwatch_log_group.google_web_link.name == "/aws/lambda/ambrace-dev-google-web-link" && aws_cloudwatch_log_group.google_web_link.retention_in_days == 14
+    error_message = "The trigger log group must be managed here, with retention."
+  }
+  assert {
+    condition = (
+      aws_lambda_permission.google_web_link_cognito.principal == "cognito-idp.amazonaws.com" &&
+      aws_lambda_permission.google_web_link_cognito.action == "lambda:InvokeFunction" &&
+      aws_lambda_permission.google_web_link_cognito.source_account == "798299234172" &&
+      aws_lambda_permission.google_web_link_cognito.source_arn == "arn:aws:cognito-idp:ap-south-1:798299234172:userpool/*"
+    )
+    error_message = "Only Cognito, for a user pool of this account, may invoke the trigger."
+  }
+}

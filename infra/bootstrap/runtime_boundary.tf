@@ -77,15 +77,35 @@ data "aws_iam_policy_document" "runtime_boundary" {
     }
   }
 
-  # Needed by the Cognito pre-sign-up trigger that links a Google sign-in to an
-  # existing email/password user with the same verified email.
+  # Linking a Google sign-in to the email/password user with the same verified
+  # email, so one person has one account. Used by native Google sign-in in the
+  # Android app (POST /api/v1/auth/google, AMBRACE-119), which also creates the
+  # user for a first-time Google sign-in and gives it a random password nobody
+  # knows. The app role narrows this to its own environment's pool ARN.
   statement {
     sid    = "LinkFederatedUsers"
     effect = "Allow"
     actions = [
-      "cognito-idp:ListUsers",
       "cognito-idp:AdminGetUser",
       "cognito-idp:AdminLinkProviderForUser",
+      "cognito-idp:AdminCreateUser",
+      "cognito-idp:AdminSetUserPassword",
+    ]
+    resources = [
+      "arn:aws:cognito-idp:${local.aws_region}:${local.account_id}:userpool/*",
+    ]
+  }
+
+  # Account deletion (DELETE /api/v1/me, AMBRACE-109): the backend revokes the
+  # user's refresh tokens and deletes the user. Users are deleted server-side
+  # because Google users cannot call the client-side DeleteUser. The app role
+  # narrows this to its own environment's pool ARN.
+  statement {
+    sid    = "DeleteUsersOnRequest"
+    effect = "Allow"
+    actions = [
+      "cognito-idp:AdminUserGlobalSignOut",
+      "cognito-idp:AdminDeleteUser",
     ]
     resources = [
       "arn:aws:cognito-idp:${local.aws_region}:${local.account_id}:userpool/*",

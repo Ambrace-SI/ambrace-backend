@@ -93,6 +93,11 @@ output "cognito_app_client_id" {
   value       = aws_cognito_user_pool_client.web.id
 }
 
+output "cognito_mobile_app_client_id" {
+  description = "Cognito app client the mobile app signs in with (EXPO_PUBLIC_COGNITO_CLIENT_ID). Not a secret."
+  value       = aws_cognito_user_pool_client.mobile.id
+}
+
 output "cognito_issuer" {
   description = "Issuer of the tokens this API accepts."
   value       = "https://cognito-idp.${local.aws_region}.amazonaws.com/${aws_cognito_user_pool.main.id}"

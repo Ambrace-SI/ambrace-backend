@@ -102,6 +102,26 @@ data "aws_iam_policy_document" "lambda_ssm_read" {
   }
 }
 
+# Account deletion (DELETE /api/v1/me): sign the user out everywhere, then delete
+# them. Only these two actions, only on this environment's user pool.
+resource "aws_iam_role_policy" "lambda_cognito_delete_user" {
+  name   = "${local.name_prefix}-lambda-cognito-delete-user"
+  role   = aws_iam_role.lambda_runtime.id
+  policy = data.aws_iam_policy_document.lambda_cognito_delete_user.json
+}
+
+data "aws_iam_policy_document" "lambda_cognito_delete_user" {
+  statement {
+    sid    = "DeleteUsersOfThisPool"
+    effect = "Allow"
+    actions = [
+      "cognito-idp:AdminUserGlobalSignOut",
+      "cognito-idp:AdminDeleteUser",
+    ]
+    resources = [aws_cognito_user_pool.main.arn]
+  }
+}
+
 # ==============================================================================
 # Lambda function (FastAPI behind the AWS Lambda Web Adapter)
 # ==============================================================================
@@ -124,7 +144,7 @@ resource "aws_lambda_function" "backend" {
   layers = [var.lambda_adapter_layer_arn]
 
   environment {
-    variables = {
+    variables = merge({
       # Lambda Web Adapter contract
       AWS_LAMBDA_EXEC_WRAPPER                = "/opt/bootstrap"
       PORT                                   = "8080"
@@ -142,12 +162,19 @@ resource "aws_lambda_function" "backend" {
       CLASS_INSIGHT_MODEL           = var.class_insight_model
       EVALUATION_MODEL              = var.evaluation_model
       # Transcripts are children's speech: never trace them to LangSmith.
-      LANGSMITH_TRACING     = "false"
-      LANGCHAIN_TRACING_V2  = "false"
-      CORS_ORIGINS          = join(",", var.cors_allowed_origins)
-      COGNITO_USER_POOL_ID  = aws_cognito_user_pool.main.id
-      COGNITO_APP_CLIENT_ID = aws_cognito_user_pool_client.web.id
-    }
+      LANGSMITH_TRACING    = "false"
+      LANGCHAIN_TRACING_V2 = "false"
+      CORS_ORIGINS         = join(",", var.cors_allowed_origins)
+      COGNITO_USER_POOL_ID = aws_cognito_user_pool.main.id
+      # Tokens from the web app and from the Android app are accepted; any
+      # other client is refused.
+      COGNITO_APP_CLIENT_ID        = aws_cognito_user_pool_client.web.id
+      COGNITO_MOBILE_APP_CLIENT_ID = aws_cognito_user_pool_client.mobile.id
+      },
+      # Native Google sign-in (google_sign_in.tf); absent until configured,
+      # and then POST /api/v1/auth/google answers 404.
+      local.native_google_enabled ? local.google_sign_in_environment : {},
+    )
   }
 
   depends_on = [
@@ -155,6 +182,8 @@ resource "aws_lambda_function" "backend" {
     aws_iam_role_policy.lambda_logging,
     aws_iam_role_policy.lambda_ssm_read,
     aws_iam_role_policy.lambda_sessions,
+    aws_iam_role_policy.lambda_cognito_delete_user,
+    aws_iam_role_policy.lambda_cognito_google_sign_in,
     # The app reads these parameters at import time and fails closed without them.
     aws_ssm_parameter.google_api_key,
     aws_ssm_parameter.anthropic_api_key,
@@ -197,6 +226,18 @@ resource "aws_apigatewayv2_stage" "default" {
   default_route_settings {
     throttling_burst_limit = var.api_throttling_burst_limit
     throttling_rate_limit  = var.api_throttling_rate_limit
+  }
+
+  # Native Google sign-in: see google_sign_in.tf.
+  dynamic "route_settings" {
+    for_each = aws_apigatewayv2_route.google_sign_in
+
+    content {
+      route_key = route_settings.value.route_key
+      # Room for a class signing in together, still half the API's ceiling.
+      throttling_burst_limit = 20
+      throttling_rate_limit  = 10
+    }
   }
 }
 

@@ -18,3 +18,8 @@ auth_callback_urls = [
 auth_logout_urls = [
   "https://app.ambrace.in/sign-in",
 ]
+
+# Google sign-in in the Android app (Android's own account sheet). List the Google Cloud
+# OAuth client ids of type Android for in.ambrace.app, one per signing key.
+# Public identifiers. Empty = off.
+google_android_client_ids = []

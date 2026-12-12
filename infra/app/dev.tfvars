@@ -21,3 +21,11 @@ auth_logout_urls = [
   "https://app-dev.ambrace.in/sign-in",
   "http://localhost:3000/sign-in",
 ]
+
+# Google sign-in in the Android app (Android's own account sheet). List the Google Cloud
+# OAuth client ids of type Android for in.ambrace.app.dev, one per signing key.
+# Public identifiers. Empty = off.
+google_android_client_ids = [
+  "652030700316-12kscn37l79at311mbesck2kat0bknge.apps.googleusercontent.com", # local builds (debug key)
+  "652030700316-uaarqu7e6mkdnbra35ejrvp9d4hdj3ro.apps.googleusercontent.com", # EAS cloud builds (AMBRACE-121)
+]

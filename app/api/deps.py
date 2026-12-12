@@ -25,13 +25,12 @@ Key Design Principles:
 from functools import lru_cache
 from typing import Annotated
 
-from fastapi import Depends
+from fastapi import Depends, HTTPException, status
 
-# Re-export authentication dependencies for easy import in routes
-from app.core.auth import (
-    CurrentUser,
-)
+from app.core.auth import AuthenticatedUser, get_current_user
+from app.core.auth.cognito_admin import get_user_directory
 from app.core.config import settings
+from app.db.account_repository import AccountRepository
 from app.db.assignment_repository import AssignmentRepository
 from app.db.database import get_repository, init_db
 from app.db.group_repository import GroupRepository
@@ -40,19 +39,69 @@ from app.db.profile_repository import ProfileRepository
 from app.db.transcript_repository import TranscriptRepository
 from app.evaluation import build_evaluator
 from app.evaluation.ports import VivaEvaluator
+from app.google_sign_in.id_token import GoogleIdTokenVerifier
 from app.interfaces.insight_generator import ClassInsightGenerator
 from app.interfaces.llm_client import LLMClient
+from app.services.account_service import AccountService
 from app.services.assignment_service import (
     AssignmentResultRecorder,
     AssignmentService,
 )
 from app.services.class_insight_service import ClassInsightService
 from app.services.gemini_service import GeminiService
+from app.services.google_sign_in_service import GoogleSignInService
 from app.services.group_service import GroupService
 from app.services.insights.registry import build_generator
 from app.services.profile_service import ProfileService
 from app.services.viva_feedback_service import VivaFeedbackService
 from app.services.viva_service import VivaService
+
+# ----------------------------------------------------------------------
+# Signed-in user
+# ----------------------------------------------------------------------
+TokenUser = Annotated[AuthenticatedUser, Depends(get_current_user)]
+"""A valid access token, whether or not its account still exists."""
+
+
+async def get_account_repository(user: TokenUser) -> AccountRepository:
+    """Depends on the token so that a request without one is refused first."""
+    await init_db()
+    sessions = get_repository()
+    return AccountRepository(sessions.client, sessions.table_name)
+
+
+def account_deleted_error() -> HTTPException:
+    """The answer to a token whose account was deleted, wherever it is noticed."""
+    return HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail={
+            "error": "unauthorized",
+            "message": "This account has been deleted.",
+            "code": "ACCOUNT_DELETED",
+        },
+        headers={"WWW-Authenticate": "Bearer"},
+    )
+
+
+async def get_active_user(
+    user: TokenUser,
+    accounts: Annotated[AccountRepository, Depends(get_account_repository)],
+) -> AuthenticatedUser:
+    """Refuse a token whose account was deleted.
+
+    Access tokens are verified offline, so one issued before the account was
+    deleted stays valid until it expires (up to an hour). A profile check would
+    not do: a new user has no profile until onboarding. A request that got
+    past this just before the deletion is stopped at its writes instead
+    (AccountClosed, app/db/account_fence.py).
+    """
+    if await accounts.is_deleted(user.user_id):
+        raise account_deleted_error()
+    return user
+
+
+CurrentUser = Annotated[AuthenticatedUser, Depends(get_active_user)]
+"""The signed-in user of an account that still exists. Use this in routes."""
 
 
 # ----------------------------------------------------------------------
@@ -151,6 +200,25 @@ async def get_profile_service(current_user: CurrentUser) -> ProfileService:
 
 
 # ----------------------------------------------------------------------
+# Account Deletion Provider
+# ----------------------------------------------------------------------
+async def get_account_service(current_user: TokenUser) -> AccountService:
+    """Takes any valid token, not CurrentUser: a retry after a partial failure
+    comes from an account already marked deleted, and must finish the job."""
+    await init_db()
+    sessions = get_repository()
+    groups = GroupRepository(sessions.client, sessions.table_name)
+    profiles = ProfileRepository(sessions.client, sessions.table_name)
+    return AccountService(
+        accounts=AccountRepository(sessions.client, sessions.table_name),
+        groups=groups,
+        group_service=GroupService(groups, profiles),
+        assignments=AssignmentRepository(sessions.client, sessions.table_name),
+        directory=get_user_directory(),
+    )
+
+
+# ----------------------------------------------------------------------
 # Group Service Provider
 # ----------------------------------------------------------------------
 async def get_group_service(current_user: CurrentUser) -> GroupService:
@@ -201,4 +269,24 @@ async def get_class_insight_service(
         AssignmentRepository(sessions.client, sessions.table_name),
         InsightRepository(sessions.client, sessions.table_name),
         generator,
+    )
+
+
+# ----------------------------------------------------------------------
+# Native Google sign-in (Android app)
+# ----------------------------------------------------------------------
+@lru_cache(maxsize=1)
+def get_google_sign_in_service() -> GoogleSignInService | None:
+    """None until the Google client ids and the user pool are configured."""
+    if not (
+        settings.COGNITO_USER_POOL_ID
+        and settings.GOOGLE_OAUTH_WEB_CLIENT_ID
+        and settings.google_android_client_ids
+    ):
+        return None
+    return GoogleSignInService(
+        GoogleIdTokenVerifier(
+            settings.GOOGLE_OAUTH_WEB_CLIENT_ID, settings.google_android_client_ids
+        ),
+        get_user_directory(),
     )

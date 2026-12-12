@@ -10,6 +10,11 @@ from typing import Any
 
 from botocore.exceptions import BotoCoreError, ClientError
 
+from app.db.account_fence import (
+    account_open_check,
+    cancellation_reasons,
+    raise_if_account_closed,
+)
 from app.db.models import SESSION_ID_PATTERN, VivaSession, utc_now
 
 # Per item, well below DynamoDB's 400 KB limit.
@@ -117,11 +122,32 @@ class SessionRepository:
             raise RepositoryUnavailable("Session storage is unavailable") from None
 
     async def create_session(self, session: VivaSession) -> None:
-        await self._call(
-            "put_item",
-            Item=session_item(session),
-            ConditionExpression="attribute_not_exists(pk)",
-        )
+        """Create the session only while the owner's account is open.
+
+        Starting a viva mints a Gemini token first, so it can still be running
+        when the account is deleted: the account check stops its late write.
+        """
+        items = [
+            {
+                "Put": {
+                    "TableName": self.table_name,
+                    "Item": session_item(session),
+                    "ConditionExpression": "attribute_not_exists(pk)",
+                }
+            },
+            account_open_check(self.table_name, session.user_id),
+        ]
+        try:
+            await asyncio.to_thread(
+                self.client.transact_write_items, TransactItems=items
+            )
+        except ClientError as error:
+            raise_if_account_closed(error, 1)
+            if cancellation_reasons(error)[:1] == ["ConditionalCheckFailed"]:
+                raise SessionConflict("Session changed; retry the operation") from None
+            raise RepositoryUnavailable("Session storage is unavailable") from None
+        except BotoCoreError:
+            raise RepositoryUnavailable("Session storage is unavailable") from None
 
     async def get_session_for_user(self, user_id: str, session_id: str) -> VivaSession:
         """Read the latest saved state without revealing whether a foreign ID exists."""

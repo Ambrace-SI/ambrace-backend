@@ -54,9 +54,26 @@ resource "aws_cognito_user_pool" "main" {
 
   mfa_configuration = "OFF"
 
+  # Before a sign-up: link a first Google sign-in on the web to the
+  # email/password user with the same address (google_web_link.tf).
+  #
+  # The other three are native Google sign-in in the Android app
+  # (google_sign_in.tf). They run only for the custom sign-in flow, which only
+  # the mobile client allows, and exist only once that is configured.
+  lambda_config {
+    pre_sign_up = aws_lambda_function.google_web_link.arn
+
+    define_auth_challenge          = local.native_google_enabled ? aws_lambda_function.google_sign_in[0].arn : null
+    create_auth_challenge          = local.native_google_enabled ? aws_lambda_function.google_sign_in[0].arn : null
+    verify_auth_challenge_response = local.native_google_enabled ? aws_lambda_function.google_sign_in[0].arn : null
+  }
+
   # Deleting the pool deletes every user account. Blocked in AWS and in
   # Terraform.
   deletion_protection = "ACTIVE"
+
+  # The pre sign-up trigger is set only once Cognito may invoke it.
+  depends_on = [aws_lambda_permission.google_web_link_cognito]
 
   lifecycle {
     prevent_destroy = true
@@ -134,6 +151,57 @@ resource "aws_cognito_user_pool_client" "web" {
   ]
 
   # Do not reveal whether an email address has an account.
+  prevent_user_existence_errors = "ENABLED"
+  enable_token_revocation       = true
+
+  access_token_validity  = 60
+  id_token_validity      = 60
+  refresh_token_validity = 30
+
+  token_validity_units {
+    access_token  = "minutes"
+    id_token      = "minutes"
+    refresh_token = "days"
+  }
+}
+
+# The Android app (ambrace-mobile). Its own client, so the web client keeps its
+# settings and each app's sign-in methods can be reviewed on their own.
+#
+# The app never opens a browser, so this client has no hosted pages, no
+# redirect addresses and no OAuth flows:
+#   - email and password: SRP, from the app's own form;
+#   - Google: Android's own account sheet, then the custom flow
+#     (google_sign_in.tf), allowed only once that is configured.
+#
+# Token lifetimes, revocation and user-existence protection match the web
+# client.
+resource "aws_cognito_user_pool_client" "mobile" {
+  name         = "${local.name_prefix}-mobile"
+  user_pool_id = aws_cognito_user_pool.main.id
+
+  generate_secret = false
+
+  # Stated as empty, not left out, so an earlier deployment's redirect
+  # addresses are removed rather than kept.
+  allowed_oauth_flows_user_pool_client = false
+  allowed_oauth_flows                  = []
+  allowed_oauth_scopes                 = []
+  callback_urls                        = []
+  logout_urls                          = []
+
+  # Users who first signed in with Google on the web are Google users; the
+  # custom flow signs them in too.
+  supported_identity_providers = [
+    "COGNITO",
+    aws_cognito_identity_provider.google.provider_name,
+  ]
+
+  explicit_auth_flows = concat(
+    ["ALLOW_USER_SRP_AUTH", "ALLOW_REFRESH_TOKEN_AUTH"],
+    local.native_google_enabled ? ["ALLOW_CUSTOM_AUTH"] : [],
+  )
+
   prevent_user_existence_errors = "ENABLED"
   enable_token_revocation       = true
 

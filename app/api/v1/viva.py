@@ -8,7 +8,13 @@ from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request
 from slowapi import Limiter
 from slowapi.util import get_remote_address
 
-from app.api.deps import CurrentUser, get_viva_feedback_service, get_viva_service
+from app.api.deps import (
+    CurrentUser,
+    account_deleted_error,
+    get_viva_feedback_service,
+    get_viva_service,
+)
+from app.db.account_fence import AccountClosed
 from app.db.models import SESSION_ID_PATTERN
 from app.db.session_repository import (
     RepositoryUnavailable,
@@ -50,6 +56,9 @@ async def _run[T](operation: Awaitable[T], event: str, failure: str) -> T:
     """
     try:
         return await operation
+    except AccountClosed:
+        # Deleted while this request was running: its writes were refused.
+        raise account_deleted_error() from None
     except SessionNotFound:
         raise HTTPException(404, "Session not found") from None
     except SessionConflict:

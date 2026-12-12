@@ -2,11 +2,14 @@
 
 FastAPI service behind the Ambrace AI viva (oral assessment) product. It starts a
 viva session, mints a short-lived, constrained Gemini Live token for the browser,
-and stores the session and its result. The browser talks to Gemini directly; this
-service never proxies audio.
+stores the session and its transcript, and writes the student's feedback from
+the transcript. It also runs the teacher side: groups, set vivas, results and
+the class insight. The browser talks to Gemini directly; this service never
+proxies audio.
 
-Ported from the Veenoe prototype. The viva logic (prompt, token constraints,
-session lifecycle) is unchanged.
+Ported from the Veenoe prototype, which used Clerk for sign-in; Ambrace uses
+Amazon Cognito. Since AMBRACE-91 the live examiner no longer writes the report
+or a score: a separate evaluation agent writes feedback, and there is no score.
 
 ## How it runs
 
@@ -23,15 +26,21 @@ session lifecycle) is unchanged.
 
 ```
 app/
-  api/            HTTP routes
+  api/            HTTP routes (viva, me, groups, assignments)
   core/auth/      Cognito token verification and FastAPI auth dependencies
   core/           settings and SSM runtime configuration
-  services/       viva lifecycle, Gemini Live token and prompt construction, user profile
-  db/             DynamoDB repositories (sessions, user profile)
+  services/       viva lifecycle, Gemini Live token and prompt, profile, groups,
+                  set vivas, class summary, feedback, class insight (insights/)
+  evaluation/     the feedback agent: one structured model call, then citation checks in code
+  interfaces/     protocols the services depend on (LLM client, transcript store,
+                  insight generator)
+  domain/         curriculum and class-insight rules
+  db/             DynamoDB repositories (sessions, transcripts, profiles, groups,
+                  assignments, insights)
 infra/
   bootstrap/      applied once per account by an admin (state, GitHub OIDC, deploy role)
   app/            everything else, applied only by GitHub Actions
-scripts/          Lambda packaging
+scripts/          Lambda packaging, class insight evaluation
 tests/            pytest suite (no AWS access needed)
 docs/             Gemini Live contract, QA notes, domains and DNS
 ```
@@ -42,9 +51,17 @@ Protected routes require a Cognito **access token** as `Authorization: Bearer â€
 The token's signature, expiry, issuer, `token_use` and `client_id` are checked.
 
 Each environment has its own Cognito user pool (`infra/app/cognito.tf`). People
-sign in with an email and password or with Google, and the web app sends the
-resulting access token to this API.
+sign in with an email and password or with Google, and the web app or the
+mobile app sends the resulting access token to this API.
 
+- **Two app clients:** `web` for ambrace-webapp (hosted pages, https
+  callbacks, code flow with PKCE) and `mobile` for ambrace-mobile. Both are
+  public clients (no secret) with SRP for passwords and the same token
+  lifetimes. The mobile client has no hosted pages or redirect addresses: the
+  app never opens a browser. The API accepts tokens from exactly these two:
+  `COGNITO_APP_CLIENT_ID` (web, unchanged) and `COGNITO_MOBILE_APP_CLIENT_ID`.
+  The mobile client's id is the `cognito_mobile_app_client_id` output and goes
+  into the app's `EXPO_PUBLIC_COGNITO_CLIENT_ID`.
 - **Cost:** the pool uses the Lite feature plan (free up to 10,000 monthly
   active users, Google sign-ins included), Cognito's built-in email sender
   (50 emails a day per AWS account) and no MFA text messages.
@@ -55,8 +72,44 @@ resulting access token to this API.
   values to Cognito. Until then Google sign-in does not work and the deployment
   log shows a warning; email and password sign-in works regardless. A malformed
   value stops the deployment with a clear error. Rotation is the same two steps.
-- **Not linked:** the same email used once with Google and once with a password
-  is two separate accounts for now.
+- **One account on the web (AMBRACE-118):** the first time a Google account
+  signs in on the web, Cognito's pre sign-up trigger
+  (`app/google_sign_in/pre_sign_up.py`, function
+  `ambrace-<env>-google-web-link`) links it to the email/password user with
+  the same address, if there is one. Only for a verified Gmail address (a
+  Google Workspace address cannot be recognised here and still gets its own
+  account), and only when that user is confirmed, enabled and has no Google
+  account linked. Cognito ends the sign-in that made the link with an error;
+  the next one reaches the linked account. If the link cannot be made, or
+  Cognito cannot be asked, that sign-in is refused instead of making a second
+  user. So for a moment during the first APPLY, after the trigger is attached
+  and before its role may read the pool, a first-time Google sign-in on the
+  web fails and works when tried again. Every sign-up in the pool passes
+  through this trigger. Not covered: signing up with a password for an address
+  that already has a Google account still makes a second account.
+- **Google sign-in in the Android app (AMBRACE-119):** the app gets a Google ID
+  token from Android's own account sheet; no browser opens.
+  `POST /api/v1/auth/google` (public, `app/services/google_sign_in_service.py`)
+  checks the token and answers with the Cognito user to sign in as: the Google
+  account's own web user if it has one, else the email/password user with the
+  same verified email (Google is linked to it), else a new user with Google
+  linked. Accounts are matched by email only for Gmail and Google Workspace
+  addresses, where Google runs the mailbox. Sign-in never deletes or replaces
+  a user: an account that is unconfirmed, switched off, waiting for a password
+  reset or linked to another Google account is left as it is and answers
+  `409`, and the person uses their email and password. Every step can be
+  repeated, so a sign-in that failed half way is finished by the next one. The
+  app then signs in through Cognito's custom flow, whose three
+  Lambda triggers (`app/google_sign_in/triggers.py`, function
+  `ambrace-<env>-google-sign-in`) check the token again, that its Google
+  account id belongs to that user, and that the user is in normal standing.
+  The app asks Google for each token with a fresh nonce and a token is
+  accepted for five minutes; it is short-lived, not single-use. The route has
+  its own API Gateway throttle (10 requests a second). Only the `mobile` client
+  allows the custom flow; the web client and web sign-in are untouched. Switched on per
+  environment by `google_android_client_ids` (the Google Cloud OAuth clients
+  of type Android, one per app signing key); while that list is empty none of
+  it is deployed and the endpoint answers `404`.
 
 When run locally without `COGNITO_USER_POOL_ID` and `COGNITO_APP_CLIENT_ID`, the
 API fails closed: `/` and `/health` work, every protected route returns `401`.
@@ -71,10 +124,54 @@ a profile cannot be read or written for anyone else.
 |---|---|
 | `GET /api/v1/me` | Always `200`. Returns `user_id`, `onboarding_complete` and `profile` (`null` until onboarding is done). |
 | `PUT /api/v1/me` | Creates or replaces the profile and returns the same shape. |
+| `DELETE /api/v1/me` | Deletes the account: `204`. A `503` means "retry". |
+
+Deleting an account (Google Play requires it) removes everything under
+`USER#<uid>`, the user's member entries, results and the class insights built
+from them in other people's groups, and every group a teacher owns. After that
+it signs the user out of Cognito and deletes the Cognito user (`AdminDeleteUser`,
+so it works for Google users too). Data goes first, and each step treats
+"already gone" as done, so a second call, or one after a failure part-way,
+finishes the job. A `DELETED#<sha256(uid)>` item is written first and kept. With
+it, an access token issued before the deletion gets `401 ACCOUNT_DELETED`
+everywhere except `DELETE /me` (access tokens are checked offline and stay valid
+for up to an hour). That check reads strongly consistently. A request that
+was already past it when deletion began is stopped at its writes, by a
+condition DynamoDB checks when the write commits, never by timing
+(`app/db/account_fence.py`):
+
+- Every write that creates something for the user (starting or concluding a
+  viva, saving the profile, joining or creating a group, finishing a set viva)
+  is a transaction that also checks the `DELETED#` item is absent.
+- Group-side writes (setting a viva, recording a result, saving a class
+  insight) check that the group still exists.
+- The class insight is derived from several students' reports. Each set viva
+  counts the results removed from it (`result_removals`), and an insight is
+  saved only if none was removed after it read them; otherwise the request
+  gets `503` and a retry builds it from the results that are left.
+
+Two overlapping deletes are safe: one may get `503`, and its retry finishes.
+Only counts are logged (`event=account_deleted`).
+
+What a client (web or app) must do:
+
+- Retry on `503` or `504` until the call returns `204`. A large account can take
+  more than one 30-second request on the table's small write capacity; each call
+  continues where the last one stopped.
+- Treat `401` with code `ACCOUNT_DELETED` on any other route as "deletion not
+  finished": call `DELETE /api/v1/me` again with the same token, then sign out.
+  Until that call returns `204`, the Cognito user may still exist.
+- `429` means more than 5 calls a minute; wait and retry.
+
+Before deploying this, apply `infra/bootstrap` (the runtime boundary allows the
+two Cognito admin actions), then the app stack.
 
 Profile fields:
 
 - `name`: required, up to 100 characters.
+- `phone_number`: required (a WhatsApp number), stored as E.164. A bare
+  10-digit number is read as an Indian mobile. Profiles saved before it existed
+  load with `null`, and the web app asks for it. Never logged or copied into groups.
 - `account_type`: `student` (the default) or `teacher`. `parent` is refused with `422`: it is reserved for a future role with its own permissions. A profile already stored as `parent` still loads with a teacher's permissions (`is_educator`) and can switch to `teacher` at any time.
   - Switching between student and teacher returns `409`, with a message saying what to do first, while anything depends on the current side. A student must have left their groups first; a teacher must have deleted theirs.
   - Saving a profile also updates the copies of the name (and type) that groups keep for their lists.
@@ -102,7 +199,7 @@ manages it. This leaves room for schools, with organisation admins, later.
 
 | Route | Who | Purpose |
 |---|---|---|
-| `POST /api/v1/groups` | educator | Create a group (`name`, optional `class_level`). |
+| `POST /api/v1/groups` | educator | Create a group (`name`, `class_level`; the class is required for a teacher). |
 | `GET /api/v1/groups` | educator | My groups, with member count and join code. |
 | `GET /api/v1/groups/{id}` | owner | The group and its roster. |
 | `PATCH /api/v1/groups/{id}` | owner | Rename. |
@@ -139,18 +236,17 @@ on the server from the assignment, so a student cannot change its scope.
 | Route | Who | Purpose |
 |---|---|---|
 | `POST /api/v1/groups/{id}/assignments` | owner | Set a viva: `curriculum_selection` (one chapter) and optional `due_on`. The class must match the group's class, if it has one. |
-| `GET /api/v1/groups/{id}/assignments` | owner | The group's vivas, newest first, with `completed_count` (current members who finished) and `average_score` (every result, including students who have since left). |
+| `GET /api/v1/groups/{id}/assignments` | owner | The group's vivas, newest first, with `completed_count` (current members who finished). |
 | `DELETE /api/v1/groups/{id}/assignments/{aid}` | owner | Remove a viva and every result recorded for it. |
-| `GET /api/v1/groups/assigned` | student | Vivas set in all my groups: not done first, soonest due first, with my score once done. |
+| `GET /api/v1/groups/assigned` | student | Vivas set in all my groups: not done first, soonest due first, with the `session_id` of my report once done. |
 | `POST /api/v1/groups/{id}/assignments/{aid}/start` | student in the group | Start it. Returns the same answer as `/viva/start`, so the browser's voice engine is unchanged. 5 per minute. |
 
-When a viva started from an assignment concludes, the **first** finished
-attempt is recorded for the owner: the report only, never the transcript.
-Later attempts are the student's own practice. Nothing is recorded once the
-viva has been removed or the student has left the group. The browser sends a
-conclusion once, so a failure to record is logged
-(`event=assignment_result_record_failed`) and never fails the student's own
-report.
+When the feedback for a viva started from an assignment is written, the
+**first** finished attempt is recorded for the owner: the report only, never
+the transcript. Later attempts are the student's own practice. Nothing is
+recorded once the viva has been removed or the student has left the group. A
+failure to record is logged (`event=assignment_result_record_failed`) and never
+fails the student's own feedback; asking for the feedback again retries it.
 
 Storage stays in the sessions table:
 
@@ -162,18 +258,57 @@ Storage stays in the sessions table:
 ## Results and the class summary
 
 Only the group's owner reads these; anyone else gets 404. They hold the report
-only: there is no transcript to return.
+only: there is no transcript to return. There is no score anywhere: progress is
+counted from the reports' concept stages (`starting`, `building`, `secure`,
+`extending`).
 
 | Route | Purpose |
 |---|---|
-| `GET /api/v1/groups/{id}/assignments/{aid}/results` | Every student against one viva (`done` with the score, or `not_started`), and the average. A student who left after finishing stays, with `in_group: false`. |
-| `GET /api/v1/groups/{id}/assignments/{aid}/results/{student}` | That student's report: score, summary, strengths, areas to work on, next steps. 404 until they finish. |
-| `GET /api/v1/groups/{id}/summary` | The class at a glance: completion (`completed` of `expected`), average, score bands (0-4, 5-7, 8-10), each viva's average, and each student's average, latest score and overdue count. |
+| `GET /api/v1/groups/{id}/assignments/{aid}/results` | Every student against one viva (`done` with their stage counts, or `not_started`). A student who left after finishing stays, with `in_group: false`. |
+| `GET /api/v1/groups/{id}/assignments/{aid}/results/{student}` | That student's feedback report (see "Viva and feedback"). 404 until they finish. |
+| `GET /api/v1/groups/{id}/summary` | The class at a glance: completion (`completed` of `expected`), stage totals for the class, for each viva and for each student, and each student's overdue count. |
+| `GET /api/v1/groups/{id}/assignments/{aid}/insight` | The saved class insight, or how many results are still needed before one can be written. |
+| `POST /api/v1/groups/{id}/assignments/{aid}/insight` | Write the class insight now. 5 per minute. |
 
 The summary is plain arithmetic (`app/services/class_summary.py`) over the
 group's current members, so every number can be checked. A student
-`needs_attention` when their average is below 5 or a viva is past its due day
-and not done. A viva due before someone joined is never overdue for them.
+`needs_attention` when a viva is past its due day and not done, or when their
+latest report still has a concept at `starting`. A viva due before someone
+joined is never overdue for them.
+
+The class insight is written only when the teacher asks, once 3 students have
+finished (or everyone, in a group smaller than 3). It is saved as
+`GROUP#<id>/INSIGHT#<aid>` and reused until the results change. The generator
+is chosen by `CLASS_INSIGHT_PROVIDER` (`gemini`, or `heuristic`, which needs no
+model) and `CLASS_INSIGHT_MODEL`; `scripts/eval_insights.py` compares providers.
+
+## Viva and feedback
+
+| Route | Purpose |
+|---|---|
+| `POST /api/v1/viva/start` | Start a viva; returns the session and a constrained Gemini Live token. 5 per minute. |
+| `POST /api/v1/viva/conclude-viva` | End a viva with its transcript. The transcript is saved once (first wins), then the session is completed. |
+| `POST /api/v1/viva/{id}/feedback` | Write the feedback from the saved transcript, or return it if already written. Safe to repeat: `pending` means another request is writing it; `503` with `Retry-After` means this attempt failed. 10 per minute. |
+| `GET /api/v1/viva/history` | My vivas, paged with `limit` and `cursor`. |
+| `GET /api/v1/viva/{id}` | One viva with its feedback. |
+| `PATCH /api/v1/viva/{id}/rename`, `POST /api/v1/viva/{id}/abandon`, `DELETE /api/v1/viva/{id}` | Manage my own vivas. |
+
+The live examiner only examines: its `conclude_viva` tool takes no arguments,
+and the viva ends once the chosen scope is covered. The board comes from the
+student's profile.
+
+Feedback is written by the agent in `app/evaluation/`: one structured model
+call returns the evidence and then the report written from it, retried once on
+a transient provider error. Code then keeps only evidence quoting the student's
+own words and only findings that cite it. The whole evaluation has a 24-second
+deadline. The model is `EVALUATION_MODEL`, as
+`provider:model`. A report holds an overview, a next goal, up to six concepts
+each at a growth stage, strengths, areas to work on, next steps, a coverage
+note and the stage counts (`progress`). It is written to the student alone.
+
+The transcript is its own write-once item, `USER#<id>/TRANSCRIPT#<session>`,
+behind the `TranscriptStore` interface so it can move to S3 later. Educators
+never see it.
 
 ## Local development
 
@@ -294,14 +429,17 @@ The one-time account setup is in [infra/bootstrap/README.md](infra/bootstrap/REA
 | `GOOGLE_API_KEY` | SSM (`google_api_key`) | Gemini API key |
 | `ANTHROPIC_API_KEY` | SSM (`anthropic_api_key`) | Claude API key, needed when `EVALUATION_MODEL` is `anthropic:â€¦` |
 | `GEMINI_LIVE_MODEL` | Terraform | Gemini Live model name |
-| `VIVA_SESSION_DURATION_MINUTES` | Terraform | 5, 10 or 15 |
+| `VIVA_SESSION_DURATION_MINUTES` | Terraform | 5, 10 or 15 (default 5) |
+| `CLASS_INSIGHT_PROVIDER`, `CLASS_INSIGHT_MODEL` | Terraform | class insight generator (`gemini` or `heuristic`) and its model |
 | `EVALUATION_MODEL` | Terraform | model that writes viva reports from transcripts, as `provider:model` (default `anthropic:claude-haiku-5-5`) |
 | `LANGSMITH_TRACING`, `LANGCHAIN_TRACING_V2` | Terraform (`false`) | never send transcripts to LangSmith |
 | `CORS_ORIGINS` | Terraform | exact browser origins, comma-separated, no wildcards |
-| `COGNITO_USER_POOL_ID`, `COGNITO_APP_CLIENT_ID` | Terraform (from the user pool it creates) | set together, or both empty (fail closed) |
+| `COGNITO_USER_POOL_ID`, `COGNITO_APP_CLIENT_ID` | Terraform (from the user pool and its web app client) | set together, or both empty (fail closed) |
+| `COGNITO_MOBILE_APP_CLIENT_ID` | Terraform (the mobile app client) | optional; its tokens are accepted as well |
+| `GOOGLE_OAUTH_WEB_CLIENT_ID`, `GOOGLE_ANDROID_CLIENT_IDS` | Terraform (the user pool's Google client, and `google_android_client_ids`) | public ids; either unset switches native Google sign-in off |
 
 ## Privacy
 
 Candidate audio never reaches this service. Transcripts, prompts and profile
-details (name, school, address) are never logged; logs carry event names and
+details (name, school, address, phone number) are never logged; logs carry event names and
 safe metadata only.

@@ -106,10 +106,7 @@ class GroupService:
         # A parent's group often spans classes, so only a teacher must pick one.
         if educator.account_type == "teacher" and request.class_level is None:
             raise GroupClassRequired
-        if (
-            len(await self.groups.list_owned_group_ids(user_id))
-            >= MAX_GROUPS_PER_EDUCATOR
-        ):
+        if len(await self._owned_groups(user_id)) >= MAX_GROUPS_PER_EDUCATOR:
             raise GroupLimitReached
         for _ in range(_CODE_ATTEMPTS):
             group = Group(
@@ -129,9 +126,24 @@ class GroupService:
             return GroupDetailResponse(**_summary(group).model_dump(), members=[])
         raise JoinCodeTaken
 
-    async def list_owned_groups(self, user_id: str) -> list[GroupSummaryResponse]:
+    async def _owned_groups(self, user_id: str) -> list[Group]:
+        """The groups the user owns.
+
+        An OWNS# entry whose group is gone is what an interrupted delete left
+        behind (the entry is removed last): finish that delete now, so it
+        neither counts against the limit nor lingers unseen.
+        """
         group_ids = await self.groups.list_owned_group_ids(user_id)
         groups = await self.groups.get_groups(group_ids)
+        found = {g.group_id for g in groups}
+        for group_id in group_ids:
+            if group_id not in found:
+                # Re-checks the group with a consistent read before deleting.
+                await self.groups.delete_group_remains(user_id, group_id)
+        return groups
+
+    async def list_owned_groups(self, user_id: str) -> list[GroupSummaryResponse]:
+        groups = await self._owned_groups(user_id)
         return [_summary(g) for g in sorted(groups, key=lambda g: g.created_at)]
 
     async def get_group(self, user_id: str, group_id: str) -> GroupDetailResponse:
@@ -166,7 +178,15 @@ class GroupService:
         raise JoinCodeTaken
 
     async def delete_group(self, user_id: str, group_id: str) -> None:
-        await self.groups.delete_group(await self._owned_group(user_id, group_id))
+        """Delete an owned group; a retry finishes a delete that was interrupted."""
+        try:
+            group = await self._owned_group(user_id, group_id)
+        except GroupNotFound:
+            if group_id not in await self.groups.list_owned_group_ids(user_id):
+                raise
+            await self.groups.delete_group_remains(user_id, group_id)
+            return
+        await self.groups.delete_group(group)
 
     async def remove_member(self, user_id: str, group_id: str, student_id: str) -> None:
         await self._owned_group(user_id, group_id)

@@ -199,6 +199,20 @@ variable "auth_callback_urls" {
   }
 }
 
+variable "google_android_client_ids" {
+  type        = list(string)
+  description = "Google Cloud OAuth client ids of type Android for this environment's app (one per signing key: debug, upload, Play signing), in the same Google project as the web client. Public identifiers. Empty switches Google sign-in in the app off."
+  default     = []
+
+  validation {
+    condition = alltrue([
+      for id in var.google_android_client_ids :
+      can(regex("^[0-9]+-[a-z0-9]+\\.apps\\.googleusercontent\\.com$", id))
+    ]) && length(distinct(var.google_android_client_ids)) == length(var.google_android_client_ids)
+    error_message = "Each entry must be a Google OAuth client id, like 1234567890-abc123.apps.googleusercontent.com, listed once."
+  }
+}
+
 variable "auth_logout_urls" {
   type        = list(string)
   description = "Exact web app URLs Cognito may send a user to after sign-out. The web app always asks for its sign-in page (redirectSignOut in ambrace-webapp/lib/auth/config.ts), and Cognito refuses any address that is not listed here in full."
