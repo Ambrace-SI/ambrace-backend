@@ -112,7 +112,7 @@ subsequent profile changes one setting at a time.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Short: “Yes”, “No”, “Photosynthesis” | | | | | | | N/A | Check first phoneme and response time. |
 | Long answer with a natural mid-sentence pause | | | | | | | N/A | Check whether Gemini answers before continuation. |
-| Hesitant speaker with fillers and thinking pauses | | | | | | | N/A | Check both pause tolerance and finish delay. |
+| Hesitant speaker with fillers and thinking pauses | | | | | | | N/A | Check both pause tolerance and finish delay. Since AMBRACE-122 a filler-only turn should get no reply at all; record any hint, rephrase or "take your time". |
 | Soft speaker | | | | | | | N/A | Check start detection and clipped onset. |
 | Fast continuous answer | | | | | | | N/A | Check unexpected segmentation. |
 | Fan or AC during speech and silence | | | | | | | N/A | Check false activity and speech detection. |

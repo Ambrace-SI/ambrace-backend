@@ -9,6 +9,30 @@ from dataclasses import dataclass
 
 from google.genai import types
 
+from app.domain.viva_language import VivaLanguage
+
+
+@dataclass(frozen=True)
+class LiveVoice:
+    """A prebuilt voice and the BCP-47 locale that conditions its speech."""
+
+    voice_name: str
+    language_code: str
+
+
+# The examiner's voice and locale per viva language. The backend owns both, so
+# web and mobile get the same examiner without a client release. Voice IDs come
+# from GET /v1beta/voices?languageCode=...; Indian voices need gemini-4-live.
+# Google lists en-in-tutor-3 as an Indian English tutor who "speaks Hinglish",
+# so English and Hinglish share it; the prompt sets how much Hindi it mixes in.
+# language_code conditions pronunciation only: it does not stop the model
+# understanding other languages, which is what lets students code-switch.
+LIVE_VOICES: dict[VivaLanguage, LiveVoice] = {
+    "en": LiveVoice("en-in-tutor-3", "en-IN"),
+    "hinglish": LiveVoice("en-in-tutor-3", "en-IN"),
+    "hi": LiveVoice("hi-in-tutor-9", "hi-IN"),
+}
+
 
 @dataclass(frozen=True)
 class GeminiVadProfile:
@@ -53,11 +77,6 @@ class GeminiLiveConfig:
     session_resumption: bool = True
     input_audio_transcription: bool = True
     output_audio_transcription: bool = True
-    # The examiner's voice and spoken language. The backend owns both, so web and
-    # mobile get the same examiner without a client release. Voice IDs come from
-    # GET /v1beta/voices; Indian voices need gemini-4-live.
-    voice_name: str = "en-in-tutor-3"
-    language_code: str = "en-IN"
     vad_profile: GeminiVadProfile = GeminiVadProfile()
 
     @property
@@ -72,6 +91,7 @@ def build_live_token_config(
     system_instruction: str,
     tool_declarations: list[dict],
     now: datetime.datetime,
+    language: VivaLanguage,
 ) -> tuple[dict, str]:
     """Build locked setup and lifetimes, returning the effective voice for the UI."""
     live_config = {
@@ -90,11 +110,13 @@ def build_live_token_config(
     if config.session_duration_minutes == 15:
         live_config["context_window_compression"] = {"sliding_window": {}}
 
-    # The token owns the voice; a client's voice_name is ignored.
-    effective_voice = config.voice_name
+    # The token owns the voice and locale (locked with generationConfig); a
+    # client's voice_name is ignored.
+    voice = LIVE_VOICES[language]
+    effective_voice = voice.voice_name
     live_config["speech_config"] = {
         "voice_config": {"prebuilt_voice_config": {"voice_name": effective_voice}},
-        "language_code": config.language_code,
+        "language_code": voice.language_code,
     }
 
     expires_at = now + datetime.timedelta(minutes=config.token_ttl_minutes)

@@ -15,6 +15,7 @@ from pydantic import (
 )
 
 from app.domain.curriculum import CurriculumSelection
+from app.domain.viva_language import DEFAULT_VIVA_LANGUAGE, VivaLanguage
 from app.evaluation.contracts import VivaReport
 
 logger = logging.getLogger(__name__)
@@ -84,6 +85,7 @@ class VivaSession(BaseModel):
     assignment: AssignmentRef | None = None
     # The student's board when the viva started, from their profile, e.g. "CBSE".
     board: str | None = None
+    language: VivaLanguage = DEFAULT_VIVA_LANGUAGE
     # Written by the evaluation agent from the transcript after the viva ends.
     feedback: ReadableFeedback = None
     # While in the future, one request is writing the feedback.
