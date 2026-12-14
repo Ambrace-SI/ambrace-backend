@@ -7,6 +7,7 @@ from app.db.profile_repository import (
     UserProfile,
     is_educator,
 )
+from app.domain.viva_language import DEFAULT_VIVA_LANGUAGE
 from app.schemas.profile import MeResponse, ProfileResponse, ProfileUpdateRequest
 
 
@@ -78,7 +79,15 @@ class ProfileService:
             await self._check_switch(
                 user_id, existing.account_type, request.account_type
             )
-        saved = await self.repository.save(user_id, UserProfile(**request.model_dump()))
+        # A save that leaves the language out keeps the saved one.
+        language = request.preferred_language or (
+            existing.preferred_language if existing else DEFAULT_VIVA_LANGUAGE
+        )
+        profile = UserProfile(
+            **request.model_dump(exclude={"preferred_language"}),
+            preferred_language=language,
+        )
+        saved = await self.repository.save(user_id, profile)
         if existing is not None:
             await self._refresh_groups(user_id, saved)
         return self._response(user_id, saved)

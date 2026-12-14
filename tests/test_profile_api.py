@@ -84,6 +84,7 @@ def test_existing_profile_is_returned_and_onboarding_is_complete(repository):
         "profile": {
             **VALID,
             "account_type": "student",
+            "preferred_language": "en",
             "created_at": "2026-11-21T10:30:00Z",
             "updated_at": "2026-11-21T10:30:00Z",
         },
@@ -103,6 +104,7 @@ def test_saving_a_profile_uses_the_token_identity_and_completes_onboarding(repos
     assert saved.model_dump(exclude={"created_at", "updated_at"}) == {
         **VALID,
         "account_type": "student",
+        "preferred_language": "en",
     }
 
 
@@ -165,6 +167,8 @@ def test_name_is_trimmed(repository):
         {"board": "cbse"},
         {"school_name": "x" * 151},
         {"school_address": "x" * 301},
+        {"preferred_language": "ta"},
+        {"preferred_language": "English"},
         # Identity and timestamps come from the server, never from the client.
         {"user_id": "someone-else"},
         {"created_at": "2000-01-01T00:00:00Z"},
@@ -482,3 +486,49 @@ def test_a_profile_saved_before_phone_numbers_still_loads(repository):
     assert response.status_code == 200
     assert response.json()["onboarding_complete"] is True
     assert response.json()["profile"]["phone_number"] is None
+
+
+# --- Preferred language (AMBRACE-123) ---------------------------------------
+
+
+@pytest.mark.parametrize("language", ["en", "hi", "hinglish"])
+def test_the_preferred_language_is_saved_and_published(repository, language):
+    repository.save.return_value = stored(preferred_language=language)
+
+    response = TestClient(app).put(
+        "/api/v1/me", json={**VALID, "preferred_language": language}
+    )
+
+    assert response.status_code == 200
+    assert repository.save.await_args.args[1].preferred_language == language
+    assert response.json()["profile"]["preferred_language"] == language
+
+
+@pytest.mark.parametrize("body", [VALID, {**VALID, "preferred_language": None}])
+def test_a_save_without_a_language_keeps_the_saved_one(repository, body):
+    """The webapp does not send a language; editing a profile there must not
+    reset the one chosen in the mobile app."""
+    repository.get.return_value = stored(preferred_language="hinglish")
+    repository.save.return_value = stored(preferred_language="hinglish")
+
+    assert TestClient(app).put("/api/v1/me", json=body).status_code == 200
+    assert repository.save.await_args.args[1].preferred_language == "hinglish"
+
+
+def test_a_new_profile_without_a_language_speaks_english(repository):
+    repository.save.return_value = stored()
+
+    TestClient(app).put("/api/v1/me", json=VALID)
+
+    assert repository.save.await_args.args[1].preferred_language == "en"
+
+
+def test_a_profile_saved_before_languages_loads_as_english(repository):
+    legacy = UserProfile.model_validate_json(
+        stored().model_dump_json(exclude={"preferred_language"})
+    )
+    repository.get.return_value = legacy
+
+    response = TestClient(app).get("/api/v1/me")
+
+    assert response.json()["profile"]["preferred_language"] == "en"
