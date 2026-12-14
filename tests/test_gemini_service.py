@@ -33,8 +33,10 @@ def request(**overrides):
 
 def test_conversation_policy_handles_help_and_listening_cues_without_restarting_questions():
     """Keep voice repair rules in the token-owned prompt sent for every student."""
-    instruction = GeminiService().generate_system_instruction(request())
-    assert "Do not wait for a repeated request" in instruction
+    instruction = " ".join(
+        GeminiService().generate_system_instruction(request()).split()
+    )
+    assert "without waiting for a repeated request" in instruction
     assert 'Short acknowledgments such as "mhm" or "okay"' in instruction
     assert "do not repeat or replace the pending question" in instruction
     assert "resume only the unfinished explanation" in instruction
@@ -155,10 +157,7 @@ def test_default_voice_and_failure_logs_only_safe_metadata(monkeypatch, caplog):
         GeminiService().generate_system_instruction(request()).find("Private Topic")
         >= 0
     )
-    assert (
-        "Speak only in English, with an Indian English accent"
-        in GeminiService().generate_system_instruction(request())
-    )
+    assert '"language": "en"' in GeminiService().generate_system_instruction(request())
     with pytest.raises(GeminiTokenCreationError) as raised:
         asyncio.run(GeminiService().create_ephemeral_token(request()))
 
@@ -384,3 +383,36 @@ def test_start_endpoint_handles_domain_token_error_without_logging_details(
         "Traceback",
     ):
         assert private_value not in caplog.text
+
+
+@pytest.mark.parametrize(
+    ("language", "voice", "locale"),
+    [
+        ("en", "en-in-tutor-3", "en-IN"),
+        ("hinglish", "en-in-tutor-3", "en-IN"),
+        ("hi", "hi-in-tutor-9", "hi-IN"),
+    ],
+)
+def test_the_token_locks_the_voice_and_locale_of_the_chosen_language(
+    monkeypatch, language, voice, locale
+):
+    client = gemini_service.genai.Client(
+        api_key="test_google_api_key", http_options={"api_version": "v1beta"}
+    )
+    send = AsyncMock(return_value=SimpleNamespace(body=b'{"name":"auth_tokens/test"}'))
+    monkeypatch.setattr(client._api_client, "async_request", send)
+    monkeypatch.setattr(gemini_service.genai, "Client", lambda **_: client)
+
+    response = asyncio.run(
+        GeminiService().create_ephemeral_token(
+            request(language=language, voice_name="Kore")
+        )
+    )
+
+    payload = json.loads(json.dumps(send.await_args.args[2]))
+    speech = payload["bidiGenerateContentSetup"]["generationConfig"]["speechConfig"]
+    assert speech["voice_config"]["prebuilt_voice_config"]["voice_name"] == voice
+    assert speech["language_code"] == locale
+    # A browser holding the token cannot swap the voice or locale.
+    assert "generationConfig" in payload["fieldMask"]
+    assert response["voice_name"] == voice

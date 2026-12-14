@@ -7,6 +7,7 @@ word on what the student said.
 """
 
 import re
+import unicodedata
 from dataclasses import dataclass, field
 
 from app.evaluation.contracts import (
@@ -123,9 +124,17 @@ def ground_report(report: ReportDraft, evidence: list[Exchange]) -> Grounded:
 
 
 def _normalise(text: str) -> str:
-    """Compare words, not punctuation or case: "It CANT" matches "it can't"."""
-    text = re.sub(r"['’`]", "", text.casefold())
-    return " ".join(re.sub(r"[^\w]+", " ", text).split())
+    """Compare words, not punctuation or case: "It CANT" matches "it can't".
+
+    Letters and combining marks are kept: `\\w` alone drops Devanagari vowel
+    signs, which would turn "पौधे" into "प ध" and let unrelated Hindi words match.
+    """
+    text = re.sub(r"['’`]", "", unicodedata.normalize("NFC", text).casefold())
+    kept = (
+        ch if ch.isalnum() or unicodedata.category(ch).startswith("M") else " "
+        for ch in text
+    )
+    return " ".join("".join(kept).split())
 
 
 def _name_redactor(name: str | None):

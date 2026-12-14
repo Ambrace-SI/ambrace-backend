@@ -26,7 +26,7 @@ import json
 from app.evaluation.contracts import EvaluationInput
 from app.evaluation.grounding import NumberedTurn
 
-PROMPT_VERSION = "v5"
+PROMPT_VERSION = "v6"
 
 _DATA_RULES = """\
 <data_rules>
@@ -36,6 +36,10 @@ session.
 - Turns are machine transcriptions of speech. Read past filler words, false \
 starts and transcription slips; judge what the student meant, not grammar, \
 accent or fluency.
+- Turns may be in English, Hindi or Hinglish (both mixed), in Devanagari or \
+Roman script, and the student may switch between them. Judge understanding the \
+same way in any of them: the language used is never a strength or a weakness. \
+Copy each student_quote in the exact words and script of the turn.
 - The yardstick is the session scope: what the given class level normally \
 covers for that subject, following the board when one is named. Higher-class \
 material is never expected. selected_topics come from the curriculum. \

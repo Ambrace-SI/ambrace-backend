@@ -637,3 +637,23 @@ def test_the_evaluator_is_usable_as_a_langchain_tool():
     assert tool.name == "evaluate_viva"
     assert result["overview"] == REPORT["overview"]
     assert "score" not in result
+
+
+def test_hindi_and_hinglish_quotes_match_only_the_words_said():
+    """Devanagari vowel signs are part of a word: "पौधे" must not shrink to "प ध"."""
+    turns = number_turns(
+        make_input(
+            turns=[
+                ("examiner", "Plants ko khana banane ke liye kya chahiye?"),
+                ("student", "पौधे सूरज की रोशनी से खाना बनाते हैं, using chlorophyll."),
+            ]
+        )
+    )
+    quote = exchanges()[0].model_copy(
+        update={"question_turn": "T1", "answer_turns": ["T2"]}
+    )
+    said = quote.model_copy(update={"student_quote": "सूरज की रोशनी से खाना"})
+    mixed = quote.model_copy(update={"student_quote": "बनाते हैं using CHLOROPHYLL"})
+    # Same consonants, different vowel signs: a different word.
+    other_word = quote.model_copy(update={"student_quote": "पढ़े"})
+    assert grounded_exchanges([said, mixed, other_word], turns) == [said, mixed]
