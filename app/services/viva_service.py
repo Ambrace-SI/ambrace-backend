@@ -92,6 +92,7 @@ class VivaService:
             updated_at=now,
             assignment=assignment,
             board=viva_request.board,
+            language=viva_request.language,
             expires_at=now
             + datetime.timedelta(minutes=token_data["session_duration_minutes"])
             + SESSION_EXPIRY_GRACE,
@@ -103,6 +104,7 @@ class VivaService:
             "google_model": token_data.get("model_name", "unknown-model"),
             "session_duration_minutes": token_data["session_duration_minutes"],
             "voice_name": token_data["voice_name"],
+            "language": session.language,
             "vad_profile": token_data.get("vad_profile"),
             "google_api_version": token_data.get("google_api_version", "v1beta"),
             "token_expires_at": token_data.get("token_expires_at"),
@@ -209,6 +211,7 @@ class VivaService:
                     "title",
                     "topic",
                     "class_level",
+                    "language",
                     "started_at",
                     "ended_at",
                     "status",

@@ -7,6 +7,7 @@ word on what the student said.
 """
 
 import re
+import unicodedata
 from dataclasses import dataclass, field
 
 from app.evaluation.contracts import (
@@ -59,7 +60,7 @@ def grounded_exchanges(
         if any(a is None or a.speaker != "student" for a in answers):
             continue
         said = " ".join(_normalise(a.text) for a in answers if a is not None)
-        if _normalise(exchange.student_quote) in said:
+        if _has_words(said.split(), _normalise(exchange.student_quote).split()):
             kept.append(exchange)
     return kept
 
@@ -122,21 +123,61 @@ def ground_report(report: ReportDraft, evidence: list[Exchange]) -> Grounded:
     return Grounded(report=grounded, dropped=dropped)
 
 
+def _is_word_char(ch: str) -> bool:
+    """Letters, digits and combining marks: Devanagari vowel signs are part of a word.
+
+    Python's `\\w` and `\\b` treat a vowel sign such as "ा" as a non-word
+    character, so they split "रिया" and miss the boundary after it.
+    """
+    return ch.isalnum() or unicodedata.category(ch).startswith("M")
+
+
 def _normalise(text: str) -> str:
     """Compare words, not punctuation or case: "It CANT" matches "it can't"."""
-    text = re.sub(r"['’`]", "", text.casefold())
-    return " ".join(re.sub(r"[^\w]+", " ", text).split())
+    text = re.sub(r"['’`]", "", unicodedata.normalize("NFC", text).casefold())
+    return " ".join("".join(ch if _is_word_char(ch) else " " for ch in text).split())
+
+
+def _has_words(said: list[str], quote: list[str]) -> bool:
+    """Whether the quote is a run of whole words the student said, in order.
+
+    A substring match would accept "है" from "हैं" or "plant" from "plants".
+    """
+    n = len(quote)
+    return n > 0 and any(said[i : i + n] == quote for i in range(len(said) - n + 1))
 
 
 def _name_redactor(name: str | None):
-    parts = sorted(
-        {p for p in re.split(r"\s+", (name or "").strip()) if len(p) >= 2},
-        key=len,
-        reverse=True,
-    )
+    parts = {p for p in unicodedata.normalize("NFC", name or "").split() if len(p) >= 2}
     if not parts:
         return lambda text: text
-    one = "(?:" + "|".join(re.escape(p) for p in parts) + ")"
-    # "Riya Sharma" becomes one placeholder, not two.
-    pattern = re.compile(rf"\b{one}(?:\s+{one})*\b", re.IGNORECASE)
-    return lambda text: pattern.sub(STUDENT_PLACEHOLDER, text)
+    patterns = [re.compile(re.escape(p), re.IGNORECASE) for p in parts]
+
+    def redact(text: str) -> str:
+        text = unicodedata.normalize("NFC", text)
+
+        def is_whole_word(start: int, end: int) -> bool:
+            before = text[start - 1] if start else " "
+            after = text[end] if end < len(text) else " "
+            return not (_is_word_char(before) or _is_word_char(after))
+
+        # Check each part on its own, so "Sharma" inside "Sharmaji" is left
+        # alone without exposing the "Riya" before it.
+        spans = sorted(
+            (m.start(), m.end())
+            for pattern in patterns
+            for m in pattern.finditer(text)
+            if is_whole_word(m.start(), m.end())
+        )
+        # "Riya Sharma" becomes one placeholder, not two.
+        merged: list[list[int]] = []
+        for start, end in spans:
+            if merged and not text[merged[-1][1] : start].strip():
+                merged[-1][1] = max(merged[-1][1], end)
+            else:
+                merged.append([start, end])
+        for start, end in reversed(merged):
+            text = text[:start] + STUDENT_PLACEHOLDER + text[end:]
+        return text
+
+    return redact

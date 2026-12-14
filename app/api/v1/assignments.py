@@ -23,6 +23,7 @@ from app.db.assignment_repository import AssignmentNotFound
 from app.db.group_repository import GroupNotFound
 from app.db.models import SESSION_ID_PATTERN
 from app.db.session_repository import RepositoryUnavailable
+from app.domain.viva_language import DEFAULT_VIVA_LANGUAGE
 from app.schemas.assignment import (
     AssignmentCreateRequest,
     AssignmentResponse,
@@ -32,7 +33,7 @@ from app.schemas.assignment import (
     StudentReportResponse,
 )
 from app.schemas.class_insight import ClassInsightResponse
-from app.schemas.viva import VivaStartResponse
+from app.schemas.viva import AssignmentStartRequest, VivaStartResponse
 from app.services.assignment_service import (
     AssignmentInvalid,
     AssignmentService,
@@ -246,9 +247,12 @@ async def start_assignment(
     assignment_id: AssignmentIdPath,
     service: Service,
     current_user: CurrentUser,
+    # Optional so clients that send no body keep getting English.
+    body: AssignmentStartRequest | None = None,
 ):
     """Same answer as /viva/start, so the browser's voice engine is unchanged."""
+    language = body.language if body else DEFAULT_VIVA_LANGUAGE
     return await _run(
-        service.start(current_user.user_id, group_id, assignment_id),
+        service.start(current_user.user_id, group_id, assignment_id, language),
         "assignment_start_failed",
     )

@@ -125,6 +125,7 @@ class GeminiService:
                 instruction,
                 [self._CONCLUDE_VIVA_TOOL],
                 datetime.datetime.now(tz=datetime.UTC),
+                request.language,
             )
             try:
                 token = await client.aio.auth_tokens.create(config=token_config)
@@ -177,12 +178,13 @@ class GeminiService:
         started_at = time.perf_counter()
         config = self._config
         logger.info(
-            "event=gemini_ephemeral_token_attempt model=%s api_version=%s token_uses=%d token_ttl_minutes=%d vad_profile=%s",
+            "event=gemini_ephemeral_token_attempt model=%s api_version=%s token_uses=%d token_ttl_minutes=%d vad_profile=%s language=%s",
             config.model,
             config.api_version,
             config.token_uses,
             config.token_ttl_minutes,
             config.vad_profile.name,
+            viva_request.language,
         )
 
         client = None

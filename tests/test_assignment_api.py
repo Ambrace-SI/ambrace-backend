@@ -241,10 +241,26 @@ def conclude(world, student, session_id, report=None):
     return world.api(student).post(f"/api/v1/viva/{session_id}/feedback")
 
 
-def start(world, student, group_id, assignment_id):
+def start(world, student, group_id, assignment_id, **body):
     return world.api(student).post(
-        f"/api/v1/groups/{group_id}/assignments/{assignment_id}/start"
+        f"/api/v1/groups/{group_id}/assignments/{assignment_id}/start",
+        json=body or None,
     )
+
+
+def test_a_set_viva_is_held_in_the_language_the_student_picks(world, group):
+    viva = set_viva(world, group)
+    # Clients that send no body keep getting English.
+    assert start(world, "riya", group, viva["assignment_id"]).status_code == 200
+    assert world.llm.create_ephemeral_token.await_args.args[0].language == "en"
+
+    started = start(world, "riya", group, viva["assignment_id"], language="hinglish")
+    assert started.status_code == 200
+    assert world.llm.create_ephemeral_token.await_args.args[0].language == "hinglish"
+    assert started.json()["language"] == "hinglish"
+
+    refused = start(world, "riya", group, viva["assignment_id"], language="ta")
+    assert refused.status_code == 422
 
 
 def test_the_whole_loop_reaches_the_teacher(world, group):

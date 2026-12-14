@@ -18,6 +18,7 @@ from app.db.assignment_repository import (
 from app.db.group_repository import Group, GroupNotFound, GroupRepository
 from app.db.models import AssignmentRef, VivaSession, new_session_id, utc_now
 from app.db.profile_repository import ProfileRepository, is_educator
+from app.domain.viva_language import DEFAULT_VIVA_LANGUAGE, VivaLanguage
 from app.schemas.assignment import (
     AssignmentCreateRequest,
     AssignmentResponse,
@@ -260,7 +261,13 @@ class AssignmentService:
         )
         return views
 
-    async def start(self, user_id: str, group_id: str, assignment_id: str) -> dict:
+    async def start(
+        self,
+        user_id: str,
+        group_id: str,
+        assignment_id: str,
+        language: VivaLanguage = DEFAULT_VIVA_LANGUAGE,
+    ) -> dict:
         """Start the set viva for this student, scoped exactly as it was set."""
         student = await self.profiles.get(user_id)
         if student is None or is_educator(student.account_type):
@@ -277,6 +284,7 @@ class AssignmentService:
             topic=assignment.title,
             class_level=str(selection.class_level),
             curriculum_selection=selection,
+            language=language,
         )
         return await self.viva.start_new_viva_session(
             request,

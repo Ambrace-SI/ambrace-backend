@@ -16,6 +16,7 @@ from pydantic import (
 
 from app.db.models import SESSION_ID_PATTERN
 from app.domain import curriculum as curriculum_domain
+from app.domain.viva_language import DEFAULT_VIVA_LANGUAGE, VivaLanguage
 from app.evaluation.contracts import Transcript, VivaReport
 
 SessionId = Annotated[str, StringConstraints(pattern=SESSION_ID_PATTERN, max_length=53)]
@@ -130,6 +131,9 @@ class VivaStartRequest(BaseModel):
     enable_thinking: bool | None = Field(default=True)
     thinking_budget: int | None = Field(default=1024)
     curriculum_selection: CurriculumSelectionRequest | None = None
+    # The language the examiner leads in. Optional so clients released before
+    # the picker keep getting English.
+    language: VivaLanguage = DEFAULT_VIVA_LANGUAGE
     # Set by the server from the student's profile; any value a client sends
     # is replaced before the examiner sees it.
     board: str | None = Field(default=None, exclude=True)
@@ -159,6 +163,13 @@ class VivaStartRequest(BaseModel):
         return self
 
 
+class AssignmentStartRequest(BaseModel):
+    """A set viva fixes the scope; the student still picks the language."""
+
+    model_config = ConfigDict(extra="forbid")
+    language: VivaLanguage = DEFAULT_VIVA_LANGUAGE
+
+
 class VivaStartResponse(BaseModel):
     """Connection metadata for the browser; ephemeral credentials must not be persisted."""
 
@@ -167,6 +178,7 @@ class VivaStartResponse(BaseModel):
     google_model: str
     session_duration_minutes: int
     voice_name: str
+    language: VivaLanguage = DEFAULT_VIVA_LANGUAGE
     google_api_version: str = "v1beta"
     token_expires_at: datetime.datetime | None = None
     new_session_expires_at: datetime.datetime | None = None
@@ -222,6 +234,7 @@ class VivaSessionDetailResponse(BaseModel):
     title: str
     topic: str
     class_level: str
+    language: VivaLanguage = DEFAULT_VIVA_LANGUAGE
     started_at: datetime.datetime
     ended_at: datetime.datetime | None = None
     status: str

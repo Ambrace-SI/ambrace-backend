@@ -14,6 +14,7 @@ from pydantic import BaseModel
 from app.db.account_fence import account_open_check, raise_if_account_closed
 from app.db.models import utc_now
 from app.db.session_repository import RepositoryUnavailable
+from app.domain.viva_language import DEFAULT_VIVA_LANGUAGE, VivaLanguage
 
 Board = Literal["CBSE", "ICSE", "STATE_BOARD", "OTHER"]
 # Who the person is, as onboarding asks it. Only student and teacher can be
@@ -47,6 +48,9 @@ class UserProfile(BaseModel):
     board: Board | None = None
     school_name: str | None = None
     school_address: str | None = None
+    # The language Ambrace leads conversations in. Profiles saved before it
+    # existed speak English.
+    preferred_language: VivaLanguage = DEFAULT_VIVA_LANGUAGE
     # Set by the repository. Values supplied by a caller are ignored on save.
     created_at: datetime.datetime | None = None
     updated_at: datetime.datetime | None = None

@@ -438,9 +438,9 @@ failed or the answer stayed uncited. Never the message, which could carry transc
 ### Live examiner
 
 - `conclude_viva` takes no arguments; the prompt no longer asks for a report or a score.
-- The examiner ends the viva as soon as one of these happens: the selected scope is covered (every
-  selected topic explored, at least five meaningful questions); about one minute remains; the student asks
-  to stop; or the app asks it to conclude. It does not pad leftover time with extra questions.
+- The examiner ends the viva as soon as one of these happens: about 30 seconds remain; the student asks to
+  stop; or the app asks it to conclude. It aims for a question budget of 6 to 8 per 5 minutes, scaled to the
+  configured duration; the max is a guide, and it keeps asking while time allows.
 - The closing is one short turn: thanks by name, the viva is complete, and the detailed feedback report is
   being prepared and will open on screen in a moment. No summary, score or verdict. Then it calls
   `conclude_viva` and says nothing more; the webapp sends the transcript and opens the report page.

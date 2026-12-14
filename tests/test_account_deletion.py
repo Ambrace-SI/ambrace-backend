@@ -9,6 +9,7 @@ an old access token does until it expires.
 import asyncio
 import datetime
 import logging
+import threading
 from types import SimpleNamespace
 
 import boto3
@@ -142,10 +143,30 @@ class World(SimpleNamespace):
         assert run(self.assignments.record_result(group_id, result))
 
 
+def _make_requests_atomic(client) -> None:
+    """Run one moto request at a time, as DynamoDB applies each request whole.
+
+    The repositories call boto3 through `asyncio.to_thread`, so overlapping
+    deletes reach moto from two threads. moto's TransactWriteItems deep-copies
+    the table while the other thread writes to it, and fails with "dictionary
+    changed size during iteration". Real DynamoDB has no such race; requests
+    still interleave here, which is what the overlap test checks.
+    """
+    lock = threading.Lock()
+    send = client._make_api_call
+
+    def atomic(operation_name, params):
+        with lock:
+            return send(operation_name, params)
+
+    client._make_api_call = atomic
+
+
 @pytest.fixture
 def world():
     with mock_aws():
         client = boto3.client("dynamodb", region_name=REGION)
+        _make_requests_atomic(client)
         client.create_table(
             TableName=TABLE,
             KeySchema=[
