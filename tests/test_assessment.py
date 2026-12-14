@@ -188,7 +188,7 @@ def _ending() -> str:
     return _section("### 3. Ending (once)")
 
 
-def test_the_viva_ends_on_the_question_budget_not_when_the_scope_seems_covered():
+def test_time_ends_the_viva_and_the_question_budget_is_only_a_guide():
     ending = _ending()
     for trigger in (
         "about 30 seconds of session_duration_minutes remain",
@@ -200,6 +200,18 @@ def test_the_viva_ends_on_the_question_budget_not_when_the_scope_seems_covered()
     assert "Never exceed the configured time limit to reach min" in ending
     # The policy names no fixed duration or count; the session context does.
     assert "five" not in ASSESSMENT_PROTOCOL
+
+
+def test_thinking_sounds_get_silence_not_help():
+    """QA: "hmm..." followed by a pause ends a Live turn; the examiner must not fill it."""
+    loop = _section("### 2. Questioning loop")
+    assert "is not an answer and not a reason to help" in loop
+    assert "Say nothing at all and let them continue" in loop
+    assert '"matlab..."' in loop
+    # A filler is not "no answer", so it does not start the support ladder.
+    assert 'Wrong or "I don\'t know": use the support ladder' in loop
+    assert "no answer" not in loop
+    assert 'The student says only "umm..."' in _section("## Guardrails")
 
 
 @pytest.mark.parametrize(
