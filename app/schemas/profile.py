@@ -19,6 +19,7 @@ from app.db.profile_repository import (
     AccountType,
     Board,
 )
+from app.domain.viva_language import VivaLanguage
 from app.schemas.text import reject_control_characters
 
 _SEPARATORS = re.compile(r"[ ().-]")
@@ -70,6 +71,9 @@ class ProfileUpdateRequest(BaseModel):
     board: Board | None = None
     school_name: Annotated[str, StringConstraints(max_length=150)] | None = None
     school_address: Annotated[str, StringConstraints(max_length=300)] | None = None
+    # Left out (or null) keeps the saved language, so an older app that does
+    # not send it cannot reset it.
+    preferred_language: VivaLanguage | None = None
 
     @field_validator("phone_number", mode="after")
     @classmethod
@@ -122,6 +126,7 @@ class ProfileResponse(BaseModel):
     board: Board | None
     school_name: str | None
     school_address: str | None
+    preferred_language: VivaLanguage
     created_at: datetime.datetime
     updated_at: datetime.datetime
 
