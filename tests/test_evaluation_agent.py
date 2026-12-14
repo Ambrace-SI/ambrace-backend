@@ -222,6 +222,11 @@ def test_turns_are_numbered_and_the_student_name_is_redacted():
         # A name inside a longer word is a different word.
         ("रिया", "रियाज़ आया", "रियाज़ आया"),
         ("Riya", "Riyaz came", "Riyaz came"),
+        # Each part is checked on its own: a surname inside a longer word must
+        # not stop the first name being redacted.
+        ("रिया शर्मा", "रिया शर्माती है", "the student शर्माती है"),
+        ("Riya Sharma", "Riya Sharmaji", "the student Sharmaji"),
+        ("Riya Sharma", "Sharma, Riya", "the student, the student"),
     ],
 )
 def test_the_student_name_is_redacted_as_a_whole_word_in_any_script(
