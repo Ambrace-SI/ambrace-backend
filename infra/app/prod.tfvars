@@ -22,4 +22,12 @@ auth_logout_urls = [
 # Google sign-in in the Android app (Android's own account sheet). List the Google Cloud
 # OAuth client ids of type Android for in.ambrace.app, one per signing key.
 # Public identifiers. Empty = off.
-google_android_client_ids = []
+#
+# Play re-signs the store app, so these are for the three app signing key
+# fingerprints Play Console lists (classical, post-quantum, previous), not the
+# EAS upload key. Play doesn't label them, so each has its own client (AMBRACE-100).
+google_android_client_ids = [
+  "652030700316-1ok2hhl5lloo48jh2a9d291d9vmvua1u.apps.googleusercontent.com", # Play app signing key 1
+  "652030700316-nsd0tk0vtlmcuc2t07pjrun7pgjnd7mb.apps.googleusercontent.com", # Play app signing key 2
+  "652030700316-jtqm4qu477j1u8s1smsvj9272bjhen8a.apps.googleusercontent.com", # Play app signing key 3
+]
