@@ -1,0 +1,84 @@
+{
+  "id": "sanskrit-elective",
+  "name": "Sanskrit Elective",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "unscoped",
+  "books": [
+    {
+      "id": "main",
+      "name": "Sanskrit Elective",
+      "chapters": [
+        {
+          "id": "ch-01-lesson-96d9135b563d",
+          "name": "विद्ययामृतमश्नुते",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-lesson-b2d7d1d039e2",
+          "name": "रघुकौत्ससंवादः",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-lesson-bb218235f1b6",
+          "name": "बालकौतुकम्",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-lesson-f605162eb031",
+          "name": "कर्मगौरवम्",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-lesson-bfe2be4d8833",
+          "name": "शुकनासोपदेशः",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-lesson-67cc29ef6144",
+          "name": "सूक्तिसुधा",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-lesson-b4283e41ff3c",
+          "name": "विक्रमस्यौदार्यम्",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-lesson-a91be620573e",
+          "name": "कार्यं वा साधयेयं, देहं वा पातयेयम्",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-lesson-4484983787f1",
+          "name": "दीनबन्धुः श्रीनारायणः",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-lesson-2d7691716927",
+          "name": "योगस्य वैशिष्ट्यम्",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-lesson-6ea6a07fb685",
+          "name": "कथं शब्दानुशासनं कर्तव्यम्",
+          "number": 11,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

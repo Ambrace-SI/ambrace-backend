@@ -1,0 +1,59 @@
+{
+  "id": "entrepreneurship",
+  "name": "Entrepreneurship",
+  "streams": [
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Entrepreneurship",
+      "chapters": [
+        {
+          "id": "ch-01-entrepreneurship-concept-and-functions",
+          "name": "Entrepreneurship: Concept and Functions",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-an-entrepreneur",
+          "name": "An Entrepreneur",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-entrepreneurial-journey",
+          "name": "Entrepreneurial Journey",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-entrepreneurship-as-innovation-and-problem-solving",
+          "name": "Entrepreneurship as Innovation and Problem Solving",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-understanding-the-market",
+          "name": "Understanding the Market",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-business-finance-and-arithmetic",
+          "name": "Business Finance and Arithmetic",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-resource-mobilization",
+          "name": "Resource Mobilization",
+          "number": 7,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

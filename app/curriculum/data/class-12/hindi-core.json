@@ -1,0 +1,156 @@
+{
+  "id": "hindi-core",
+  "name": "Hindi Core",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Hindi Core",
+      "chapters": [
+        {
+          "id": "ch-01-lesson-94ad9aa5471a",
+          "name": "आत्मपरिचय",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-lesson-1ff124537e0c",
+          "name": "एक गीत",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-lesson-21e73870def6",
+          "name": "पतंग",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-lesson-abeb6b719133",
+          "name": "कविता के बहाने",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-lesson-22b0c95dd6d6",
+          "name": "बात सीधी थी पर",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-lesson-1116197ae182",
+          "name": "कैमरे में बंद अपाहिज",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-lesson-a7ea109df4ea",
+          "name": "उषा",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-lesson-f6ea45d3d5bd",
+          "name": "बादल राग",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-lesson-acb801124d3e",
+          "name": "कवितावली (उत्तर कांड से)",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-lesson-efd851e3e2b7",
+          "name": "लक्ष्मण-मूर्छा और राम का विलाप",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-lesson-dc07aa97cd36",
+          "name": "रुबाइयाँ",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-lesson-1f44202e73f4",
+          "name": "छोटा मेरा खेत",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-lesson-6c1af000a56e",
+          "name": "बगुलों के पंख",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-lesson-90aa8c29c039",
+          "name": "भक्तिन",
+          "number": 14,
+          "topics": []
+        },
+        {
+          "id": "ch-15-lesson-cc284d851f2a",
+          "name": "बाज़ार दर्शन",
+          "number": 15,
+          "topics": []
+        },
+        {
+          "id": "ch-16-lesson-914edd010ff1",
+          "name": "काले मेघा पानी दे",
+          "number": 16,
+          "topics": []
+        },
+        {
+          "id": "ch-17-lesson-034a0bd27914",
+          "name": "पहलवान की ढोलक",
+          "number": 17,
+          "topics": []
+        },
+        {
+          "id": "ch-18-lesson-3347339d224d",
+          "name": "शिरीष के फूल",
+          "number": 18,
+          "topics": []
+        },
+        {
+          "id": "ch-19-lesson-497575377cd8",
+          "name": "श्रम विभाजन और जाति-प्रथा",
+          "number": 19,
+          "topics": []
+        },
+        {
+          "id": "ch-20-lesson-976a7180f981",
+          "name": "मेरी कल्पना का आदर्श समाज",
+          "number": 20,
+          "topics": []
+        },
+        {
+          "id": "ch-21-lesson-51bdb4f2776b",
+          "name": "सिल्वर वैडिंग",
+          "number": 21,
+          "topics": []
+        },
+        {
+          "id": "ch-22-lesson-933b625352b9",
+          "name": "जूझ",
+          "number": 22,
+          "topics": []
+        },
+        {
+          "id": "ch-23-lesson-9697d2b9abf6",
+          "name": "अतीत में दबे पाँव",
+          "number": 23,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

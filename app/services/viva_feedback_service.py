@@ -52,15 +52,16 @@ class FeedbackFailed(Exception):
 def evaluation_input(session: VivaSession, transcript: Transcript) -> EvaluationInput:
     """What the agent may read: the transcript and the scope the student chose."""
     selection = session.curriculum_selection
-    chapter = selection.chapters[0] if selection and selection.chapters else None
-    topics = chapter.topics if chapter else []
+    chapters = selection.chapters if selection else []
+    topics = [topic for chapter in chapters for topic in chapter.topics]
     return EvaluationInput(
         transcript=transcript,
         class_level=int(session.class_level),
         topic=session.topic,
         board=session.board,
         subject=selection.subject_name if selection else None,
-        chapter=chapter.name if chapter else None,
+        # A wider viva names every chapter it drew from.
+        chapter=", ".join(c.name for c in chapters) or None,
         topics=[t.name for t in topics if not t.id.startswith("custom-topic-")],
         custom_topics=[t.name for t in topics if t.id.startswith("custom-topic-")],
         student_name=session.student_name,

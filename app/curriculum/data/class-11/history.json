@@ -1,0 +1,801 @@
+{
+  "id": "history",
+  "name": "History",
+  "streams": [
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "History",
+      "chapters": [
+        {
+          "id": "ch-01-writing-and-city-life",
+          "name": "Writing and City Life",
+          "number": 1,
+          "topics": [
+            {
+              "id": "t-1-0",
+              "name": "Introduction: Mesopotamia and its civilisation",
+              "difficulty": null,
+              "subtopics": [
+                "Mesopotamia",
+                "Names and languages",
+                "Archaeology and the Bible"
+              ]
+            },
+            {
+              "id": "t-1-1",
+              "name": "Mesopotamia and its Geography",
+              "difficulty": null,
+              "subtopics": [
+                "Diverse environments",
+                "Rivers and productivity"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "The Significance of Urbanism",
+              "difficulty": null,
+              "subtopics": [
+                "What makes a city"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "Movement of Goods into Cities",
+              "difficulty": null,
+              "subtopics": [
+                "Trade and transport"
+              ]
+            },
+            {
+              "id": "t-1-4",
+              "name": "The Development of Writing",
+              "difficulty": null,
+              "subtopics": [
+                "Beginnings",
+                "Clay tablets and cuneiform"
+              ]
+            },
+            {
+              "id": "t-1-5",
+              "name": "The System of Writing",
+              "difficulty": null,
+              "subtopics": [
+                "Syllabic signs"
+              ]
+            },
+            {
+              "id": "t-1-6",
+              "name": "Literacy",
+              "difficulty": null,
+              "subtopics": [
+                "Few could read"
+              ]
+            },
+            {
+              "id": "t-1-7",
+              "name": "The Uses of Writing",
+              "difficulty": null,
+              "subtopics": [
+                "Epic of Enmerkar"
+              ]
+            },
+            {
+              "id": "t-1-8",
+              "name": "Urbanisation in Southern Mesopotamia: Temples and Kings",
+              "difficulty": null,
+              "subtopics": [
+                "Temples",
+                "Hazards, conflict and war leaders",
+                "Uruk"
+              ]
+            },
+            {
+              "id": "t-1-9",
+              "name": "The Seal - An Urban Artefact",
+              "difficulty": null,
+              "subtopics": [
+                "Cylinder seals"
+              ]
+            },
+            {
+              "id": "t-1-10",
+              "name": "Life in the City",
+              "difficulty": null,
+              "subtopics": [
+                "Elite and families",
+                "Ur: houses and streets"
+              ]
+            },
+            {
+              "id": "t-1-11",
+              "name": "A Trading Town in a Pastoral Zone (Mari)",
+              "difficulty": null,
+              "subtopics": [
+                "Farmers and pastoralists",
+                "The palace of Zimrilim (1810-1760 BCE)",
+                "Vigilance and trade"
+              ]
+            },
+            {
+              "id": "t-1-12",
+              "name": "Excavating Mesopotamian Towns",
+              "difficulty": null,
+              "subtopics": [
+                "Abu Salabikh"
+              ]
+            },
+            {
+              "id": "t-1-13",
+              "name": "Cities in Mesopotamian Culture",
+              "difficulty": null,
+              "subtopics": [
+                "Gilgamesh Epic"
+              ]
+            },
+            {
+              "id": "t-1-14",
+              "name": "The Legacy of Writing",
+              "difficulty": null,
+              "subtopics": [
+                "Mathematics and time reckoning"
+              ]
+            },
+            {
+              "id": "t-1-15",
+              "name": "An Early Library",
+              "difficulty": null,
+              "subtopics": [
+                "Assurbanipal's library"
+              ]
+            },
+            {
+              "id": "t-1-16",
+              "name": "And, an Early Archaeologist!",
+              "difficulty": null,
+              "subtopics": [
+                "Babylon and Nabonidus"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-02-an-empire-across-three-continents",
+          "name": "An Empire Across Three Continents",
+          "number": 2,
+          "topics": [
+            {
+              "id": "t-2-0",
+              "name": "Introduction and sources",
+              "difficulty": null,
+              "subtopics": [
+                "Overview",
+                "Sources for Roman history",
+                "Rome and Iran"
+              ]
+            },
+            {
+              "id": "t-2-1",
+              "name": "The Early Empire",
+              "difficulty": null,
+              "subtopics": [
+                "Early and late empire; diversity",
+                "Principate, Senate and army",
+                "Stability and succession",
+                "Provinces and cities"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "The Third-Century Crisis",
+              "difficulty": null,
+              "subtopics": [
+                "Strains"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "Gender, Literacy, Culture",
+              "difficulty": null,
+              "subtopics": [
+                "Family and women",
+                "Literacy",
+                "Cultural diversity"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Economic Expansion",
+              "difficulty": null,
+              "subtopics": [
+                "Infrastructure and trade",
+                "Regions and technology"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "Controlling Workers",
+              "difficulty": null,
+              "subtopics": [
+                "Slavery",
+                "Labour management"
+              ]
+            },
+            {
+              "id": "t-2-6",
+              "name": "Social Hierarchies",
+              "difficulty": null,
+              "subtopics": [
+                "Social groups",
+                "Money, bureaucracy and law"
+              ]
+            },
+            {
+              "id": "t-2-7",
+              "name": "Late Antiquity",
+              "difficulty": null,
+              "subtopics": [
+                "State reforms",
+                "Prosperity",
+                "Religion",
+                "East and West"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-03-nomadic-empires",
+          "name": "Nomadic Empires",
+          "number": 3,
+          "topics": [
+            {
+              "id": "t-3-0",
+              "name": "Opening: nomads, empires and sources",
+              "difficulty": null,
+              "subtopics": [
+                "'Nomadic empires' - a contradiction?",
+                "Sources and historiography"
+              ]
+            },
+            {
+              "id": "t-3-1",
+              "name": "Introduction: Genghis Khan's vision",
+              "difficulty": null,
+              "subtopics": [
+                "World conquest"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "Social and Political Background",
+              "difficulty": null,
+              "subtopics": [
+                "Mongol society",
+                "Nomads and China"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "The Career of Genghis Khan",
+              "difficulty": null,
+              "subtopics": [
+                "Temujin's rise",
+                "Conquests",
+                "Military innovation",
+                "Box: Estimated Extent of Mongol Destruction"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "The Mongols after Genghis Khan",
+              "difficulty": null,
+              "subtopics": [
+                "Two phases of expansion",
+                "Why expansion stopped in the West"
+              ]
+            },
+            {
+              "id": "t-3-5",
+              "name": "Social, Political and Military Organisation",
+              "difficulty": null,
+              "subtopics": [
+                "Army",
+                "Ulus and quriltai",
+                "Courier system and taxes",
+                "Destruction and Pax Mongolica",
+                "Nomadic vs sedentary",
+                "Fragmentation into dynasties",
+                "The yasa"
+              ]
+            },
+            {
+              "id": "t-3-6",
+              "name": "Conclusion: Situating Genghis Khan and the Mongols in World History",
+              "difficulty": null,
+              "subtopics": [
+                "Two images",
+                "Plural empire and legacy"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-04-the-three-orders",
+          "name": "The Three Orders",
+          "number": 4,
+          "topics": [
+            {
+              "id": "t-4-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Western Europe, ninth to sixteenth centuries",
+                "Sources and historians"
+              ]
+            },
+            {
+              "id": "t-4-1",
+              "name": "An Introduction to Feudalism",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "France and England",
+              "difficulty": null,
+              "subtopics": [
+                "France"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "The Three Orders",
+              "difficulty": null,
+              "subtopics": [
+                "Concept"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "The Second Order: The Nobility",
+              "difficulty": null,
+              "subtopics": [
+                "Vassalage",
+                "The Manorial Estate",
+                "The Knights"
+              ]
+            },
+            {
+              "id": "t-4-5",
+              "name": "The First Order: The Clergy",
+              "difficulty": null,
+              "subtopics": [
+                "The Church",
+                "Monks",
+                "The Church and Society"
+              ]
+            },
+            {
+              "id": "t-4-6",
+              "name": "The Third Order: Peasants, Free and Unfree",
+              "difficulty": null,
+              "subtopics": [
+                "Free peasants",
+                "Serfs"
+              ]
+            },
+            {
+              "id": "t-4-7",
+              "name": "England",
+              "difficulty": null,
+              "subtopics": [
+                "Feudalism in England"
+              ]
+            },
+            {
+              "id": "t-4-8",
+              "name": "Factors Affecting Social and Economic Relations",
+              "difficulty": null,
+              "subtopics": [
+                "The Environment",
+                "Land Use",
+                "New Agricultural Technology"
+              ]
+            },
+            {
+              "id": "t-4-9",
+              "name": "A Fourth Order? New Towns and Townspeople",
+              "difficulty": null,
+              "subtopics": [
+                "Population and towns",
+                "Guilds and trade"
+              ]
+            },
+            {
+              "id": "t-4-10",
+              "name": "Cathedral-towns",
+              "difficulty": null,
+              "subtopics": [
+                "Cathedrals"
+              ]
+            },
+            {
+              "id": "t-4-11",
+              "name": "The Crisis of the Fourteenth Century",
+              "difficulty": null,
+              "subtopics": [
+                "Causes",
+                "Consequences"
+              ]
+            },
+            {
+              "id": "t-4-12",
+              "name": "Social Unrest",
+              "difficulty": null,
+              "subtopics": [
+                "Peasant revolts"
+              ]
+            },
+            {
+              "id": "t-4-13",
+              "name": "Political Changes",
+              "difficulty": null,
+              "subtopics": [
+                "The new monarchs",
+                "Resistance and adjustment",
+                "France and England diverge"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-05-changing-cultural-traditions",
+          "name": "Changing Cultural Traditions",
+          "number": 5,
+          "topics": [
+            {
+              "id": "t-5-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Europe, fourteenth to seventeenth centuries",
+                "Burckhardt and the 'Renaissance'"
+              ]
+            },
+            {
+              "id": "t-5-1",
+              "name": "The Revival of Italian Cities",
+              "difficulty": null,
+              "subtopics": [
+                "City-states"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Universities and Humanism",
+              "difficulty": null,
+              "subtopics": [
+                "Law and Petrarch",
+                "Florence"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "The Humanist View of History",
+              "difficulty": null,
+              "subtopics": [
+                "Periodisation"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "Science and Philosophy: The Arabs' Contribution",
+              "difficulty": null,
+              "subtopics": [
+                "Transmission of knowledge"
+              ]
+            },
+            {
+              "id": "t-5-5",
+              "name": "Artists and Realism",
+              "difficulty": null,
+              "subtopics": [
+                "Art and science"
+              ]
+            },
+            {
+              "id": "t-5-6",
+              "name": "Architecture",
+              "difficulty": null,
+              "subtopics": [
+                "Classical revival"
+              ]
+            },
+            {
+              "id": "t-5-7",
+              "name": "The First Printed Books",
+              "difficulty": null,
+              "subtopics": [
+                "Printing revolution"
+              ]
+            },
+            {
+              "id": "t-5-8",
+              "name": "A New Concept of Human Beings",
+              "difficulty": null,
+              "subtopics": [
+                "Humanist values"
+              ]
+            },
+            {
+              "id": "t-5-9",
+              "name": "The Aspirations of Women",
+              "difficulty": null,
+              "subtopics": [
+                "Women in aristocratic and merchant families",
+                "Women humanists"
+              ]
+            },
+            {
+              "id": "t-5-10",
+              "name": "Debates within Christianity",
+              "difficulty": null,
+              "subtopics": [
+                "Christian humanism",
+                "Protestant Reformation",
+                "Catholic reform"
+              ]
+            },
+            {
+              "id": "t-5-11",
+              "name": "The Copernican Revolution",
+              "difficulty": null,
+              "subtopics": [
+                "Sun-centred universe"
+              ]
+            },
+            {
+              "id": "t-5-12",
+              "name": "Reading the Universe",
+              "difficulty": null,
+              "subtopics": [
+                "Scientific Revolution"
+              ]
+            },
+            {
+              "id": "t-5-13",
+              "name": "Was there a European 'Renaissance' in the Fourteenth Century?",
+              "difficulty": null,
+              "subtopics": [
+                "Historians' debate",
+                "Lasting changes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-06-displacing-indigenous-peoples",
+          "name": "Displacing Indigenous Peoples",
+          "number": 6,
+          "topics": [
+            {
+              "id": "t-6-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Natives and settlers"
+              ]
+            },
+            {
+              "id": "t-6-1",
+              "name": "European Imperialism",
+              "difficulty": null,
+              "subtopics": [
+                "Kinds of colonies",
+                "Box: Names given by Europeans to countries of the 'New World'"
+              ]
+            },
+            {
+              "id": "t-6-2",
+              "name": "North America",
+              "difficulty": null,
+              "subtopics": [
+                "Geography",
+                "The Native Peoples",
+                "Encounters with Europeans",
+                "Mutual Perceptions",
+                "Expansion of the USA and Canada",
+                "The Native Peoples Lose their Land",
+                "Anthropology",
+                "The Gold Rush, and the Growth of Industries",
+                "Constitutional Rights",
+                "The Winds of Change (North America)"
+              ]
+            },
+            {
+              "id": "t-6-3",
+              "name": "Australia",
+              "difficulty": null,
+              "subtopics": [
+                "Aborigines",
+                "Settler interaction",
+                "Economy and exclusion",
+                "The Winds of Change (Australia)"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-07-paths-to-modernisation",
+          "name": "Paths to Modernisation",
+          "number": 7,
+          "topics": [
+            {
+              "id": "t-7-0",
+              "name": "Introduction and sources",
+              "difficulty": null,
+              "subtopics": [
+                "Overview",
+                "Historical writing",
+                "Physical contrast"
+              ]
+            },
+            {
+              "id": "t-7-1",
+              "name": "Japan: The Political System (Tokugawa)",
+              "difficulty": null,
+              "subtopics": [
+                "Shoguns and daimyo",
+                "Towns, commerce and culture"
+              ]
+            },
+            {
+              "id": "t-7-2",
+              "name": "The Meiji Restoration",
+              "difficulty": null,
+              "subtopics": [
+                "Opening of Japan",
+                "Building the nation"
+              ]
+            },
+            {
+              "id": "t-7-3",
+              "name": "Modernising the Economy",
+              "difficulty": null,
+              "subtopics": [
+                "Meiji economic reforms",
+                "Industrial Workers"
+              ]
+            },
+            {
+              "id": "t-7-4",
+              "name": "Aggressive Nationalism",
+              "difficulty": null,
+              "subtopics": [
+                "Militarism"
+              ]
+            },
+            {
+              "id": "t-7-5",
+              "name": "'Westernisation' and 'Tradition'",
+              "difficulty": null,
+              "subtopics": [
+                "Intellectual debates"
+              ]
+            },
+            {
+              "id": "t-7-6",
+              "name": "Daily Life",
+              "difficulty": null,
+              "subtopics": [
+                "Modern society"
+              ]
+            },
+            {
+              "id": "t-7-7",
+              "name": "'Overcoming Modernity'",
+              "difficulty": null,
+              "subtopics": [
+                "War and ideology"
+              ]
+            },
+            {
+              "id": "t-7-8",
+              "name": "After Defeat: Re-emerging as a Global Economic Power",
+              "difficulty": null,
+              "subtopics": [
+                "Occupation and recovery"
+              ]
+            },
+            {
+              "id": "t-7-9",
+              "name": "China: Debates and the Opium Wars",
+              "difficulty": null,
+              "subtopics": [
+                "Three groups",
+                "The West and opium",
+                "Modernising ideas"
+              ]
+            },
+            {
+              "id": "t-7-10",
+              "name": "Establishing the Republic",
+              "difficulty": null,
+              "subtopics": [
+                "Sun Yat-sen and May Fourth",
+                "Guomindang"
+              ]
+            },
+            {
+              "id": "t-7-11",
+              "name": "The Rise of the Communist Party of China",
+              "difficulty": null,
+              "subtopics": [
+                "Crisis and CCP",
+                "Mao Zedong"
+              ]
+            },
+            {
+              "id": "t-7-12",
+              "name": "Establishing the New Democracy: 1949-65",
+              "difficulty": null,
+              "subtopics": [
+                "Early PRC"
+              ]
+            },
+            {
+              "id": "t-7-13",
+              "name": "Conflicting Visions: 1965-78",
+              "difficulty": null,
+              "subtopics": [
+                "Cultural Revolution"
+              ]
+            },
+            {
+              "id": "t-7-14",
+              "name": "Reforms from 1978",
+              "difficulty": null,
+              "subtopics": [
+                "Deng's reforms"
+              ]
+            },
+            {
+              "id": "t-7-15",
+              "name": "The Story of Taiwan",
+              "difficulty": null,
+              "subtopics": [
+                "Republic of China on Taiwan"
+              ]
+            },
+            {
+              "id": "t-7-16",
+              "name": "The Story of Korea",
+              "difficulty": null,
+              "subtopics": [
+                "Beginnings of Modernisation",
+                "A Post-War Nation",
+                "Rapid Industrialisation under Strong Leadership",
+                "Continued Economic Growth and Calls for Democratisation",
+                "Korean Democracy and the IMF Crisis"
+              ]
+            },
+            {
+              "id": "t-7-17",
+              "name": "Two Roads to Modernisation",
+              "difficulty": null,
+              "subtopics": [
+                "Comparison"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "topics_complete": true
+}

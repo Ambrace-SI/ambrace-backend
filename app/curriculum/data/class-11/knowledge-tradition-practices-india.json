@@ -1,0 +1,70 @@
+{
+  "id": "knowledge-tradition-practices-india",
+  "name": "Knowledge Tradition - Practices India",
+  "streams": [
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Knowledge Tradition - Practices India",
+      "chapters": [
+        {
+          "id": "ch-01-astronomy-in-india",
+          "name": "Astronomy in India",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-chemistry-in-india",
+          "name": "Chemistry in India",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-indian-literature-part-i",
+          "name": "Indian Literature — Part I",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-indian-philosophical-systems",
+          "name": "Indian Philosophical Systems",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-indian-traditional-knowledge-on-environmental-conservation",
+          "name": "Indian Traditional Knowledge on Environmental Conservation",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-life-sciences-1-ayurveda-for-life-health-and-well-being",
+          "name": "Life Sciences (1): Ayurveda for Life, Health and Well-being",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-life-sciences-2-historical-evolution-of-medical-tradition-in-ancient-india",
+          "name": "Life Sciences (2): Historical Evolution of Medical Tradition in Ancient India",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-mathematics-in-india",
+          "name": "Mathematics in India",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-theatre-and-drama-in-india",
+          "name": "Theatre and Drama in India",
+          "number": 9,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

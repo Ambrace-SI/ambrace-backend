@@ -1,0 +1,861 @@
+{
+  "id": "mathematics",
+  "name": "Mathematics",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Mathematics",
+      "chapters": [
+        {
+          "id": "ch-01-real-numbers",
+          "name": "Real Numbers",
+          "number": 1,
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Overview of the chapter"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "The Fundamental Theorem of Arithmetic",
+              "difficulty": null,
+              "subtopics": [
+                "Building numbers from primes",
+                "Factor tree and prime factorisation",
+                "Theorem 1.1 (Fundamental Theorem of Arithmetic)",
+                "Applications of the theorem"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "Revisiting Irrational Numbers",
+              "difficulty": null,
+              "subtopics": [
+                "Definition and examples of irrational numbers",
+                "Theorem 1.2",
+                "Theorem 1.3: √2 is irrational",
+                "Irrationality of √3 and of combinations"
+              ]
+            },
+            {
+              "id": "t-1-4",
+              "name": "Summary",
+              "difficulty": null,
+              "subtopics": [
+                "Chapter summary points"
+              ]
+            },
+            {
+              "id": "euclid-s-division-lemma",
+              "name": "Euclid's division lemma",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "fundamental-theorem-of-arithmetic",
+              "name": "Fundamental theorem of arithmetic",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "irrational-numbers",
+              "name": "Irrational numbers",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-02-polynomials",
+          "name": "Polynomials",
+          "number": 2,
+          "topics": [
+            {
+              "id": "t-2-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Degree of a polynomial (recap from Class IX)",
+                "Linear, quadratic and cubic polynomials",
+                "Value of a polynomial and zeroes"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "Geometrical Meaning of the Zeroes of a Polynomial",
+              "difficulty": null,
+              "subtopics": [
+                "Linear polynomial",
+                "Quadratic polynomial",
+                "Cubic polynomial",
+                "Remark: degree n"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "Relationship between Zeroes and Coefficients of a Polynomial",
+              "difficulty": null,
+              "subtopics": [
+                "Finding zeroes by splitting the middle term",
+                "Quadratic polynomial: general relationship"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Summary",
+              "difficulty": null,
+              "subtopics": [
+                "Chapter summary points"
+              ]
+            },
+            {
+              "id": "zeros-of-polynomials",
+              "name": "Zeros of polynomials",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "factorisation",
+              "name": "Factorisation",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "polynomial-identities",
+              "name": "Polynomial identities",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-03-pair-of-linear-equations-in-two-variables",
+          "name": "Pair of Linear Equations in Two Variables",
+          "number": 3,
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Akhila at the fair"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "Graphical Method of Solution of a Pair of Linear Equations",
+              "difficulty": null,
+              "subtopics": [
+                "Consistent, inconsistent and dependent pairs",
+                "Three possibilities for two lines",
+                "Table 3.1: comparing ratios a1/a2, b1/b2, c1/c2",
+                "Solving graphically"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Algebraic Methods of Solving a Pair of Linear Equations",
+              "difficulty": null,
+              "subtopics": [
+                "Why algebraic methods",
+                "Substitution Method",
+                "Elimination Method"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "Summary",
+              "difficulty": null,
+              "subtopics": [
+                "Chapter summary points"
+              ]
+            },
+            {
+              "id": "graphical-method",
+              "name": "Graphical Method",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "algebraic-methods",
+              "name": "Algebraic Methods",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "substitution-method",
+              "name": "Substitution Method",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "elimination-method",
+              "name": "Elimination Method",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-04-quadratic-equations",
+          "name": "Quadratic Equations",
+          "number": 4,
+          "topics": [
+            {
+              "id": "t-4-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Prayer hall problem",
+                "History of quadratic equations"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "Quadratic Equations",
+              "difficulty": null,
+              "subtopics": [
+                "Definition and standard form",
+                "Representing situations as quadratic equations",
+                "Checking whether an equation is quadratic"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "Solution of a Quadratic Equation by Factorisation",
+              "difficulty": null,
+              "subtopics": [
+                "Roots of a quadratic equation",
+                "Factorisation by splitting the middle term"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Nature of Roots",
+              "difficulty": null,
+              "subtopics": [
+                "Quadratic formula",
+                "Discriminant and nature of roots",
+                "Applications"
+              ]
+            },
+            {
+              "id": "t-4-5",
+              "name": "Summary",
+              "difficulty": null,
+              "subtopics": [
+                "Chapter summary points"
+              ]
+            },
+            {
+              "id": "factorisation",
+              "name": "Factorisation",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "quadratic-formula",
+              "name": "Quadratic formula",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "discriminant",
+              "name": "Discriminant",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-05-arithmetic-progressions",
+          "name": "Arithmetic Progressions",
+          "number": 5,
+          "topics": [
+            {
+              "id": "t-5-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Patterns in nature and daily life"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Arithmetic Progressions",
+              "difficulty": null,
+              "subtopics": [
+                "Definition",
+                "Examples from daily life",
+                "General form, finite and infinite APs",
+                "Checking whether a list is an AP"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "nth Term of an AP",
+              "difficulty": null,
+              "subtopics": [
+                "Derivation from Reena's salary",
+                "Formula an = a + (n − 1)d",
+                "Applications"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "Sum of First n Terms of an AP",
+              "difficulty": null,
+              "subtopics": [
+                "Gauss's method",
+                "Derivation of Sn",
+                "Applications"
+              ]
+            },
+            {
+              "id": "t-5-5",
+              "name": "Summary",
+              "difficulty": null,
+              "subtopics": [
+                "Chapter summary points"
+              ]
+            },
+            {
+              "id": "common-difference",
+              "name": "Common difference",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "nth-term",
+              "name": "Nth term",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "sum-of-terms",
+              "name": "Sum of terms",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-06-triangles",
+          "name": "Triangles",
+          "number": 6,
+          "topics": [
+            {
+              "id": "t-6-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Congruent vs similar figures; indirect measurement"
+              ]
+            },
+            {
+              "id": "t-6-2",
+              "name": "Similar Figures",
+              "difficulty": null,
+              "subtopics": [
+                "Examples and non-examples",
+                "Enlargement of photographs and the definition",
+                "Shadow activity and counter examples"
+              ]
+            },
+            {
+              "id": "t-6-3",
+              "name": "Similarity of Triangles",
+              "difficulty": null,
+              "subtopics": [
+                "Similar and equiangular triangles",
+                "Basic Proportionality Theorem (Thales Theorem), Theorem 6.1",
+                "Converse of BPT, Theorem 6.2"
+              ]
+            },
+            {
+              "id": "t-6-4",
+              "name": "Criteria for Similarity of Triangles",
+              "difficulty": null,
+              "subtopics": [
+                "Notation and correspondence",
+                "AAA and AA criterion, Theorem 6.3",
+                "SSS criterion, Theorem 6.4",
+                "SAS criterion, Theorem 6.5",
+                "Applications"
+              ]
+            },
+            {
+              "id": "t-6-5",
+              "name": "Summary",
+              "difficulty": null,
+              "subtopics": [
+                "Chapter summary points"
+              ]
+            },
+            {
+              "id": "similarity",
+              "name": "Similarity",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "congruence",
+              "name": "Congruence",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "pythagoras-theorem",
+              "name": "Pythagoras theorem",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-07-coordinate-geometry",
+          "name": "Coordinate Geometry",
+          "number": 7,
+          "topics": [
+            {
+              "id": "t-7-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Recap from Class IX",
+                "Plotting play",
+                "Why coordinate geometry"
+              ]
+            },
+            {
+              "id": "t-7-2",
+              "name": "Distance Formula",
+              "difficulty": null,
+              "subtopics": [
+                "Building up with Pythagoras",
+                "General distance formula",
+                "Applications"
+              ]
+            },
+            {
+              "id": "t-7-3",
+              "name": "Section Formula",
+              "difficulty": null,
+              "subtopics": [
+                "Relay tower example",
+                "Derivation (internal division)",
+                "Mid-point formula (special case)",
+                "Applications"
+              ]
+            },
+            {
+              "id": "t-7-4",
+              "name": "Summary",
+              "difficulty": null,
+              "subtopics": [
+                "Chapter summary points"
+              ]
+            },
+            {
+              "id": "cartesian-plane",
+              "name": "Cartesian plane",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "distance-formula",
+              "name": "Distance formula",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "section-formula",
+              "name": "Section formula",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-08-introduction-to-trigonometry",
+          "name": "Introduction to Trigonometry",
+          "number": 8,
+          "topics": [
+            {
+              "id": "t-8-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Right triangles in real life",
+                "What trigonometry is"
+              ]
+            },
+            {
+              "id": "t-8-2",
+              "name": "Trigonometric Ratios",
+              "difficulty": null,
+              "subtopics": [
+                "Sides relative to an angle",
+                "Six trigonometric ratios",
+                "Ratios are well defined",
+                "Notation",
+                "Finding all ratios from one"
+              ]
+            },
+            {
+              "id": "t-8-3",
+              "name": "Trigonometric Ratios of Some Specific Angles",
+              "difficulty": null,
+              "subtopics": [
+                "Ratios of 45°",
+                "Ratios of 30° and 60°",
+                "Ratios of 0° and 90°",
+                "Table 8.1 and uses"
+              ]
+            },
+            {
+              "id": "t-8-4",
+              "name": "Trigonometric Identities",
+              "difficulty": null,
+              "subtopics": [
+                "Definition",
+                "Three identities from Pythagoras (Fig. 8.21)",
+                "Using identities"
+              ]
+            },
+            {
+              "id": "t-8-5",
+              "name": "Summary",
+              "difficulty": null,
+              "subtopics": [
+                "Chapter summary points"
+              ]
+            },
+            {
+              "id": "trigonometric-ratios",
+              "name": "Trigonometric ratios",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "standard-angles",
+              "name": "Standard angles",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "trigonometric-identities",
+              "name": "Trigonometric identities",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-09-some-applications-of-trigonometry",
+          "name": "Some Applications of Trigonometry",
+          "number": 9,
+          "topics": [
+            {
+              "id": "t-9-1",
+              "name": "Heights and Distances",
+              "difficulty": null,
+              "subtopics": [
+                "Line of sight and angle of elevation",
+                "Angle of depression",
+                "Method",
+                "Types of problems covered"
+              ]
+            },
+            {
+              "id": "t-9-2",
+              "name": "Summary",
+              "difficulty": null,
+              "subtopics": [
+                "Chapter summary points"
+              ]
+            },
+            {
+              "id": "heights-and-distances",
+              "name": "Heights and Distances",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-10-circles",
+          "name": "Circles",
+          "number": 10,
+          "topics": [
+            {
+              "id": "t-10-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "A circle and a line"
+              ]
+            },
+            {
+              "id": "t-10-2",
+              "name": "Tangent to a Circle",
+              "difficulty": null,
+              "subtopics": [
+                "Existence of a tangent",
+                "Theorem 10.1: tangent ⊥ radius"
+              ]
+            },
+            {
+              "id": "t-10-3",
+              "name": "Number of Tangents from a Point on a Circle",
+              "difficulty": null,
+              "subtopics": [
+                "Three cases",
+                "Theorem 10.2: equal tangents",
+                "Applications"
+              ]
+            },
+            {
+              "id": "t-10-4",
+              "name": "Summary",
+              "difficulty": null,
+              "subtopics": [
+                "Chapter summary points"
+              ]
+            },
+            {
+              "id": "tangents",
+              "name": "Tangents",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "angles-in-circles",
+              "name": "Angles in circles",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "chords",
+              "name": "Chords",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-11-areas-related-to-circles",
+          "name": "Areas Related to Circles",
+          "number": 11,
+          "topics": [
+            {
+              "id": "t-11-1",
+              "name": "Areas of Sector and Segment of a Circle",
+              "difficulty": null,
+              "subtopics": [
+                "Sector and segment",
+                "Area of a sector (unitary method)",
+                "Length of an arc",
+                "Area of a segment",
+                "Real-life applications in the exercise"
+              ]
+            },
+            {
+              "id": "t-11-2",
+              "name": "Summary",
+              "difficulty": null,
+              "subtopics": [
+                "Chapter summary points"
+              ]
+            },
+            {
+              "id": "areas-of-sector-and-segment-of-a-circle",
+              "name": "Areas of Sector and Segment of a Circle",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-12-surface-areas-and-volumes",
+          "name": "Surface Areas and Volumes",
+          "number": 12,
+          "topics": [
+            {
+              "id": "t-12-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Combinations of basic solids"
+              ]
+            },
+            {
+              "id": "t-12-2",
+              "name": "Surface Area of a Combination of Solids",
+              "difficulty": null,
+              "subtopics": [
+                "Method"
+              ]
+            },
+            {
+              "id": "t-12-3",
+              "name": "Volume of a Combination of Solids",
+              "difficulty": null,
+              "subtopics": [
+                "Method"
+              ]
+            },
+            {
+              "id": "t-12-4",
+              "name": "Summary",
+              "difficulty": null,
+              "subtopics": [
+                "Chapter summary points"
+              ]
+            },
+            {
+              "id": "surface-area-of-a-combination-of-solids",
+              "name": "Surface Area of a Combination of Solids",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "volume-of-a-combination-of-solids",
+              "name": "Volume of a Combination of Solids",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-13-statistics",
+          "name": "Statistics",
+          "number": 13,
+          "topics": [
+            {
+              "id": "t-13-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "From ungrouped to grouped data"
+              ]
+            },
+            {
+              "id": "t-13-2",
+              "name": "Mean of Grouped Data",
+              "difficulty": null,
+              "subtopics": [
+                "Mean of ungrouped frequency data",
+                "Grouping data and class marks",
+                "Direct Method",
+                "Assumed Mean Method",
+                "Step-deviation Method",
+                "Choosing a method"
+              ]
+            },
+            {
+              "id": "t-13-3",
+              "name": "Mode of Grouped Data",
+              "difficulty": null,
+              "subtopics": [
+                "Mode recap and modal class",
+                "Mode formula",
+                "Interpreting mode vs mean"
+              ]
+            },
+            {
+              "id": "t-13-4",
+              "name": "Median of Grouped Data",
+              "difficulty": null,
+              "subtopics": [
+                "Median of ungrouped frequency data",
+                "Cumulative frequency distributions",
+                "Median class and formula",
+                "Applications",
+                "Which measure to use"
+              ]
+            },
+            {
+              "id": "t-13-5",
+              "name": "Summary",
+              "difficulty": null,
+              "subtopics": [
+                "Chapter summary points"
+              ]
+            },
+            {
+              "id": "mean-median-and-mode",
+              "name": "Mean median and mode",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "grouped-data",
+              "name": "Grouped data",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "measures-of-spread",
+              "name": "Measures of spread",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-14-probability",
+          "name": "Probability",
+          "number": 14,
+          "topics": [
+            {
+              "id": "t-14-1",
+              "name": "Probability — A Theoretical Approach",
+              "difficulty": null,
+              "subtopics": [
+                "Equally likely outcomes",
+                "Experimental vs theoretical probability",
+                "Elementary and complementary events",
+                "Impossible and sure events",
+                "Standard experiments"
+              ]
+            },
+            {
+              "id": "t-14-2",
+              "name": "Summary",
+              "difficulty": null,
+              "subtopics": [
+                "Chapter summary points"
+              ]
+            },
+            {
+              "id": "sample-space",
+              "name": "Sample space",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "events",
+              "name": "Events",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "calculating-probability",
+              "name": "Calculating probability",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "topics_complete": true
+}

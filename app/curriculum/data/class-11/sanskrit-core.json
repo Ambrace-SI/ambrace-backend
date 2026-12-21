@@ -1,0 +1,84 @@
+{
+  "id": "sanskrit-core",
+  "name": "Sanskrit Core",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "unscoped",
+  "books": [
+    {
+      "id": "main",
+      "name": "Sanskrit Core",
+      "chapters": [
+        {
+          "id": "ch-01-lesson-f0d215c05e96",
+          "name": "कुशलप्रशासनम्",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-lesson-67cc29ef6144",
+          "name": "सूक्तिसुधा",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-lesson-8be86c856109",
+          "name": "ऋतुचर्या",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-lesson-189d8afd2f6d",
+          "name": "वीरः सर्वदमनः",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-lesson-af9dcae939d6",
+          "name": "शुकशावकोदन्तः",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-lesson-f3033c000eb8",
+          "name": "भव्यः सत्याग्रहाश्रमः",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-lesson-633e90e0f0e9",
+          "name": "सङ्गीतानुरागी सुब्बण्णः",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-lesson-6b8a4e879383",
+          "name": "वस्त्रविक्रयः",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-lesson-1ad69551be77",
+          "name": "यद् भूतहितं तत्सत्यम्",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-lesson-424c6bef45a9",
+          "name": "स मे प्रियः",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-lesson-27cbcf46b36f",
+          "name": "अथ शिक्षां प्रवक्ष्यामि",
+          "number": 11,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

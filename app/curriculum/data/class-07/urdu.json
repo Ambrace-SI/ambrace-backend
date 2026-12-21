@@ -1,0 +1,98 @@
+{
+  "id": "urdu",
+  "name": "Urdu",
+  "streams": [],
+  "status": "unscoped",
+  "books": [
+    {
+      "id": "main",
+      "name": "Urdu",
+      "chapters": [
+        {
+          "id": "ch-01-lesson",
+          "name": "ترانہ وحدت",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-lesson",
+          "name": "ایک پرانی کہانی",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-lesson",
+          "name": "پہلی اڑان",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-lesson",
+          "name": "پانی",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-lesson",
+          "name": "جگنو",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-lesson",
+          "name": "بوڑھی اماں کی بات",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-lesson",
+          "name": "بریگیڈیئر محمد عثمان",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-lesson",
+          "name": "قدم بڑھاؤ دوستو!",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-lesson",
+          "name": "ڈاکٹر سروپلی رادھا کرشنن",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-lesson",
+          "name": "چیونٹیوں کی قطار",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-lesson",
+          "name": "دو بیلوں کی کہانی",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-lesson",
+          "name": "ہمارے کھیل",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-lesson",
+          "name": "جھلکاری بائی",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-lesson",
+          "name": "ڈیجیٹل ٹیکنالوجی",
+          "number": 14,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

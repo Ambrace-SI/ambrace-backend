@@ -1,0 +1,32 @@
+{
+  "id": "computer-applications",
+  "name": "Computer Applications",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Computer Applications",
+      "chapters": [
+        {
+          "id": "ch-01-networking",
+          "name": "Networking",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-html",
+          "name": "HTML",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-cyber-ethics",
+          "name": "Cyber Ethics",
+          "number": 3,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

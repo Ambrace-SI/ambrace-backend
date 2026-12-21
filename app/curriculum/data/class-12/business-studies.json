@@ -1,0 +1,88 @@
+{
+  "id": "business-studies",
+  "name": "Business Studies",
+  "streams": [
+    "commerce"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Business Studies",
+      "chapters": [
+        {
+          "id": "ch-01-nature-and-significance-of-management",
+          "name": "Nature and Significance of Management",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-principles-of-management",
+          "name": "Principles of Management",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-business-environment",
+          "name": "Business Environment",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-planning",
+          "name": "Planning",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-organising",
+          "name": "Organising",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-staffing",
+          "name": "Staffing",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-directing",
+          "name": "Directing",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-controlling",
+          "name": "Controlling",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-financial-management",
+          "name": "Financial Management",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-financial-markets",
+          "name": "Financial Markets",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-marketing",
+          "name": "Marketing",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-consumer-protection",
+          "name": "Consumer Protection",
+          "number": 12,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

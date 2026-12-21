@@ -1,0 +1,132 @@
+{
+  "id": "english-core",
+  "name": "English Core",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "English Core",
+      "chapters": [
+        {
+          "id": "ch-01-the-last-lesson",
+          "name": "The Last Lesson",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-lost-spring",
+          "name": "Lost Spring",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-deep-water",
+          "name": "Deep Water",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-the-rattrap",
+          "name": "The Rattrap",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-indigo",
+          "name": "Indigo",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-poets-and-pancakes",
+          "name": "Poets and Pancakes",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-the-interview",
+          "name": "The Interview",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-going-places",
+          "name": "Going Places",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-my-mother-at-sixty-six",
+          "name": "My Mother at Sixty-Six",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-keeping-quiet",
+          "name": "Keeping Quiet",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-a-thing-of-beauty",
+          "name": "A Thing of Beauty",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-a-roadside-stand",
+          "name": "A Roadside Stand",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-aunt-jennifer-s-tigers",
+          "name": "Aunt Jennifer’s Tigers",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-the-third-level",
+          "name": "The Third Level",
+          "number": 14,
+          "topics": []
+        },
+        {
+          "id": "ch-15-the-tiger-king",
+          "name": "The Tiger King",
+          "number": 15,
+          "topics": []
+        },
+        {
+          "id": "ch-16-journey-to-the-end-of-the-earth",
+          "name": "Journey to the End of the Earth",
+          "number": 16,
+          "topics": []
+        },
+        {
+          "id": "ch-17-the-enemy",
+          "name": "The Enemy",
+          "number": 17,
+          "topics": []
+        },
+        {
+          "id": "ch-18-on-the-face-of-it",
+          "name": "On the Face of It",
+          "number": 18,
+          "topics": []
+        },
+        {
+          "id": "ch-19-memories-of-childhood",
+          "name": "Memories of Childhood",
+          "number": 19,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

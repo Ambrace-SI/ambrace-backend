@@ -680,3 +680,207 @@ def test_an_old_result_still_lists_as_done_without_feedback(world, group):
     assert assigned.json()[0]["status"] == "done"
     for body in (results.json(), report.json(), summary.json(), assigned.json()):
         assert not has_score(body)
+
+
+# ---------------------------------------------------------------- catalog scope
+
+SCIENCE = [
+    "ch-01-exploration-entering-the-world-of-secondary-science",
+    "ch-02-cell-the-building-block-of-life",
+    "ch-03-tissues-in-action",
+    "ch-04-describing-motion-around-us",
+]
+
+
+@pytest.fixture
+def complete_topics(monkeypatch):
+    """Class 9 Science as it will be once its real NCERT topics are imported."""
+    from app.curriculum import catalog
+
+    science = catalog.subject(9, "science").model_copy(update={"topics_complete": True})
+    monkeypatch.setattr(catalog, "subject", lambda level, subject_id: science)
+
+
+def scope(chapter_ids, **chapter_fields):
+    return {
+        "subject_id": "science",
+        "chapters": [{"id": cid, **chapter_fields} for cid in chapter_ids],
+    }
+
+
+def start_practice(world, student, **body):
+    return world.api(student).post(
+        "/api/v1/viva/start",
+        json={"student_name": "Riya", "topic": "x", "class_level": "9", **body},
+    )
+
+
+def stored(world, student, response):
+    return asyncio.run(
+        world.sessions.get_session_for_user(student, response.json()["viva_session_id"])
+    )
+
+
+def test_a_wide_scope_is_narrowed_to_a_spread_the_examiner_and_record_share(
+    world, complete_topics
+):
+    from app.curriculum import catalog
+
+    response = start_practice(world, "riya", curriculum_scope=scope(SCIENCE))
+    assert response.status_code == 200, response.text
+
+    session = stored(world, "riya", response)
+    plan = session.curriculum_selection
+    # Five-minute viva: three ideas, one per chapter, all from the request.
+    # Chapter 1 is outside the CBSE syllabus, has no topics and counts whole.
+    assert len(plan.chapters) == 3
+    assert all(
+        len(chapter.topics) == (0 if chapter.id == SCIENCE[0] else 1)
+        for chapter in plan.chapters
+    )
+    assert {chapter.id for chapter in plan.chapters} <= set(SCIENCE)
+    assert plan.track == "ncert"
+    assert plan.catalog_version == catalog.manifest().catalog_version
+    assert session.title == "Science: 4 chapters"
+    sent = world.llm.create_ephemeral_token.await_args.args[0]
+    assert sent.curriculum_selection == plan
+    assert sent.curriculum_scope is None
+
+
+def test_one_chapter_with_picks_keeps_todays_title_and_topics(world):
+    response = start_practice(
+        world,
+        "riya",
+        curriculum_scope=scope(SCIENCE[1:2], custom_topics=["Stem cells"]),
+    )
+    session = stored(world, "riya", response)
+    chapter = session.curriculum_selection.chapters[0]
+    assert [(t.id, t.name) for t in chapter.topics] == [
+        ("custom-topic-1", "Stem cells")
+    ]
+    assert session.title == f"{chapter.name}: Stem cells"
+
+
+def test_an_unknown_chapter_is_refused_before_a_token_is_minted(world):
+    response = start_practice(
+        world, "riya", curriculum_scope=scope(["ch-99-not-in-the-catalog"])
+    )
+    assert response.status_code == 422
+    assert "no longer available" in response.json()["detail"]
+    world.llm.create_ephemeral_token.assert_not_awaited()
+
+
+def test_a_released_app_with_ids_the_catalog_lacks_starts_exactly_as_before(world):
+    old = selection()  # chapter "motion": not a catalog ID
+    response = start_practice(world, "riya", curriculum_selection=old)
+    assert response.status_code == 200, response.text
+    session = stored(world, "riya", response)
+    saved = session.curriculum_selection.model_dump(exclude_none=True)
+    assert saved == old
+    assert session.title == "Motion: Speed and velocity"
+
+
+def test_a_released_app_choosing_a_whole_chapter_gets_the_catalog_topics(
+    world, complete_topics
+):
+    old = selection(chapters=[{"id": SCIENCE[1], "name": "Cells!!", "topics": []}])
+    session = stored(
+        world, "riya", start_practice(world, "riya", curriculum_selection=old)
+    )
+    chapter = session.curriculum_selection.chapters[0]
+    assert chapter.name == "Cell: The Building Block of Life"
+    assert len(chapter.topics) == 3
+    # The title is what the student chose, not the topics drawn for them.
+    assert session.title == "Cell: The Building Block of Life"
+
+
+def test_a_teacher_sets_several_chapters_and_each_student_gets_a_spread(world, group):
+    created = world.api("teacher").post(
+        f"/api/v1/groups/{group}/assignments",
+        json={"curriculum_scope": scope(SCIENCE)},
+    )
+    assert created.status_code == 201, created.text
+    viva = created.json()
+    assert viva["title"] == "Science: 4 chapters"
+    # The set viva keeps whole chapters; the spread is drawn per student.
+    assert [c["id"] for c in viva["curriculum_selection"]["chapters"]] == SCIENCE
+    assert all(not c["topics"] for c in viva["curriculum_selection"]["chapters"])
+
+    for student in ("riya", "aman"):
+        started = start(world, student, group, viva["assignment_id"])
+        assert started.status_code == 200, started.text
+        plan = stored(world, student, started).curriculum_selection
+        assert len(plan.chapters) == 3
+        assert {c.id for c in plan.chapters} <= set(SCIENCE)
+
+
+def test_a_set_viva_needs_one_scope_and_valid_ids(world, group):
+    post = lambda body: world.api("teacher").post(  # noqa: E731
+        f"/api/v1/groups/{group}/assignments", json=body
+    )
+    assert post({}).status_code == 422
+    assert (
+        post(
+            {"curriculum_scope": scope(SCIENCE), "curriculum_selection": selection()}
+        ).status_code
+        == 422
+    )
+    assert post({"curriculum_scope": scope(["ch-99-nope"])}).status_code == 422
+
+
+def test_a_whole_chapter_stays_whole_until_its_real_topics_are_imported(
+    world, monkeypatch
+):
+    """A subject's loose topic names must not narrow a viva."""
+    from app.curriculum import catalog
+
+    loose = catalog.subject(9, "science").model_copy(update={"topics_complete": False})
+    monkeypatch.setattr(catalog, "subject", lambda level, subject_id: loose)
+    old = selection(chapters=[{"id": SCIENCE[1], "name": "Cells!!", "topics": []}])
+    session = stored(
+        world, "riya", start_practice(world, "riya", curriculum_selection=old)
+    )
+    chapter = session.curriculum_selection.chapters[0]
+    assert chapter.name == "Cell: The Building Block of Life"
+    assert chapter.topics == []
+    assert session.curriculum_selection.track == "ncert"
+
+
+@pytest.mark.parametrize(
+    "picked,expected",
+    [
+        ([], ["t-2-0", "t-2-1", "t-2-2"]),
+        # A topic the teacher picked before the import is retired, not lost.
+        ([{"id": "nucleus", "name": "Nucleus"}], ["nucleus"]),
+    ],
+)
+def test_a_set_viva_stored_before_this_change_is_planned_from_the_catalog(
+    world, group, complete_topics, picked, expected
+):
+    """Stored with the old shape and no track: it must start, draw its topics
+    from the catalog, and keep any topics the teacher picked."""
+    viva = set_viva(
+        world,
+        group,
+        curriculum_selection=selection(
+            chapters=[{"id": SCIENCE[1], "name": "Cells", "topics": picked}]
+        ),
+    )
+    started = start(world, "riya", group, viva["assignment_id"])
+    assert started.status_code == 200, started.text
+    plan = stored(world, "riya", started).curriculum_selection
+    assert plan.track == "ncert"
+    assert plan.chapters[0].name == "Cell: The Building Block of Life"
+    topic_ids = [t.id for t in plan.chapters[0].topics]
+    assert len(topic_ids) == len(expected)
+    assert set(topic_ids) <= {"nucleus", *(f"t-2-{n}" for n in range(6))}
+    if picked:
+        assert topic_ids == expected
+
+
+def test_a_set_viva_stored_before_tracks_existed_still_starts(world, group):
+    viva = set_viva(world, group)  # the old shape, one chapter, no track
+    started = start(world, "riya", group, viva["assignment_id"])
+    assert started.status_code == 200, started.text
+    plan = stored(world, "riya", started).curriculum_selection
+    assert [c.id for c in plan.chapters] == ["motion"]

@@ -1,0 +1,344 @@
+{
+  "id": "mathematics",
+  "name": "Mathematics",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Mathematics",
+      "chapters": [
+        {
+          "id": "ch-01-we-the-travellers-i",
+          "name": "We the Travellers - I",
+          "number": 1,
+          "topics": [
+            {
+              "id": "place-value",
+              "name": "Place value",
+              "difficulty": null
+            },
+            {
+              "id": "large-numbers",
+              "name": "Large numbers",
+              "difficulty": null
+            },
+            {
+              "id": "comparing-numbers",
+              "name": "Comparing numbers",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-02-fractions",
+          "name": "Fractions",
+          "number": 2,
+          "topics": [
+            {
+              "id": "equivalent-fractions",
+              "name": "Equivalent fractions",
+              "difficulty": null
+            },
+            {
+              "id": "comparing-fractions",
+              "name": "Comparing fractions",
+              "difficulty": null
+            },
+            {
+              "id": "adding-fractions",
+              "name": "Adding fractions",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-03-angles-as-turns",
+          "name": "Angles as Turns",
+          "number": 3,
+          "topics": [
+            {
+              "id": "right-angles",
+              "name": "Right angles",
+              "difficulty": null
+            },
+            {
+              "id": "measuring-angles",
+              "name": "Measuring angles",
+              "difficulty": null
+            },
+            {
+              "id": "types-of-angles",
+              "name": "Types of angles",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-04-we-the-travellers-ii",
+          "name": "We the Travellers - II",
+          "number": 4,
+          "topics": [
+            {
+              "id": "addition-and-subtraction",
+              "name": "Addition and subtraction",
+              "difficulty": null
+            },
+            {
+              "id": "multiplication",
+              "name": "Multiplication",
+              "difficulty": null
+            },
+            {
+              "id": "division",
+              "name": "Division",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-05-far-and-near",
+          "name": "Far and Near",
+          "number": 5,
+          "topics": [
+            {
+              "id": "measuring-distance",
+              "name": "Measuring distance",
+              "difficulty": null
+            },
+            {
+              "id": "units-of-length",
+              "name": "Units of length",
+              "difficulty": null
+            },
+            {
+              "id": "estimating-length",
+              "name": "Estimating length",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-06-the-dairy-farm",
+          "name": "The Dairy Farm",
+          "number": 6,
+          "topics": [
+            {
+              "id": "multiplication",
+              "name": "Multiplication",
+              "difficulty": null
+            },
+            {
+              "id": "division",
+              "name": "Division",
+              "difficulty": null
+            },
+            {
+              "id": "word-problems",
+              "name": "Word problems",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-07-shapes-and-patterns",
+          "name": "Shapes and Patterns",
+          "number": 7,
+          "topics": [
+            {
+              "id": "two-dimensional-shapes",
+              "name": "Two-dimensional shapes",
+              "difficulty": null
+            },
+            {
+              "id": "three-dimensional-shapes",
+              "name": "Three-dimensional shapes",
+              "difficulty": null
+            },
+            {
+              "id": "patterns",
+              "name": "Patterns",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-08-weight-and-capacity",
+          "name": "Weight and Capacity",
+          "number": 8,
+          "topics": [
+            {
+              "id": "units-of-mass",
+              "name": "Units of mass",
+              "difficulty": null
+            },
+            {
+              "id": "units-of-capacity",
+              "name": "Units of capacity",
+              "difficulty": null
+            },
+            {
+              "id": "unit-conversion",
+              "name": "Unit conversion",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-09-coconut-farm",
+          "name": "Coconut Farm",
+          "number": 9,
+          "topics": [
+            {
+              "id": "multiplication",
+              "name": "Multiplication",
+              "difficulty": null
+            },
+            {
+              "id": "grouping-numbers",
+              "name": "Grouping numbers",
+              "difficulty": null
+            },
+            {
+              "id": "estimation",
+              "name": "Estimation",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-10-symmetrical-designs",
+          "name": "Symmetrical Designs",
+          "number": 10,
+          "topics": [
+            {
+              "id": "lines-of-symmetry",
+              "name": "Lines of symmetry",
+              "difficulty": null
+            },
+            {
+              "id": "mirror-images",
+              "name": "Mirror images",
+              "difficulty": null
+            },
+            {
+              "id": "symmetrical-shapes",
+              "name": "Symmetrical shapes",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-11-grandmother-s-quilt",
+          "name": "Grandmother's Quilt",
+          "number": 11,
+          "topics": [
+            {
+              "id": "area",
+              "name": "Area",
+              "difficulty": null
+            },
+            {
+              "id": "tiling",
+              "name": "Tiling",
+              "difficulty": null
+            },
+            {
+              "id": "measuring-surfaces",
+              "name": "Measuring surfaces",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-12-racing-seconds",
+          "name": "Racing Seconds",
+          "number": 12,
+          "topics": [
+            {
+              "id": "reading-clocks",
+              "name": "Reading clocks",
+              "difficulty": null
+            },
+            {
+              "id": "units-of-time",
+              "name": "Units of time",
+              "difficulty": null
+            },
+            {
+              "id": "elapsed-time",
+              "name": "Elapsed time",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-13-animal-jumps",
+          "name": "Animal Jumps",
+          "number": 13,
+          "topics": [
+            {
+              "id": "number-line",
+              "name": "Number line",
+              "difficulty": null
+            },
+            {
+              "id": "addition-and-subtraction",
+              "name": "Addition and subtraction",
+              "difficulty": null
+            },
+            {
+              "id": "number-patterns",
+              "name": "Number patterns",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-14-maps-and-locations",
+          "name": "Maps and Locations",
+          "number": 14,
+          "topics": [
+            {
+              "id": "directions",
+              "name": "Directions",
+              "difficulty": null
+            },
+            {
+              "id": "reading-maps",
+              "name": "Reading maps",
+              "difficulty": null
+            },
+            {
+              "id": "map-scale",
+              "name": "Map scale",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-15-data-through-pictures",
+          "name": "Data Through Pictures",
+          "number": 15,
+          "topics": [
+            {
+              "id": "pictographs",
+              "name": "Pictographs",
+              "difficulty": null
+            },
+            {
+              "id": "reading-charts",
+              "name": "Reading charts",
+              "difficulty": null
+            },
+            {
+              "id": "comparing-data",
+              "name": "Comparing data",
+              "difficulty": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

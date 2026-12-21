@@ -1,0 +1,70 @@
+{
+  "id": "accountancy",
+  "name": "Accountancy",
+  "streams": [
+    "commerce"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Accountancy",
+      "chapters": [
+        {
+          "id": "ch-01-introduction-to-accounting",
+          "name": "Introduction to Accounting",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-theory-base-of-accounting",
+          "name": "Theory Base of Accounting",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-recording-of-transactions-i",
+          "name": "Recording of Transactions - I",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-recording-of-transactions-ii",
+          "name": "Recording of Transactions - II",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-bank-reconciliation-statement",
+          "name": "Bank Reconciliation Statement",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-trial-balance-and-rectification-of-errors",
+          "name": "Trial Balance and Rectification of Errors",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-depreciation-provisions-and-reserves",
+          "name": "Depreciation, Provisions and Reserves",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-financial-statements-i",
+          "name": "Financial Statements - I",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-financial-statements-ii",
+          "name": "Financial Statements - II",
+          "number": 9,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

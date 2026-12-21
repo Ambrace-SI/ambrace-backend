@@ -1,0 +1,134 @@
+{
+  "id": "arts",
+  "name": "Arts",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Arts",
+      "chapters": [
+        {
+          "id": "ch-01-understanding-emotions",
+          "name": "Understanding Emotions",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-say-more-without-speech-mime",
+          "name": "Say More without Speech — Mime",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-let-s-design-stage-technicals-2",
+          "name": "Let’s Design — Stage Technicals 2",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-story-of-india-s-storytelling-tradition",
+          "name": "Story of India’s Storytelling Tradition",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-making-music",
+          "name": "Making Music",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-music-emotions-and-creativity",
+          "name": "Music, Emotions and Creativity",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-ragas-and-talas-taal",
+          "name": "Ragas and Talas/Taal",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-the-music-of-the-people",
+          "name": "The Music of the People",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-performance",
+          "name": "Performance",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-dance-and-sculpture",
+          "name": "Dance and Sculpture",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-dance-vocabulary-and-techniques",
+          "name": "Dance Vocabulary and Techniques",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-dance-you-and-creativity",
+          "name": "Dance, You and Creativity",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-personalities",
+          "name": "Personalities",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-natya",
+          "name": "Natya",
+          "number": 14,
+          "topics": []
+        },
+        {
+          "id": "ch-15-objects-in-icons-and-symbols",
+          "name": "Objects in Icons and Symbols",
+          "number": 15,
+          "topics": []
+        },
+        {
+          "id": "ch-16-nature-s-palette",
+          "name": "Nature’s Palette",
+          "number": 16,
+          "topics": []
+        },
+        {
+          "id": "ch-17-how-you-feel",
+          "name": "How You Feel",
+          "number": 17,
+          "topics": []
+        },
+        {
+          "id": "ch-18-textiles-and-traditions",
+          "name": "Textiles and Traditions",
+          "number": 18,
+          "topics": []
+        },
+        {
+          "id": "ch-19-the-art-of-calligraphy",
+          "name": "The Art of Calligraphy",
+          "number": 19,
+          "topics": []
+        },
+        {
+          "id": "ch-20-integration-of-all-art-forms-sculptures-come-alive",
+          "name": "Integration of All Art Forms — Sculptures Come Alive!",
+          "number": 20,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

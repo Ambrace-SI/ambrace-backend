@@ -1,0 +1,84 @@
+{
+  "id": "urdu-core",
+  "name": "Urdu Core",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "unscoped",
+  "books": [
+    {
+      "id": "main",
+      "name": "Urdu Core",
+      "chapters": [
+        {
+          "id": "ch-01-lesson-f20a74606d63",
+          "name": "میگھالیہ",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-lesson-2be6d1ec0764",
+          "name": "دعوت",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-lesson-d7f103fd5209",
+          "name": "گاؤں کی لاج",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-lesson-9109af2dfa50",
+          "name": "بے مثال گلوکارہ — لتا منگیشکر",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-lesson-aedf41b02947",
+          "name": "چچا چھکن نے خط لکھا",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-lesson-0bfbe7241299",
+          "name": "ذرا فون کر لوں",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-lesson-26a1642f5e39",
+          "name": "خط",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-lesson-15f1c5f3184f",
+          "name": "پھول والوں کی سیر",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-lesson-f96235ac7dcc",
+          "name": "آگرہ بازار",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-lesson-dd7e53b3f08d",
+          "name": "چھٹی چپاتیاں",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-lesson-e8df11e3e53a",
+          "name": "اپنے گھر کا حال",
+          "number": 11,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

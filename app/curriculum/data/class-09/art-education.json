@@ -1,0 +1,116 @@
+{
+  "id": "art-education",
+  "name": "Art Education",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Art Education",
+      "chapters": [
+        {
+          "id": "ch-01-introduction-to-the-history-of-arts",
+          "name": "Introduction to the History of Arts",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-the-stage-is-yours",
+          "name": "The Stage Is Yours",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-symbols-and-metaphors-on-stage",
+          "name": "Symbols and Metaphors on Stage",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-creativity-in-light-and-sound",
+          "name": "Creativity in Light and Sound",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-from-vision-to-performance-direction-and-acting",
+          "name": "From Vision to Performance: Direction and Acting",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-music-and-us",
+          "name": "Music and Us",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-the-science-of-music",
+          "name": "The Science of Music",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-r-ga-and-t-la",
+          "name": "Rāga and Tāla",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-music-travels-around-the-world",
+          "name": "Music Travels Around the World",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-components-of-dance",
+          "name": "Components of Dance",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-dance-as-visual-storytelling",
+          "name": "Dance as Visual Storytelling",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-cultural-connections-through-dance",
+          "name": "Cultural Connections Through Dance",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-dance-choreography",
+          "name": "Dance Choreography",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-exploring-the-fundamentals-of-visual-arts",
+          "name": "Exploring the Fundamentals of Visual Arts",
+          "number": 14,
+          "topics": []
+        },
+        {
+          "id": "ch-15-mediums-and-techniques-in-visual-art",
+          "name": "Mediums and Techniques in Visual Art",
+          "number": 15,
+          "topics": []
+        },
+        {
+          "id": "ch-16-visual-composition",
+          "name": "Visual Composition",
+          "number": 16,
+          "topics": []
+        },
+        {
+          "id": "ch-17-branches-of-visual-arts",
+          "name": "Branches of Visual Arts",
+          "number": 17,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

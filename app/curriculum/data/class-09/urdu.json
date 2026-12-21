@@ -1,0 +1,104 @@
+{
+  "id": "urdu",
+  "name": "Urdu",
+  "streams": [],
+  "status": "unscoped",
+  "books": [
+    {
+      "id": "main",
+      "name": "Urdu",
+      "chapters": [
+        {
+          "id": "ch-01-lesson",
+          "name": "پنچایت",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-lesson",
+          "name": "ماموں اجمیری",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-lesson",
+          "name": "غالب کے خطوط",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-lesson",
+          "name": "اجنتا اور ایلورا",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-lesson",
+          "name": "مالی خواندگی",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-lesson",
+          "name": "میاں نصیر الدین",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-lesson",
+          "name": "جگ میں آ کر ادھر ادھر دیکھا",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-lesson",
+          "name": "اشک آنکھوں میں کب نہیں آتا",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-lesson",
+          "name": "تیر کھانے کی ہوس ہے تو جگر پیدا کر",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-lesson",
+          "name": "اللہ اگر توفیق نہ دے انسان کے بس کا کام نہیں",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-lesson",
+          "name": "درانتی کا ایک سین",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-lesson",
+          "name": "انتظار",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-lesson",
+          "name": "عورت",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-lesson",
+          "name": "آغاز داستان (سحرالبیان)",
+          "number": 14,
+          "topics": []
+        },
+        {
+          "id": "ch-15-lesson",
+          "name": "ذہن کا کوئی نور پاش خیال",
+          "number": 15,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

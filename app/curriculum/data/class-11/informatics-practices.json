@@ -1,0 +1,98 @@
+{
+  "id": "informatics-practices",
+  "name": "Informatics Practices",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Informatics Practices",
+      "chapters": [
+        {
+          "id": "ch-01-computer-system",
+          "name": "Computer System",
+          "number": 1,
+          "topics": [
+            {
+              "id": "hardware-and-software",
+              "name": "Hardware and software",
+              "difficulty": null
+            },
+            {
+              "id": "memory",
+              "name": "Memory",
+              "difficulty": null
+            },
+            {
+              "id": "input-and-output-devices",
+              "name": "Input and output devices",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-02-emerging-trends",
+          "name": "Emerging Trends",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-brief-overview-of-python",
+          "name": "Brief Overview of Python",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-working-with-lists-and-dictionaries",
+          "name": "Working with Lists and Dictionaries",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-understanding-data",
+          "name": "Understanding Data",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-introduction-to-numpy",
+          "name": "Introduction to NumPy",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-database-concepts",
+          "name": "Database Concepts",
+          "number": 7,
+          "topics": [
+            {
+              "id": "tables-and-keys",
+              "name": "Tables and keys",
+              "difficulty": null
+            },
+            {
+              "id": "relational-databases",
+              "name": "Relational databases",
+              "difficulty": null
+            },
+            {
+              "id": "database-management",
+              "name": "Database management",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-08-introduction-to-structured-query-language-sql",
+          "name": "Introduction to Structured Query Language (SQL)",
+          "number": 8,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

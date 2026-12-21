@@ -15,7 +15,7 @@ By structuring routers this way, the application:
 
 from fastapi import APIRouter
 
-from app.api.v1 import assignments, auth, groups, me, viva
+from app.api.v1 import assignments, auth, curriculum, groups, me, viva
 
 # ----------------------------------------------------------------------
 # Main API Router
@@ -55,6 +55,14 @@ api_router.include_router(
     me.router,
     prefix="/v1/me",
     tags=["me"],
+)
+
+# The curriculum catalog, per subject:
+#   GET /v1/curriculum/classes/{class_level}/subjects/{subject_id}
+api_router.include_router(
+    curriculum.router,
+    prefix="/v1/curriculum",
+    tags=["curriculum"],
 )
 
 # Vivas set for a group. Before the groups router: "/assigned" must not be

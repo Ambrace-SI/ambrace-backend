@@ -1,0 +1,32 @@
+{
+  "id": "computer-applications",
+  "name": "Computer Applications",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Computer Applications",
+      "chapters": [
+        {
+          "id": "ch-01-basics-of-information-technology",
+          "name": "Basics of Information Technology",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-cyber-safety",
+          "name": "Cyber-safety",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-office-tools",
+          "name": "Office Tools",
+          "number": 3,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

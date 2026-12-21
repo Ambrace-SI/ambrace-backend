@@ -14,6 +14,7 @@ from pydantic import (
     model_validator,
 )
 
+from app.curriculum.models import DEFAULT_TRACK, Track
 from app.db.models import SESSION_ID_PATTERN
 from app.domain import curriculum as curriculum_domain
 from app.domain.viva_language import DEFAULT_VIVA_LANGUAGE, VivaLanguage
@@ -98,6 +99,9 @@ class CurriculumSelectionRequest(curriculum_domain.CurriculumSelection):
     model_config = ConfigDict(extra="forbid")
     catalog_id: CurriculumId | None = None
     catalog_version: CurriculumId | None = None
+    # A track is chosen with curriculum_scope, where the server checks every
+    # topic against it. This shape names its own topics, so it cannot set one.
+    track: None = None
     class_level: int = Field(ge=5, le=12, strict=True)
     subject_id: CurriculumId
     subject_name: CurriculumLabel
@@ -110,6 +114,54 @@ class CurriculumSelectionRequest(curriculum_domain.CurriculumSelection):
         """Keep chapter identities unambiguous when reading or validating a selection."""
         if len({chapter.id for chapter in self.chapters}) != len(self.chapters):
             raise ValueError("Chapter IDs must be unique")
+        return self
+
+
+CustomTopic = Annotated[
+    str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)
+]
+
+
+class ScopeChapter(BaseModel):
+    """One chapter by ID; no picks means the whole chapter."""
+
+    model_config = ConfigDict(extra="forbid")
+    id: CurriculumId
+    topic_ids: list[CurriculumId] = Field(default_factory=list, max_length=100)
+    custom_topics: list[CustomTopic] = Field(default_factory=list, max_length=20)
+
+    @model_validator(mode="after")
+    def unique_single_line_picks(self):
+        if len(set(self.topic_ids)) != len(self.topic_ids):
+            raise ValueError("Topic IDs must be unique within a chapter")
+        folded = [name.casefold() for name in self.custom_topics]
+        if len(set(folded)) != len(folded) or any(
+            ord(c) < 32 or ord(c) == 127 for name in self.custom_topics for c in name
+        ):
+            raise ValueError("Custom topics must be unique single lines")
+        return self
+
+
+class CurriculumScopeRequest(BaseModel):
+    """What to be examined on, as catalog IDs. The server supplies every name.
+
+    Several chapters are whole chapters: the server draws a spread of topics
+    that fits the viva. Picking topics is a single-chapter choice.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+    subject_id: CurriculumId
+    track: Track = DEFAULT_TRACK
+    chapters: list[ScopeChapter] = Field(min_length=1, max_length=100)
+
+    @model_validator(mode="after")
+    def coherent_chapters(self):
+        if len({chapter.id for chapter in self.chapters}) != len(self.chapters):
+            raise ValueError("Chapter IDs must be unique")
+        if len(self.chapters) > 1 and any(
+            chapter.topic_ids or chapter.custom_topics for chapter in self.chapters
+        ):
+            raise ValueError("Pick topics only when one chapter is selected")
         return self
 
 
@@ -131,6 +183,9 @@ class VivaStartRequest(BaseModel):
     enable_thinking: bool | None = Field(default=True)
     thinking_budget: int | None = Field(default=1024)
     curriculum_selection: CurriculumSelectionRequest | None = None
+    # The current shape: IDs only, resolved against the server's catalog.
+    # curriculum_selection (names from the client) stays for released apps.
+    curriculum_scope: CurriculumScopeRequest | None = None
     # The language the examiner leads in. Optional so clients released before
     # the picker keep getting English.
     language: VivaLanguage = DEFAULT_VIVA_LANGUAGE
@@ -141,6 +196,14 @@ class VivaStartRequest(BaseModel):
     @model_validator(mode="after")
     def validate_selection_class(self):
         """Require one chapter and one consistent class so the examiner gets a single scope."""
+        if self.curriculum_scope is not None:
+            if self.curriculum_selection is not None:
+                raise ValueError(
+                    "Send curriculum_scope or curriculum_selection, not both"
+                )
+            if self.class_level not in {str(level) for level in range(5, 13)}:
+                raise ValueError("Class level must be between 5 and 12")
+            return self
         # Stored selections can contain more chapters; each new viva accepts one.
         if (
             isinstance(self.curriculum_selection, CurriculumSelectionRequest)

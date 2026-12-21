@@ -1,0 +1,58 @@
+{
+  "id": "biotechnology",
+  "name": "Biotechnology",
+  "streams": [
+    "science"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Biotechnology",
+      "chapters": [
+        {
+          "id": "ch-01-biotechnology-an-overview",
+          "name": "Biotechnology: An Overview",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-biomolecules-building-blocks",
+          "name": "Biomolecules: Building Blocks",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-macromolecules-structure-and-function",
+          "name": "Macromolecules: Structure and Function",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-concepts-of-genetics",
+          "name": "Concepts of Genetics",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-genes-and-genomes-structure-and-function",
+          "name": "Genes and Genomes: Structure and Function",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-the-basic-unit-of-life",
+          "name": "The Basic Unit of Life",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-cell-growth-and-development",
+          "name": "Cell Growth and Development",
+          "number": 7,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

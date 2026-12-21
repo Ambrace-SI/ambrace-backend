@@ -1,0 +1,81 @@
+{
+  "id": "applied-mathematics",
+  "name": "Applied Mathematics",
+  "streams": [
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Applied Mathematics",
+      "chapters": [
+        {
+          "id": "ch-01-numbers-quantification-and-numerical-applications",
+          "name": "Numbers, Quantification and Numerical Applications",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-algebra",
+          "name": "Algebra",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-calculus",
+          "name": "Calculus",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-probability-distributions",
+          "name": "Probability Distributions",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-inferential-statistics",
+          "name": "Inferential Statistics",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-time-based-data",
+          "name": "Time-based Data",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-financial-mathematics",
+          "name": "Financial Mathematics",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-linear-programming",
+          "name": "Linear Programming",
+          "number": 8,
+          "topics": [
+            {
+              "id": "constraints",
+              "name": "Constraints",
+              "difficulty": null
+            },
+            {
+              "id": "feasible-region",
+              "name": "Feasible region",
+              "difficulty": null
+            },
+            {
+              "id": "optimisation",
+              "name": "Optimisation",
+              "difficulty": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

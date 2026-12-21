@@ -1,0 +1,53 @@
+{
+  "id": "entrepreneurship",
+  "name": "Entrepreneurship",
+  "streams": [
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Entrepreneurship",
+      "chapters": [
+        {
+          "id": "ch-01-entrepreneurial-opportunity",
+          "name": "Entrepreneurial Opportunity",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-entrepreneurial-planning",
+          "name": "Entrepreneurial Planning",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-enterprise-marketing",
+          "name": "Enterprise Marketing",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-enterprise-growth-strategies",
+          "name": "Enterprise Growth Strategies",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-business-arithmetic",
+          "name": "Business Arithmetic",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-resource-mobilization",
+          "name": "Resource Mobilization",
+          "number": 6,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "legal-studies",
+  "name": "Legal Studies",
+  "streams": [
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Legal Studies",
+      "chapters": [
+        {
+          "id": "ch-01-introduction-to-political-institutions",
+          "name": "Introduction to Political Institutions",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-basic-features-of-the-constitution-of-india",
+          "name": "Basic Features of the Constitution of India",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-jurisprudence-nature-and-sources-of-law",
+          "name": "Jurisprudence, Nature and Sources of Law",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-judiciary-constitutional-civil-and-criminal-courts-and-processes",
+          "name": "Judiciary: Constitutional, Civil and Criminal Courts and Processes",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-family-justice-system",
+          "name": "Family Justice System",
+          "number": 5,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

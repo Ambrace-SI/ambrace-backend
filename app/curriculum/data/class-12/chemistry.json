@@ -1,0 +1,236 @@
+{
+  "id": "chemistry",
+  "name": "Chemistry",
+  "streams": [
+    "science"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Chemistry",
+      "chapters": [
+        {
+          "id": "ch-01-solutions",
+          "name": "Solutions",
+          "number": 1,
+          "topics": [
+            {
+              "id": "concentration",
+              "name": "Concentration",
+              "difficulty": null
+            },
+            {
+              "id": "raoult-s-law",
+              "name": "Raoult's law",
+              "difficulty": null
+            },
+            {
+              "id": "colligative-properties",
+              "name": "Colligative properties",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-02-electrochemistry",
+          "name": "Electrochemistry",
+          "number": 2,
+          "topics": [
+            {
+              "id": "electrochemical-cells",
+              "name": "Electrochemical cells",
+              "difficulty": null
+            },
+            {
+              "id": "nernst-equation",
+              "name": "Nernst equation",
+              "difficulty": null
+            },
+            {
+              "id": "electrolysis",
+              "name": "Electrolysis",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-03-chemical-kinetics",
+          "name": "Chemical Kinetics",
+          "number": 3,
+          "topics": [
+            {
+              "id": "rate-of-reaction",
+              "name": "Rate of reaction",
+              "difficulty": null
+            },
+            {
+              "id": "order-of-reaction",
+              "name": "Order of reaction",
+              "difficulty": null
+            },
+            {
+              "id": "activation-energy",
+              "name": "Activation energy",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-04-the-d-and-f-block-elements",
+          "name": "The d- and f-Block Elements",
+          "number": 4,
+          "topics": [
+            {
+              "id": "transition-elements",
+              "name": "Transition elements",
+              "difficulty": null
+            },
+            {
+              "id": "oxidation-states",
+              "name": "Oxidation states",
+              "difficulty": null
+            },
+            {
+              "id": "lanthanoids",
+              "name": "Lanthanoids",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-05-coordination-compounds",
+          "name": "Coordination Compounds",
+          "number": 5,
+          "topics": [
+            {
+              "id": "ligands",
+              "name": "Ligands",
+              "difficulty": null
+            },
+            {
+              "id": "nomenclature",
+              "name": "Nomenclature",
+              "difficulty": null
+            },
+            {
+              "id": "isomerism",
+              "name": "Isomerism",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-06-haloalkanes-and-haloarenes",
+          "name": "Haloalkanes and Haloarenes",
+          "number": 6,
+          "topics": [
+            {
+              "id": "nucleophilic-substitution",
+              "name": "Nucleophilic substitution",
+              "difficulty": null
+            },
+            {
+              "id": "reactivity",
+              "name": "Reactivity",
+              "difficulty": null
+            },
+            {
+              "id": "preparation-and-properties",
+              "name": "Preparation and properties",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-07-alcohols-phenols-and-ethers",
+          "name": "Alcohols, Phenols and Ethers",
+          "number": 7,
+          "topics": [
+            {
+              "id": "preparation",
+              "name": "Preparation",
+              "difficulty": null
+            },
+            {
+              "id": "chemical-reactions",
+              "name": "Chemical reactions",
+              "difficulty": null
+            },
+            {
+              "id": "acidity-of-phenols",
+              "name": "Acidity of phenols",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-08-aldehydes-ketones-and-carboxylic-acids",
+          "name": "Aldehydes, Ketones and Carboxylic Acids",
+          "number": 8,
+          "topics": [
+            {
+              "id": "carbonyl-compounds",
+              "name": "Carbonyl compounds",
+              "difficulty": null
+            },
+            {
+              "id": "nucleophilic-addition",
+              "name": "Nucleophilic addition",
+              "difficulty": null
+            },
+            {
+              "id": "acidity",
+              "name": "Acidity",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-09-amines",
+          "name": "Amines",
+          "number": 9,
+          "topics": [
+            {
+              "id": "classification",
+              "name": "Classification",
+              "difficulty": null
+            },
+            {
+              "id": "basicity",
+              "name": "Basicity",
+              "difficulty": null
+            },
+            {
+              "id": "diazonium-salts",
+              "name": "Diazonium salts",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-10-biomolecules",
+          "name": "Biomolecules",
+          "number": 10,
+          "topics": [
+            {
+              "id": "carbohydrates",
+              "name": "Carbohydrates",
+              "difficulty": null
+            },
+            {
+              "id": "proteins",
+              "name": "Proteins",
+              "difficulty": null
+            },
+            {
+              "id": "nucleic-acids",
+              "name": "Nucleic acids",
+              "difficulty": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

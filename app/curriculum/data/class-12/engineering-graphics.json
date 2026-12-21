@@ -1,0 +1,28 @@
+{
+  "id": "engineering-graphics",
+  "name": "Engineering Graphics",
+  "streams": [
+    "science"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Engineering Graphics",
+      "chapters": [
+        {
+          "id": "ch-01-isometric-projection-of-solids",
+          "name": "Isometric Projection of Solids",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-machine-drawing",
+          "name": "Machine Drawing",
+          "number": 2,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

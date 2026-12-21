@@ -1,0 +1,19 @@
+{
+  "catalog_id": "ncert-cbse",
+  "catalog_version": "sha256-71a05f65aa79b27731af57b638630f1afe58bc37b5c1862623577ea46e479180",
+  "class_levels": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "tracks": [
+    "ncert",
+    "foundation",
+    "olympiad"
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "id": "the-world-around-us",
+  "name": "The World Around Us",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "The World Around Us",
+      "chapters": [
+        {
+          "id": "ch-01-water-the-essence-of-life",
+          "name": "Water - The Essence of Life",
+          "number": 1,
+          "topics": [
+            {
+              "id": "sources-of-water",
+              "name": "Sources of water",
+              "difficulty": null
+            },
+            {
+              "id": "saving-water",
+              "name": "Saving water",
+              "difficulty": null
+            },
+            {
+              "id": "clean-drinking-water",
+              "name": "Clean drinking water",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-02-journey-of-a-river",
+          "name": "Journey of a River",
+          "number": 2,
+          "topics": [
+            {
+              "id": "river-sources",
+              "name": "River sources",
+              "difficulty": null
+            },
+            {
+              "id": "river-pollution",
+              "name": "River pollution",
+              "difficulty": null
+            },
+            {
+              "id": "uses-of-rivers",
+              "name": "Uses of rivers",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-03-the-mystery-of-food",
+          "name": "The Mystery of Food",
+          "number": 3,
+          "topics": [
+            {
+              "id": "balanced-diet",
+              "name": "Balanced diet",
+              "difficulty": null
+            },
+            {
+              "id": "food-sources",
+              "name": "Food sources",
+              "difficulty": null
+            },
+            {
+              "id": "food-preservation",
+              "name": "Food preservation",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-04-our-school-a-happy-place",
+          "name": "Our School - A Happy Place",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-our-vibrant-country",
+          "name": "Our Vibrant Country",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-some-unique-places",
+          "name": "Some Unique Places",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-energy-how-things-work",
+          "name": "Energy - How Things Work",
+          "number": 7,
+          "topics": [
+            {
+              "id": "sources-of-energy",
+              "name": "Sources of energy",
+              "difficulty": null
+            },
+            {
+              "id": "renewable-energy",
+              "name": "Renewable energy",
+              "difficulty": null
+            },
+            {
+              "id": "saving-energy",
+              "name": "Saving energy",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-08-clothes-how-things-are-made",
+          "name": "Clothes - How Things are Made",
+          "number": 8,
+          "topics": [
+            {
+              "id": "natural-fibres",
+              "name": "Natural fibres",
+              "difficulty": null
+            },
+            {
+              "id": "weaving",
+              "name": "Weaving",
+              "difficulty": null
+            },
+            {
+              "id": "making-fabric",
+              "name": "Making fabric",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-09-rhythms-of-nature",
+          "name": "Rhythms of Nature",
+          "number": 9,
+          "topics": [
+            {
+              "id": "seasons",
+              "name": "Seasons",
+              "difficulty": null
+            },
+            {
+              "id": "day-and-night",
+              "name": "Day and night",
+              "difficulty": null
+            },
+            {
+              "id": "weather",
+              "name": "Weather",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-10-earth-our-shared-home",
+          "name": "Earth - Our Shared Home",
+          "number": 10,
+          "topics": [
+            {
+              "id": "habitats",
+              "name": "Habitats",
+              "difficulty": null
+            },
+            {
+              "id": "pollution",
+              "name": "Pollution",
+              "difficulty": null
+            },
+            {
+              "id": "protecting-nature",
+              "name": "Protecting nature",
+              "difficulty": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

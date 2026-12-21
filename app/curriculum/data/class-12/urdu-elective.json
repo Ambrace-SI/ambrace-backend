@@ -1,0 +1,168 @@
+{
+  "id": "urdu-elective",
+  "name": "Urdu Elective",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "unscoped",
+  "books": [
+    {
+      "id": "main",
+      "name": "Urdu Elective",
+      "chapters": [
+        {
+          "id": "ch-01-lesson-523cf128c064",
+          "name": "منشی ہرگوپال تفتہ کے نام",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-lesson-d8046d9d8a0e",
+          "name": "خودی — ایک مطالعہ",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-lesson-8bf59d889706",
+          "name": "لے",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-lesson-3cbe868bc18d",
+          "name": "فوٹوگرافر",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-lesson-79e6977c033f",
+          "name": "سکون کی نیند",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-lesson-8a017483136e",
+          "name": "روشنی (انتخاب)",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-lesson-faa6667f744f",
+          "name": "اس آباد خرابے میں (انتخاب)",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-lesson-c5c15ba3f637",
+          "name": "پودے (انتخاب)",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-lesson-a8ca0924b477",
+          "name": "مچھر",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-lesson-965d81e6b1ba",
+          "name": "زرد پھولوں کی بہار (انتخاب)",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-lesson-c37a7bd0dd66",
+          "name": "کلیم الدین احمد",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-lesson-bd53fb44f438",
+          "name": "اب بھاگتے ہیں سایہ عشق بتاں سے ہم",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-lesson-36adcc1d7538",
+          "name": "اول شب وہ بزم کی رونق شمع بھی تھی پروانہ بھی",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-lesson-b25a68fd6dbc",
+          "name": "زندگی ہے تو بہرحال بسر بھی ہوگی",
+          "number": 14,
+          "topics": []
+        },
+        {
+          "id": "ch-15-lesson-6212c9c4a69e",
+          "name": "جب لگیں زخم تو قاتل کو دعا دی جائے",
+          "number": 15,
+          "topics": []
+        },
+        {
+          "id": "ch-16-lesson-1fc211556a0c",
+          "name": "یہ شب، یہ خیال و خواب تیرے",
+          "number": 16,
+          "topics": []
+        },
+        {
+          "id": "ch-17-lesson-7a91908d3eb2",
+          "name": "زباں کاٹ لی سماعت سے تھک گئے ہوئے",
+          "number": 17,
+          "topics": []
+        },
+        {
+          "id": "ch-18-lesson-f61623d7f761",
+          "name": "گوہر میں",
+          "number": 18,
+          "topics": []
+        },
+        {
+          "id": "ch-19-lesson-f841a16344a4",
+          "name": "روح ارضی آدم کا استقبال کرتی ہے",
+          "number": 19,
+          "topics": []
+        },
+        {
+          "id": "ch-20-lesson-a5ebe3e6fe5e",
+          "name": "ارتقا",
+          "number": 20,
+          "topics": []
+        },
+        {
+          "id": "ch-21-lesson-9bc1bb8d0cb0",
+          "name": "زندگی سے ڈرتے ہو",
+          "number": 21,
+          "topics": []
+        },
+        {
+          "id": "ch-22-lesson-a06bbbf7556f",
+          "name": "یادنگر",
+          "number": 22,
+          "topics": []
+        },
+        {
+          "id": "ch-23-lesson-ca18b2ef2abe",
+          "name": "گل کی موت",
+          "number": 23,
+          "topics": []
+        },
+        {
+          "id": "ch-24-lesson-9911552ed7fe",
+          "name": "جم جم",
+          "number": 24,
+          "topics": []
+        },
+        {
+          "id": "ch-25-lesson-c5e8236388e9",
+          "name": "نازل",
+          "number": 25,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

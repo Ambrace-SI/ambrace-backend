@@ -1,0 +1,104 @@
+{
+  "id": "english",
+  "name": "English",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "English",
+      "chapters": [
+        {
+          "id": "ch-01-the-wit-that-won-hearts",
+          "name": "The Wit that Won Hearts",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-a-concrete-example",
+          "name": "A Concrete Example",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-wisdom-paves-the-way",
+          "name": "Wisdom Paves the Way",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-a-tale-of-valour-major-somnath-sharma-and-the-battle-of-badgam",
+          "name": "A Tale of Valour: Major Somnath Sharma and the Battle of Badgam",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-somebody-s-mother",
+          "name": "Somebody's Mother",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-verghese-kurien-i-too-had-a-dream",
+          "name": "Verghese Kurien - I Too Had A Dream",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-the-case-of-the-fifth-word",
+          "name": "The Case of the Fifth Word",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-the-magic-brush-of-dreams",
+          "name": "The Magic Brush of Dreams",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-spectacular-wonders",
+          "name": "Spectacular Wonders",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-the-cherry-tree",
+          "name": "The Cherry Tree",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-harvest-hymn",
+          "name": "Harvest Hymn",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-waiting-for-the-rain",
+          "name": "Waiting for the Rain",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-feathered-friend",
+          "name": "Feathered Friend",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-magnifying-glass",
+          "name": "Magnifying Glass",
+          "number": 14,
+          "topics": []
+        },
+        {
+          "id": "ch-15-bibha-chowdhuri-the-beam-of-light-that-lit-the-path-for-women-in-indian-science",
+          "name": "Bibha Chowdhuri: The Beam of Light that Lit the Path for Women in Indian Science",
+          "number": 15,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "fine-arts",
+  "name": "Fine Arts",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Fine Arts",
+      "chapters": [
+        {
+          "id": "ch-01-pre-historic-rock-paintings",
+          "name": "Pre-Historic Rock-Paintings",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-art-of-indus-sindhu-saraswati-civilization",
+          "name": "Art of Indus / Sindhu Saraswati Civilization",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-buddhist-jain-and-hindu-art",
+          "name": "Buddhist, Jain and Hindu Art",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-temple-sculptures-and-bronzes",
+          "name": "Temple Sculptures and Bronzes",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-artistic-aspects-of-indo-islamic-architecture",
+          "name": "Artistic Aspects of Indo-Islamic Architecture",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-painting",
+          "name": "Painting",
+          "number": 6,
+          "topics": [
+            {
+              "id": "practical",
+              "name": "Practical",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-07-graphics",
+          "name": "Graphics",
+          "number": 7,
+          "topics": [
+            {
+              "id": "practical",
+              "name": "Practical",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-08-sculpture",
+          "name": "Sculpture",
+          "number": 8,
+          "topics": [
+            {
+              "id": "practical",
+              "name": "Practical",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-09-applied-art-commercial-art",
+          "name": "Applied Art (Commercial Art)",
+          "number": 9,
+          "topics": [
+            {
+              "id": "practical",
+              "name": "Practical",
+              "difficulty": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

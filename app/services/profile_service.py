@@ -1,5 +1,6 @@
 """The signed-in user's profile and whether they have finished onboarding."""
 
+from app.curriculum import catalog
 from app.db.group_repository import GroupRepository
 from app.db.profile_repository import (
     AccountType,
@@ -8,7 +9,13 @@ from app.db.profile_repository import (
     is_educator,
 )
 from app.domain.viva_language import DEFAULT_VIVA_LANGUAGE
-from app.schemas.profile import MeResponse, ProfileResponse, ProfileUpdateRequest
+from app.schemas.profile import (
+    CurriculumForMe,
+    MeResponse,
+    ProfileResponse,
+    ProfileUpdateRequest,
+    SubjectOption,
+)
 
 
 class AccountTypeChangeBlocked(Exception):
@@ -20,6 +27,20 @@ class AccountTypeChangeBlocked(Exception):
     deleted theirs. Otherwise a teacher would sit in a class list, or a
     student would own one.
     """
+
+
+def _curriculum(profile: UserProfile | None) -> CurriculumForMe | None:
+    """The subjects of a student's class, read from the catalog in memory."""
+    if profile is None or profile.class_level is None:
+        return None
+    return CurriculumForMe(
+        catalog_version=catalog.manifest().catalog_version,
+        subjects=[
+            SubjectOption.model_validate(subject)
+            for subject in catalog.class_index(profile.class_level)
+            if subject.status == "ready"
+        ],
+    )
 
 
 class ProfileService:
@@ -35,6 +56,7 @@ class ProfileService:
             user_id=user_id,
             onboarding_complete=profile is not None,
             profile=ProfileResponse.model_validate(profile) if profile else None,
+            curriculum=_curriculum(profile),
         )
 
     async def get_me(self, user_id: str) -> MeResponse:
@@ -83,9 +105,16 @@ class ProfileService:
         language = request.preferred_language or (
             existing.preferred_language if existing else DEFAULT_VIVA_LANGUAGE
         )
+        # Likewise the subjects, unless the class changed: subject IDs belong
+        # to a class, so a list picked for another class means nothing now.
+        subject_ids = request.subject_ids
+        if subject_ids is None:
+            same_class = existing and existing.class_level == request.class_level
+            subject_ids = existing.subject_ids if existing and same_class else []
         profile = UserProfile(
-            **request.model_dump(exclude={"preferred_language"}),
+            **request.model_dump(exclude={"preferred_language", "subject_ids"}),
             preferred_language=language,
+            subject_ids=subject_ids,
         )
         saved = await self.repository.save(user_id, profile)
         if existing is not None:

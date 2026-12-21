@@ -10,6 +10,7 @@
 import datetime
 from collections import defaultdict
 
+from app.curriculum.resolve import ScopeInvalid, resolve_scope
 from app.db.assignment_repository import (
     Assignment,
     AssignmentRepository,
@@ -18,6 +19,7 @@ from app.db.assignment_repository import (
 from app.db.group_repository import Group, GroupNotFound, GroupRepository
 from app.db.models import AssignmentRef, VivaSession, new_session_id, utc_now
 from app.db.profile_repository import ProfileRepository, is_educator
+from app.domain.curriculum import CurriculumSelection, scope_label, viva_title
 from app.domain.viva_language import DEFAULT_VIVA_LANGUAGE, VivaLanguage
 from app.schemas.assignment import (
     AssignmentCreateRequest,
@@ -28,7 +30,7 @@ from app.schemas.assignment import (
     StudentReportResponse,
     StudentResultRow,
 )
-from app.schemas.viva import CurriculumSelectionRequest, VivaStartRequest
+from app.schemas.viva import VivaStartRequest
 from app.services.class_summary import summarise
 from app.services.group_service import AccountTypeRequired
 from app.services.viva_service import VivaService
@@ -104,12 +106,7 @@ class AssignmentService:
         self, user_id: str, group_id: str, request: AssignmentCreateRequest
     ) -> AssignmentResponse:
         group = await self._owned_group(user_id, group_id)
-        selection = request.curriculum_selection
-        if group.class_level is not None and selection.class_level != group.class_level:
-            raise AssignmentInvalid(
-                f"This group is for Class {group.class_level}. "
-                f"Pick a Class {group.class_level} chapter."
-            )
+        selection = self._selection(group, request)
         if request.due_on is not None and request.due_on < utc_now().date():
             raise AssignmentInvalid("The due date has already passed.")
         existing = await self.assignments.list_assignments(group_id)
@@ -119,13 +116,40 @@ class AssignmentService:
         assignment = Assignment(
             assignment_id=new_session_id(now),
             group_id=group_id,
-            title=selection.chapters[0].name,
+            title=scope_label(selection),
             curriculum_selection=selection,
             due_on=request.due_on,
             created_at=now,
         )
         await self.assignments.create_assignment(assignment)
         return self._owner_view(assignment, 0)
+
+    @staticmethod
+    def _selection(
+        group: Group, request: AssignmentCreateRequest
+    ) -> CurriculumSelection:
+        """The scope to store: whole chapters, named by the catalog when IDs are sent.
+
+        A set viva keeps the chapters as chosen. Each student's spread of
+        topics is drawn when they start, so no two need be alike.
+        """
+        if request.curriculum_scope is not None:
+            if group.class_level is None:
+                raise AssignmentInvalid(
+                    "Set the group's class before choosing chapters."
+                )
+            try:
+                return resolve_scope(group.class_level, request.curriculum_scope)[0]
+            except ScopeInvalid as invalid:
+                raise AssignmentInvalid(str(invalid)) from None
+        selection = request.curriculum_selection
+        assert selection is not None  # the request requires one of the two
+        if group.class_level is not None and selection.class_level != group.class_level:
+            raise AssignmentInvalid(
+                f"This group is for Class {group.class_level}. "
+                f"Pick a Class {group.class_level} chapter."
+            )
+        return selection
 
     @staticmethod
     def _owner_view(assignment: Assignment, completed: int) -> AssignmentResponse:
@@ -275,17 +299,15 @@ class AssignmentService:
         if not await self.groups.is_member(user_id, group_id):
             raise GroupNotFound
         assignment = await self.assignments.get_assignment(group_id, assignment_id)
-        selection = CurriculumSelectionRequest.model_validate(
-            assignment.curriculum_selection.model_dump()
-        )
+        selection = assignment.curriculum_selection
+        # Attached after validation: a set viva may span several chapters, which
+        # a request from a client may not.
         request = VivaStartRequest(
             student_name=student.name,
-            # Replaced by the chapter and topics when the request is validated.
-            topic=assignment.title,
+            topic=viva_title(selection),
             class_level=str(selection.class_level),
-            curriculum_selection=selection,
             language=language,
-        )
+        ).model_copy(update={"curriculum_selection": selection})
         return await self.viva.start_new_viva_session(
             request,
             user_id,

@@ -1,0 +1,66 @@
+{
+  "id": "psychology",
+  "name": "Psychology",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Psychology",
+      "chapters": [
+        {
+          "id": "ch-01-understanding-psychology",
+          "name": "Understanding Psychology",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-methods-of-enquiry-in-psychology",
+          "name": "Methods of Enquiry in Psychology",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-human-development",
+          "name": "Human Development",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-sensory-attentional-and-perceptual-processes",
+          "name": "Sensory, Attentional and Perceptual Processes",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-learning",
+          "name": "Learning",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-human-memory",
+          "name": "Human Memory",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-thinking",
+          "name": "Thinking",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-motivation-and-emotion",
+          "name": "Motivation and Emotion",
+          "number": 8,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

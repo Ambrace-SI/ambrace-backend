@@ -1,0 +1,76 @@
+{
+  "id": "sociology",
+  "name": "Sociology",
+  "streams": [
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Sociology",
+      "chapters": [
+        {
+          "id": "ch-01-sociology-and-society",
+          "name": "Sociology and society",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-terms-concepts-and-their-use-in-sociology",
+          "name": "Terms, Concepts and their Use in Sociology",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-understanding-social-institutions",
+          "name": "Understanding Social Institutions",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-culture-and-socialisation",
+          "name": "Culture and socialisation",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-doing-sociology-research-methods",
+          "name": "Doing sociology research methods",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-social-structure-stratification-and-social-processes-in-society",
+          "name": "Social Structure, Stratification and Social Processes in Society",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-05-social-change-and-social-order-in-rural-and-urban-society",
+          "name": "Social Change and Social Order in Rural and Urban Society",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-environment-and-society",
+          "name": "Environment and Society",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-06-introducing-western-sociologists",
+          "name": "Introducing Western Sociologists",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-07-indian-sociologists",
+          "name": "Indian Sociologists",
+          "number": 10,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

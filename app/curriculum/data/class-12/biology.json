@@ -1,0 +1,307 @@
+{
+  "id": "biology",
+  "name": "Biology",
+  "streams": [
+    "science"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Biology",
+      "chapters": [
+        {
+          "id": "ch-01-sexual-reproduction-in-flowering-plants",
+          "name": "Sexual Reproduction in Flowering Plants",
+          "number": 1,
+          "topics": [
+            {
+              "id": "pollination",
+              "name": "Pollination",
+              "difficulty": null
+            },
+            {
+              "id": "double-fertilisation",
+              "name": "Double fertilisation",
+              "difficulty": null
+            },
+            {
+              "id": "seed-formation",
+              "name": "Seed formation",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-02-human-reproduction",
+          "name": "Human Reproduction",
+          "number": 2,
+          "topics": [
+            {
+              "id": "reproductive-systems",
+              "name": "Reproductive Systems",
+              "difficulty": null
+            },
+            {
+              "id": "gametogenesis",
+              "name": "Gametogenesis",
+              "difficulty": null
+            },
+            {
+              "id": "fertilisation",
+              "name": "Fertilisation",
+              "difficulty": null
+            },
+            {
+              "id": "pregnancy",
+              "name": "Pregnancy",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-03-reproductive-health",
+          "name": "Reproductive Health",
+          "number": 3,
+          "topics": [
+            {
+              "id": "contraception",
+              "name": "Contraception",
+              "difficulty": null
+            },
+            {
+              "id": "sexually-transmitted-infections",
+              "name": "Sexually transmitted infections",
+              "difficulty": null
+            },
+            {
+              "id": "infertility",
+              "name": "Infertility",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-04-principles-of-inheritance-and-variation",
+          "name": "Principles of Inheritance and Variation",
+          "number": 4,
+          "topics": [
+            {
+              "id": "mendel-s-laws",
+              "name": "Mendel's laws",
+              "difficulty": null
+            },
+            {
+              "id": "genetic-crosses",
+              "name": "Genetic crosses",
+              "difficulty": null
+            },
+            {
+              "id": "chromosomal-disorders",
+              "name": "Chromosomal disorders",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-05-molecular-basis-of-inheritance",
+          "name": "Molecular Basis of Inheritance",
+          "number": 5,
+          "topics": [
+            {
+              "id": "dna-structure",
+              "name": "DNA structure",
+              "difficulty": null
+            },
+            {
+              "id": "dna-replication",
+              "name": "DNA replication",
+              "difficulty": null
+            },
+            {
+              "id": "transcription-and-translation",
+              "name": "Transcription and translation",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-06-evolution",
+          "name": "Evolution",
+          "number": 6,
+          "topics": [
+            {
+              "id": "natural-selection",
+              "name": "Natural selection",
+              "difficulty": null
+            },
+            {
+              "id": "evidence-of-evolution",
+              "name": "Evidence of evolution",
+              "difficulty": null
+            },
+            {
+              "id": "hardy-weinberg-principle",
+              "name": "Hardy-Weinberg principle",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-07-human-health-and-disease",
+          "name": "Human Health and Disease",
+          "number": 7,
+          "topics": [
+            {
+              "id": "immunity",
+              "name": "Immunity",
+              "difficulty": null
+            },
+            {
+              "id": "infectious-diseases",
+              "name": "Infectious diseases",
+              "difficulty": null
+            },
+            {
+              "id": "vaccination",
+              "name": "Vaccination",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-08-microbes-in-human-welfare",
+          "name": "Microbes in Human Welfare",
+          "number": 8,
+          "topics": [
+            {
+              "id": "fermentation",
+              "name": "Fermentation",
+              "difficulty": null
+            },
+            {
+              "id": "antibiotics",
+              "name": "Antibiotics",
+              "difficulty": null
+            },
+            {
+              "id": "sewage-treatment",
+              "name": "Sewage treatment",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-09-biotechnology-principles-and-processes",
+          "name": "Biotechnology: Principles and Processes",
+          "number": 9,
+          "topics": [
+            {
+              "id": "recombinant-dna",
+              "name": "Recombinant DNA",
+              "difficulty": null
+            },
+            {
+              "id": "pcr",
+              "name": "PCR",
+              "difficulty": null
+            },
+            {
+              "id": "cloning-vectors",
+              "name": "Cloning vectors",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-10-biotechnology-and-its-applications",
+          "name": "Biotechnology and its Applications",
+          "number": 10,
+          "topics": [
+            {
+              "id": "genetically-modified-crops",
+              "name": "Genetically modified crops",
+              "difficulty": null
+            },
+            {
+              "id": "gene-therapy",
+              "name": "Gene therapy",
+              "difficulty": null
+            },
+            {
+              "id": "biopharmaceuticals",
+              "name": "Biopharmaceuticals",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-11-organisms-and-populations",
+          "name": "Organisms and Populations",
+          "number": 11,
+          "topics": [
+            {
+              "id": "population-growth",
+              "name": "Population growth",
+              "difficulty": null
+            },
+            {
+              "id": "species-interactions",
+              "name": "Species interactions",
+              "difficulty": null
+            },
+            {
+              "id": "adaptations",
+              "name": "Adaptations",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-12-ecosystem",
+          "name": "Ecosystem",
+          "number": 12,
+          "topics": [
+            {
+              "id": "food-webs",
+              "name": "Food webs",
+              "difficulty": null
+            },
+            {
+              "id": "energy-flow",
+              "name": "Energy flow",
+              "difficulty": null
+            },
+            {
+              "id": "ecological-pyramids",
+              "name": "Ecological pyramids",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-13-biodiversity-and-conservation",
+          "name": "Biodiversity and Conservation",
+          "number": 13,
+          "topics": [
+            {
+              "id": "types-of-biodiversity",
+              "name": "Types of biodiversity",
+              "difficulty": null
+            },
+            {
+              "id": "threats-to-biodiversity",
+              "name": "Threats to biodiversity",
+              "difficulty": null
+            },
+            {
+              "id": "conservation",
+              "name": "Conservation",
+              "difficulty": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

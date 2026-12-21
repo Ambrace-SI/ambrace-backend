@@ -1,0 +1,50 @@
+{
+  "id": "vocational-education",
+  "name": "Vocational Education",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Vocational Education",
+      "chapters": [
+        {
+          "id": "ch-01-project-1-hydroponics-growing-plants-without-soil",
+          "name": "Project 1: Hydroponics: Growing Plants without Soil",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-project-2-feeding-and-caring-for-farm-animals",
+          "name": "Project 2: Feeding and Caring for Farm Animals",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-project-3-working-with-wood-and-bamboo",
+          "name": "Project 3: Working with Wood and Bamboo",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-project-4-home-automation",
+          "name": "Project 4: Home Automation",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-project-5-water-audit-for-water-management",
+          "name": "Project 5: Water Audit for Water Management",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-project-6-creating-advertisements",
+          "name": "Project 6: Creating Advertisements",
+          "number": 6,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

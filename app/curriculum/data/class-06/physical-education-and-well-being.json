@@ -1,0 +1,44 @@
+{
+  "id": "physical-education-and-well-being",
+  "name": "Physical Education and Well-being",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Physical Education and Well-being",
+      "chapters": [
+        {
+          "id": "ch-01-importance-of-physical-education-and-well-being",
+          "name": "Importance of Physical Education and Well-being",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-motor-fitness",
+          "name": "Motor Fitness",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-fundamental-skills-of-kho-kho",
+          "name": "Fundamental Skills of Kho-Kho",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-fundamental-skills-of-handball",
+          "name": "Fundamental Skills of Handball",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-yoga",
+          "name": "Yoga",
+          "number": 5,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

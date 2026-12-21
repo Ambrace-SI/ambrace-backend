@@ -1,0 +1,92 @@
+{
+  "id": "hindi",
+  "name": "Hindi",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Hindi",
+      "chapters": [
+        {
+          "id": "ch-01-lesson-e59524093666",
+          "name": "मातृभूमि",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-lesson-64474af3af5e",
+          "name": "गोल",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-lesson-bd53d62a8e3c",
+          "name": "पहली बूँद",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-lesson-571ece048a6b",
+          "name": "हार की जीत",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-lesson-688556c90738",
+          "name": "रहीम के दोहे",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-lesson-758bd8196dd5",
+          "name": "मेरी माँ",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-lesson-62af104f4d5d",
+          "name": "जलाते चलो",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-lesson-f28430295f1c",
+          "name": "सत्रिया और बिहू नृत्य",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-lesson-14a63e2c7576",
+          "name": "मैया मैं नहिं माखन खायो",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-lesson-f52510802769",
+          "name": "परीक्षा",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-lesson-b493e26ae1b1",
+          "name": "चेतक की वीरता",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-lesson-e4819fd4e276",
+          "name": "हिंद महासागर में छोटा-सा हिंदुस्तान",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-lesson-7bca1c1640c9",
+          "name": "पेड़ की बात",
+          "number": 13,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

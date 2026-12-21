@@ -1,0 +1,186 @@
+{
+  "id": "hindi-elective",
+  "name": "Hindi Elective",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Hindi Elective",
+      "chapters": [
+        {
+          "id": "ch-01-lesson-66a600b39eae",
+          "name": "देवसेना का गीत",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-lesson-59d9a596bcd5",
+          "name": "कार्नेलिया का गीत",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-lesson-8b20b60f1a5d",
+          "name": "सरोज स्मृति",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-lesson-0db325639daa",
+          "name": "यह दीप अकेला",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-lesson-b2476be65905",
+          "name": "मैंने देखा, एक बूँद",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-lesson-c12931bf0ef9",
+          "name": "बनारस",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-lesson-2bb7075e2335",
+          "name": "दिशा",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-lesson-80ce91710648",
+          "name": "वसंत आया",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-lesson-a8d551850b06",
+          "name": "तोड़ो",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-lesson-e6fa27c2a635",
+          "name": "भरत-राम का प्रेम",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-lesson-fbc1d4dd8fe7",
+          "name": "पद — तुलसीदास",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-lesson-3587bbe49e0b",
+          "name": "बारहमासा",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-lesson-5feb6c38bbe0",
+          "name": "पद — विद्यापति",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-lesson-8cea10b3db57",
+          "name": "कवित्त",
+          "number": 14,
+          "topics": []
+        },
+        {
+          "id": "ch-15-lesson-6a24cb30d8fd",
+          "name": "प्रेमघन की छाया-स्मृति",
+          "number": 15,
+          "topics": []
+        },
+        {
+          "id": "ch-16-lesson-377e034a19a6",
+          "name": "सुमिरिनी के मनके",
+          "number": 16,
+          "topics": []
+        },
+        {
+          "id": "ch-17-lesson-c383d628381a",
+          "name": "संवदिया",
+          "number": 17,
+          "topics": []
+        },
+        {
+          "id": "ch-18-lesson-bdb5e5972b49",
+          "name": "गांधी, नेहरू और यास्सेर अराफात",
+          "number": 18,
+          "topics": []
+        },
+        {
+          "id": "ch-19-lesson-f75ea1e36962",
+          "name": "शेर",
+          "number": 19,
+          "topics": []
+        },
+        {
+          "id": "ch-20-lesson-64d2ea87e5b5",
+          "name": "पहचान",
+          "number": 20,
+          "topics": []
+        },
+        {
+          "id": "ch-21-lesson-1fa1af6d67d4",
+          "name": "चार हाथ",
+          "number": 21,
+          "topics": []
+        },
+        {
+          "id": "ch-22-lesson-54b1266ec4ea",
+          "name": "साझा",
+          "number": 22,
+          "topics": []
+        },
+        {
+          "id": "ch-23-lesson-49a3aba3d49b",
+          "name": "जहाँ कोई वापसी नहीं",
+          "number": 23,
+          "topics": []
+        },
+        {
+          "id": "ch-24-lesson-7029b07b48dc",
+          "name": "दूसरा देवदास",
+          "number": 24,
+          "topics": []
+        },
+        {
+          "id": "ch-25-lesson-6c04ff1fa0df",
+          "name": "कुटज",
+          "number": 25,
+          "topics": []
+        },
+        {
+          "id": "ch-26-lesson-574617e85429",
+          "name": "सूरदास की झोंपड़ी",
+          "number": 26,
+          "topics": []
+        },
+        {
+          "id": "ch-27-lesson-3ff4a8f914b3",
+          "name": "आरोहण",
+          "number": 27,
+          "topics": []
+        },
+        {
+          "id": "ch-28-lesson-7a9415d06221",
+          "name": "अपना मालवा — खाऊ-उजाड़ू सभ्यता में",
+          "number": 28,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

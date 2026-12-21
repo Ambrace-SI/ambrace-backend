@@ -1,0 +1,309 @@
+{
+  "id": "mathematics",
+  "name": "Mathematics",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Mathematics",
+      "chapters": [
+        {
+          "id": "ch-01-relations-and-functions",
+          "name": "Relations and Functions",
+          "number": 1,
+          "topics": [
+            {
+              "id": "types-of-relations",
+              "name": "Types of relations",
+              "difficulty": null
+            },
+            {
+              "id": "types-of-functions",
+              "name": "Types of functions",
+              "difficulty": null
+            },
+            {
+              "id": "composition-of-functions",
+              "name": "Composition of functions",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-02-inverse-trigonometric-functions",
+          "name": "Inverse Trigonometric Functions",
+          "number": 2,
+          "topics": [
+            {
+              "id": "basic-concepts",
+              "name": "Basic Concepts",
+              "difficulty": null
+            },
+            {
+              "id": "properties-of-inverse-trigonometric-functions",
+              "name": "Properties of Inverse Trigonometric Functions",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-03-matrices",
+          "name": "Matrices",
+          "number": 3,
+          "topics": [
+            {
+              "id": "types-of-matrices",
+              "name": "Types of matrices",
+              "difficulty": null
+            },
+            {
+              "id": "matrix-operations",
+              "name": "Matrix operations",
+              "difficulty": null
+            },
+            {
+              "id": "inverse-of-a-matrix",
+              "name": "Inverse of a matrix",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-04-determinants",
+          "name": "Determinants",
+          "number": 4,
+          "topics": [
+            {
+              "id": "properties-of-determinants",
+              "name": "Properties of determinants",
+              "difficulty": null
+            },
+            {
+              "id": "minors-and-cofactors",
+              "name": "Minors and cofactors",
+              "difficulty": null
+            },
+            {
+              "id": "solving-linear-equations",
+              "name": "Solving linear equations",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-05-continuity-and-differentiability",
+          "name": "Continuity and Differentiability",
+          "number": 5,
+          "topics": [
+            {
+              "id": "continuity",
+              "name": "Continuity",
+              "difficulty": null
+            },
+            {
+              "id": "differentiability",
+              "name": "Differentiability",
+              "difficulty": null
+            },
+            {
+              "id": "exponential-and-logarithmic-functions",
+              "name": "Exponential and Logarithmic Functions",
+              "difficulty": null
+            },
+            {
+              "id": "logarithmic-differentiation",
+              "name": "Logarithmic Differentiation",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-06-application-of-derivatives",
+          "name": "Application of Derivatives",
+          "number": 6,
+          "topics": [
+            {
+              "id": "rate-of-change-of-quantities",
+              "name": "Rate of Change of Quantities",
+              "difficulty": null
+            },
+            {
+              "id": "increasing-and-decreasing-functions",
+              "name": "Increasing and Decreasing Functions",
+              "difficulty": null
+            },
+            {
+              "id": "maxima-and-minima",
+              "name": "Maxima and Minima",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-07-integrals",
+          "name": "Integrals",
+          "number": 7,
+          "topics": [
+            {
+              "id": "indefinite-integrals",
+              "name": "Indefinite integrals",
+              "difficulty": null
+            },
+            {
+              "id": "definite-integrals",
+              "name": "Definite integrals",
+              "difficulty": null
+            },
+            {
+              "id": "methods-of-integration",
+              "name": "Methods of integration",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-08-application-of-integrals",
+          "name": "Application of Integrals",
+          "number": 8,
+          "topics": [
+            {
+              "id": "introduction",
+              "name": "Introduction",
+              "difficulty": null
+            },
+            {
+              "id": "area-under-simple-curves",
+              "name": "Area under Simple Curves",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-09-differential-equations",
+          "name": "Differential Equations",
+          "number": 9,
+          "topics": [
+            {
+              "id": "order-and-degree",
+              "name": "Order and degree",
+              "difficulty": null
+            },
+            {
+              "id": "separation-of-variables",
+              "name": "Separation of variables",
+              "difficulty": null
+            },
+            {
+              "id": "linear-differential-equations",
+              "name": "Linear differential equations",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-10-vector-algebra",
+          "name": "Vector Algebra",
+          "number": 10,
+          "topics": [
+            {
+              "id": "introduction",
+              "name": "Introduction",
+              "difficulty": null
+            },
+            {
+              "id": "some-basic-concepts",
+              "name": "Some Basic Concepts",
+              "difficulty": null
+            },
+            {
+              "id": "types-of-vectors",
+              "name": "Types of Vectors",
+              "difficulty": null
+            },
+            {
+              "id": "addition-of-vectors",
+              "name": "Addition of Vectors",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-11-three-dimensional-geometry",
+          "name": "Three Dimensional Geometry",
+          "number": 11,
+          "topics": [
+            {
+              "id": "introduction",
+              "name": "Introduction",
+              "difficulty": null
+            },
+            {
+              "id": "direction-cosines-and-direction-ratios-of-a-line",
+              "name": "Direction Cosines and Direction Ratios of a Line",
+              "difficulty": null
+            },
+            {
+              "id": "equation-of-a-line-in-space",
+              "name": "Equation of a Line in Space",
+              "difficulty": null
+            },
+            {
+              "id": "angle-between-two-lines",
+              "name": "Angle between Two Lines",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-12-linear-programming",
+          "name": "Linear Programming",
+          "number": 12,
+          "topics": [
+            {
+              "id": "constraints",
+              "name": "Constraints",
+              "difficulty": null
+            },
+            {
+              "id": "feasible-region",
+              "name": "Feasible region",
+              "difficulty": null
+            },
+            {
+              "id": "optimisation",
+              "name": "Optimisation",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-13-probability",
+          "name": "Probability",
+          "number": 13,
+          "topics": [
+            {
+              "id": "sample-space",
+              "name": "Sample space",
+              "difficulty": null
+            },
+            {
+              "id": "events",
+              "name": "Events",
+              "difficulty": null
+            },
+            {
+              "id": "calculating-probability",
+              "name": "Calculating probability",
+              "difficulty": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

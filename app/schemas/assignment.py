@@ -3,30 +3,35 @@
 import datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, field_validator
+from pydantic import BaseModel, ConfigDict, model_validator
 
 from app.db.profile_repository import EducatorType
 from app.domain.curriculum import CurriculumSelection
 from app.evaluation.contracts import StageCounts, VivaReport
-from app.schemas.viva import CurriculumSelectionRequest
+from app.schemas.viva import CurriculumScopeRequest, CurriculumSelectionRequest
 
 
 class AssignmentCreateRequest(BaseModel):
-    """One chapter (and optional topics), exactly as a student would pick it."""
+    """What the group is examined on, exactly as a student would pick it.
+
+    curriculum_scope (catalog IDs, one or more chapters) is the current shape.
+    curriculum_selection (one chapter, named by the client) stays for apps
+    released before it.
+    """
 
     model_config = ConfigDict(extra="forbid")
 
-    curriculum_selection: CurriculumSelectionRequest
+    curriculum_scope: CurriculumScopeRequest | None = None
+    curriculum_selection: CurriculumSelectionRequest | None = None
     due_on: datetime.date | None = None
 
-    @field_validator("curriculum_selection", mode="after")
-    @classmethod
-    def one_chapter(
-        cls, value: CurriculumSelectionRequest
-    ) -> CurriculumSelectionRequest:
-        if len(value.chapters) != 1:
+    @model_validator(mode="after")
+    def one_scope(self):
+        if (self.curriculum_scope is None) == (self.curriculum_selection is None):
+            raise ValueError("Send curriculum_scope or curriculum_selection")
+        if self.curriculum_selection and len(self.curriculum_selection.chapters) != 1:
             raise ValueError("Select exactly one chapter for a viva")
-        return value
+        return self
 
 
 class AssignmentResponse(BaseModel):

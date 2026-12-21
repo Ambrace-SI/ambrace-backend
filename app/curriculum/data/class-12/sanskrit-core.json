@@ -1,0 +1,78 @@
+{
+  "id": "sanskrit-core",
+  "name": "Sanskrit Core",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "unscoped",
+  "books": [
+    {
+      "id": "main",
+      "name": "Sanskrit Core",
+      "chapters": [
+        {
+          "id": "ch-01-lesson-614cfd6ea61c",
+          "name": "अनुशासनम्",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-lesson-90c6930ada78",
+          "name": "मातुराज्ञा गरीयसी",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-lesson-703aa79f5ef6",
+          "name": "प्रजानुरञ्जको नृपः",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-lesson-b805a683efac",
+          "name": "दौवारिकस्य निष्ठा",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-lesson-66a3aa8780a3",
+          "name": "सूक्ति-सौरभम्",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-lesson-88de6c266d57",
+          "name": "नैकेनापि समं गता वसुमती",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-lesson-cb22f3a7cc96",
+          "name": "हल्दीघाटी",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-lesson-88b3efdfffe0",
+          "name": "मदालसा",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-lesson-7a175bd0f1d0",
+          "name": "कार्याकार्यव्यवस्थितिः",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-lesson-2ffdff94ea3a",
+          "name": "विद्यास्थानानि",
+          "number": 10,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}
