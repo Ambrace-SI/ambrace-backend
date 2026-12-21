@@ -1,3 +1,5 @@
+import hashlib
+import json
 import re
 from pathlib import Path
 
@@ -12,6 +14,21 @@ def test_manifest_lists_classes_and_tracks():
     assert manifest.class_levels == (5, 6, 7, 8, 9, 10, 11, 12)
     assert manifest.tracks == ("ncert", "foundation", "olympiad")
     assert manifest.catalog_version.startswith("sha256-")
+
+
+def test_the_version_is_the_hash_of_the_data_that_ships():
+    """Devices keep a subject until the version changes, so a data file edited
+    without rebuilding (scripts/build_curriculum.py) would never reach them."""
+    digest = hashlib.sha256()
+    for folder in sorted(DATA_DIR.glob("class-*")):
+        index = json.loads((folder / "index.json").read_text(encoding="utf-8"))
+        for entry in index["subjects"]:
+            path = folder / f"{entry['id']}.json"
+            subject = json.loads(path.read_text(encoding="utf-8"))
+            digest.update(
+                json.dumps(subject, sort_keys=True, ensure_ascii=True).encode()
+            )
+    assert catalog.manifest().catalog_version == f"sha256-{digest.hexdigest()}"
 
 
 def test_subject_keeps_existing_ids():

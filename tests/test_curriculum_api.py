@@ -159,6 +159,19 @@ def test_a_class_list_already_held_is_not_downloaded_again(client):
     assert again.content == b""
 
 
+def test_a_version_held_is_recognised_however_the_header_is_written(client):
+    """A proxy that compresses a response marks its ETag weak, and a client may
+    list several."""
+    url = "/api/v1/curriculum/classes/11"
+    etag = client.get(url).headers["etag"]
+
+    for held in (f"W/{etag}", f'"older", {etag}', "*"):
+        for path in (url, URL.format(11, "mathematics")):
+            again = client.get(path, headers={"If-None-Match": held})
+            assert again.status_code == 304, (held, path)
+    assert client.get(url, headers={"If-None-Match": '"older"'}).status_code == 200
+
+
 def test_the_class_list_needs_a_signed_in_user():
     assert TestClient(app).get("/api/v1/curriculum/classes/11").status_code in (
         401,

@@ -24,6 +24,18 @@ ClassLevel = Annotated[int, Path(ge=5, le=12)]
 _CACHE_CONTROL = "private, no-cache"
 
 
+def _held(if_none_match: str | None, etag: str) -> bool:
+    """Whether the caller already has this version (RFC 9110, weak comparison).
+
+    A proxy that compresses a response marks its ETag weak (W/"..."), and the
+    header may list several tags or be "*".
+    """
+    if if_none_match is None:
+        return False
+    tags = {tag.strip().removeprefix("W/") for tag in if_none_match.split(",")}
+    return "*" in tags or etag in tags
+
+
 class _Published(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -122,7 +134,7 @@ async def read_class(
     is for a teacher, whose classes belong to their groups."""
     version = catalog.manifest().catalog_version
     headers = {"ETag": f'"{version}"', "Cache-Control": _CACHE_CONTROL}
-    if if_none_match == headers["ETag"]:
+    if _held(if_none_match, headers["ETag"]):
         return Response(status_code=304, headers=headers)
     response.headers.update(headers)
     return ClassResponse(
@@ -155,7 +167,7 @@ async def read_subject(
     subject = catalog.subject(class_level, subject_id)
     if subject is None or subject.status != "ready":
         raise HTTPException(404, "Subject not found")
-    if if_none_match == headers["ETag"]:
+    if _held(if_none_match, headers["ETag"]):
         return Response(status_code=304, headers=headers)
     response.headers.update(headers)
     return SubjectResponse(
