@@ -49,7 +49,7 @@ class SelectedTopic(curriculum_domain.SelectedTopic):
     @model_validator(mode="after")
     def valid_custom_topic(self):
         """Enforce the UI text limit for custom topics, identified by their reserved ID prefix."""
-        if self.id.startswith("custom-topic-") and (
+        if self.id.startswith(curriculum_domain.CUSTOM_TOPIC_PREFIX) and (
             len(self.name) > 100 or any(ord(c) < 32 or ord(c) == 127 for c in self.name)
         ):
             raise ValueError(
@@ -79,7 +79,7 @@ class SelectedChapter(curriculum_domain.SelectedChapter):
         custom = [
             topic.name.casefold()
             for topic in self.topics
-            if topic.id.startswith("custom-topic-")
+            if topic.id.startswith(curriculum_domain.CUSTOM_TOPIC_PREFIX)
         ]
         if len(custom) > 20 or len(set(custom)) != len(custom):
             raise ValueError(
@@ -113,6 +113,36 @@ class CurriculumSelectionRequest(curriculum_domain.CurriculumSelection):
         return self
 
 
+CustomTopic = Annotated[
+    str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)
+]
+
+
+class CurriculumScopeRequest(BaseModel):
+    """What to be examined on: one chapter, as catalog IDs.
+
+    The server supplies every name. No topics means the whole chapter. A
+    student's own topics have no catalog ID, so they are sent as text.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+    subject_id: CurriculumId
+    chapter_id: CurriculumId
+    topic_ids: list[CurriculumId] = Field(default_factory=list, max_length=100)
+    custom_topics: list[CustomTopic] = Field(default_factory=list, max_length=20)
+
+    @model_validator(mode="after")
+    def unique_single_line_picks(self):
+        if len(set(self.topic_ids)) != len(self.topic_ids):
+            raise ValueError("Topic IDs must be unique within a chapter")
+        folded = [name.casefold() for name in self.custom_topics]
+        if len(set(folded)) != len(folded) or any(
+            ord(c) < 32 or ord(c) == 127 for name in self.custom_topics for c in name
+        ):
+            raise ValueError("Custom topics must be unique single lines")
+        return self
+
+
 class VivaStartRequest(BaseModel):
     """
     Request to start a new viva session.
@@ -131,6 +161,9 @@ class VivaStartRequest(BaseModel):
     enable_thinking: bool | None = Field(default=True)
     thinking_budget: int | None = Field(default=1024)
     curriculum_selection: CurriculumSelectionRequest | None = None
+    # The current shape: IDs only, resolved against the server's catalog.
+    # curriculum_selection (names from the client) stays for released apps.
+    curriculum_scope: CurriculumScopeRequest | None = None
     # The language the examiner leads in. Optional so clients released before
     # the picker keep getting English.
     language: VivaLanguage = DEFAULT_VIVA_LANGUAGE
@@ -141,6 +174,14 @@ class VivaStartRequest(BaseModel):
     @model_validator(mode="after")
     def validate_selection_class(self):
         """Require one chapter and one consistent class so the examiner gets a single scope."""
+        if self.curriculum_scope is not None:
+            if self.curriculum_selection is not None:
+                raise ValueError(
+                    "Send curriculum_scope or curriculum_selection, not both"
+                )
+            if self.class_level not in {str(level) for level in range(5, 13)}:
+                raise ValueError("Class level must be between 5 and 12")
+            return self
         # Stored selections can contain more chapters; each new viva accepts one.
         if (
             isinstance(self.curriculum_selection, CurriculumSelectionRequest)
@@ -154,12 +195,7 @@ class VivaStartRequest(BaseModel):
         if self.curriculum_selection:
             # Keep history titles aligned with the same client-supplied scope
             # used by the prompt, instead of a competing free-text topic.
-            chapter = self.curriculum_selection.chapters[0]
-            self.topic = chapter.name + (
-                ": " + ", ".join(t.name for t in chapter.topics)
-                if chapter.topics
-                else ""
-            )
+            self.topic = curriculum_domain.viva_title(self.curriculum_selection)
         return self
 
 

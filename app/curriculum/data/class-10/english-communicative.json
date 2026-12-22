@@ -1,0 +1,104 @@
+{
+  "id": "english-communicative",
+  "name": "English Communicative",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "English Communicative",
+      "chapters": [
+        {
+          "id": "ch-01-two-gentlemen-of-verona",
+          "name": "Two Gentlemen of Verona",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-mrs-packletide-s-tiger",
+          "name": "Mrs. Packletide’s Tiger",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-the-letter",
+          "name": "The Letter",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-a-shady-plot",
+          "name": "A Shady Plot",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-patol-babu-film-star",
+          "name": "Patol Babu, Film Star",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-virtually-true",
+          "name": "Virtually True",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-the-frog-and-the-nightingale",
+          "name": "The Frog and the Nightingale",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-not-marble-nor-the-gilded-monuments",
+          "name": "Not Marble, Nor the Gilded Monuments",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-ozymandias",
+          "name": "Ozymandias",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-the-rime-of-the-ancient-mariner",
+          "name": "The Rime of the Ancient Mariner",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-snake",
+          "name": "Snake",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-the-dear-departed",
+          "name": "The Dear Departed",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-julius-caesar",
+          "name": "Julius Caesar",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-writing-skills",
+          "name": "Writing Skills",
+          "number": 14,
+          "topics": []
+        },
+        {
+          "id": "ch-15-grammar",
+          "name": "Grammar",
+          "number": 15,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

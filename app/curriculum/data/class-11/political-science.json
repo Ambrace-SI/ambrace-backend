@@ -1,0 +1,1191 @@
+{
+  "id": "political-science",
+  "name": "Political Science",
+  "streams": [
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Political Science",
+      "chapters": [
+        {
+          "id": "ch-01-constitution-why-and-how",
+          "name": "Constitution: Why and How?",
+          "number": 1,
+          "topics": [
+            {
+              "id": "t-1-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "About this book"
+              ]
+            },
+            {
+              "id": "t-1-1",
+              "name": "Why do we need a Constitution?",
+              "difficulty": null,
+              "subtopics": [
+                "Constitution allows coordination and assurance",
+                "Specification of decision-making powers",
+                "Limitations on the powers of government",
+                "Aspirations and goals of a society",
+                "Fundamental identity of a people"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "The authority of a Constitution",
+              "difficulty": null,
+              "subtopics": [
+                "What is a constitution? How effective? Is it just?",
+                "Mode of promulgation",
+                "The substantive provisions of a constitution",
+                "Balanced institutional design"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "How was the Indian Constitution made?",
+              "difficulty": null,
+              "subtopics": [
+                "Formation of the Constituent Assembly",
+                "Composition of the Constituent Assembly",
+                "The principle of deliberation",
+                "Procedures",
+                "Inheritance of the nationalist movement",
+                "Institutional arrangements"
+              ]
+            },
+            {
+              "id": "t-1-4",
+              "name": "Provisions adapted from constitutions of different countries",
+              "difficulty": null,
+              "subtopics": [
+                "Chart of borrowed provisions"
+              ]
+            },
+            {
+              "id": "t-1-5",
+              "name": "Conclusion",
+              "difficulty": null,
+              "subtopics": [
+                "Conclusion"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-02-rights-in-the-indian-constitution",
+          "name": "Rights in the Indian Constitution",
+          "number": 2,
+          "topics": [
+            {
+              "id": "t-2-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Introduction"
+              ]
+            },
+            {
+              "id": "t-2-1",
+              "name": "The importance of rights",
+              "difficulty": null,
+              "subtopics": [
+                "Two cases",
+                "Bill of Rights"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "Fundamental Rights in the Indian Constitution",
+              "difficulty": null,
+              "subtopics": [
+                "Origin and nature",
+                "Chart: list of Fundamental Rights"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "Right to Equality",
+              "difficulty": null,
+              "subtopics": [
+                "Right to Equality"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Right to Freedom",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning",
+                "Right to life and personal liberty",
+                "Preventive detention",
+                "Other freedoms",
+                "Rights of accused"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "Right against Exploitation",
+              "difficulty": null,
+              "subtopics": [
+                "Right against Exploitation"
+              ]
+            },
+            {
+              "id": "t-2-6",
+              "name": "Right to Freedom of Religion",
+              "difficulty": null,
+              "subtopics": [
+                "Freedom of faith and worship",
+                "Equality of all religions"
+              ]
+            },
+            {
+              "id": "t-2-7",
+              "name": "Cultural and Educational Rights",
+              "difficulty": null,
+              "subtopics": [
+                "Cultural and Educational Rights"
+              ]
+            },
+            {
+              "id": "t-2-8",
+              "name": "Right to Constitutional Remedies",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning and writs",
+                "National Human Rights Commission (box)"
+              ]
+            },
+            {
+              "id": "t-2-9",
+              "name": "Directive Principles of State Policy",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning",
+                "What do the Directive Principles contain?",
+                "Fundamental Duties of citizens (box)"
+              ]
+            },
+            {
+              "id": "t-2-10",
+              "name": "Relationship between Fundamental Rights and Directive Principles",
+              "difficulty": null,
+              "subtopics": [
+                "Complementary yet in conflict",
+                "Right to Property (box)",
+                "Amendment debate"
+              ]
+            },
+            {
+              "id": "t-2-11",
+              "name": "Conclusion",
+              "difficulty": null,
+              "subtopics": [
+                "Conclusion"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-03-election-and-representation",
+          "name": "Election and Representation",
+          "number": 3,
+          "topics": [
+            {
+              "id": "t-3-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Rules of the game"
+              ]
+            },
+            {
+              "id": "t-3-1",
+              "name": "Elections and democracy",
+              "difficulty": null,
+              "subtopics": [
+                "Elections and democracy"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "Election system in India",
+              "difficulty": null,
+              "subtopics": [
+                "Why the method matters",
+                "First Past the Post system",
+                "Proportional Representation",
+                "Box: Proportional Representation in Israel",
+                "Comparison of FPTP and PR (table)",
+                "Box: How does PR work in Rajya Sabha elections"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Why did India adopt the FPTP system?",
+              "difficulty": null,
+              "subtopics": [
+                "Reasons and experience"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "Reservation of constituencies",
+              "difficulty": null,
+              "subtopics": [
+                "Reserved constituencies"
+              ]
+            },
+            {
+              "id": "t-3-5",
+              "name": "Free and fair elections",
+              "difficulty": null,
+              "subtopics": [
+                "Universal franchise and right to contest",
+                "Independent Election Commission",
+                "Box: Special majority"
+              ]
+            },
+            {
+              "id": "t-3-6",
+              "name": "Electoral reforms",
+              "difficulty": null,
+              "subtopics": [
+                "Suggestions"
+              ]
+            },
+            {
+              "id": "t-3-7",
+              "name": "Conclusion",
+              "difficulty": null,
+              "subtopics": [
+                "Success of India's election system"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-04-executive",
+          "name": "Executive",
+          "number": 4,
+          "topics": [
+            {
+              "id": "t-4-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Three organs"
+              ]
+            },
+            {
+              "id": "t-4-1",
+              "name": "What is an executive?",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning and functions"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "What are the different types of executive?",
+              "difficulty": null,
+              "subtopics": [
+                "Examples of countries",
+                "Presidential, parliamentary and semi-presidential systems",
+                "Box: Semi-Presidential Executive in Sri Lanka"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "Parliamentary executive in India",
+              "difficulty": null,
+              "subtopics": [
+                "Why parliamentary executive",
+                "Power and position of President",
+                "Discretionary powers of the President",
+                "Box: The Vice President of India"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Prime Minister and Council of Ministers",
+              "difficulty": null,
+              "subtopics": [
+                "Appointment and composition",
+                "Box: Size of the Council of Ministers",
+                "Collective responsibility and PM's pre-eminence",
+                "Coalition politics since 1989"
+              ]
+            },
+            {
+              "id": "t-4-5",
+              "name": "Permanent executive: Bureaucracy",
+              "difficulty": null,
+              "subtopics": [
+                "Bureaucracy"
+              ]
+            },
+            {
+              "id": "t-4-6",
+              "name": "Conclusion",
+              "difficulty": null,
+              "subtopics": [
+                "Conclusion"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-05-legislature",
+          "name": "Legislature",
+          "number": 5,
+          "topics": [
+            {
+              "id": "t-5-1",
+              "name": "Why do we need a Parliament?",
+              "difficulty": null,
+              "subtopics": [
+                "Importance of the legislature"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Why do we need two Houses of Parliament?",
+              "difficulty": null,
+              "subtopics": [
+                "Bicameralism",
+                "Rajya Sabha",
+                "Box: Bicameralism in Germany",
+                "Lok Sabha"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "What does the Parliament do?",
+              "difficulty": null,
+              "subtopics": [
+                "Functions of Parliament",
+                "Charts: Powers of the Lok Sabha and Rajya Sabha",
+                "Special powers of Rajya Sabha and powers only of Lok Sabha"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "How does the Parliament make laws?",
+              "difficulty": null,
+              "subtopics": [
+                "Law-making procedure"
+              ]
+            },
+            {
+              "id": "t-5-5",
+              "name": "How does the Parliament control the executive?",
+              "difficulty": null,
+              "subtopics": [
+                "Need for control",
+                "Instruments of parliamentary control"
+              ]
+            },
+            {
+              "id": "t-5-6",
+              "name": "What do the committees of Parliament do?",
+              "difficulty": null,
+              "subtopics": [
+                "Committees"
+              ]
+            },
+            {
+              "id": "t-5-7",
+              "name": "How does the Parliament regulate itself?",
+              "difficulty": null,
+              "subtopics": [
+                "Presiding officer and anti-defection law"
+              ]
+            },
+            {
+              "id": "t-5-8",
+              "name": "Conclusion",
+              "difficulty": null,
+              "subtopics": [
+                "Conclusion"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-06-judiciary",
+          "name": "Judiciary",
+          "number": 6,
+          "topics": [
+            {
+              "id": "t-6-1",
+              "name": "Why do we need an independent judiciary?",
+              "difficulty": null,
+              "subtopics": [
+                "Rule of law",
+                "Independence of judiciary",
+                "Appointment of judges",
+                "Removal of judges",
+                "Box: Unsuccessful attempt to remove a judge"
+              ]
+            },
+            {
+              "id": "t-6-2",
+              "name": "Structure of the judiciary",
+              "difficulty": null,
+              "subtopics": [
+                "Single integrated judicial system"
+              ]
+            },
+            {
+              "id": "t-6-3",
+              "name": "Jurisdiction of Supreme Court",
+              "difficulty": null,
+              "subtopics": [
+                "Chart",
+                "Original jurisdiction",
+                "Writ jurisdiction",
+                "Appellate jurisdiction",
+                "Advisory jurisdiction",
+                "Judicial activism"
+              ]
+            },
+            {
+              "id": "t-6-4",
+              "name": "Judiciary and rights",
+              "difficulty": null,
+              "subtopics": [
+                "Writs and judicial review"
+              ]
+            },
+            {
+              "id": "t-6-5",
+              "name": "Judiciary and Parliament",
+              "difficulty": null,
+              "subtopics": [
+                "Conflicts and Kesavananda Bharati"
+              ]
+            },
+            {
+              "id": "t-6-6",
+              "name": "Conclusion",
+              "difficulty": null,
+              "subtopics": [
+                "Conclusion"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-07-federalism",
+          "name": "Federalism",
+          "number": 7,
+          "topics": [
+            {
+              "id": "t-7-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Changing map of India"
+              ]
+            },
+            {
+              "id": "t-7-1",
+              "name": "What is federalism?",
+              "difficulty": null,
+              "subtopics": [
+                "Unity of federations",
+                "Key ideas of federalism",
+                "Box: Federalism in West Indies",
+                "Box: Federalism in Nigeria"
+              ]
+            },
+            {
+              "id": "t-7-2",
+              "name": "Federalism in the Indian Constitution",
+              "difficulty": null,
+              "subtopics": [
+                "Background",
+                "Division of powers"
+              ]
+            },
+            {
+              "id": "t-7-3",
+              "name": "Federalism with a strong central government",
+              "difficulty": null,
+              "subtopics": [
+                "Provisions creating a strong centre"
+              ]
+            },
+            {
+              "id": "t-7-4",
+              "name": "Conflicts in India's federal system",
+              "difficulty": null,
+              "subtopics": [
+                "Nature of conflicts",
+                "Centre-State relations",
+                "Demands for autonomy",
+                "Role of Governors and President's Rule",
+                "Demands for new States",
+                "Interstate conflicts"
+              ]
+            },
+            {
+              "id": "t-7-5",
+              "name": "Special provisions",
+              "difficulty": null,
+              "subtopics": [
+                "Differential treatment of States",
+                "Jammu and Kashmir"
+              ]
+            },
+            {
+              "id": "t-7-6",
+              "name": "Conclusion",
+              "difficulty": null,
+              "subtopics": [
+                "Conclusion"
+              ]
+            },
+            {
+              "id": "levels-of-government",
+              "name": "Levels of government",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "division-of-powers",
+              "name": "Division of powers",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "decentralisation",
+              "name": "Decentralisation",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-08-local-governments",
+          "name": "Local Governments",
+          "number": 8,
+          "topics": [
+            {
+              "id": "t-8-1",
+              "name": "Why local governments?",
+              "difficulty": null,
+              "subtopics": [
+                "Two stories and the case for local government"
+              ]
+            },
+            {
+              "id": "t-8-2",
+              "name": "Growth of local government in India",
+              "difficulty": null,
+              "subtopics": [
+                "History",
+                "Local governments in independent India"
+              ]
+            },
+            {
+              "id": "t-8-3",
+              "name": "73rd and 74th Amendments",
+              "difficulty": null,
+              "subtopics": [
+                "Background",
+                "73rd Amendment: Three tier structure",
+                "Elections",
+                "Reservations",
+                "Transfer of subjects",
+                "State Election Commissioners",
+                "State Finance Commission",
+                "74th Amendment"
+              ]
+            },
+            {
+              "id": "t-8-4",
+              "name": "Implementation of 73rd and 74th Amendments",
+              "difficulty": null,
+              "subtopics": [
+                "Achievements and limits"
+              ]
+            },
+            {
+              "id": "t-8-5",
+              "name": "Conclusion",
+              "difficulty": null,
+              "subtopics": [
+                "Conclusion"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-09-contents-of-amendments-made-so-far",
+          "name": "Contents of Amendments Made So Far",
+          "number": 9,
+          "topics": [
+            {
+              "id": "t-9-1",
+              "name": "Are constitutions static?",
+              "difficulty": null,
+              "subtopics": [
+                "Constitutions change"
+              ]
+            },
+            {
+              "id": "t-9-2",
+              "name": "How to amend the Constitution?",
+              "difficulty": null,
+              "subtopics": [
+                "Flexible and rigid",
+                "Special majority",
+                "Ratification by States"
+              ]
+            },
+            {
+              "id": "t-9-3",
+              "name": "Why have there been so many amendments?",
+              "difficulty": null,
+              "subtopics": [
+                "Pattern of amendments",
+                "Contents of amendments: technical or administrative",
+                "Differing interpretations",
+                "Amendments through political consensus",
+                "Controversial amendments"
+              ]
+            },
+            {
+              "id": "t-9-4",
+              "name": "Basic structure and evolution of the Constitution",
+              "difficulty": null,
+              "subtopics": [
+                "Basic structure doctrine",
+                "Review of the Constitution (box)",
+                "Other judicial contributions"
+              ]
+            },
+            {
+              "id": "t-9-5",
+              "name": "Constitution as a living document",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning",
+                "Contribution of the judiciary",
+                "Maturity of the political leadership"
+              ]
+            },
+            {
+              "id": "t-9-6",
+              "name": "Conclusion",
+              "difficulty": null,
+              "subtopics": [
+                "Conclusion"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-10-the-philosophy-of-the-constitution",
+          "name": "The Philosophy of the Constitution",
+          "number": 10,
+          "topics": [
+            {
+              "id": "t-10-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Questions"
+              ]
+            },
+            {
+              "id": "t-10-1",
+              "name": "What is meant by philosophy of the Constitution?",
+              "difficulty": null,
+              "subtopics": [
+                "Political philosophy approach",
+                "Constitution as means of democratic transformation"
+              ]
+            },
+            {
+              "id": "t-10-2",
+              "name": "Why do we need to go back to the Constituent Assembly?",
+              "difficulty": null,
+              "subtopics": [
+                "Relevance of the debates"
+              ]
+            },
+            {
+              "id": "t-10-3",
+              "name": "What is the political philosophy of our Constitution?",
+              "difficulty": null,
+              "subtopics": [
+                "Overview",
+                "Individual freedom",
+                "Social justice",
+                "Respect for diversity and minority rights",
+                "Secularism",
+                "Universal franchise",
+                "Federalism",
+                "National identity"
+              ]
+            },
+            {
+              "id": "t-10-4",
+              "name": "Procedural achievements",
+              "difficulty": null,
+              "subtopics": [
+                "Procedural achievements"
+              ]
+            },
+            {
+              "id": "t-10-5",
+              "name": "Criticisms",
+              "difficulty": null,
+              "subtopics": [
+                "Three criticisms"
+              ]
+            },
+            {
+              "id": "t-10-6",
+              "name": "Limitations",
+              "difficulty": null,
+              "subtopics": [
+                "Limitations"
+              ]
+            },
+            {
+              "id": "t-10-7",
+              "name": "Conclusion",
+              "difficulty": null,
+              "subtopics": [
+                "Conclusion"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-11-political-theory-an-introduction",
+          "name": "Political Theory: An Introduction",
+          "number": 11,
+          "topics": [
+            {
+              "id": "t-1-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "What political theory does"
+              ]
+            },
+            {
+              "id": "t-1-1",
+              "name": "What is politics?",
+              "difficulty": null,
+              "subtopics": [
+                "Conflicting images and the real meaning"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "What do we study in political theory?",
+              "difficulty": null,
+              "subtopics": [
+                "Ideas and principles",
+                "Box: Socrates"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "Putting political theory to practice",
+              "difficulty": null,
+              "subtopics": [
+                "Many meanings of concepts"
+              ]
+            },
+            {
+              "id": "t-1-4",
+              "name": "Why should we study political theory?",
+              "difficulty": null,
+              "subtopics": [
+                "Reasons"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-12-freedom",
+          "name": "Freedom",
+          "number": 12,
+          "topics": [
+            {
+              "id": "t-2-1",
+              "name": "The ideal of freedom",
+              "difficulty": null,
+              "subtopics": [
+                "Mandela and Suu Kyi"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "What is freedom?",
+              "difficulty": null,
+              "subtopics": [
+                "Two dimensions",
+                "Box: Swaraj",
+                "The sources of constraints"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "Why do we need constraints?",
+              "difficulty": null,
+              "subtopics": [
+                "Need for constraints"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Harm principle",
+              "difficulty": null,
+              "subtopics": [
+                "J.S. Mill's harm principle"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "Negative and positive liberty",
+              "difficulty": null,
+              "subtopics": [
+                "Negative liberty",
+                "Positive liberty",
+                "Freedom of expression"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-13-equality",
+          "name": "Equality",
+          "number": 13,
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "Why does equality matter?",
+              "difficulty": null,
+              "subtopics": [
+                "The ideal and the paradox"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "What is equality?",
+              "difficulty": null,
+              "subtopics": [
+                "Equal respect, not identical treatment",
+                "Equality of opportunities",
+                "Natural and social inequalities"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Three dimensions of equality",
+              "difficulty": null,
+              "subtopics": [
+                "Political equality",
+                "Social equality",
+                "Economic equality",
+                "Box: Feminism",
+                "Marxism and liberalism",
+                "Box: Socialism"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "How can we promote equality?",
+              "difficulty": null,
+              "subtopics": [
+                "Establishing formal equality",
+                "Equality through differential treatment",
+                "Affirmative action"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-14-social-justice",
+          "name": "Social Justice",
+          "number": 14,
+          "topics": [
+            {
+              "id": "t-4-1",
+              "name": "What is justice?",
+              "difficulty": null,
+              "subtopics": [
+                "Justice across traditions",
+                "Equal treatment for equals",
+                "Proportionate justice",
+                "Recognition of special needs"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "Just distribution",
+              "difficulty": null,
+              "subtopics": [
+                "Social justice and redistribution"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "John Rawls' theory of justice",
+              "difficulty": null,
+              "subtopics": [
+                "The veil of ignorance"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Pursuing social justice",
+              "difficulty": null,
+              "subtopics": [
+                "Basic minimum conditions",
+                "Free markets versus state intervention"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-15-rights",
+          "name": "Rights",
+          "number": 15,
+          "topics": [
+            {
+              "id": "t-5-1",
+              "name": "What are rights?",
+              "difficulty": null,
+              "subtopics": [
+                "Rights as justified claims"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Where do rights come from?",
+              "difficulty": null,
+              "subtopics": [
+                "Natural rights",
+                "Human rights",
+                "Box: Kant on human dignity"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "Legal rights and the state",
+              "difficulty": null,
+              "subtopics": [
+                "Legal recognition and obligations of the state"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "Kinds of rights",
+              "difficulty": null,
+              "subtopics": [
+                "Political, economic and cultural rights"
+              ]
+            },
+            {
+              "id": "t-5-5",
+              "name": "Rights and responsibilities",
+              "difficulty": null,
+              "subtopics": [
+                "Obligations that rights place on us"
+              ]
+            },
+            {
+              "id": "t-5-6",
+              "name": "Universal Declaration of Human Rights (Preamble)",
+              "difficulty": null,
+              "subtopics": [
+                "UDHR text box"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-16-citizenship",
+          "name": "Citizenship",
+          "number": 16,
+          "topics": [
+            {
+              "id": "t-6-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning and history of citizenship"
+              ]
+            },
+            {
+              "id": "t-6-2",
+              "name": "Full and equal membership",
+              "difficulty": null,
+              "subtopics": [
+                "Insiders and outsiders",
+                "Freedom of movement and migrant workers",
+                "Resolving disputes",
+                "Box: Martin Luther King"
+              ]
+            },
+            {
+              "id": "t-6-3",
+              "name": "Equal rights",
+              "difficulty": null,
+              "subtopics": [
+                "The urban poor",
+                "Box: Olga Tellis case",
+                "Tribal people and forest dwellers",
+                "Equal rights need not mean uniform policies",
+                "Box: Citizenship, equality and rights (T.H. Marshall)"
+              ]
+            },
+            {
+              "id": "t-6-4",
+              "name": "Citizen and nation",
+              "difficulty": null,
+              "subtopics": [
+                "Nation state and national identity",
+                "Examples from other countries",
+                "India: inclusive citizenship"
+              ]
+            },
+            {
+              "id": "t-6-5",
+              "name": "Universal citizenship",
+              "difficulty": null,
+              "subtopics": [
+                "Refugees and stateless people"
+              ]
+            },
+            {
+              "id": "t-6-6",
+              "name": "Global citizenship",
+              "difficulty": null,
+              "subtopics": [
+                "An interconnected world"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-17-nationalism",
+          "name": "Nationalism",
+          "number": 17,
+          "topics": [
+            {
+              "id": "t-7-1",
+              "name": "Introducing nationalism",
+              "difficulty": null,
+              "subtopics": [
+                "Nationalism as a force in history"
+              ]
+            },
+            {
+              "id": "t-7-2",
+              "name": "Nations and nationalism",
+              "difficulty": null,
+              "subtopics": [
+                "What is a nation?",
+                "Shared beliefs",
+                "History",
+                "Territory",
+                "Shared political ideals",
+                "Common political identity"
+              ]
+            },
+            {
+              "id": "t-7-3",
+              "name": "National self-determination",
+              "difficulty": null,
+              "subtopics": [
+                "Claims and consequences",
+                "Box: Demand for national self-determination in Basque"
+              ]
+            },
+            {
+              "id": "t-7-4",
+              "name": "Nationalism and pluralism",
+              "difficulty": null,
+              "subtopics": [
+                "Recognising and protecting minorities",
+                "Reinterpreting self-determination and multiple identities",
+                "Box: Tagore's critique of nationalism"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-18-secularism",
+          "name": "Secularism",
+          "number": 18,
+          "topics": [
+            {
+              "id": "t-8-1",
+              "name": "What is secularism?",
+              "difficulty": null,
+              "subtopics": [
+                "Continuing importance",
+                "Inter-religious domination",
+                "Intra-religious domination"
+              ]
+            },
+            {
+              "id": "t-8-2",
+              "name": "Secular state",
+              "difficulty": null,
+              "subtopics": [
+                "What kind of state?"
+              ]
+            },
+            {
+              "id": "t-8-3",
+              "name": "The western model of secularism",
+              "difficulty": null,
+              "subtopics": [
+                "Mutual exclusion",
+                "Box: Kemal Ataturk's secularism"
+              ]
+            },
+            {
+              "id": "t-8-4",
+              "name": "The Indian model of secularism",
+              "difficulty": null,
+              "subtopics": [
+                "Distinctive features",
+                "Box: Nehru on secularism"
+              ]
+            },
+            {
+              "id": "t-8-5",
+              "name": "Criticisms of Indian secularism",
+              "difficulty": null,
+              "subtopics": [
+                "Western import",
+                "Minoritism",
+                "Interventionist",
+                "Vote bank politics"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "topics_complete": true
+}

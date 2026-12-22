@@ -1,0 +1,128 @@
+{
+  "id": "arts",
+  "name": "Arts",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Arts",
+      "chapters": [
+        {
+          "id": "ch-01-objects-on-the-move",
+          "name": "Objects on the Move",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-peeping-out-of-the-window",
+          "name": "Peeping Out of the Window",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-picturing-stories",
+          "name": "Picturing Stories",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-imaginary-beings",
+          "name": "Imaginary Beings",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-spreading-the-message",
+          "name": "Spreading the Message",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-create-a-scene",
+          "name": "Create a Scene",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-stitch-it-for-a-story",
+          "name": "Stitch it for a Story",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-time-team-technique",
+          "name": "Time, Team, Technique",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-view-and-review",
+          "name": "View and Review",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-sing-and-play",
+          "name": "Sing and Play",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-music-around-me",
+          "name": "Music Around Me",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-sounds-and-instruments",
+          "name": "Sounds and Instruments",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-building-blocks",
+          "name": "Building Blocks",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-ideas-and-inspiration",
+          "name": "Ideas and Inspiration",
+          "number": 14,
+          "topics": []
+        },
+        {
+          "id": "ch-15-my-everyday-activities-in-modes-of-dance",
+          "name": "My Everyday Activities in Modes of Dance",
+          "number": 15,
+          "topics": []
+        },
+        {
+          "id": "ch-16-dancing-with-rhythm-and-tempos",
+          "name": "Dancing with Rhythm and Tempos",
+          "number": 16,
+          "topics": []
+        },
+        {
+          "id": "ch-17-dances-of-my-nation",
+          "name": "Dances of My Nation",
+          "number": 17,
+          "topics": []
+        },
+        {
+          "id": "ch-18-my-dance-expresses-emotions-and-narrates-stories",
+          "name": "My Dance Expresses Emotions and Narrates Stories",
+          "number": 18,
+          "topics": []
+        },
+        {
+          "id": "ch-19-my-dance-and-your-dance",
+          "name": "My Dance and Your Dance",
+          "number": 19,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

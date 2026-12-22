@@ -1,0 +1,92 @@
+{
+  "id": "informatics-practices",
+  "name": "Informatics Practices",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Informatics Practices",
+      "chapters": [
+        {
+          "id": "ch-01-querying-and-sql-functions",
+          "name": "Querying and SQL Functions",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-01-data-handling-using-pandas-i",
+          "name": "Data Handling using Pandas – I",
+          "number": 2,
+          "topics": [
+            {
+              "id": "series",
+              "name": "Series",
+              "difficulty": null
+            },
+            {
+              "id": "dataframes",
+              "name": "DataFrames",
+              "difficulty": null
+            },
+            {
+              "id": "data-selection",
+              "name": "Data selection",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-03-data-handling-using-pandas-ii",
+          "name": "Data Handling using Pandas - II",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-plotting-data-using-matplotlib",
+          "name": "Plotting Data using Matplotlib",
+          "number": 4,
+          "topics": [
+            {
+              "id": "line-charts",
+              "name": "Line charts",
+              "difficulty": null
+            },
+            {
+              "id": "bar-charts",
+              "name": "Bar charts",
+              "difficulty": null
+            },
+            {
+              "id": "histograms",
+              "name": "Histograms",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-05-internet-and-web",
+          "name": "Internet and Web",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-04-societal-impacts",
+          "name": "Societal Impacts",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-project-based-learning",
+          "name": "Project Based Learning",
+          "number": 7,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

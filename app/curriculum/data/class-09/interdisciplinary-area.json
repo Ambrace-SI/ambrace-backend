@@ -1,0 +1,13 @@
+{
+  "id": "interdisciplinary-area",
+  "name": "Interdisciplinary Area",
+  "streams": [],
+  "status": "unscoped",
+  "books": [
+    {
+      "id": "main",
+      "name": "Interdisciplinary Area",
+      "chapters": []
+    }
+  ]
+}

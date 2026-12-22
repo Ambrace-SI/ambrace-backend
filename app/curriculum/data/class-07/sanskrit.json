@@ -1,0 +1,86 @@
+{
+  "id": "sanskrit",
+  "name": "Sanskrit",
+  "streams": [],
+  "status": "unscoped",
+  "books": [
+    {
+      "id": "main",
+      "name": "Sanskrit",
+      "chapters": [
+        {
+          "id": "ch-01-lesson-bf42fb055ac7",
+          "name": "वन्दे भारतमातरम्",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-lesson-26be5ae07ca1",
+          "name": "नित्यं पिबामः सुभाषितरसम्",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-lesson-288ee8d85fb4",
+          "name": "मित्राय नमः",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-lesson-adfeef4e1752",
+          "name": "न लभ्यते चेत् आम्लं द्राक्षाफलम्",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-lesson-419a41d830ec",
+          "name": "सेवा हि परमो धर्मः",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-lesson-c166a2fb8990",
+          "name": "क्रीडाम वयं श्लोकान्त्याक्षरीम्",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-lesson-7f3ea144bd8f",
+          "name": "ईशावास्यम् इदं सर्वम्",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-lesson-315ffe127662",
+          "name": "हितं मनोहारि च दुर्लभं वचः",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-lesson-f5a494246b7f",
+          "name": "अन्नाद् भवन्ति भूतानि",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-lesson-7a71efdaf69d",
+          "name": "दशमः कः?",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-lesson-56bc5c40623d",
+          "name": "द्वीपेषु रम्यः द्वीपोऽण्डमानः",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-lesson-c1865cc89758",
+          "name": "वीराङ्गना पन्नाधाया",
+          "number": 12,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

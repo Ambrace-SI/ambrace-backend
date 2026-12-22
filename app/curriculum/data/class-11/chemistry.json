@@ -1,0 +1,1012 @@
+{
+  "id": "chemistry",
+  "name": "Chemistry",
+  "streams": [
+    "science"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Chemistry",
+      "chapters": [
+        {
+          "id": "ch-01-some-basic-concepts-of-chemistry",
+          "name": "Some Basic Concepts of Chemistry",
+          "number": 1,
+          "topics": [
+            {
+              "id": "t-1-0",
+              "name": "Introduction: Development of Chemistry in Ancient India",
+              "difficulty": null,
+              "subtopics": [
+                "Origins of chemistry",
+                "Chemistry in ancient India"
+              ]
+            },
+            {
+              "id": "t-1-1",
+              "name": "Importance of Chemistry",
+              "difficulty": null,
+              "subtopics": [
+                "Role of chemistry"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "Nature of Matter",
+              "difficulty": null,
+              "subtopics": [
+                "States of matter",
+                "Classification of matter"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "Properties of Matter and their Measurement",
+              "difficulty": null,
+              "subtopics": [
+                "Physical and chemical properties",
+                "Measurement of physical properties",
+                "The International System of Units (SI)",
+                "Mass and weight",
+                "Volume",
+                "Density",
+                "Temperature"
+              ]
+            },
+            {
+              "id": "t-1-4",
+              "name": "Uncertainty in Measurement",
+              "difficulty": null,
+              "subtopics": [
+                "Scientific notation",
+                "Significant figures",
+                "Dimensional analysis"
+              ]
+            },
+            {
+              "id": "t-1-5",
+              "name": "Laws of Chemical Combinations",
+              "difficulty": null,
+              "subtopics": [
+                "Law of conservation of mass",
+                "Law of definite proportions",
+                "Law of multiple proportions",
+                "Gay Lussac's law of gaseous volumes",
+                "Avogadro's law"
+              ]
+            },
+            {
+              "id": "t-1-6",
+              "name": "Dalton's Atomic Theory",
+              "difficulty": null,
+              "subtopics": [
+                "Postulates"
+              ]
+            },
+            {
+              "id": "t-1-7",
+              "name": "Atomic and Molecular Masses",
+              "difficulty": null,
+              "subtopics": [
+                "Atomic mass",
+                "Average atomic mass",
+                "Molecular mass",
+                "Formula mass"
+              ]
+            },
+            {
+              "id": "t-1-8",
+              "name": "Mole Concept and Molar Masses",
+              "difficulty": null,
+              "subtopics": [
+                "Mole"
+              ]
+            },
+            {
+              "id": "t-1-9",
+              "name": "Percentage Composition",
+              "difficulty": null,
+              "subtopics": [
+                "Mass per cent",
+                "Empirical formula for molecular formula"
+              ]
+            },
+            {
+              "id": "t-1-10",
+              "name": "Stoichiometry and Stoichiometric Calculations",
+              "difficulty": null,
+              "subtopics": [
+                "Balanced equations",
+                "Limiting reagent",
+                "Reactions in solutions"
+              ]
+            },
+            {
+              "id": "mole-concept",
+              "name": "Mole concept",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "stoichiometry",
+              "name": "Stoichiometry",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "concentration",
+              "name": "Concentration",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-02-structure-of-atom",
+          "name": "Structure of Atom",
+          "number": 2,
+          "topics": [
+            {
+              "id": "t-2-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Atomic theory background"
+              ]
+            },
+            {
+              "id": "t-2-1",
+              "name": "Discovery of Sub-atomic Particles",
+              "difficulty": null,
+              "subtopics": [
+                "Discovery of electron",
+                "Charge to mass ratio of electron",
+                "Charge on the electron",
+                "Discovery of protons and neutrons"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "Atomic Models",
+              "difficulty": null,
+              "subtopics": [
+                "Thomson model of atom",
+                "Rutherford's nuclear model of atom",
+                "Atomic number and mass number",
+                "Isobars and isotopes",
+                "Drawbacks of Rutherford model"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "Developments Leading to the Bohr's Model of Atom",
+              "difficulty": null,
+              "subtopics": [
+                "Wave nature of electromagnetic radiation",
+                "Particle nature of electromagnetic radiation: Planck's quantum theory",
+                "Evidence for the quantized electronic energy levels: atomic spectra"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Bohr's Model for Hydrogen Atom",
+              "difficulty": null,
+              "subtopics": [
+                "Postulates",
+                "Explanation of line spectrum of hydrogen",
+                "Limitations of Bohr's model"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "Towards Quantum Mechanical Model of the Atom",
+              "difficulty": null,
+              "subtopics": [
+                "Dual behaviour of matter",
+                "Heisenberg's uncertainty principle"
+              ]
+            },
+            {
+              "id": "t-2-6",
+              "name": "Quantum Mechanical Model of Atom",
+              "difficulty": null,
+              "subtopics": [
+                "Schrodinger equation",
+                "Orbitals and quantum numbers",
+                "Shapes of atomic orbitals",
+                "Energies of orbitals",
+                "Filling of orbitals in atom",
+                "Electronic configuration of atoms",
+                "Stability of completely filled and half filled subshells"
+              ]
+            },
+            {
+              "id": "atomic-models",
+              "name": "Atomic models",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "quantum-numbers",
+              "name": "Quantum numbers",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "electronic-configuration",
+              "name": "Electronic configuration",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-03-classification-of-elements-and-periodicity-in-properties",
+          "name": "Classification of Elements and Periodicity in Properties",
+          "number": 3,
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "Why do we Need to Classify Elements?",
+              "difficulty": null,
+              "subtopics": [
+                "Need"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "Genesis of Periodic Classification",
+              "difficulty": null,
+              "subtopics": [
+                "Early attempts"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Modern Periodic Law and the Present Form of the Periodic Table",
+              "difficulty": null,
+              "subtopics": [
+                "Modern periodic law"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "Nomenclature of Elements with Atomic Numbers > 100",
+              "difficulty": null,
+              "subtopics": [
+                "IUPAC naming"
+              ]
+            },
+            {
+              "id": "t-3-5",
+              "name": "Electronic Configurations of Elements and the Periodic Table",
+              "difficulty": null,
+              "subtopics": [
+                "Electronic configurations in periods",
+                "Groupwise electronic configurations"
+              ]
+            },
+            {
+              "id": "t-3-6",
+              "name": "Electronic Configurations and Types of Elements: s-, p-, d-, f- Blocks",
+              "difficulty": null,
+              "subtopics": [
+                "The s-block elements",
+                "The p-block elements",
+                "The d-block elements (transition elements)",
+                "The f-block elements (inner-transition elements)",
+                "Metals, non-metals and metalloids"
+              ]
+            },
+            {
+              "id": "t-3-7",
+              "name": "Periodic Trends in Properties of Elements",
+              "difficulty": null,
+              "subtopics": [
+                "Trends in physical properties",
+                "Periodic trends in chemical properties",
+                "Periodic trends and chemical reactivity"
+              ]
+            },
+            {
+              "id": "periodic-table",
+              "name": "Periodic table",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "atomic-radius",
+              "name": "Atomic radius",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "ionisation-energy",
+              "name": "Ionisation energy",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-04-chemical-bonding-and-molecular-structure",
+          "name": "Chemical Bonding and Molecular Structure",
+          "number": 4,
+          "topics": [
+            {
+              "id": "t-4-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Chemical bond"
+              ]
+            },
+            {
+              "id": "t-4-1",
+              "name": "Kossel-Lewis Approach to Chemical Bonding",
+              "difficulty": null,
+              "subtopics": [
+                "Lewis symbols and Kossel's ideas",
+                "Octet rule",
+                "Covalent bond",
+                "Lewis representation of simple molecules (Lewis structures)",
+                "Formal charge",
+                "Limitations of the octet rule"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "Ionic or Electrovalent Bond",
+              "difficulty": null,
+              "subtopics": [
+                "Formation of ionic bond",
+                "Lattice enthalpy"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "Bond Parameters",
+              "difficulty": null,
+              "subtopics": [
+                "Bond length",
+                "Bond angle",
+                "Bond enthalpy",
+                "Bond order",
+                "Resonance structures",
+                "Polarity of bonds"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "The Valence Shell Electron Pair Repulsion (VSEPR) Theory",
+              "difficulty": null,
+              "subtopics": [
+                "VSEPR theory"
+              ]
+            },
+            {
+              "id": "t-4-5",
+              "name": "Valence Bond Theory",
+              "difficulty": null,
+              "subtopics": [
+                "Basis of VB theory",
+                "Orbital overlap concept",
+                "Directional properties of bonds",
+                "Overlapping of atomic orbitals",
+                "Types of overlapping and nature of covalent bonds",
+                "Strength of sigma and pi bonds"
+              ]
+            },
+            {
+              "id": "t-4-6",
+              "name": "Hybridisation",
+              "difficulty": null,
+              "subtopics": [
+                "Concept",
+                "Types of hybridisation",
+                "Other examples of sp3, sp2 and sp hybridisation",
+                "Hybridisation of elements involving d orbitals"
+              ]
+            },
+            {
+              "id": "t-4-7",
+              "name": "Molecular Orbital Theory",
+              "difficulty": null,
+              "subtopics": [
+                "Salient features",
+                "Formation of molecular orbitals: LCAO",
+                "Conditions for the combination of atomic orbitals",
+                "Types of molecular orbitals",
+                "Energy level diagram for molecular orbitals",
+                "Electronic configuration and molecular behaviour"
+              ]
+            },
+            {
+              "id": "t-4-8",
+              "name": "Bonding in Some Homonuclear Diatomic Molecules",
+              "difficulty": null,
+              "subtopics": [
+                "Examples"
+              ]
+            },
+            {
+              "id": "t-4-9",
+              "name": "Hydrogen Bonding",
+              "difficulty": null,
+              "subtopics": [
+                "Cause of formation of hydrogen bond",
+                "Types of H-bonds"
+              ]
+            },
+            {
+              "id": "ionic-and-covalent-bonds",
+              "name": "Ionic and covalent bonds",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "vsepr-theory",
+              "name": "VSEPR theory",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "hybridisation",
+              "name": "Hybridisation",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-05-thermodynamics",
+          "name": "Thermodynamics",
+          "number": 5,
+          "topics": [
+            {
+              "id": "t-5-1",
+              "name": "Thermodynamic Terms",
+              "difficulty": null,
+              "subtopics": [
+                "The system and the surroundings",
+                "Types of the system",
+                "The state of the system",
+                "The internal energy as a state function"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Applications",
+              "difficulty": null,
+              "subtopics": [
+                "Work",
+                "Enthalpy, H"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "Measurement of Delta U and Delta H: Calorimetry",
+              "difficulty": null,
+              "subtopics": [
+                "Delta U measurements",
+                "Delta H measurements"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "Enthalpy Change, Delta rH of a Reaction - Reaction Enthalpy",
+              "difficulty": null,
+              "subtopics": [
+                "Standard enthalpy of reactions",
+                "Enthalpy changes during phase transformations",
+                "Standard enthalpy of formation",
+                "Thermochemical equations",
+                "Hess's law of constant heat summation"
+              ]
+            },
+            {
+              "id": "t-5-5",
+              "name": "Enthalpies for Different Types of Reactions",
+              "difficulty": null,
+              "subtopics": [
+                "Standard enthalpy of combustion",
+                "Enthalpy of atomization",
+                "Bond enthalpy",
+                "Lattice enthalpy",
+                "Enthalpy of solution",
+                "Enthalpy of dilution"
+              ]
+            },
+            {
+              "id": "t-5-6",
+              "name": "Spontaneity",
+              "difficulty": null,
+              "subtopics": [
+                "Is decrease in enthalpy a criterion for spontaneity?",
+                "Entropy and spontaneity",
+                "Gibbs energy and spontaneity",
+                "Entropy and second law of thermodynamics",
+                "Absolute entropy and third law of thermodynamics"
+              ]
+            },
+            {
+              "id": "t-5-7",
+              "name": "Gibbs Energy Change and Equilibrium",
+              "difficulty": null,
+              "subtopics": [
+                "Delta G and K"
+              ]
+            },
+            {
+              "id": "first-law-of-thermodynamics",
+              "name": "First law of thermodynamics",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "heat-and-work",
+              "name": "Heat and work",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "thermodynamic-processes",
+              "name": "Thermodynamic processes",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-06-equilibrium",
+          "name": "Equilibrium",
+          "number": 6,
+          "topics": [
+            {
+              "id": "t-6-1",
+              "name": "Equilibrium in Physical Processes",
+              "difficulty": null,
+              "subtopics": [
+                "Solid-liquid equilibrium",
+                "Liquid-vapour equilibrium",
+                "Solid-vapour equilibrium",
+                "Equilibrium involving dissolution of solid or gases in liquids",
+                "General characteristics of equilibria involving physical processes"
+              ]
+            },
+            {
+              "id": "t-6-2",
+              "name": "Equilibrium in Chemical Processes - Dynamic Equilibrium",
+              "difficulty": null,
+              "subtopics": [
+                "Dynamic equilibrium"
+              ]
+            },
+            {
+              "id": "t-6-3",
+              "name": "Law of Chemical Equilibrium and Equilibrium Constant",
+              "difficulty": null,
+              "subtopics": [
+                "Law of mass action"
+              ]
+            },
+            {
+              "id": "t-6-4",
+              "name": "Homogeneous Equilibria",
+              "difficulty": null,
+              "subtopics": [
+                "Equilibrium constant in gaseous systems"
+              ]
+            },
+            {
+              "id": "t-6-5",
+              "name": "Heterogeneous Equilibria",
+              "difficulty": null,
+              "subtopics": [
+                "Heterogeneous equilibria"
+              ]
+            },
+            {
+              "id": "t-6-6",
+              "name": "Applications of Equilibrium Constants",
+              "difficulty": null,
+              "subtopics": [
+                "Predicting the extent of a reaction",
+                "Predicting the direction of the reaction",
+                "Calculating equilibrium concentrations"
+              ]
+            },
+            {
+              "id": "t-6-7",
+              "name": "Relationship between Equilibrium Constant K, Reaction Quotient Q and Gibbs Energy G",
+              "difficulty": null,
+              "subtopics": [
+                "Thermodynamic relation"
+              ]
+            },
+            {
+              "id": "t-6-8",
+              "name": "Factors Affecting Equilibria",
+              "difficulty": null,
+              "subtopics": [
+                "Le Chatelier's principle",
+                "Effect of concentration change",
+                "Effect of pressure change",
+                "Effect of inert gas addition",
+                "Effect of temperature change",
+                "Effect of a catalyst"
+              ]
+            },
+            {
+              "id": "t-6-9",
+              "name": "Ionic Equilibrium in Solution",
+              "difficulty": null,
+              "subtopics": [
+                "Electrolytes"
+              ]
+            },
+            {
+              "id": "t-6-10",
+              "name": "Acids, Bases and Salts",
+              "difficulty": null,
+              "subtopics": [
+                "Background",
+                "Arrhenius concept of acids and bases",
+                "The Bronsted-Lowry acids and bases",
+                "Lewis acids and bases"
+              ]
+            },
+            {
+              "id": "t-6-11",
+              "name": "Ionization of Acids and Bases",
+              "difficulty": null,
+              "subtopics": [
+                "Strong and weak acids/bases",
+                "The ionization constant of water and its ionic product",
+                "The pH scale",
+                "Ionization constants of weak acids",
+                "Ionization of weak bases",
+                "Relation between Ka and Kb",
+                "Di- and polybasic acids and di- and polyacidic bases",
+                "Factors affecting acid strength",
+                "Common ion effect in the ionization of acids and bases",
+                "Hydrolysis of salts and the pH of their solutions"
+              ]
+            },
+            {
+              "id": "t-6-12",
+              "name": "Buffer Solutions",
+              "difficulty": null,
+              "subtopics": [
+                "Buffers",
+                "Designing buffer solution"
+              ]
+            },
+            {
+              "id": "t-6-13",
+              "name": "Solubility Equilibria of Sparingly Soluble Salts",
+              "difficulty": null,
+              "subtopics": [
+                "Solubility categories",
+                "Solubility product constant",
+                "Common ion effect on solubility of ionic salts"
+              ]
+            },
+            {
+              "id": "chemical-equilibrium",
+              "name": "Chemical equilibrium",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "le-chatelier-s-principle",
+              "name": "Le Chatelier's principle",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "acids-and-bases",
+              "name": "Acids and bases",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-07-redox-reactions",
+          "name": "Redox Reactions",
+          "number": 7,
+          "topics": [
+            {
+              "id": "t-7-1",
+              "name": "Classical Idea of Redox Reactions - Oxidation and Reduction Reactions",
+              "difficulty": null,
+              "subtopics": [
+                "Classical definitions"
+              ]
+            },
+            {
+              "id": "t-7-2",
+              "name": "Redox Reactions in Terms of Electron Transfer Reactions",
+              "difficulty": null,
+              "subtopics": [
+                "Electronic concept",
+                "Competitive electron transfer reactions"
+              ]
+            },
+            {
+              "id": "t-7-3",
+              "name": "Oxidation Number",
+              "difficulty": null,
+              "subtopics": [
+                "Rules for oxidation number",
+                "Types of redox reactions",
+                "Balancing of redox reactions",
+                "Redox reactions as the basis for titrations",
+                "Limitations of concept of oxidation number"
+              ]
+            },
+            {
+              "id": "t-7-4",
+              "name": "Redox Reactions and Electrode Processes",
+              "difficulty": null,
+              "subtopics": [
+                "Electrode processes"
+              ]
+            },
+            {
+              "id": "oxidation-numbers",
+              "name": "Oxidation numbers",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "oxidising-and-reducing-agents",
+              "name": "Oxidising and reducing agents",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "balancing-redox-reactions",
+              "name": "Balancing redox reactions",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-08-organic-chemistry-some-basic-principles-and-techniques",
+          "name": "Organic Chemistry: Some Basic Principles and Techniques",
+          "number": 8,
+          "topics": [
+            {
+              "id": "t-8-1",
+              "name": "General Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Organic chemistry"
+              ]
+            },
+            {
+              "id": "t-8-2",
+              "name": "Tetravalence of Carbon: Shapes of Organic Compounds",
+              "difficulty": null,
+              "subtopics": [
+                "The shapes of carbon compounds",
+                "Some characteristic features of pi bonds"
+              ]
+            },
+            {
+              "id": "t-8-3",
+              "name": "Structural Representations of Organic Compounds",
+              "difficulty": null,
+              "subtopics": [
+                "Complete, condensed and bond-line structural formulas",
+                "Three-dimensional representation of organic molecules"
+              ]
+            },
+            {
+              "id": "t-8-4",
+              "name": "Classification of Organic Compounds",
+              "difficulty": null,
+              "subtopics": [
+                "Classification by structure",
+                "Functional group",
+                "Homologous series"
+              ]
+            },
+            {
+              "id": "t-8-5",
+              "name": "Nomenclature of Organic Compounds",
+              "difficulty": null,
+              "subtopics": [
+                "Trivial and IUPAC names",
+                "The IUPAC system of nomenclature",
+                "IUPAC nomenclature of alkanes",
+                "Nomenclature of organic compounds having functional group(s)",
+                "Nomenclature of substituted benzene compounds"
+              ]
+            },
+            {
+              "id": "t-8-6",
+              "name": "Isomerism",
+              "difficulty": null,
+              "subtopics": [
+                "Structural isomerism",
+                "Stereoisomerism"
+              ]
+            },
+            {
+              "id": "t-8-7",
+              "name": "Fundamental Concepts in Organic Reaction Mechanism",
+              "difficulty": null,
+              "subtopics": [
+                "Fission of a covalent bond",
+                "Substrate and reagent",
+                "Electron movement in organic reactions",
+                "Electron displacement effects in covalent bonds",
+                "Inductive effect",
+                "Resonance structure",
+                "Resonance effect",
+                "Electromeric effect (E effect)",
+                "Hyperconjugation",
+                "Types of organic reactions and mechanisms"
+              ]
+            },
+            {
+              "id": "t-8-8",
+              "name": "Methods of Purification of Organic Compounds",
+              "difficulty": null,
+              "subtopics": [
+                "Sublimation",
+                "Crystallisation",
+                "Distillation",
+                "Differential extraction",
+                "Chromatography"
+              ]
+            },
+            {
+              "id": "t-8-9",
+              "name": "Qualitative Analysis of Organic Compounds",
+              "difficulty": null,
+              "subtopics": [
+                "Detection of carbon and hydrogen",
+                "Detection of other elements"
+              ]
+            },
+            {
+              "id": "t-8-10",
+              "name": "Quantitative Analysis",
+              "difficulty": null,
+              "subtopics": [
+                "Carbon and hydrogen",
+                "Nitrogen",
+                "Halogens",
+                "Sulphur",
+                "Phosphorus",
+                "Oxygen"
+              ]
+            },
+            {
+              "id": "functional-groups",
+              "name": "Functional groups",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "nomenclature",
+              "name": "Nomenclature",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "isomerism",
+              "name": "Isomerism",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-09-hydrocarbons",
+          "name": "Hydrocarbons",
+          "number": 9,
+          "topics": [
+            {
+              "id": "t-9-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Hydrocarbons"
+              ]
+            },
+            {
+              "id": "t-9-1",
+              "name": "Classification",
+              "difficulty": null,
+              "subtopics": [
+                "Types"
+              ]
+            },
+            {
+              "id": "t-9-2",
+              "name": "Alkanes",
+              "difficulty": null,
+              "subtopics": [
+                "Nomenclature and isomerism",
+                "Preparation",
+                "Properties",
+                "Conformations"
+              ]
+            },
+            {
+              "id": "t-9-3",
+              "name": "Alkenes",
+              "difficulty": null,
+              "subtopics": [
+                "Structure of double bond",
+                "Nomenclature",
+                "Isomerism",
+                "Preparation",
+                "Properties"
+              ]
+            },
+            {
+              "id": "t-9-4",
+              "name": "Alkynes",
+              "difficulty": null,
+              "subtopics": [
+                "Nomenclature and isomerism",
+                "Structure of triple bond",
+                "Preparation",
+                "Properties"
+              ]
+            },
+            {
+              "id": "t-9-5",
+              "name": "Aromatic Hydrocarbon",
+              "difficulty": null,
+              "subtopics": [
+                "Nomenclature and isomerism",
+                "Structure of benzene",
+                "Aromaticity",
+                "Preparation of benzene",
+                "Properties",
+                "Directive influence of a functional group in monosubstituted benzene"
+              ]
+            },
+            {
+              "id": "t-9-6",
+              "name": "Carcinogenicity and Toxicity",
+              "difficulty": null,
+              "subtopics": [
+                "Hazards"
+              ]
+            },
+            {
+              "id": "alkanes",
+              "name": "Alkanes",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "alkenes",
+              "name": "Alkenes",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "aromatic-hydrocarbons",
+              "name": "Aromatic hydrocarbons",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "topics_complete": true
+}

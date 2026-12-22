@@ -1,0 +1,150 @@
+{
+  "id": "economics",
+  "name": "Economics",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Economics",
+      "chapters": [
+        {
+          "id": "ch-01-introduction",
+          "name": "Introduction",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-national-income-accounting",
+          "name": "National Income Accounting",
+          "number": 2,
+          "topics": [
+            {
+              "id": "gdp",
+              "name": "GDP",
+              "difficulty": null
+            },
+            {
+              "id": "real-and-nominal-gdp",
+              "name": "Real and nominal GDP",
+              "difficulty": null
+            },
+            {
+              "id": "national-income-methods",
+              "name": "National income methods",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-02-money-and-banking",
+          "name": "Money and Banking",
+          "number": 3,
+          "topics": [
+            {
+              "id": "functions-of-money",
+              "name": "Functions of money",
+              "difficulty": null
+            },
+            {
+              "id": "commercial-banks",
+              "name": "Commercial banks",
+              "difficulty": null
+            },
+            {
+              "id": "central-bank",
+              "name": "Central bank",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-04-income-determination",
+          "name": "Income Determination",
+          "number": 4,
+          "topics": [
+            {
+              "id": "aggregate-demand",
+              "name": "Aggregate demand",
+              "difficulty": null
+            },
+            {
+              "id": "multiplier",
+              "name": "Multiplier",
+              "difficulty": null
+            },
+            {
+              "id": "equilibrium-income",
+              "name": "Equilibrium income",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-05-the-government-budget-and-the-economy",
+          "name": "The Government Budget and the Economy",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-open-economy-macroeconomics",
+          "name": "Open Economy Macroeconomics",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-indian-economy-on-the-eve-of-independence",
+          "name": "Indian Economy on the Eve of Independence",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-indian-economy-19501990",
+          "name": "Indian Economy 1950–1990",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-liberalisation-privatisation-and-globalisation-an-appraisal",
+          "name": "Liberalisation, Privatisation and Globalisation: An Appraisal",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-human-capital-formation-in-india",
+          "name": "Human Capital Formation in India",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-rural-development",
+          "name": "Rural Development",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-employment-growth-informalisation-and-other-issues",
+          "name": "Employment: Growth, Informalisation and Other Issues",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-environment-and-sustainable-development",
+          "name": "Environment and Sustainable Development",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-comparative-development-experiences-of-india-and-its-neighbours",
+          "name": "Comparative Development Experiences of India and its Neighbours",
+          "number": 14,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

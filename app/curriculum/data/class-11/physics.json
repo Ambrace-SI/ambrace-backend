@@ -1,0 +1,1363 @@
+{
+  "id": "physics",
+  "name": "Physics",
+  "streams": [
+    "science"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Physics",
+      "chapters": [
+        {
+          "id": "ch-01-units-and-measurements",
+          "name": "Units and Measurements",
+          "number": 1,
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Measurement and units"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "The International System of Units",
+              "difficulty": null,
+              "subtopics": [
+                "SI units",
+                "Supplementary and derived units"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "Significant Figures",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning and rules for counting significant figures",
+                "Rules for arithmetic operations with significant figures",
+                "Rounding off the uncertain digits",
+                "Rules for determining the uncertainty in the results of arithmetic calculations"
+              ]
+            },
+            {
+              "id": "t-1-4",
+              "name": "Dimensions of Physical Quantities",
+              "difficulty": null,
+              "subtopics": [
+                "Dimensions"
+              ]
+            },
+            {
+              "id": "t-1-5",
+              "name": "Dimensional Formulae and Dimensional Equations",
+              "difficulty": null,
+              "subtopics": [
+                "Dimensional formula and dimensional equation"
+              ]
+            },
+            {
+              "id": "t-1-6",
+              "name": "Dimensional Analysis and its Applications",
+              "difficulty": null,
+              "subtopics": [
+                "Principle of homogeneity",
+                "Checking the dimensional consistency of equations",
+                "Deducing relation among the physical quantities"
+              ]
+            },
+            {
+              "id": "si-units",
+              "name": "SI units",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "significant-figures",
+              "name": "Significant figures",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "measurement-errors",
+              "name": "Measurement errors",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-02-motion-in-a-straight-line",
+          "name": "Motion in a Straight Line",
+          "number": 2,
+          "topics": [
+            {
+              "id": "t-2-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Rectilinear motion and point objects",
+                "Average velocity and average speed"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "Instantaneous Velocity and Speed",
+              "difficulty": null,
+              "subtopics": [
+                "Instantaneous velocity"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "Acceleration",
+              "difficulty": null,
+              "subtopics": [
+                "Average and instantaneous acceleration"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Kinematic Equations for Uniformly Accelerated Motion",
+              "difficulty": null,
+              "subtopics": [
+                "Equations of motion",
+                "Applications"
+              ]
+            },
+            {
+              "id": "velocity",
+              "name": "Velocity",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "acceleration",
+              "name": "Acceleration",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "equations-of-motion",
+              "name": "Equations of motion",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-03-motion-in-a-plane",
+          "name": "Motion in a Plane",
+          "number": 3,
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Need for vectors"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "Scalars and Vectors",
+              "difficulty": null,
+              "subtopics": [
+                "Scalars and vectors",
+                "Position and displacement vectors",
+                "Equality of vectors"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Multiplication of Vectors by Real Numbers",
+              "difficulty": null,
+              "subtopics": [
+                "Scalar multiplication"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "Addition and Subtraction of Vectors — Graphical Method",
+              "difficulty": null,
+              "subtopics": [
+                "Graphical addition"
+              ]
+            },
+            {
+              "id": "t-3-5",
+              "name": "Resolution of Vectors",
+              "difficulty": null,
+              "subtopics": [
+                "Components"
+              ]
+            },
+            {
+              "id": "t-3-6",
+              "name": "Vector Addition — Analytical Method",
+              "difficulty": null,
+              "subtopics": [
+                "Analytical addition"
+              ]
+            },
+            {
+              "id": "t-3-7",
+              "name": "Motion in a Plane",
+              "difficulty": null,
+              "subtopics": [
+                "Position vector and displacement",
+                "Velocity",
+                "Acceleration"
+              ]
+            },
+            {
+              "id": "t-3-8",
+              "name": "Motion in a Plane with Constant Acceleration",
+              "difficulty": null,
+              "subtopics": [
+                "Equations in vector form"
+              ]
+            },
+            {
+              "id": "t-3-9",
+              "name": "Projectile Motion",
+              "difficulty": null,
+              "subtopics": [
+                "Projectile"
+              ]
+            },
+            {
+              "id": "t-3-10",
+              "name": "Uniform Circular Motion",
+              "difficulty": null,
+              "subtopics": [
+                "Centripetal acceleration"
+              ]
+            },
+            {
+              "id": "vectors",
+              "name": "Vectors",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "projectile-motion",
+              "name": "Projectile motion",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "circular-motion",
+              "name": "Circular motion",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-04-laws-of-motion",
+          "name": "Laws of Motion",
+          "number": 4,
+          "topics": [
+            {
+              "id": "t-4-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Need for a cause of motion"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "Aristotle's Fallacy",
+              "difficulty": null,
+              "subtopics": [
+                "Aristotle's view"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "The Law of Inertia",
+              "difficulty": null,
+              "subtopics": [
+                "Galileo's experiments"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Newton's First Law of Motion",
+              "difficulty": null,
+              "subtopics": [
+                "First law"
+              ]
+            },
+            {
+              "id": "t-4-5",
+              "name": "Newton's Second Law of Motion",
+              "difficulty": null,
+              "subtopics": [
+                "Momentum and second law",
+                "Impulse"
+              ]
+            },
+            {
+              "id": "t-4-6",
+              "name": "Newton's Third Law of Motion",
+              "difficulty": null,
+              "subtopics": [
+                "Action and reaction"
+              ]
+            },
+            {
+              "id": "t-4-7",
+              "name": "Conservation of Momentum",
+              "difficulty": null,
+              "subtopics": [
+                "Law of conservation of linear momentum"
+              ]
+            },
+            {
+              "id": "t-4-8",
+              "name": "Equilibrium of a Particle",
+              "difficulty": null,
+              "subtopics": [
+                "Concurrent forces"
+              ]
+            },
+            {
+              "id": "t-4-9",
+              "name": "Common Forces in Mechanics",
+              "difficulty": null,
+              "subtopics": [
+                "Types of forces",
+                "Friction"
+              ]
+            },
+            {
+              "id": "t-4-10",
+              "name": "Circular Motion",
+              "difficulty": null,
+              "subtopics": [
+                "Dynamics of uniform circular motion"
+              ]
+            },
+            {
+              "id": "t-4-11",
+              "name": "Solving Problems in Mechanics",
+              "difficulty": null,
+              "subtopics": [
+                "Method"
+              ]
+            },
+            {
+              "id": "newton-s-laws",
+              "name": "Newton's laws",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "friction",
+              "name": "Friction",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "momentum",
+              "name": "Momentum",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-05-work-energy-and-power",
+          "name": "Work, Energy and Power",
+          "number": 5,
+          "topics": [
+            {
+              "id": "t-5-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Everyday vs physics meaning of work and energy",
+                "The scalar product"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Notions of Work and Kinetic Energy: The Work-Energy Theorem",
+              "difficulty": null,
+              "subtopics": [
+                "Work-energy theorem (constant force)"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "Work",
+              "difficulty": null,
+              "subtopics": [
+                "Work by a constant force"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "Kinetic Energy",
+              "difficulty": null,
+              "subtopics": [
+                "Kinetic energy"
+              ]
+            },
+            {
+              "id": "t-5-5",
+              "name": "Work Done by a Variable Force",
+              "difficulty": null,
+              "subtopics": [
+                "Variable force"
+              ]
+            },
+            {
+              "id": "t-5-6",
+              "name": "The Work-Energy Theorem for a Variable Force",
+              "difficulty": null,
+              "subtopics": [
+                "Proof using calculus"
+              ]
+            },
+            {
+              "id": "t-5-7",
+              "name": "The Concept of Potential Energy",
+              "difficulty": null,
+              "subtopics": [
+                "Potential energy"
+              ]
+            },
+            {
+              "id": "t-5-8",
+              "name": "The Conservation of Mechanical Energy",
+              "difficulty": null,
+              "subtopics": [
+                "Conservative forces and energy conservation"
+              ]
+            },
+            {
+              "id": "t-5-9",
+              "name": "The Potential Energy of a Spring",
+              "difficulty": null,
+              "subtopics": [
+                "Spring"
+              ]
+            },
+            {
+              "id": "t-5-10",
+              "name": "Power",
+              "difficulty": null,
+              "subtopics": [
+                "Power"
+              ]
+            },
+            {
+              "id": "t-5-11",
+              "name": "Collisions",
+              "difficulty": null,
+              "subtopics": [
+                "Elastic and inelastic collisions",
+                "Collisions in one dimension",
+                "Collisions in two dimensions"
+              ]
+            },
+            {
+              "id": "work-energy-theorem",
+              "name": "Work-energy theorem",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "conservation-of-energy",
+              "name": "Conservation of energy",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "power",
+              "name": "Power",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-06-system-of-particles-and-rotational-motion",
+          "name": "System of Particles and Rotational Motion",
+          "number": 6,
+          "topics": [
+            {
+              "id": "t-6-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Rigid body",
+                "What kind of motion can a rigid body have?"
+              ]
+            },
+            {
+              "id": "t-6-2",
+              "name": "Centre of Mass",
+              "difficulty": null,
+              "subtopics": [
+                "Centre of mass"
+              ]
+            },
+            {
+              "id": "t-6-3",
+              "name": "Motion of Centre of Mass",
+              "difficulty": null,
+              "subtopics": [
+                "Motion of centre of mass"
+              ]
+            },
+            {
+              "id": "t-6-4",
+              "name": "Linear Momentum of a System of Particles",
+              "difficulty": null,
+              "subtopics": [
+                "Momentum of system"
+              ]
+            },
+            {
+              "id": "t-6-5",
+              "name": "Vector Product of Two Vectors",
+              "difficulty": null,
+              "subtopics": [
+                "Cross product"
+              ]
+            },
+            {
+              "id": "t-6-6",
+              "name": "Angular Velocity and its Relation with Linear Velocity",
+              "difficulty": null,
+              "subtopics": [
+                "Angular velocity",
+                "Angular acceleration"
+              ]
+            },
+            {
+              "id": "t-6-7",
+              "name": "Torque and Angular Momentum",
+              "difficulty": null,
+              "subtopics": [
+                "Moment of force (torque)",
+                "Angular momentum of a particle"
+              ]
+            },
+            {
+              "id": "t-6-8",
+              "name": "Equilibrium of a Rigid Body",
+              "difficulty": null,
+              "subtopics": [
+                "Conditions of equilibrium",
+                "Principle of moments",
+                "Centre of gravity"
+              ]
+            },
+            {
+              "id": "t-6-9",
+              "name": "Moment of Inertia",
+              "difficulty": null,
+              "subtopics": [
+                "Moment of inertia"
+              ]
+            },
+            {
+              "id": "t-6-10",
+              "name": "Kinematics of Rotational Motion about a Fixed Axis",
+              "difficulty": null,
+              "subtopics": [
+                "Rotational kinematics"
+              ]
+            },
+            {
+              "id": "t-6-11",
+              "name": "Dynamics of Rotational Motion about a Fixed Axis",
+              "difficulty": null,
+              "subtopics": [
+                "Rotational dynamics"
+              ]
+            },
+            {
+              "id": "t-6-12",
+              "name": "Angular Momentum in Case of Rotation about a Fixed Axis",
+              "difficulty": null,
+              "subtopics": [
+                "Angular momentum about axis",
+                "Conservation of angular momentum"
+              ]
+            },
+            {
+              "id": "centre-of-mass",
+              "name": "Centre of mass",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "torque",
+              "name": "Torque",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "angular-momentum",
+              "name": "Angular momentum",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-07-gravitation",
+          "name": "Gravitation",
+          "number": 7,
+          "topics": [
+            {
+              "id": "t-7-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Background"
+              ]
+            },
+            {
+              "id": "t-7-2",
+              "name": "Kepler's Laws",
+              "difficulty": null,
+              "subtopics": [
+                "Three laws"
+              ]
+            },
+            {
+              "id": "t-7-3",
+              "name": "Universal Law of Gravitation",
+              "difficulty": null,
+              "subtopics": [
+                "Newton's law"
+              ]
+            },
+            {
+              "id": "t-7-4",
+              "name": "The Gravitational Constant",
+              "difficulty": null,
+              "subtopics": [
+                "Cavendish experiment"
+              ]
+            },
+            {
+              "id": "t-7-5",
+              "name": "Acceleration Due to Gravity of the Earth",
+              "difficulty": null,
+              "subtopics": [
+                "g at surface"
+              ]
+            },
+            {
+              "id": "t-7-6",
+              "name": "Acceleration Due to Gravity Below and Above the Surface of Earth",
+              "difficulty": null,
+              "subtopics": [
+                "Variation of g"
+              ]
+            },
+            {
+              "id": "t-7-7",
+              "name": "Gravitational Potential Energy",
+              "difficulty": null,
+              "subtopics": [
+                "Potential energy and potential"
+              ]
+            },
+            {
+              "id": "t-7-8",
+              "name": "Escape Speed",
+              "difficulty": null,
+              "subtopics": [
+                "Escape speed"
+              ]
+            },
+            {
+              "id": "t-7-9",
+              "name": "Earth Satellites",
+              "difficulty": null,
+              "subtopics": [
+                "Orbital speed and period"
+              ]
+            },
+            {
+              "id": "t-7-10",
+              "name": "Energy of an Orbiting Satellite",
+              "difficulty": null,
+              "subtopics": [
+                "Energy"
+              ]
+            },
+            {
+              "id": "universal-gravitation",
+              "name": "Universal gravitation",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "gravitational-potential",
+              "name": "Gravitational potential",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "orbital-motion",
+              "name": "Orbital motion",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-08-mechanical-properties-of-solids",
+          "name": "Mechanical Properties of Solids",
+          "number": 8,
+          "topics": [
+            {
+              "id": "t-8-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Elasticity and plasticity"
+              ]
+            },
+            {
+              "id": "t-8-2",
+              "name": "Stress and Strain",
+              "difficulty": null,
+              "subtopics": [
+                "Types"
+              ]
+            },
+            {
+              "id": "t-8-3",
+              "name": "Hooke's Law",
+              "difficulty": null,
+              "subtopics": [
+                "Hooke's law"
+              ]
+            },
+            {
+              "id": "t-8-4",
+              "name": "Stress-Strain Curve",
+              "difficulty": null,
+              "subtopics": [
+                "Curve for a metal"
+              ]
+            },
+            {
+              "id": "t-8-5",
+              "name": "Elastic Moduli",
+              "difficulty": null,
+              "subtopics": [
+                "Young's modulus",
+                "Shear modulus",
+                "Bulk modulus",
+                "Poisson's ratio",
+                "Elastic potential energy in a stretched wire"
+              ]
+            },
+            {
+              "id": "t-8-6",
+              "name": "Applications of Elastic Behaviour of Materials",
+              "difficulty": null,
+              "subtopics": [
+                "Applications"
+              ]
+            },
+            {
+              "id": "stress-and-strain",
+              "name": "Stress and strain",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "hooke-s-law",
+              "name": "Hooke s law",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "elastic-moduli",
+              "name": "Elastic moduli",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-09-mechanical-properties-of-fluids",
+          "name": "Mechanical Properties of Fluids",
+          "number": 9,
+          "topics": [
+            {
+              "id": "t-9-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Fluids"
+              ]
+            },
+            {
+              "id": "t-9-2",
+              "name": "Pressure",
+              "difficulty": null,
+              "subtopics": [
+                "Pressure",
+                "Pascal's law",
+                "Variation of pressure with depth",
+                "Atmospheric pressure and gauge pressure",
+                "Hydraulic machines"
+              ]
+            },
+            {
+              "id": "t-9-3",
+              "name": "Streamline Flow",
+              "difficulty": null,
+              "subtopics": [
+                "Fluid dynamics"
+              ]
+            },
+            {
+              "id": "t-9-4",
+              "name": "Bernoulli's Principle",
+              "difficulty": null,
+              "subtopics": [
+                "Bernoulli's equation",
+                "Speed of efflux: Torricelli's law",
+                "Dynamic lift"
+              ]
+            },
+            {
+              "id": "t-9-5",
+              "name": "Viscosity",
+              "difficulty": null,
+              "subtopics": [
+                "Viscosity",
+                "Stokes' law"
+              ]
+            },
+            {
+              "id": "t-9-6",
+              "name": "Surface Tension",
+              "difficulty": null,
+              "subtopics": [
+                "Surface energy",
+                "Surface energy and surface tension",
+                "Angle of contact",
+                "Drops and bubbles",
+                "Capillary rise"
+              ]
+            },
+            {
+              "id": "pressure",
+              "name": "Pressure",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "bernoulli-s-principle",
+              "name": "Bernoulli s principle",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "viscosity",
+              "name": "Viscosity",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-10-thermal-properties-of-matter",
+          "name": "Thermal Properties of Matter",
+          "number": 10,
+          "topics": [
+            {
+              "id": "t-10-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Heat and temperature in daily life"
+              ]
+            },
+            {
+              "id": "t-10-2",
+              "name": "Temperature and Heat",
+              "difficulty": null,
+              "subtopics": [
+                "Definitions"
+              ]
+            },
+            {
+              "id": "t-10-3",
+              "name": "Measurement of Temperature",
+              "difficulty": null,
+              "subtopics": [
+                "Thermometers and scales"
+              ]
+            },
+            {
+              "id": "t-10-4",
+              "name": "Ideal-Gas Equation and Absolute Temperature",
+              "difficulty": null,
+              "subtopics": [
+                "Gas laws and absolute zero"
+              ]
+            },
+            {
+              "id": "t-10-5",
+              "name": "Thermal Expansion",
+              "difficulty": null,
+              "subtopics": [
+                "Expansion of solids, liquids and gases"
+              ]
+            },
+            {
+              "id": "t-10-6",
+              "name": "Specific Heat Capacity",
+              "difficulty": null,
+              "subtopics": [
+                "Heat capacity"
+              ]
+            },
+            {
+              "id": "t-10-7",
+              "name": "Calorimetry",
+              "difficulty": null,
+              "subtopics": [
+                "Principle of calorimetry"
+              ]
+            },
+            {
+              "id": "t-10-8",
+              "name": "Change of State",
+              "difficulty": null,
+              "subtopics": [
+                "Changes of state",
+                "Latent heat"
+              ]
+            },
+            {
+              "id": "t-10-9",
+              "name": "Heat Transfer",
+              "difficulty": null,
+              "subtopics": [
+                "Conduction",
+                "Convection",
+                "Radiation",
+                "Blackbody radiation"
+              ]
+            },
+            {
+              "id": "thermal-expansion",
+              "name": "Thermal expansion",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "specific-heat",
+              "name": "Specific heat",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "heat-transfer",
+              "name": "Heat transfer",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-11-thermodynamics",
+          "name": "Thermodynamics",
+          "number": 11,
+          "topics": [
+            {
+              "id": "t-11-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Scope of thermodynamics"
+              ]
+            },
+            {
+              "id": "t-11-2",
+              "name": "Thermal Equilibrium",
+              "difficulty": null,
+              "subtopics": [
+                "Thermal equilibrium"
+              ]
+            },
+            {
+              "id": "t-11-3",
+              "name": "Zeroth Law of Thermodynamics",
+              "difficulty": null,
+              "subtopics": [
+                "Zeroth law"
+              ]
+            },
+            {
+              "id": "t-11-4",
+              "name": "Heat, Internal Energy and Work",
+              "difficulty": null,
+              "subtopics": [
+                "Internal energy, heat and work"
+              ]
+            },
+            {
+              "id": "t-11-5",
+              "name": "First Law of Thermodynamics",
+              "difficulty": null,
+              "subtopics": [
+                "First law"
+              ]
+            },
+            {
+              "id": "t-11-6",
+              "name": "Specific Heat Capacity",
+              "difficulty": null,
+              "subtopics": [
+                "Heat capacities"
+              ]
+            },
+            {
+              "id": "t-11-7",
+              "name": "Thermodynamic State Variables and Equation of State",
+              "difficulty": null,
+              "subtopics": [
+                "State variables"
+              ]
+            },
+            {
+              "id": "t-11-8",
+              "name": "Thermodynamic Processes",
+              "difficulty": null,
+              "subtopics": [
+                "Quasi-static process",
+                "Isothermal process",
+                "Adiabatic process",
+                "Isochoric process",
+                "Isobaric process",
+                "Cyclic process"
+              ]
+            },
+            {
+              "id": "t-11-9",
+              "name": "Second Law of Thermodynamics",
+              "difficulty": null,
+              "subtopics": [
+                "Second law"
+              ]
+            },
+            {
+              "id": "t-11-10",
+              "name": "Reversible and Irreversible Processes",
+              "difficulty": null,
+              "subtopics": [
+                "Reversibility"
+              ]
+            },
+            {
+              "id": "first-law-of-thermodynamics",
+              "name": "First law of thermodynamics",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "heat-and-work",
+              "name": "Heat and work",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "thermodynamic-processes",
+              "name": "Thermodynamic processes",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-12-kinetic-theory",
+          "name": "Kinetic Theory",
+          "number": 12,
+          "topics": [
+            {
+              "id": "t-12-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Kinetic theory"
+              ]
+            },
+            {
+              "id": "t-12-2",
+              "name": "Molecular Nature of Matter",
+              "difficulty": null,
+              "subtopics": [
+                "Atomic hypothesis"
+              ]
+            },
+            {
+              "id": "t-12-3",
+              "name": "Behaviour of Gases",
+              "difficulty": null,
+              "subtopics": [
+                "Ideal gas"
+              ]
+            },
+            {
+              "id": "t-12-4",
+              "name": "Kinetic Theory of an Ideal Gas",
+              "difficulty": null,
+              "subtopics": [
+                "Assumptions",
+                "Pressure of an ideal gas",
+                "Kinetic interpretation of temperature"
+              ]
+            },
+            {
+              "id": "t-12-5",
+              "name": "Law of Equipartition of Energy",
+              "difficulty": null,
+              "subtopics": [
+                "Equipartition"
+              ]
+            },
+            {
+              "id": "t-12-6",
+              "name": "Specific Heat Capacity",
+              "difficulty": null,
+              "subtopics": [
+                "Monatomic gases",
+                "Diatomic gases",
+                "Polyatomic gases",
+                "Specific heat capacity of solids"
+              ]
+            },
+            {
+              "id": "t-12-7",
+              "name": "Mean Free Path",
+              "difficulty": null,
+              "subtopics": [
+                "Mean free path"
+              ]
+            },
+            {
+              "id": "ideal-gases",
+              "name": "Ideal gases",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "kinetic-energy-of-gases",
+              "name": "Kinetic energy of gases",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "degrees-of-freedom",
+              "name": "Degrees of freedom",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-13-oscillations",
+          "name": "Oscillations",
+          "number": 13,
+          "topics": [
+            {
+              "id": "t-13-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Oscillations around us"
+              ]
+            },
+            {
+              "id": "t-13-2",
+              "name": "Periodic and Oscillatory Motions",
+              "difficulty": null,
+              "subtopics": [
+                "Periodic vs oscillatory",
+                "Period and frequency",
+                "Displacement"
+              ]
+            },
+            {
+              "id": "t-13-3",
+              "name": "Simple Harmonic Motion",
+              "difficulty": null,
+              "subtopics": [
+                "SHM"
+              ]
+            },
+            {
+              "id": "t-13-4",
+              "name": "Simple Harmonic Motion and Uniform Circular Motion",
+              "difficulty": null,
+              "subtopics": [
+                "Reference circle"
+              ]
+            },
+            {
+              "id": "t-13-5",
+              "name": "Velocity and Acceleration in Simple Harmonic Motion",
+              "difficulty": null,
+              "subtopics": [
+                "Velocity and acceleration"
+              ]
+            },
+            {
+              "id": "t-13-6",
+              "name": "Force Law for Simple Harmonic Motion",
+              "difficulty": null,
+              "subtopics": [
+                "Restoring force"
+              ]
+            },
+            {
+              "id": "t-13-7",
+              "name": "Energy in Simple Harmonic Motion",
+              "difficulty": null,
+              "subtopics": [
+                "Energy"
+              ]
+            },
+            {
+              "id": "t-13-8",
+              "name": "The Simple Pendulum",
+              "difficulty": null,
+              "subtopics": [
+                "Simple pendulum"
+              ]
+            },
+            {
+              "id": "simple-harmonic-motion",
+              "name": "Simple harmonic motion",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "simple-pendulum",
+              "name": "Simple pendulum",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "energy-in-oscillations",
+              "name": "Energy in oscillations",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-14-waves",
+          "name": "Waves",
+          "number": 14,
+          "topics": [
+            {
+              "id": "t-14-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Waves"
+              ]
+            },
+            {
+              "id": "t-14-2",
+              "name": "Transverse and Longitudinal Waves",
+              "difficulty": null,
+              "subtopics": [
+                "Types"
+              ]
+            },
+            {
+              "id": "t-14-3",
+              "name": "Displacement Relation in a Progressive Wave",
+              "difficulty": null,
+              "subtopics": [
+                "Wave function",
+                "Amplitude and phase",
+                "Wavelength and angular wave number",
+                "Period, angular frequency and frequency"
+              ]
+            },
+            {
+              "id": "t-14-4",
+              "name": "The Speed of a Travelling Wave",
+              "difficulty": null,
+              "subtopics": [
+                "Wave speed",
+                "Speed of a transverse wave on stretched string",
+                "Speed of a longitudinal wave (speed of sound)"
+              ]
+            },
+            {
+              "id": "t-14-5",
+              "name": "The Principle of Superposition of Waves",
+              "difficulty": null,
+              "subtopics": [
+                "Superposition"
+              ]
+            },
+            {
+              "id": "t-14-6",
+              "name": "Reflection of Waves",
+              "difficulty": null,
+              "subtopics": [
+                "Reflection",
+                "Standing waves and normal modes"
+              ]
+            },
+            {
+              "id": "t-14-7",
+              "name": "Beats",
+              "difficulty": null,
+              "subtopics": [
+                "Beats"
+              ]
+            },
+            {
+              "id": "wave-motion",
+              "name": "Wave motion",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "superposition",
+              "name": "Superposition",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "standing-waves",
+              "name": "Standing waves",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "topics_complete": true
+}

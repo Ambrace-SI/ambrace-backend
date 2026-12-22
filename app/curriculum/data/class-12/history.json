@@ -1,0 +1,88 @@
+{
+  "id": "history",
+  "name": "History",
+  "streams": [
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "History",
+      "chapters": [
+        {
+          "id": "ch-01-bricks-beads-and-bones",
+          "name": "Bricks, Beads and Bones",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-kings-farmers-and-towns",
+          "name": "Kings, Farmers and Towns",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-kinship-caste-and-class",
+          "name": "Kinship, Caste and Class",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-thinkers-beliefs-and-buildings",
+          "name": "Thinkers, Beliefs and Buildings",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-through-the-eyes-of-travellers",
+          "name": "Through the Eyes of Travellers",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-bhakti-sufi-traditions",
+          "name": "Bhakti-Sufi Traditions",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-an-imperial-capital-vijayanagar",
+          "name": "An Imperial Capital — Vijayanagar",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-peasants-zamindars-and-the-state",
+          "name": "Peasants, Zamindars and the State",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-colonialism-and-the-countryside",
+          "name": "Colonialism and the Countryside",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-rebels-and-the-raj",
+          "name": "Rebels and the Raj",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-mahatma-gandhi-and-the-nationalist-movement",
+          "name": "Mahatma Gandhi and the Nationalist Movement",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-framing-the-constitution",
+          "name": "Framing the Constitution",
+          "number": 12,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

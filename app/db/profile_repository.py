@@ -9,7 +9,7 @@ import datetime
 from typing import Any, Literal, TypeIs
 
 from botocore.exceptions import BotoCoreError, ClientError
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.db.account_fence import account_open_check, raise_if_account_closed
 from app.db.models import utc_now
@@ -51,6 +51,9 @@ class UserProfile(BaseModel):
     # The language Ambrace leads conversations in. Profiles saved before it
     # existed speak English.
     preferred_language: VivaLanguage = DEFAULT_VIVA_LANGUAGE
+    # The subjects a student studies, as catalog IDs for their class. Empty
+    # means not chosen: the apps then offer every subject.
+    subject_ids: list[str] = Field(default_factory=list)
     # Set by the repository. Values supplied by a caller are ignored on save.
     created_at: datetime.datetime | None = None
     updated_at: datetime.datetime | None = None

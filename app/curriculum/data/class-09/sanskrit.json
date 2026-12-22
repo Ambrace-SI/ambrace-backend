@@ -1,0 +1,80 @@
+{
+  "id": "sanskrit",
+  "name": "Sanskrit",
+  "streams": [],
+  "status": "unscoped",
+  "books": [
+    {
+      "id": "main",
+      "name": "Sanskrit",
+      "chapters": [
+        {
+          "id": "ch-01-lesson-4b55dc2bd3f1",
+          "name": "सत्यं शिवं सुन्दरं संस्कृतम्",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-lesson-9c6f6897b6e5",
+          "name": "सुखस्य मूलं धर्मः धर्मस्य मूलम् अर्थः",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-lesson-d9b1bb9db59c",
+          "name": "आत्मवत्सर्वभूतेषु यः पश्यति सः पण्डितः",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-lesson-4c0377b397b4",
+          "name": "न खलु वयस्तेजसो हेतुः",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-lesson-5bb493a5d2de",
+          "name": "एषा स्या कृतकबुद्धिः मानवबुद्धेः सहकरी",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-lesson-8a8dee7941c9",
+          "name": "मनःपूतं समाचरेत्",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-lesson-b83ccee409f4",
+          "name": "उपायं चिन्तयेत् प्राज्ञस्तथापायं च चिन्तयेत्",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-lesson-9aa690a7c5bf",
+          "name": "अन्नाद् आनन्दं प्रति",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-lesson-c10f4adbbc77",
+          "name": "कृतं प्रतिकृतं भूयादेष धर्मः सनातनः",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-lesson-c4aa97870262",
+          "name": "णमो अरिहन्ताणम्",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-lesson-235bbf08c5a5",
+          "name": "वर्णोच्चारण-शिक्षा २",
+          "number": 11,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

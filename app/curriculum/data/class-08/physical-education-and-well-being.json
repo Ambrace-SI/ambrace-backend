@@ -1,0 +1,50 @@
+{
+  "id": "physical-education-and-well-being",
+  "name": "Physical Education and Well-being",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Physical Education and Well-being",
+      "chapters": [
+        {
+          "id": "ch-01-foundations-of-physical-education-and-well-being",
+          "name": "Foundations of Physical Education and Well-being",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-physical-and-motor-fitness",
+          "name": "Physical and Motor Fitness",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-fundamental-skills-of-sports-athletics",
+          "name": "Fundamental Skills of Sports — Athletics",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-fundamental-skills-of-sports-table-tennis",
+          "name": "Fundamental Skills of Sports — Table Tennis",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-fundamental-skills-of-sports-volleyball",
+          "name": "Fundamental Skills of Sports — Volleyball",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-yoga",
+          "name": "Yoga",
+          "number": 6,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

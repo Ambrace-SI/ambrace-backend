@@ -1,0 +1,101 @@
+{
+  "id": "legal-studies",
+  "name": "Legal Studies",
+  "streams": [
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Legal Studies",
+      "chapters": [
+        {
+          "id": "ch-01-judiciary",
+          "name": "Judiciary",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-alternative-dispute-resolution-in-india",
+          "name": "Alternative Dispute Resolution in India",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-law-of-contract",
+          "name": "Law of Contract",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-law-of-torts",
+          "name": "Law of Torts",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-law-of-property",
+          "name": "Law of Property",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-intellectual-property-law",
+          "name": "Intellectual Property Law",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-law-and-sustainable-development",
+          "name": "Law and Sustainable Development",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-forms-of-legal-entities",
+          "name": "Forms of Legal Entities",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-criminal-laws-in-india",
+          "name": "Criminal Laws in India",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-human-rights-in-india",
+          "name": "Human Rights in India",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-human-rights-violations-complaint-mechanism",
+          "name": "Human Rights Violations — Complaint Mechanism",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-international-law",
+          "name": "International Law",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-legal-profession-in-india",
+          "name": "Legal Profession in India",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-legal-services",
+          "name": "Legal Services",
+          "number": 14,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

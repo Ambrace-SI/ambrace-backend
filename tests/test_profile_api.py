@@ -68,6 +68,7 @@ def test_new_user_has_no_profile_and_onboarding_is_pending(repository):
         "user_id": "owner",
         "onboarding_complete": False,
         "profile": None,
+        "curriculum": None,
     }
     repository.get.assert_awaited_once_with("owner")
 
@@ -78,13 +79,16 @@ def test_existing_profile_is_returned_and_onboarding_is_complete(repository):
     response = TestClient(app).get("/api/v1/me")
 
     assert response.status_code == 200
-    assert response.json() == {
+    body = response.json()
+    body.pop("curriculum")
+    assert body == {
         "user_id": "owner",
         "onboarding_complete": True,
         "profile": {
             **VALID,
             "account_type": "student",
             "preferred_language": "en",
+            "subject_ids": [],
             "created_at": "2026-11-21T10:30:00Z",
             "updated_at": "2026-11-21T10:30:00Z",
         },
@@ -105,6 +109,7 @@ def test_saving_a_profile_uses_the_token_identity_and_completes_onboarding(repos
         **VALID,
         "account_type": "student",
         "preferred_language": "en",
+        "subject_ids": [],
     }
 
 
@@ -532,3 +537,108 @@ def test_a_profile_saved_before_languages_loads_as_english(repository):
     response = TestClient(app).get("/api/v1/me")
 
     assert response.json()["profile"]["preferred_language"] == "en"
+
+
+# ---------------------------------------------------------------- my subjects
+
+
+def save(body):
+    return TestClient(app).put("/api/v1/me", json=body)
+
+
+def test_subjects_are_saved_and_published(repository):
+    repository.save.return_value = stored(subject_ids=["science", "mathematics"])
+
+    response = save({**VALID, "subject_ids": ["science", "mathematics"]})
+
+    assert response.status_code == 200
+    assert repository.save.await_args.args[1].subject_ids == ["science", "mathematics"]
+    assert response.json()["profile"]["subject_ids"] == ["science", "mathematics"]
+
+
+def test_a_save_without_subjects_keeps_the_saved_ones(repository):
+    """A released app does not send the field; it must not wipe the list."""
+    repository.get.return_value = stored(subject_ids=["science"])
+    repository.save.return_value = stored(subject_ids=["science"])
+
+    assert save(VALID).status_code == 200
+    assert repository.save.await_args.args[1].subject_ids == ["science"]
+
+
+def test_an_empty_list_clears_the_subjects(repository):
+    repository.get.return_value = stored(subject_ids=["science"])
+    repository.save.return_value = stored()
+
+    assert save({**VALID, "subject_ids": []}).status_code == 200
+    assert repository.save.await_args.args[1].subject_ids == []
+
+
+@pytest.mark.parametrize(
+    "sent,kept", [({}, []), ({"subject_ids": ["physics"]}, ["physics"])]
+)
+def test_changing_class_clears_subjects_unless_new_ones_are_sent(
+    repository, sent, kept
+):
+    """Subject IDs belong to a class: class 9 picks mean nothing in class 11."""
+    repository.get.return_value = stored(subject_ids=["science"])
+    repository.save.return_value = stored()
+
+    assert save({**VALID, "class_level": 11, **sent}).status_code == 200
+    assert repository.save.await_args.args[1].subject_ids == kept
+
+
+@pytest.mark.parametrize(
+    "subject_ids",
+    [
+        [f"subject-{n}" for n in range(13)],
+        ["Science"],
+        ["science", "science"],
+        ["../secrets"],
+        "science",
+    ],
+)
+def test_too_many_repeated_or_malformed_subjects_are_refused(repository, subject_ids):
+    assert save({**VALID, "subject_ids": subject_ids}).status_code == 422
+    repository.save.assert_not_awaited()
+
+
+def test_a_subject_the_catalog_does_not_have_is_still_saved(repository):
+    """Only the shape is checked: the apps ignore IDs the catalog lacks."""
+    repository.save.return_value = stored(subject_ids=["retired-subject"])
+
+    assert save({**VALID, "subject_ids": ["retired-subject"]}).status_code == 200
+
+
+def test_a_teacher_cannot_have_subjects(repository):
+    assert save({**EDUCATOR, "subject_ids": ["science"]}).status_code == 422
+
+
+def test_me_carries_the_class_subjects_and_the_catalog_version(repository):
+    from app.curriculum import catalog
+
+    repository.get.return_value = stored(subject_ids=["science"])
+
+    curriculum = TestClient(app).get("/api/v1/me").json()["curriculum"]
+
+    assert curriculum["catalog_version"] == catalog.manifest().catalog_version
+    subjects = {s["id"]: s for s in curriculum["subjects"]}
+    assert subjects["science"] == {"id": "science", "name": "Science", "streams": []}
+    # The examiner cannot speak Sanskrit, and this subject has no chapters yet.
+    assert "sanskrit" not in subjects
+    assert "interdisciplinary-area" not in subjects
+
+
+def test_a_teacher_gets_no_curriculum(repository):
+    repository.get.return_value = UserProfile(
+        **EDUCATOR, created_at=NOW, updated_at=NOW
+    )
+
+    assert TestClient(app).get("/api/v1/me").json()["curriculum"] is None
+
+
+def test_a_profile_saved_before_subjects_loads_with_none(repository):
+    repository.get.return_value = UserProfile.model_validate_json(
+        stored().model_dump_json(exclude={"subject_ids"})
+    )
+
+    assert TestClient(app).get("/api/v1/me").json()["profile"]["subject_ids"] == []

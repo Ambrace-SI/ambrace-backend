@@ -1,0 +1,82 @@
+{
+  "id": "business-studies",
+  "name": "Business Studies",
+  "streams": [
+    "commerce"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Business Studies",
+      "chapters": [
+        {
+          "id": "ch-01-nature-and-purpose-of-business",
+          "name": "Nature and Purpose of Business",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-forms-of-business-organisation",
+          "name": "Forms of Business Organisation",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-private-public-and-global-enterprises",
+          "name": "Private; Public and Global Enterprises",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-business-services",
+          "name": "Business Services",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-emerging-modes-of-business",
+          "name": "Emerging Modes of Business",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-social-responsibilities-of-business-and-business-ethics",
+          "name": "Social Responsibilities of Business and Business Ethics",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-formation-of-a-company",
+          "name": "Formation of a Company",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-07-sources-of-business-finance",
+          "name": "Sources of Business Finance",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-small-business",
+          "name": "Small Business",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-09-internal-trade",
+          "name": "Internal Trade",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-international-business-i",
+          "name": "International Business - I",
+          "number": 11,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

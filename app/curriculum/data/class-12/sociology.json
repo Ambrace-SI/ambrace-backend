@@ -1,0 +1,76 @@
+{
+  "id": "sociology",
+  "name": "Sociology",
+  "streams": [
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Sociology",
+      "chapters": [
+        {
+          "id": "ch-01-introducing-indian-society",
+          "name": "Introducing Indian Society",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-the-demographic-structure-of-the-indian-society",
+          "name": "The Demographic Structure of the Indian Society",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-social-institutions-continuity-and-change",
+          "name": "Social Institutions: Continuity and Change",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-patterns-of-social-inequality-and-exclusion",
+          "name": "Patterns of Social Inequality and Exclusion",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-the-challenges-of-cultural-diversity",
+          "name": "The Challenges of Cultural Diversity",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-structural-change",
+          "name": "Structural Change",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-cultural-change",
+          "name": "Cultural Change",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-change-and-development-in-rural-society",
+          "name": "Change and Development in Rural Society",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-change-and-development-in-industrial-society",
+          "name": "Change and Development in Industrial Society",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-social-movements",
+          "name": "Social Movements",
+          "number": 10,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

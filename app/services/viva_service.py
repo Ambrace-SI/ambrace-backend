@@ -4,6 +4,9 @@ import datetime
 import logging
 from typing import Protocol
 
+from app.core.config import settings
+from app.curriculum.planner import draw_topics, topic_budget
+from app.curriculum.resolve import adopt_selection, resolve_scope
 from app.db.models import (
     AssignmentRef,
     VivaSession,
@@ -12,11 +15,12 @@ from app.db.models import (
 )
 from app.db.profile_repository import UserProfile
 from app.db.session_repository import SessionConflict, SessionRepository
-from app.domain.curriculum import CurriculumSelection
+from app.domain.curriculum import CurriculumSelection, viva_title
 from app.evaluation.contracts import Transcript
 from app.interfaces.llm_client import LLMClient
 from app.interfaces.transcript_store import TranscriptStore
 from app.schemas.viva import VivaStartRequest
+from app.services.assessment_prompt import question_budget
 
 SESSION_EXPIRY_GRACE = datetime.timedelta(minutes=2)
 
@@ -29,6 +33,37 @@ logger = logging.getLogger(__name__)
 
 class ProfileReader(Protocol):
     async def get(self, user_id: str) -> UserProfile | None: ...
+
+
+def _scoped(viva_request: VivaStartRequest) -> VivaStartRequest:
+    """Replace what the client asked for with the scope this viva will cover.
+
+    IDs are named from the catalog, and a whole chapter is narrowed to a few
+    topics that fit the viva. A selection the catalog does not recognise (an
+    older app's bundled catalog) is used exactly as sent.
+    """
+    if viva_request.curriculum_scope is not None:
+        chosen, subject = resolve_scope(
+            int(viva_request.class_level), viva_request.curriculum_scope
+        )
+    elif viva_request.curriculum_selection is not None:
+        chosen, known = adopt_selection(viva_request.curriculum_selection)
+        if known is None:
+            return viva_request
+        subject = known
+    else:
+        return viva_request
+    budget = topic_budget(
+        question_budget(settings.VIVA_SESSION_DURATION_MINUTES)["min"]
+    )
+    return viva_request.model_copy(
+        update={
+            "curriculum_selection": draw_topics(chosen, subject, budget),
+            "curriculum_scope": None,
+            # Titled by what was chosen, not by the topics drawn from it.
+            "topic": viva_title(chosen),
+        }
+    )
 
 
 class VivaService:
@@ -66,6 +101,7 @@ class VivaService:
         assignment: AssignmentRef | None = None,
     ) -> dict:
         """Provision a usable credential before persisting the viva and its original deadline."""
+        viva_request = _scoped(viva_request)
         # The board comes from the profile, never from the client.
         viva_request = viva_request.model_copy(
             update={"board": await self._board(user_id)}

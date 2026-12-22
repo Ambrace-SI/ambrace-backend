@@ -1,0 +1,126 @@
+{
+  "id": "english-elective",
+  "name": "English Elective",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "English Elective",
+      "chapters": [
+        {
+          "id": "ch-01-i-sell-my-dreams",
+          "name": "I Sell my Dreams",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-eveline",
+          "name": "Eveline",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-a-wedding-in-brownsville",
+          "name": "A Wedding in Brownsville",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-a-lecture-upon-the-shadow",
+          "name": "A Lecture Upon the Shadow",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-poems-by-milton",
+          "name": "Poems by Milton",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-poems-by-blake",
+          "name": "Poems by Blake",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-kubla-khan",
+          "name": "Kubla Khan",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-trees",
+          "name": "Trees",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-the-wild-swans-of-coole",
+          "name": "The Wild Swans of Coole",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-time-and-time-again",
+          "name": "Time and Time Again",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-freedom",
+          "name": "Freedom",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-the-mark-on-the-wall",
+          "name": "The Mark on the Wall",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-film-making",
+          "name": "Film-making",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-why-the-novel-matters",
+          "name": "Why the Novel Matters",
+          "number": 14,
+          "topics": []
+        },
+        {
+          "id": "ch-15-the-argumentative-indian",
+          "name": "The Argumentative Indian",
+          "number": 15,
+          "topics": []
+        },
+        {
+          "id": "ch-16-chandalika",
+          "name": "Chandalika",
+          "number": 16,
+          "topics": []
+        },
+        {
+          "id": "ch-17-a-tiger-for-malgudi",
+          "name": "A Tiger for Malgudi",
+          "number": 17,
+          "topics": []
+        },
+        {
+          "id": "ch-18-the-financial-expert",
+          "name": "The Financial Expert",
+          "number": 18,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

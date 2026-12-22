@@ -1,0 +1,46 @@
+{
+  "subjects": [
+    {
+      "id": "arts",
+      "name": "Arts",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "english",
+      "name": "English",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "mathematics",
+      "name": "Mathematics",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "the-world-around-us",
+      "name": "The World Around Us",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "hindi",
+      "name": "Hindi",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "physical-education-and-well-being",
+      "name": "Physical Education and Well-being",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "urdu",
+      "name": "Urdu",
+      "streams": [],
+      "status": "unscoped"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "english",
+  "name": "English",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "English",
+      "chapters": [
+        {
+          "id": "ch-01-how-i-taught-my-grandmother-to-read",
+          "name": "How I Taught My Grandmother to Read",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-the-pot-maker",
+          "name": "The Pot Maker",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-winds-of-change",
+          "name": "Winds of Change",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-vitamin-m",
+          "name": "Vitamin-M",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-the-world-of-limitless-possibilities",
+          "name": "The World of Limitless Possibilities",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-twin-melodies",
+          "name": "Twin Melodies",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-carrier-of-words",
+          "name": "Carrier of Words",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-follow-that-dream",
+          "name": "Follow That Dream",
+          "number": 8,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

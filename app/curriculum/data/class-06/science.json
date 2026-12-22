@@ -1,0 +1,278 @@
+{
+  "id": "science",
+  "name": "Science",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Science",
+      "chapters": [
+        {
+          "id": "ch-01-wonderful-world-of-science",
+          "name": "Wonderful World of Science",
+          "number": 1,
+          "topics": [
+            {
+              "id": "observation",
+              "name": "Observation",
+              "difficulty": null
+            },
+            {
+              "id": "asking-questions",
+              "name": "Asking questions",
+              "difficulty": null
+            },
+            {
+              "id": "simple-experiments",
+              "name": "Simple experiments",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-02-diversity-in-the-living-world",
+          "name": "Diversity in the Living World",
+          "number": 2,
+          "topics": [
+            {
+              "id": "habitats",
+              "name": "Habitats",
+              "difficulty": null
+            },
+            {
+              "id": "plant-diversity",
+              "name": "Plant diversity",
+              "difficulty": null
+            },
+            {
+              "id": "animal-diversity",
+              "name": "Animal diversity",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-03-mindful-eating-a-path-to-a-healthy-body",
+          "name": "Mindful Eating: A Path to a Healthy Body",
+          "number": 3,
+          "topics": [
+            {
+              "id": "nutrients",
+              "name": "Nutrients",
+              "difficulty": null
+            },
+            {
+              "id": "balanced-diet",
+              "name": "Balanced diet",
+              "difficulty": null
+            },
+            {
+              "id": "deficiency-diseases",
+              "name": "Deficiency diseases",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-04-exploring-magnets",
+          "name": "Exploring Magnets",
+          "number": 4,
+          "topics": [
+            {
+              "id": "magnetic-poles",
+              "name": "Magnetic poles",
+              "difficulty": null
+            },
+            {
+              "id": "attraction-and-repulsion",
+              "name": "Attraction and repulsion",
+              "difficulty": null
+            },
+            {
+              "id": "compass",
+              "name": "Compass",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-05-measurement-of-length-and-motion",
+          "name": "Measurement of Length and Motion",
+          "number": 5,
+          "topics": [
+            {
+              "id": "measuring-length",
+              "name": "Measuring length",
+              "difficulty": null
+            },
+            {
+              "id": "types-of-motion",
+              "name": "Types of motion",
+              "difficulty": null
+            },
+            {
+              "id": "standard-units",
+              "name": "Standard units",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-06-materials-around-us",
+          "name": "Materials Around Us",
+          "number": 6,
+          "topics": [
+            {
+              "id": "properties-of-materials",
+              "name": "Properties of materials",
+              "difficulty": null
+            },
+            {
+              "id": "soluble-and-insoluble-materials",
+              "name": "Soluble and insoluble materials",
+              "difficulty": null
+            },
+            {
+              "id": "transparency",
+              "name": "Transparency",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-07-temperature-and-its-measurement",
+          "name": "Temperature and its Measurement",
+          "number": 7,
+          "topics": [
+            {
+              "id": "temperature",
+              "name": "Temperature",
+              "difficulty": null
+            },
+            {
+              "id": "thermometers",
+              "name": "Thermometers",
+              "difficulty": null
+            },
+            {
+              "id": "celsius-scale",
+              "name": "Celsius scale",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-08-a-journey-through-states-of-water",
+          "name": "A Journey through States of Water",
+          "number": 8,
+          "topics": [
+            {
+              "id": "evaporation",
+              "name": "Evaporation",
+              "difficulty": null
+            },
+            {
+              "id": "condensation",
+              "name": "Condensation",
+              "difficulty": null
+            },
+            {
+              "id": "water-cycle",
+              "name": "Water cycle",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-09-methods-of-separation-in-everyday-life",
+          "name": "Methods of Separation in Everyday Life",
+          "number": 9,
+          "topics": [
+            {
+              "id": "filtration",
+              "name": "Filtration",
+              "difficulty": null
+            },
+            {
+              "id": "sieving",
+              "name": "Sieving",
+              "difficulty": null
+            },
+            {
+              "id": "sedimentation-and-decantation",
+              "name": "Sedimentation and decantation",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-10-living-creatures-exploring-their-characteristics",
+          "name": "Living Creatures: Exploring their Characteristics",
+          "number": 10,
+          "topics": [
+            {
+              "id": "growth",
+              "name": "Growth",
+              "difficulty": null
+            },
+            {
+              "id": "breathing",
+              "name": "Breathing",
+              "difficulty": null
+            },
+            {
+              "id": "response-to-stimuli",
+              "name": "Response to stimuli",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-11-nature-s-treasures",
+          "name": "Nature's Treasures",
+          "number": 11,
+          "topics": [
+            {
+              "id": "air-and-water",
+              "name": "Air and water",
+              "difficulty": null
+            },
+            {
+              "id": "soil",
+              "name": "Soil",
+              "difficulty": null
+            },
+            {
+              "id": "conserving-resources",
+              "name": "Conserving resources",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-12-beyond-earth",
+          "name": "Beyond Earth",
+          "number": 12,
+          "topics": [
+            {
+              "id": "stars-and-constellations",
+              "name": "Stars and constellations",
+              "difficulty": null
+            },
+            {
+              "id": "solar-system",
+              "name": "Solar system",
+              "difficulty": null
+            },
+            {
+              "id": "moon",
+              "name": "Moon",
+              "difficulty": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

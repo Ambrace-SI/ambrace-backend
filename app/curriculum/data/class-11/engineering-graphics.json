@@ -1,0 +1,70 @@
+{
+  "id": "engineering-graphics",
+  "name": "Engineering Graphics",
+  "streams": [
+    "science"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Engineering Graphics",
+      "chapters": [
+        {
+          "id": "ch-01-introduction",
+          "name": "Introduction",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-lines-angles-and-rectilinear-figures",
+          "name": "Lines, Angles, and Rectilinear Figures",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-circles-inscribing-and-circumscribing-of-circles",
+          "name": "Circles, Inscribing and Circumscribing of Circles",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-orthographic-projection-of-points-and-lines",
+          "name": "Orthographic Projection of Points and Lines",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-orthographic-projection-of-regular-plane-figures",
+          "name": "Orthographic Projection of Regular Plane Figures",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-orthographic-projection-of-right-regular-solids",
+          "name": "Orthographic Projection of Right Regular Solids",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-section-of-solids",
+          "name": "Section of Solids",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-orthographic-projections-of-simple-machine-blocks",
+          "name": "Orthographic Projections of Simple Machine Blocks",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-isometric-projection-of-laminae",
+          "name": "Isometric Projection of Laminae",
+          "number": 9,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

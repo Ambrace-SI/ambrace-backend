@@ -1,0 +1,120 @@
+{
+  "id": "dance",
+  "name": "Dance",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Dance",
+      "chapters": [
+        {
+          "id": "ch-01-kathak",
+          "name": "Kathak",
+          "number": 1,
+          "topics": [
+            {
+              "id": "theory",
+              "name": "Theory",
+              "difficulty": null
+            },
+            {
+              "id": "practical",
+              "name": "Practical",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-02-bharatnatyam",
+          "name": "Bharatnatyam",
+          "number": 2,
+          "topics": [
+            {
+              "id": "theory",
+              "name": "Theory",
+              "difficulty": null
+            },
+            {
+              "id": "practical",
+              "name": "Practical",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-03-kuchipudi",
+          "name": "Kuchipudi",
+          "number": 3,
+          "topics": [
+            {
+              "id": "theory",
+              "name": "Theory",
+              "difficulty": null
+            },
+            {
+              "id": "practical",
+              "name": "Practical",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-04-odissi",
+          "name": "Odissi",
+          "number": 4,
+          "topics": [
+            {
+              "id": "theory",
+              "name": "Theory",
+              "difficulty": null
+            },
+            {
+              "id": "practical",
+              "name": "Practical",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-05-manipuri",
+          "name": "Manipuri",
+          "number": 5,
+          "topics": [
+            {
+              "id": "theory",
+              "name": "Theory",
+              "difficulty": null
+            },
+            {
+              "id": "practical",
+              "name": "Practical",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-06-kathakali",
+          "name": "Kathakali",
+          "number": 6,
+          "topics": [
+            {
+              "id": "theory",
+              "name": "Theory",
+              "difficulty": null
+            },
+            {
+              "id": "practical",
+              "name": "Practical",
+              "difficulty": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

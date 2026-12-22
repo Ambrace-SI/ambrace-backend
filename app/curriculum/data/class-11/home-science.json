@@ -1,0 +1,83 @@
+{
+  "id": "home-science",
+  "name": "Home Science",
+  "streams": [
+    "science",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Home Science",
+      "chapters": [
+        {
+          "id": "ch-01-introduction-hefs-evolution-of-the-discipline-and-its-relevance-to-quality-of-life",
+          "name": "Introduction HEFS: Evolution of the Discipline and its Relevance to Quality of Life",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-understanding-the-self",
+          "name": "Understanding the Self",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-food-nutrition-health-and-fitness",
+          "name": "Food, Nutrition, Health and Fitness",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-management-of-resources",
+          "name": "Management of Resources",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-fabrics-around-us",
+          "name": "Fabrics Around Us",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-media-and-communication-technology",
+          "name": "Media and Communication Technology",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-concerns-and-needs-in-diverse-contexts",
+          "name": "Concerns and Needs in Diverse Contexts",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-our-apparel",
+          "name": "Our Apparel",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-health-and-wellness",
+          "name": "Health and Wellness",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-financial-management-and-planning",
+          "name": "Financial Management and Planning",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-care-and-maintenance-of-fabrics",
+          "name": "Care and Maintenance of Fabrics",
+          "number": 11,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

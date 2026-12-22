@@ -145,6 +145,9 @@ def test_lambda_zip_application_code_present():
         assert "app/api/api.py" in names
         assert "app/db/database.py" in names
         assert "app/db/session_repository.py" in names
+        # The curriculum catalog is data, not code: it must still ship.
+        assert "app/curriculum/data/manifest.json" in names
+        assert "app/curriculum/data/class-09/science.json" in names
         assert not any(
             name.startswith(("motor/", "beanie/", "pymongo/", "bson/"))
             for name in names

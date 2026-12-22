@@ -10,6 +10,7 @@
 import datetime
 from collections import defaultdict
 
+from app.curriculum.resolve import ScopeInvalid, resolve_scope
 from app.db.assignment_repository import (
     Assignment,
     AssignmentRepository,
@@ -18,6 +19,7 @@ from app.db.assignment_repository import (
 from app.db.group_repository import Group, GroupNotFound, GroupRepository
 from app.db.models import AssignmentRef, VivaSession, new_session_id, utc_now
 from app.db.profile_repository import ProfileRepository, is_educator
+from app.domain.curriculum import CurriculumSelection
 from app.domain.viva_language import DEFAULT_VIVA_LANGUAGE, VivaLanguage
 from app.schemas.assignment import (
     AssignmentCreateRequest,
@@ -104,12 +106,7 @@ class AssignmentService:
         self, user_id: str, group_id: str, request: AssignmentCreateRequest
     ) -> AssignmentResponse:
         group = await self._owned_group(user_id, group_id)
-        selection = request.curriculum_selection
-        if group.class_level is not None and selection.class_level != group.class_level:
-            raise AssignmentInvalid(
-                f"This group is for Class {group.class_level}. "
-                f"Pick a Class {group.class_level} chapter."
-            )
+        selection = self._selection(group, request)
         if request.due_on is not None and request.due_on < utc_now().date():
             raise AssignmentInvalid("The due date has already passed.")
         existing = await self.assignments.list_assignments(group_id)
@@ -126,6 +123,33 @@ class AssignmentService:
         )
         await self.assignments.create_assignment(assignment)
         return self._owner_view(assignment, 0)
+
+    @staticmethod
+    def _selection(
+        group: Group, request: AssignmentCreateRequest
+    ) -> CurriculumSelection:
+        """The scope to store, named by the catalog when IDs are sent.
+
+        A set viva keeps the chapter as chosen. A whole chapter's topics are
+        drawn when each student starts, so no two need be alike.
+        """
+        if request.curriculum_scope is not None:
+            if group.class_level is None:
+                raise AssignmentInvalid(
+                    "Set the group's class before choosing chapters."
+                )
+            try:
+                return resolve_scope(group.class_level, request.curriculum_scope)[0]
+            except ScopeInvalid as invalid:
+                raise AssignmentInvalid(str(invalid)) from None
+        selection = request.curriculum_selection
+        assert selection is not None  # the request requires one of the two
+        if group.class_level is not None and selection.class_level != group.class_level:
+            raise AssignmentInvalid(
+                f"This group is for Class {group.class_level}. "
+                f"Pick a Class {group.class_level} chapter."
+            )
+        return selection
 
     @staticmethod
     def _owner_view(assignment: Assignment, completed: int) -> AssignmentResponse:

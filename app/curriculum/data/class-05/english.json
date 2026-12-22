@@ -1,0 +1,74 @@
+{
+  "id": "english",
+  "name": "English",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "English",
+      "chapters": [
+        {
+          "id": "ch-01-papa-s-spectacles",
+          "name": "Papa's Spectacles",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-gone-with-the-scooter",
+          "name": "Gone with the Scooter",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-the-rainbow",
+          "name": "The Rainbow",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-the-wise-parrot",
+          "name": "The Wise Parrot",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-the-frog",
+          "name": "The Frog",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-what-a-tank",
+          "name": "What a Tank!",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-gilli-danda",
+          "name": "Gilli Danda",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-the-decision-of-the-panchayat",
+          "name": "The Decision of the Panchayat",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-vocation",
+          "name": "Vocation",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-glass-bangles",
+          "name": "Glass Bangles",
+          "number": 10,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "id": "computer-science",
+  "name": "Computer Science",
+  "streams": [
+    "science",
+    "commerce"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Computer Science",
+      "chapters": [
+        {
+          "id": "ch-01-exception-handling-in-python",
+          "name": "Exception Handling in Python",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-file-handling-in-python",
+          "name": "File Handling in Python",
+          "number": 2,
+          "topics": [
+            {
+              "id": "text-files",
+              "name": "Text files",
+              "difficulty": null
+            },
+            {
+              "id": "binary-files",
+              "name": "Binary files",
+              "difficulty": null
+            },
+            {
+              "id": "csv-files",
+              "name": "CSV files",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-03-stack",
+          "name": "Stack",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-queue",
+          "name": "Queue",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-sorting",
+          "name": "Sorting",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-searching",
+          "name": "Searching",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-understanding-data",
+          "name": "Understanding Data",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-database-concepts",
+          "name": "Database Concepts",
+          "number": 8,
+          "topics": [
+            {
+              "id": "tables-and-keys",
+              "name": "Tables and keys",
+              "difficulty": null
+            },
+            {
+              "id": "relational-databases",
+              "name": "Relational databases",
+              "difficulty": null
+            },
+            {
+              "id": "database-management",
+              "name": "Database management",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-09-structured-query-language-sql",
+          "name": "Structured Query Language (SQL)",
+          "number": 9,
+          "topics": [
+            {
+              "id": "select-queries",
+              "name": "SELECT queries",
+              "difficulty": null
+            },
+            {
+              "id": "filtering-and-sorting",
+              "name": "Filtering and sorting",
+              "difficulty": null
+            },
+            {
+              "id": "joins",
+              "name": "Joins",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-02-computer-networks",
+          "name": "Computer Networks",
+          "number": 10,
+          "topics": [
+            {
+              "id": "network-types",
+              "name": "Network types",
+              "difficulty": null
+            },
+            {
+              "id": "network-devices",
+              "name": "Network devices",
+              "difficulty": null
+            },
+            {
+              "id": "protocols",
+              "name": "Protocols",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-11-data-communication",
+          "name": "Data Communication",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-security-aspects",
+          "name": "Security Aspects",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-project-based-learning",
+          "name": "Project Based Learning",
+          "number": 13,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

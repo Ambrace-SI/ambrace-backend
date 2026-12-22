@@ -1,0 +1,56 @@
+{
+  "id": "physical-education-and-well-being",
+  "name": "Physical Education and Well-being",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Physical Education and Well-being",
+      "chapters": [
+        {
+          "id": "ch-01-throwing-and-catching",
+          "name": "Throwing and Catching",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-kicking-and-receiving",
+          "name": "Kicking and Receiving",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-strike-the-object",
+          "name": "Strike the Object",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-little-steps",
+          "name": "Little Steps",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-local-and-traditional-games",
+          "name": "Local and Traditional Games",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-yoga-for-daily-life",
+          "name": "Yoga for Daily Life",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-yoga-sadhana",
+          "name": "Yoga Sadhana",
+          "number": 7,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

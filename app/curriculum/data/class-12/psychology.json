@@ -1,0 +1,60 @@
+{
+  "id": "psychology",
+  "name": "Psychology",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Psychology",
+      "chapters": [
+        {
+          "id": "ch-01-variations-in-psychological-attributes",
+          "name": "Variations in Psychological Attributes",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-self-and-personality",
+          "name": "Self and Personality",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-meeting-life-challenges",
+          "name": "Meeting Life Challenges",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-psychological-disorders",
+          "name": "Psychological Disorders",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-therapeutic-approaches",
+          "name": "Therapeutic Approaches",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-attitude-and-social-cognition",
+          "name": "Attitude and Social Cognition",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-social-influence-and-group-processes",
+          "name": "Social influence and group processes",
+          "number": 7,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "id": "english",
+  "name": "English",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "English",
+      "chapters": [
+        {
+          "id": "ch-01-the-day-the-river-spoke",
+          "name": "The Day the River Spoke",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-try-again",
+          "name": "Try Again",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-three-days-to-see",
+          "name": "Three Days to See",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-animals-birds-and-dr-dolittle",
+          "name": "Animals, Birds, and Dr. Dolittle",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-a-funny-man",
+          "name": "A Funny Man",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-say-the-right-thing",
+          "name": "Say the Right Thing",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-my-brother-s-great-invention",
+          "name": "My Brother's Great Invention",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-paper-boats",
+          "name": "Paper Boats",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-north-south-east-west",
+          "name": "North, South, East, West",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-the-tunnel",
+          "name": "The Tunnel",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-travel",
+          "name": "Travel",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-conquering-the-summit",
+          "name": "Conquering the Summit",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-a-homage-to-our-brave-soldiers",
+          "name": "A Homage to Our Brave Soldiers",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-my-dear-soldiers",
+          "name": "My Dear Soldiers",
+          "number": 14,
+          "topics": []
+        },
+        {
+          "id": "ch-15-rani-abbakka",
+          "name": "Rani Abbakka",
+          "number": 15,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

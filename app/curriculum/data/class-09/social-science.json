@@ -1,0 +1,68 @@
+{
+  "id": "social-science",
+  "name": "Social Science",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Social Science",
+      "chapters": [
+        {
+          "id": "ch-01-understanding-social-science",
+          "name": "Understanding Social Science",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-shaping-of-the-earth-s-surface",
+          "name": "Shaping of the Earth’s Surface",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-atmosphere-and-climate",
+          "name": "Atmosphere and Climate",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-early-humans-and-beginning-of-civilisation",
+          "name": "Early Humans and Beginning of Civilisation",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-state-and-society-up-to-1000-ce",
+          "name": "State and Society up to 1000 CE",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-democracy",
+          "name": "Democracy",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-elections",
+          "name": "Elections",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-building-blocks-in-economics-the-problem-of-choice",
+          "name": "Building Blocks in Economics: The Problem of Choice",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-the-price-puzzle-what-drives-the-market",
+          "name": "The Price Puzzle: What Drives the Market",
+          "number": 9,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

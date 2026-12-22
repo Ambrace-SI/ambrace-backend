@@ -1,0 +1,222 @@
+{
+  "id": "ncc",
+  "name": "NCC",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "NCC",
+      "chapters": [
+        {
+          "id": "ch-01-national-integration-and-awareness",
+          "name": "National Integration and Awareness",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-drill",
+          "name": "Drill",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-weapon-training",
+          "name": "Weapon Training",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-personality-development-and-leadership",
+          "name": "Personality Development and Leadership",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-disaster-management",
+          "name": "Disaster Management",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-social-awareness-and-community-development",
+          "name": "Social Awareness and Community Development",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-health-and-hygiene",
+          "name": "Health and Hygiene",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-adventure-training-and-obstacle-training",
+          "name": "Adventure Training and Obstacle Training",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-environment-awareness-and-conservation",
+          "name": "Environment Awareness and Conservation",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-army-armed-forces",
+          "name": "Army — Armed Forces",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-army-map-reading",
+          "name": "Army — Map Reading",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-army-field-craft-and-battle-craft",
+          "name": "Army — Field Craft and Battle Craft",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-army-introduction-to-infantry-weapons-and-equipment",
+          "name": "Army — Introduction to Infantry Weapons and Equipment",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-army-military-history",
+          "name": "Army — Military History",
+          "number": 14,
+          "topics": []
+        },
+        {
+          "id": "ch-15-army-communication",
+          "name": "Army — Communication",
+          "number": 15,
+          "topics": []
+        },
+        {
+          "id": "ch-16-navy-naval-orientation-and-service-subjects",
+          "name": "Navy — Naval Orientation and Service Subjects",
+          "number": 16,
+          "topics": []
+        },
+        {
+          "id": "ch-17-navy-naval-warfare-and-its-components",
+          "name": "Navy — Naval Warfare and its Components",
+          "number": 17,
+          "topics": []
+        },
+        {
+          "id": "ch-18-navy-naval-communication",
+          "name": "Navy — Naval Communication",
+          "number": 18,
+          "topics": []
+        },
+        {
+          "id": "ch-19-navy-navigation",
+          "name": "Navy — Navigation",
+          "number": 19,
+          "topics": []
+        },
+        {
+          "id": "ch-20-navy-seamanship",
+          "name": "Navy — Seamanship",
+          "number": 20,
+          "topics": []
+        },
+        {
+          "id": "ch-21-navy-boat-work",
+          "name": "Navy — Boat Work",
+          "number": 21,
+          "topics": []
+        },
+        {
+          "id": "ch-22-navy-fire-fighting-flooding-and-damage-control",
+          "name": "Navy — Fire Fighting, Flooding and Damage Control",
+          "number": 22,
+          "topics": []
+        },
+        {
+          "id": "ch-23-navy-ship-and-boat-modeling",
+          "name": "Navy — Ship and Boat Modeling",
+          "number": 23,
+          "topics": []
+        },
+        {
+          "id": "ch-24-air-force-general-service-knowledge",
+          "name": "Air Force — General Service Knowledge",
+          "number": 24,
+          "topics": []
+        },
+        {
+          "id": "ch-25-air-force-air-campaigns",
+          "name": "Air Force — Air Campaigns",
+          "number": 25,
+          "topics": []
+        },
+        {
+          "id": "ch-26-air-force-aircraft-recognition",
+          "name": "Air Force — Aircraft Recognition",
+          "number": 26,
+          "topics": []
+        },
+        {
+          "id": "ch-27-air-force-principles-of-flight",
+          "name": "Air Force — Principles of Flight",
+          "number": 27,
+          "topics": []
+        },
+        {
+          "id": "ch-28-air-force-airmanship",
+          "name": "Air Force — Airmanship",
+          "number": 28,
+          "topics": []
+        },
+        {
+          "id": "ch-29-air-force-navigation",
+          "name": "Air Force — Navigation",
+          "number": 29,
+          "topics": []
+        },
+        {
+          "id": "ch-30-air-force-meteorology",
+          "name": "Air Force — Meteorology",
+          "number": 30,
+          "topics": []
+        },
+        {
+          "id": "ch-31-air-force-aero-engines",
+          "name": "Air Force — Aero Engines",
+          "number": 31,
+          "topics": []
+        },
+        {
+          "id": "ch-32-air-force-air-frames",
+          "name": "Air Force — Air Frames",
+          "number": 32,
+          "topics": []
+        },
+        {
+          "id": "ch-33-air-force-instruments",
+          "name": "Air Force — Instruments",
+          "number": 33,
+          "topics": []
+        },
+        {
+          "id": "ch-34-air-force-aero-modeling",
+          "name": "Air Force — Aero-modeling",
+          "number": 34,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

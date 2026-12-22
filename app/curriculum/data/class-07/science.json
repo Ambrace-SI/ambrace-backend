@@ -1,0 +1,278 @@
+{
+  "id": "science",
+  "name": "Science",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Science",
+      "chapters": [
+        {
+          "id": "ch-01-the-ever-evolving-world-of-science",
+          "name": "The Ever-Evolving World of Science",
+          "number": 1,
+          "topics": [
+            {
+              "id": "scientific-discoveries",
+              "name": "Scientific discoveries",
+              "difficulty": null
+            },
+            {
+              "id": "observation",
+              "name": "Observation",
+              "difficulty": null
+            },
+            {
+              "id": "testing-ideas",
+              "name": "Testing ideas",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-02-exploring-substances-acidic-basic-and-neutral",
+          "name": "Exploring Substances: Acidic, Basic, and Neutral",
+          "number": 2,
+          "topics": [
+            {
+              "id": "acids-and-bases",
+              "name": "Acids and bases",
+              "difficulty": null
+            },
+            {
+              "id": "indicators",
+              "name": "Indicators",
+              "difficulty": null
+            },
+            {
+              "id": "neutralisation",
+              "name": "Neutralisation",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-03-electricity-circuits-and-their-components",
+          "name": "Electricity: Circuits and their Components",
+          "number": 3,
+          "topics": [
+            {
+              "id": "electric-circuits",
+              "name": "Electric circuits",
+              "difficulty": null
+            },
+            {
+              "id": "conductors-and-insulators",
+              "name": "Conductors and insulators",
+              "difficulty": null
+            },
+            {
+              "id": "cells-and-switches",
+              "name": "Cells and switches",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-04-the-world-of-metals-and-non-metals",
+          "name": "The World of Metals and Non-metals",
+          "number": 4,
+          "topics": [
+            {
+              "id": "properties-of-metals",
+              "name": "Properties of metals",
+              "difficulty": null
+            },
+            {
+              "id": "properties-of-non-metals",
+              "name": "Properties of non-metals",
+              "difficulty": null
+            },
+            {
+              "id": "uses-of-metals",
+              "name": "Uses of metals",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-05-changes-around-us-physical-and-chemical",
+          "name": "Changes Around Us: Physical and Chemical",
+          "number": 5,
+          "topics": [
+            {
+              "id": "physical-changes",
+              "name": "Physical changes",
+              "difficulty": null
+            },
+            {
+              "id": "chemical-changes",
+              "name": "Chemical changes",
+              "difficulty": null
+            },
+            {
+              "id": "rusting",
+              "name": "Rusting",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-06-adolescence-a-stage-of-growth-and-change",
+          "name": "Adolescence: A Stage of Growth and Change",
+          "number": 6,
+          "topics": [
+            {
+              "id": "puberty",
+              "name": "Puberty",
+              "difficulty": null
+            },
+            {
+              "id": "hormones",
+              "name": "Hormones",
+              "difficulty": null
+            },
+            {
+              "id": "healthy-habits",
+              "name": "Healthy habits",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-07-heat-transfer-in-nature",
+          "name": "Heat Transfer in Nature",
+          "number": 7,
+          "topics": [
+            {
+              "id": "conduction",
+              "name": "Conduction",
+              "difficulty": null
+            },
+            {
+              "id": "convection",
+              "name": "Convection",
+              "difficulty": null
+            },
+            {
+              "id": "radiation",
+              "name": "Radiation",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-08-measurement-of-time-and-motion",
+          "name": "Measurement of Time and Motion",
+          "number": 8,
+          "topics": [
+            {
+              "id": "speed",
+              "name": "Speed",
+              "difficulty": null
+            },
+            {
+              "id": "distance-and-time",
+              "name": "Distance and time",
+              "difficulty": null
+            },
+            {
+              "id": "simple-pendulum",
+              "name": "Simple pendulum",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-09-life-processes-in-animals",
+          "name": "Life Processes in Animals",
+          "number": 9,
+          "topics": [
+            {
+              "id": "digestion",
+              "name": "Digestion",
+              "difficulty": null
+            },
+            {
+              "id": "respiration",
+              "name": "Respiration",
+              "difficulty": null
+            },
+            {
+              "id": "circulation",
+              "name": "Circulation",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-10-life-processes-in-plants",
+          "name": "Life Processes in Plants",
+          "number": 10,
+          "topics": [
+            {
+              "id": "photosynthesis",
+              "name": "Photosynthesis",
+              "difficulty": null
+            },
+            {
+              "id": "transport-in-plants",
+              "name": "Transport in plants",
+              "difficulty": null
+            },
+            {
+              "id": "transpiration",
+              "name": "Transpiration",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-11-light-shadows-and-reflections",
+          "name": "Light: Shadows and Reflections",
+          "number": 11,
+          "topics": [
+            {
+              "id": "formation-of-shadows",
+              "name": "Formation of shadows",
+              "difficulty": null
+            },
+            {
+              "id": "reflection",
+              "name": "Reflection",
+              "difficulty": null
+            },
+            {
+              "id": "plane-mirrors",
+              "name": "Plane mirrors",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-12-earth-moon-and-the-sun",
+          "name": "Earth, Moon, and the Sun",
+          "number": 12,
+          "topics": [
+            {
+              "id": "day-and-night",
+              "name": "Day and night",
+              "difficulty": null
+            },
+            {
+              "id": "moon-phases",
+              "name": "Moon phases",
+              "difficulty": null
+            },
+            {
+              "id": "eclipses",
+              "name": "Eclipses",
+              "difficulty": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

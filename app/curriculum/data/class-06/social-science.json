@@ -1,0 +1,98 @@
+{
+  "id": "social-science",
+  "name": "Social Science",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Social Science",
+      "chapters": [
+        {
+          "id": "ch-01-locating-places-on-the-earth",
+          "name": "Locating Places on the Earth",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-oceans-and-continents",
+          "name": "Oceans and Continents",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-landforms-and-life",
+          "name": "Landforms and Life",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-timeline-and-sources-of-history",
+          "name": "Timeline and Sources of History",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-india-that-is-bharat",
+          "name": "India, That Is Bharat",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-the-beginnings-of-indian-civilisation",
+          "name": "The Beginnings of Indian Civilisation",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-india-s-cultural-roots",
+          "name": "India’s Cultural Roots",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-unity-in-diversity-or-many-in-the-one",
+          "name": "Unity in Diversity, or “Many in the One”",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-family-and-community",
+          "name": "Family and Community",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-grassroots-democracy-part-1-governance",
+          "name": "Grassroots Democracy — Part 1: Governance",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-grassroots-democracy-part-2-local-government-in-rural-areas",
+          "name": "Grassroots Democracy — Part 2: Local Government in Rural Areas",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-grassroots-democracy-part-3-local-government-in-urban-areas",
+          "name": "Grassroots Democracy — Part 3: Local Government in Urban Areas",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-the-value-of-work",
+          "name": "The Value of Work",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-economic-activities-around-us",
+          "name": "Economic Activities Around Us",
+          "number": 14,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

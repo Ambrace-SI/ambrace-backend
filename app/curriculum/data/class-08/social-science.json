@@ -1,0 +1,98 @@
+{
+  "id": "social-science",
+  "name": "Social Science",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Social Science",
+      "chapters": [
+        {
+          "id": "ch-01-natural-resources-and-their-use",
+          "name": "Natural Resources and Their Use",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-reshaping-india-s-political-map",
+          "name": "Reshaping India's Political Map",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-the-rise-of-the-marathas",
+          "name": "The Rise of the Marathas",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-the-colonial-era-in-india",
+          "name": "The Colonial Era in India",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-universal-franchise-and-india-s-electoral-system",
+          "name": "Universal Franchise and India's Electoral System",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-the-parliamentary-system-legislature-and-executive",
+          "name": "The Parliamentary System: Legislature and Executive",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-factors-of-production",
+          "name": "Factors of Production",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-world-geography-some-glimpses",
+          "name": "World Geography: Some Glimpses",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-india-s-long-road-to-independence",
+          "name": "India’s Long Road to Independence",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-a-journey-through-indian-architecture",
+          "name": "A Journey Through Indian Architecture",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-the-role-of-the-judiciary-in-our-society",
+          "name": "The Role of the Judiciary in Our Society",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-citizenship-rights-and-duties",
+          "name": "Citizenship: Rights and Duties",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-dynamics-of-population",
+          "name": "Dynamics of Population",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-india-s-urban-landscape",
+          "name": "India’s Urban Landscape",
+          "number": 14,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

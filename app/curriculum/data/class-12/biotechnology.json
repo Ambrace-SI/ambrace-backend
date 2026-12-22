@@ -1,0 +1,52 @@
+{
+  "id": "biotechnology",
+  "name": "Biotechnology",
+  "streams": [
+    "science"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Biotechnology",
+      "chapters": [
+        {
+          "id": "ch-01-recombinant-dna-technology",
+          "name": "Recombinant DNA Technology",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-protein-structure-and-engineering",
+          "name": "Protein Structure and Engineering",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-genomics-proteomics-and-bioinformatics",
+          "name": "Genomics, Proteomics and Bioinformatics",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-microbial-cell-culture-and-its-applications",
+          "name": "Microbial Cell Culture and its Applications",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-plant-cell-culture-and-applications",
+          "name": "Plant Cell Culture and Applications",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-animal-cell-culture-and-applications",
+          "name": "Animal Cell Culture and Applications",
+          "number": 6,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

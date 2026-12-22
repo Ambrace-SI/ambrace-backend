@@ -1,0 +1,1645 @@
+{
+  "id": "geography",
+  "name": "Geography",
+  "streams": [
+    "science",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Geography",
+      "chapters": [
+        {
+          "id": "ch-01-geography-as-a-discipline",
+          "name": "Geography as a Discipline",
+          "number": 1,
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "Why study geography? What is geography?",
+              "difficulty": null,
+              "subtopics": [
+                "Introduction",
+                "Areal differentiation and causal relationships",
+                "Three sets of questions"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "Geography as an integrating discipline",
+              "difficulty": null,
+              "subtopics": [
+                "Spatial and temporal synthesis"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "Physical geography and natural sciences / geography and social sciences",
+              "difficulty": null,
+              "subtopics": [
+                "Linkages (Figure 1.1)"
+              ]
+            },
+            {
+              "id": "t-1-4",
+              "name": "Branches of geography",
+              "difficulty": null,
+              "subtopics": [
+                "Approaches: systematic and regional",
+                "Branches based on systematic approach (Figure 1.2)",
+                "Branches based on regional approach (Figure 1.3)"
+              ]
+            },
+            {
+              "id": "t-1-5",
+              "name": "Physical geography and its importance",
+              "difficulty": null,
+              "subtopics": [
+                "Scope and importance",
+                "Box: What is Geography?"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-02-the-origin-and-evolution-of-the-earth",
+          "name": "The Origin and Evolution of the Earth",
+          "number": 2,
+          "topics": [
+            {
+              "id": "t-2-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Twinkling stars"
+              ]
+            },
+            {
+              "id": "t-2-1",
+              "name": "Early theories: origin of the earth",
+              "difficulty": null,
+              "subtopics": [
+                "Nebular hypothesis and revisions"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "Modern theories",
+              "difficulty": null,
+              "subtopics": [
+                "Origin of the universe: Big Bang Theory",
+                "The star formation",
+                "Formation of planets"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "Evolution of the earth",
+              "difficulty": null,
+              "subtopics": [
+                "Layered structure",
+                "Evolution of lithosphere",
+                "Evolution of atmosphere and hydrosphere",
+                "Origin of life"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-03-interior-of-the-earth",
+          "name": "Interior of the Earth",
+          "number": 3,
+          "topics": [
+            {
+              "id": "t-3-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Why study the interior?"
+              ]
+            },
+            {
+              "id": "t-3-1",
+              "name": "Sources of information about the interior",
+              "difficulty": null,
+              "subtopics": [
+                "Direct sources",
+                "Indirect sources"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "Earthquake",
+              "difficulty": null,
+              "subtopics": [
+                "Why does the earth shake?",
+                "Earthquake waves",
+                "Propagation of earthquake waves",
+                "Emergence of shadow zone",
+                "Types of earthquakes",
+                "Measuring earthquakes",
+                "Effects of earthquake",
+                "Frequency of earthquake occurrences"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Structure of the earth",
+              "difficulty": null,
+              "subtopics": [
+                "The crust",
+                "The mantle",
+                "The core"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "Volcanoes and volcanic landforms",
+              "difficulty": null,
+              "subtopics": [
+                "Volcanoes",
+                "Types of volcanoes",
+                "Volcanic landforms: intrusive forms"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-04-distribution-of-oceans-and-continents",
+          "name": "Distribution of Oceans and Continents",
+          "number": 4,
+          "topics": [
+            {
+              "id": "t-4-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Changing positions"
+              ]
+            },
+            {
+              "id": "t-4-1",
+              "name": "Continental drift",
+              "difficulty": null,
+              "subtopics": [
+                "Wegener's theory",
+                "Evidence in support of continental drift",
+                "Force for drifting"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "Post-drift studies",
+              "difficulty": null,
+              "subtopics": [
+                "New evidence",
+                "Convectional current theory",
+                "Mapping of the ocean floor"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "Ocean floor configuration",
+              "difficulty": null,
+              "subtopics": [
+                "Three divisions (Figure 4.1)"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Distribution of earthquakes and volcanoes",
+              "difficulty": null,
+              "subtopics": [
+                "Patterns (Figure 4.2)"
+              ]
+            },
+            {
+              "id": "t-4-5",
+              "name": "Concept of sea floor spreading",
+              "difficulty": null,
+              "subtopics": [
+                "Facts and Hess's hypothesis"
+              ]
+            },
+            {
+              "id": "t-4-6",
+              "name": "Plate tectonics",
+              "difficulty": null,
+              "subtopics": [
+                "Plates",
+                "Types of plate boundaries",
+                "Rates of plate movement",
+                "Force for the plate movement"
+              ]
+            },
+            {
+              "id": "t-4-7",
+              "name": "Movement of the Indian plate",
+              "difficulty": null,
+              "subtopics": [
+                "Boundaries and journey"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-05-geomorphic-processes",
+          "name": "Geomorphic Processes",
+          "number": 5,
+          "topics": [
+            {
+              "id": "t-5-0",
+              "name": "Introduction: why is the surface of the earth uneven?",
+              "difficulty": null,
+              "subtopics": [
+                "Endogenic and exogenic forces"
+              ]
+            },
+            {
+              "id": "t-5-1",
+              "name": "Geomorphic processes",
+              "difficulty": null,
+              "subtopics": [
+                "Processes and agents"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Endogenic processes",
+              "difficulty": null,
+              "subtopics": [
+                "Energy",
+                "Diastrophism",
+                "Volcanism"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "Exogenic processes",
+              "difficulty": null,
+              "subtopics": [
+                "Energy, stress and denudation"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "Weathering",
+              "difficulty": null,
+              "subtopics": [
+                "Definition and factors",
+                "Chemical weathering processes",
+                "Physical weathering processes",
+                "Biological activity and weathering",
+                "Special effects of weathering: exfoliation",
+                "Significance of weathering"
+              ]
+            },
+            {
+              "id": "t-5-5",
+              "name": "Mass movements",
+              "difficulty": null,
+              "subtopics": [
+                "Nature and causes",
+                "Landslides"
+              ]
+            },
+            {
+              "id": "t-5-6",
+              "name": "Erosion and deposition",
+              "difficulty": null,
+              "subtopics": [
+                "Erosion and deposition"
+              ]
+            },
+            {
+              "id": "t-5-7",
+              "name": "Soil formation",
+              "difficulty": null,
+              "subtopics": [
+                "What is soil?",
+                "Process of soil formation (pedogenesis)",
+                "Soil-forming factors"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-06-landforms-and-their-evolution",
+          "name": "Landforms and their Evolution",
+          "number": 6,
+          "topics": [
+            {
+              "id": "t-6-0",
+              "name": "Introduction: landforms and evolution",
+              "difficulty": null,
+              "subtopics": [
+                "Landforms and landscapes"
+              ]
+            },
+            {
+              "id": "t-6-1",
+              "name": "Running water",
+              "difficulty": null,
+              "subtopics": [
+                "Work of running water",
+                "Stages: youth, mature, old",
+                "Erosional landforms",
+                "Depositional landforms"
+              ]
+            },
+            {
+              "id": "t-6-5",
+              "name": "Winds",
+              "difficulty": null,
+              "subtopics": [
+                "Work of wind in deserts",
+                "Erosional landforms",
+                "Depositional landforms"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-07-composition-and-structure-of-atmosphere",
+          "name": "Composition and Structure of Atmosphere",
+          "number": 7,
+          "topics": [
+            {
+              "id": "t-7-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Importance of air"
+              ]
+            },
+            {
+              "id": "t-7-1",
+              "name": "Composition of the atmosphere",
+              "difficulty": null,
+              "subtopics": [
+                "Overview",
+                "Gases",
+                "Water vapour",
+                "Dust particles"
+              ]
+            },
+            {
+              "id": "t-7-2",
+              "name": "Structure of the atmosphere",
+              "difficulty": null,
+              "subtopics": [
+                "Five layers (Figure 7.1)"
+              ]
+            },
+            {
+              "id": "t-7-3",
+              "name": "Elements of weather and climate",
+              "difficulty": null,
+              "subtopics": [
+                "Elements"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-08-solar-radiation-heat-balance-and-temperature",
+          "name": "Solar Radiation, Heat Balance and Temperature",
+          "number": 8,
+          "topics": [
+            {
+              "id": "t-8-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Energy balance"
+              ]
+            },
+            {
+              "id": "t-8-1",
+              "name": "Solar radiation",
+              "difficulty": null,
+              "subtopics": [
+                "Insolation",
+                "Variability of insolation at the surface",
+                "Passage of solar radiation through the atmosphere",
+                "Spatial distribution of insolation"
+              ]
+            },
+            {
+              "id": "t-8-2",
+              "name": "Heating and cooling of atmosphere",
+              "difficulty": null,
+              "subtopics": [
+                "Conduction, convection, advection",
+                "Terrestrial radiation"
+              ]
+            },
+            {
+              "id": "t-8-3",
+              "name": "Heat budget of the planet earth",
+              "difficulty": null,
+              "subtopics": [
+                "Heat budget (Figure 8.2)",
+                "Variation in net heat budget (Figure 8.3)"
+              ]
+            },
+            {
+              "id": "t-8-4",
+              "name": "Temperature",
+              "difficulty": null,
+              "subtopics": [
+                "Heat and temperature",
+                "Factors controlling temperature distribution",
+                "Distribution of temperature (Figures 8.4 a, b and 8.5)"
+              ]
+            },
+            {
+              "id": "t-8-5",
+              "name": "Inversion of temperature",
+              "difficulty": null,
+              "subtopics": [
+                "Inversion and air drainage",
+                "Notes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-09-atmospheric-circulation-and-weather-systems",
+          "name": "Atmospheric Circulation and Weather Systems",
+          "number": 9,
+          "topics": [
+            {
+              "id": "t-9-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Pressure and wind"
+              ]
+            },
+            {
+              "id": "t-9-1",
+              "name": "Atmospheric pressure",
+              "difficulty": null,
+              "subtopics": [
+                "Definition and measurement",
+                "Vertical variation of pressure",
+                "Horizontal distribution of pressure",
+                "World distribution of sea level pressure (Figures 9.2, 9.3)"
+              ]
+            },
+            {
+              "id": "t-9-2",
+              "name": "Forces affecting the velocity and direction of wind",
+              "difficulty": null,
+              "subtopics": [
+                "Three forces",
+                "Pressure gradient force",
+                "Frictional force",
+                "Coriolis force",
+                "Pressure and wind: geostrophic wind"
+              ]
+            },
+            {
+              "id": "t-9-3",
+              "name": "General circulation of the atmosphere",
+              "difficulty": null,
+              "subtopics": [
+                "Planetary winds and cells (Figure 9.6)",
+                "General atmospheric circulation and its effects on oceans: ENSO",
+                "Seasonal wind",
+                "Local winds"
+              ]
+            },
+            {
+              "id": "t-9-4",
+              "name": "Air masses",
+              "difficulty": null,
+              "subtopics": [
+                "Air masses and source regions"
+              ]
+            },
+            {
+              "id": "t-9-5",
+              "name": "Fronts",
+              "difficulty": null,
+              "subtopics": [
+                "Fronts (Figure 9.8)"
+              ]
+            },
+            {
+              "id": "t-9-6",
+              "name": "Extra tropical cyclones",
+              "difficulty": null,
+              "subtopics": [
+                "Formation and comparison (Figure 9.9)"
+              ]
+            },
+            {
+              "id": "t-9-7",
+              "name": "Tropical cyclones",
+              "difficulty": null,
+              "subtopics": [
+                "Origin, structure and effects (Figure 9.10)"
+              ]
+            },
+            {
+              "id": "t-9-8",
+              "name": "Thunderstorms and tornadoes",
+              "difficulty": null,
+              "subtopics": [
+                "Severe local storms"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-10-water-in-the-atmosphere",
+          "name": "Water in the Atmosphere",
+          "number": 10,
+          "topics": [
+            {
+              "id": "t-10-1",
+              "name": "Humidity",
+              "difficulty": null,
+              "subtopics": [
+                "Water vapour and humidity"
+              ]
+            },
+            {
+              "id": "t-10-2",
+              "name": "Evaporation and condensation",
+              "difficulty": null,
+              "subtopics": [
+                "Evaporation",
+                "Condensation"
+              ]
+            },
+            {
+              "id": "t-10-3",
+              "name": "Forms of condensation",
+              "difficulty": null,
+              "subtopics": [
+                "Dew",
+                "Frost",
+                "Fog and mist",
+                "Clouds"
+              ]
+            },
+            {
+              "id": "t-10-4",
+              "name": "Precipitation",
+              "difficulty": null,
+              "subtopics": [
+                "Forms of precipitation"
+              ]
+            },
+            {
+              "id": "t-10-5",
+              "name": "Types of rainfall",
+              "difficulty": null,
+              "subtopics": [
+                "Convectional, orographic, cyclonic"
+              ]
+            },
+            {
+              "id": "t-10-6",
+              "name": "World distribution of rainfall",
+              "difficulty": null,
+              "subtopics": [
+                "Patterns and regimes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-11-world-climate-and-climate-change",
+          "name": "World Climate and Climate Change",
+          "number": 11,
+          "topics": [
+            {
+              "id": "t-11-1",
+              "name": "Approaches to climate classification",
+              "difficulty": null,
+              "subtopics": [
+                "Empirical, genetic, applied"
+              ]
+            },
+            {
+              "id": "t-11-2",
+              "name": "Koeppen's scheme of classification of climate",
+              "difficulty": null,
+              "subtopics": [
+                "The scheme",
+                "Group A: Tropical humid climates",
+                "Group B: Dry climates",
+                "Group C: Warm temperate (mid-latitude) climates",
+                "Group D: Cold snow forest climates",
+                "Group E: Polar climates"
+              ]
+            },
+            {
+              "id": "t-11-3",
+              "name": "Climate change",
+              "difficulty": null,
+              "subtopics": [
+                "Evidence of past climate change",
+                "Climate in the recent past",
+                "Causes of climate change",
+                "Global warming and greenhouse gases",
+                "Temperature records"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-12-water-oceans",
+          "name": "Water (Oceans)",
+          "number": 12,
+          "topics": [
+            {
+              "id": "t-12-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Water planet"
+              ]
+            },
+            {
+              "id": "t-12-1",
+              "name": "Hydrological cycle",
+              "difficulty": null,
+              "subtopics": [
+                "Cycle and distribution (Figure 12.1, Table 12.1)"
+              ]
+            },
+            {
+              "id": "t-12-2",
+              "name": "Relief of the ocean floor",
+              "difficulty": null,
+              "subtopics": [
+                "Oceans and floor",
+                "Divisions of the ocean floors",
+                "Minor relief features"
+              ]
+            },
+            {
+              "id": "t-12-3",
+              "name": "Temperature of ocean waters",
+              "difficulty": null,
+              "subtopics": [
+                "Factors affecting temperature distribution",
+                "Horizontal and vertical distribution"
+              ]
+            },
+            {
+              "id": "t-12-4",
+              "name": "Salinity of ocean waters",
+              "difficulty": null,
+              "subtopics": [
+                "Salinity and its factors",
+                "Horizontal distribution of salinity (Figure 12.5)",
+                "Vertical distribution of salinity"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-13-movements-of-ocean-water",
+          "name": "Movements of Ocean Water",
+          "number": 13,
+          "topics": [
+            {
+              "id": "t-13-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Horizontal and vertical motion"
+              ]
+            },
+            {
+              "id": "t-13-1",
+              "name": "Waves",
+              "difficulty": null,
+              "subtopics": [
+                "Nature of waves (Figure 13.1)",
+                "Characteristics of waves"
+              ]
+            },
+            {
+              "id": "t-13-2",
+              "name": "Tides",
+              "difficulty": null,
+              "subtopics": [
+                "Causes of tides (Figure 13.2)",
+                "Box: Tides of Bay of Fundy, Canada",
+                "Types of tides",
+                "Importance of tides"
+              ]
+            },
+            {
+              "id": "t-13-3",
+              "name": "Ocean currents",
+              "difficulty": null,
+              "subtopics": [
+                "Forces",
+                "Characteristics of ocean currents",
+                "Types of ocean currents",
+                "Major ocean currents (Figure 13.3)",
+                "Effects of ocean currents"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-14-biodiversity-and-conservation",
+          "name": "Biodiversity and Conservation",
+          "number": 14,
+          "topics": [
+            {
+              "id": "t-14-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Origins and distribution of biodiversity"
+              ]
+            },
+            {
+              "id": "t-14-1",
+              "name": "What is biodiversity?",
+              "difficulty": null,
+              "subtopics": [
+                "Definition and levels"
+              ]
+            },
+            {
+              "id": "t-14-2",
+              "name": "Importance of biodiversity",
+              "difficulty": null,
+              "subtopics": [
+                "Ecological, economic, scientific roles"
+              ]
+            },
+            {
+              "id": "t-14-3",
+              "name": "Loss of biodiversity",
+              "difficulty": null,
+              "subtopics": [
+                "Causes",
+                "IUCN categories of threatened species"
+              ]
+            },
+            {
+              "id": "t-14-4",
+              "name": "Conservation of biodiversity",
+              "difficulty": null,
+              "subtopics": [
+                "Need and strategies"
+              ]
+            },
+            {
+              "id": "types-of-biodiversity",
+              "name": "Types of biodiversity",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "threats-to-biodiversity",
+              "name": "Threats to biodiversity",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "conservation",
+              "name": "Conservation",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-15-india-location",
+          "name": "India — Location",
+          "number": 15,
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "Location",
+              "difficulty": null,
+              "subtopics": [
+                "Extent of the mainland and territorial waters",
+                "Box: Statute mile and nautical mile",
+                "Latitudinal and longitudinal extent",
+                "Longitudinal extent, standard meridian and Indian Standard Time"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "Size",
+              "difficulty": null,
+              "subtopics": [
+                "Area and physical diversity",
+                "The Indian subcontinent",
+                "Coastline"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "India and its neighbours",
+              "difficulty": null,
+              "subtopics": [
+                "Location in Asia and neighbours"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-16-structure-and-physiography",
+          "name": "Structure and Physiography",
+          "number": 16,
+          "topics": [
+            {
+              "id": "t-2-2",
+              "name": "Physiography",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning and divisions"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "The North and Northeastern Mountains",
+              "difficulty": null,
+              "subtopics": [
+                "The Himalayas and north-eastern hills"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "The Northern Plains",
+              "difficulty": null,
+              "subtopics": [
+                "Extent and zones",
+                "Landforms and importance"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "The Peninsular Plateau",
+              "difficulty": null,
+              "subtopics": [
+                "Extent and features",
+                "The Deccan Plateau",
+                "The Central Highlands",
+                "The Northeastern Plateau"
+              ]
+            },
+            {
+              "id": "t-2-6",
+              "name": "The Indian Desert",
+              "difficulty": null,
+              "subtopics": [
+                "Marusthali"
+              ]
+            },
+            {
+              "id": "t-2-7",
+              "name": "The Coastal Plains",
+              "difficulty": null,
+              "subtopics": [
+                "Western coastal plains",
+                "Eastern coastal plains"
+              ]
+            },
+            {
+              "id": "t-2-8",
+              "name": "The Islands",
+              "difficulty": null,
+              "subtopics": [
+                "Bay of Bengal islands (Andaman and Nicobar)",
+                "Arabian Sea islands (Lakshadweep and Minicoy)"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-17-drainage-system",
+          "name": "Drainage System",
+          "number": 17,
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "Drainage and drainage system",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "Important drainage patterns",
+              "difficulty": null,
+              "subtopics": [
+                "Four patterns"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Catchment area, drainage basin, watershed and river basin",
+              "difficulty": null,
+              "subtopics": [
+                "Concepts"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "Classification of Indian drainage",
+              "difficulty": null,
+              "subtopics": [
+                "By discharge (orientation to the sea)",
+                "By size of watershed",
+                "By mode of origin, nature and characteristics"
+              ]
+            },
+            {
+              "id": "t-3-5",
+              "name": "The Himalayan drainage",
+              "difficulty": null,
+              "subtopics": [
+                "Characteristics",
+                "Evolution of the Himalayan drainage"
+              ]
+            },
+            {
+              "id": "t-3-6",
+              "name": "The river systems of the Himalayan drainage",
+              "difficulty": null,
+              "subtopics": [
+                "The Indus system",
+                "Tributaries of the Indus",
+                "The Ganga system",
+                "Tributaries of the Ganga",
+                "Box: Do you Know? Namami Gange Programme",
+                "The Brahmaputra system"
+              ]
+            },
+            {
+              "id": "t-3-7",
+              "name": "The Peninsular drainage system",
+              "difficulty": null,
+              "subtopics": [
+                "Characteristics",
+                "Evolution of the Peninsular drainage"
+              ]
+            },
+            {
+              "id": "t-3-8",
+              "name": "River systems of the Peninsular drainage",
+              "difficulty": null,
+              "subtopics": [
+                "Major rivers"
+              ]
+            },
+            {
+              "id": "t-3-9",
+              "name": "Extent of usability of river water",
+              "difficulty": null,
+              "subtopics": [
+                "Uneven distribution and management",
+                "Linking of rivers (box: Teachers may explain)",
+                "Problems in using river water",
+                "River water pollution"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-18-climate",
+          "name": "Climate",
+          "number": 18,
+          "topics": [
+            {
+              "id": "t-4-1",
+              "name": "Weather and climate",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "Unity and diversity in the monsoon climate",
+              "difficulty": null,
+              "subtopics": [
+                "Unity",
+                "Variations in temperature",
+                "Variations in precipitation"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "Factors determining the climate of India",
+              "difficulty": null,
+              "subtopics": [
+                "Six factors"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "The nature of Indian monsoon",
+              "difficulty": null,
+              "subtopics": [
+                "Overview",
+                "Box: Inter Tropical Convergence Zone (ITCZ)",
+                "Onset of the monsoon",
+                "Entry of monsoon into India",
+                "Break in the monsoon",
+                "Box: El-Nino and the Indian monsoon",
+                "Box: Understanding the monsoon"
+              ]
+            },
+            {
+              "id": "t-4-5",
+              "name": "The rhythm of seasons",
+              "difficulty": null,
+              "subtopics": [
+                "Four seasons recognised by meteorologists",
+                "The cold weather season",
+                "The hot weather season",
+                "Box: Some famous local storms of hot weather season",
+                "The southwest monsoon season",
+                "Monsoon winds of the Arabian Sea",
+                "Monsoon winds of the Bay of Bengal",
+                "Season of retreating monsoon",
+                "Traditional Indian seasons (table)"
+              ]
+            },
+            {
+              "id": "t-4-6",
+              "name": "Distribution of rainfall",
+              "difficulty": null,
+              "subtopics": [
+                "Rainfall regions"
+              ]
+            },
+            {
+              "id": "t-4-7",
+              "name": "Monsoons and the economic life in India",
+              "difficulty": null,
+              "subtopics": [
+                "Eight points"
+              ]
+            },
+            {
+              "id": "t-4-8",
+              "name": "Global warming",
+              "difficulty": null,
+              "subtopics": [
+                "Causes and effects"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-19-natural-vegetation",
+          "name": "Natural Vegetation",
+          "number": 19,
+          "topics": [
+            {
+              "id": "t-5-1",
+              "name": "Natural vegetation: introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning and variety"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Types of forests",
+              "difficulty": null,
+              "subtopics": [
+                "Tropical evergreen and semi evergreen forests",
+                "Box: British exploitation of forests",
+                "Tropical deciduous forests",
+                "Tropical thorn forests",
+                "Montane forests: northern mountain forests",
+                "Montane forests: southern mountain forests",
+                "Littoral and swamp forests"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "Forest conservation",
+              "difficulty": null,
+              "subtopics": [
+                "Forest policy",
+                "Forests and life",
+                "Social forestry"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "Wildlife",
+              "difficulty": null,
+              "subtopics": [
+                "Wealth and decline"
+              ]
+            },
+            {
+              "id": "t-5-5",
+              "name": "Wildlife conservation in India",
+              "difficulty": null,
+              "subtopics": [
+                "Tradition and law",
+                "Special projects"
+              ]
+            },
+            {
+              "id": "t-5-6",
+              "name": "Biosphere reserves",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning and list"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-20-natural-hazards-and-disasters",
+          "name": "Natural Hazards and Disasters",
+          "number": 20,
+          "topics": [
+            {
+              "id": "t-6-1",
+              "name": "Change and disasters",
+              "difficulty": null,
+              "subtopics": [
+                "Change as the law of nature"
+              ]
+            },
+            {
+              "id": "t-6-2",
+              "name": "What is a disaster?",
+              "difficulty": null,
+              "subtopics": [
+                "Definition and causes",
+                "Natural hazards versus natural disasters",
+                "Box: Yokohama Strategy and IDNDR"
+              ]
+            },
+            {
+              "id": "t-6-3",
+              "name": "Classification of natural disasters",
+              "difficulty": null,
+              "subtopics": [
+                "Table 6.1: four categories"
+              ]
+            },
+            {
+              "id": "t-6-4",
+              "name": "Natural disasters and hazards in India",
+              "difficulty": null,
+              "subtopics": [
+                "India's vulnerability"
+              ]
+            },
+            {
+              "id": "t-6-5",
+              "name": "Earthquakes",
+              "difficulty": null,
+              "subtopics": [
+                "Causes and Indian zones",
+                "Socio-environmental consequences and effects",
+                "Earthquake hazard mitigation"
+              ]
+            },
+            {
+              "id": "t-6-6",
+              "name": "Tsunami",
+              "difficulty": null,
+              "subtopics": [
+                "Nature, distribution and mitigation"
+              ]
+            },
+            {
+              "id": "t-6-7",
+              "name": "Tropical cyclone",
+              "difficulty": null,
+              "subtopics": [
+                "Nature and conditions",
+                "Spatio-temporal distribution in India",
+                "Consequences"
+              ]
+            },
+            {
+              "id": "t-6-8",
+              "name": "Floods",
+              "difficulty": null,
+              "subtopics": [
+                "Causes",
+                "Flood-prone areas of India",
+                "Consequences and control"
+              ]
+            },
+            {
+              "id": "t-6-9",
+              "name": "Droughts",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning and types",
+                "Drought-prone areas of India",
+                "Consequences and mitigation"
+              ]
+            },
+            {
+              "id": "t-6-10",
+              "name": "Landslides",
+              "difficulty": null,
+              "subtopics": [
+                "Nature",
+                "Landslide vulnerability zones",
+                "Consequences and mitigation"
+              ]
+            },
+            {
+              "id": "t-6-11",
+              "name": "Disaster management",
+              "difficulty": null,
+              "subtopics": [
+                "Cyclone management",
+                "Box: Disaster Management Bill, 2005",
+                "Conclusion: three stages of disaster management"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-21-introduction-to-maps",
+          "name": "Introduction to Maps",
+          "number": 21,
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "What is a map?",
+              "difficulty": null,
+              "subtopics": [
+                "Map, globe and sketch"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "Essentials of map making",
+              "difficulty": null,
+              "subtopics": [
+                "Five cartographic processes"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "History of map making",
+              "difficulty": null,
+              "subtopics": [
+                "World and India"
+              ]
+            },
+            {
+              "id": "t-1-4",
+              "name": "Types of maps based on scale",
+              "difficulty": null,
+              "subtopics": [
+                "Large-scale maps",
+                "Small-scale maps"
+              ]
+            },
+            {
+              "id": "t-1-5",
+              "name": "Types of maps based on function",
+              "difficulty": null,
+              "subtopics": [
+                "Physical maps",
+                "Cultural maps"
+              ]
+            },
+            {
+              "id": "t-1-6",
+              "name": "Uses of maps",
+              "difficulty": null,
+              "subtopics": [
+                "Measurements on maps",
+                "Box 1.1: Measurement of area using polar planimeter"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-22-map-scale",
+          "name": "Map Scale",
+          "number": 22,
+          "topics": [
+            {
+              "id": "t-2-1",
+              "name": "What is scale?",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "Systems of measurement",
+              "difficulty": null,
+              "subtopics": [
+                "Metric and English systems (Box 2.1)"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "Methods of scale",
+              "difficulty": null,
+              "subtopics": [
+                "Three methods, advantages and limitations"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Conversion of scale",
+              "difficulty": null,
+              "subtopics": [
+                "Statement of Scale into R.F. (worked problem)",
+                "R.F. into Statement of Scale (worked problem)"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "Construction of the graphical/bar scale",
+              "difficulty": null,
+              "subtopics": [
+                "Problem 1: R.F. 1:50,000 in km and metres",
+                "Problem 2: 1 inch represents 1 mile in miles and furlongs",
+                "Problem 3: R.F. 1:50,000 in miles and furlongs"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-23-latitude-longitude-and-time",
+          "name": "Latitude, Longitude and Time",
+          "number": 23,
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "The geographical grid",
+              "difficulty": null,
+              "subtopics": [
+                "Shape of the earth and coordinates"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "Parallels of latitude",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning and values",
+                "Drawing the parallels of latitude"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Meridians of longitude",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning and values",
+                "Drawing the meridians of longitude"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "Table 3.1: Comparison of parallels of latitude and meridians of longitude",
+              "difficulty": null,
+              "subtopics": [
+                "Six points"
+              ]
+            },
+            {
+              "id": "t-3-5",
+              "name": "Longitude and time",
+              "difficulty": null,
+              "subtopics": [
+                "Rate of time change",
+                "Worked examples",
+                "Standard time and time zones"
+              ]
+            },
+            {
+              "id": "t-3-6",
+              "name": "International Date Line",
+              "difficulty": null,
+              "subtopics": [
+                "Change of day"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-24-map-projections",
+          "name": "Map Projections",
+          "number": 24,
+          "topics": [
+            {
+              "id": "t-4-1",
+              "name": "Map projection and its need",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning",
+                "Need for map projection"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "Elements of map projection",
+              "difficulty": null,
+              "subtopics": [
+                "Four elements"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "Classification of map projections",
+              "difficulty": null,
+              "subtopics": [
+                "Four bases"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Conical projection with one standard parallel",
+              "difficulty": null,
+              "subtopics": [
+                "Concept and worked example",
+                "Construction steps",
+                "Properties",
+                "Limitations and uses"
+              ]
+            },
+            {
+              "id": "t-4-6",
+              "name": "Mercator's projection",
+              "difficulty": null,
+              "subtopics": [
+                "Concept and worked example",
+                "Construction steps",
+                "Properties",
+                "Limitations and uses"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-25-topographical-maps",
+          "name": "Topographical Maps",
+          "number": 25,
+          "topics": [
+            {
+              "id": "t-5-1",
+              "name": "Topographical maps",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning and series"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Methods of relief representation",
+              "difficulty": null,
+              "subtopics": [
+                "Methods"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "Contours",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning and features"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "Types of slope",
+              "difficulty": null,
+              "subtopics": [
+                "Five slope types"
+              ]
+            },
+            {
+              "id": "t-5-5",
+              "name": "Types of landform from contours",
+              "difficulty": null,
+              "subtopics": [
+                "Landforms"
+              ]
+            },
+            {
+              "id": "t-5-6",
+              "name": "Drawing a cross-section",
+              "difficulty": null,
+              "subtopics": [
+                "Eight steps"
+              ]
+            },
+            {
+              "id": "t-5-7",
+              "name": "Identification of cultural features",
+              "difficulty": null,
+              "subtopics": [
+                "Settlements and transport"
+              ]
+            },
+            {
+              "id": "t-5-8",
+              "name": "Interpretation of topographical maps",
+              "difficulty": null,
+              "subtopics": [
+                "Heads of interpretation",
+                "Map interpretation procedure"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-26-introduction-to-remote-sensing",
+          "name": "Introduction to Remote Sensing",
+          "number": 26,
+          "topics": [
+            {
+              "id": "t-6-1",
+              "name": "What is remote sensing?",
+              "difficulty": null,
+              "subtopics": [
+                "Definition"
+              ]
+            },
+            {
+              "id": "t-6-2",
+              "name": "Stages in remote sensing data acquisition",
+              "difficulty": null,
+              "subtopics": [
+                "Eight stages (Figure 6.2)",
+                "Source and transmission of energy",
+                "Interaction with the earth's surface",
+                "Propagation through the atmosphere",
+                "Detection by the sensor: platforms",
+                "Conversion, extraction and output"
+              ]
+            },
+            {
+              "id": "t-6-3",
+              "name": "Sensors",
+              "difficulty": null,
+              "subtopics": [
+                "Types of sensors"
+              ]
+            },
+            {
+              "id": "t-6-4",
+              "name": "Resolving powers of satellites",
+              "difficulty": null,
+              "subtopics": [
+                "Temporal resolution"
+              ]
+            },
+            {
+              "id": "t-6-5",
+              "name": "Sensor resolutions",
+              "difficulty": null,
+              "subtopics": [
+                "Spatial, spectral, radiometric"
+              ]
+            },
+            {
+              "id": "t-6-6",
+              "name": "Data products",
+              "difficulty": null,
+              "subtopics": [
+                "Photographic and digital"
+              ]
+            },
+            {
+              "id": "t-6-7",
+              "name": "Interpretation of satellite imageries",
+              "difficulty": null,
+              "subtopics": [
+                "Approach",
+                "Elements of visual interpretation",
+                "Table 6.2: Colour signatures on standard FCC"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "topics_complete": true
+}

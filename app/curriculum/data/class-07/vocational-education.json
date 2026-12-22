@@ -1,0 +1,50 @@
+{
+  "id": "vocational-education",
+  "name": "Vocational Education",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Vocational Education",
+      "chapters": [
+        {
+          "id": "ch-01-plant-nursery",
+          "name": "Plant Nursery",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-school-habitat-garden",
+          "name": "School Habitat Garden",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-tie-and-dye",
+          "name": "Tie and Dye",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-ai-assistant",
+          "name": "AI Assistant",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-storytime-with-puppets",
+          "name": "Storytime with Puppets",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-family-health-handbook",
+          "name": "Family Health Handbook",
+          "number": 6,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "id": "mathematics",
+  "name": "Mathematics",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Mathematics",
+      "chapters": [
+        {
+          "id": "ch-01-sets",
+          "name": "Sets",
+          "number": 1,
+          "topics": [
+            {
+              "id": "types-of-sets",
+              "name": "Types of sets",
+              "difficulty": null
+            },
+            {
+              "id": "set-operations",
+              "name": "Set operations",
+              "difficulty": null
+            },
+            {
+              "id": "venn-diagrams",
+              "name": "Venn diagrams",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-02-relations-and-functions",
+          "name": "Relations and Functions",
+          "number": 2,
+          "topics": [
+            {
+              "id": "types-of-relations",
+              "name": "Types of relations",
+              "difficulty": null
+            },
+            {
+              "id": "types-of-functions",
+              "name": "Types of functions",
+              "difficulty": null
+            },
+            {
+              "id": "composition-of-functions",
+              "name": "Composition of functions",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-03-trigonometric-functions",
+          "name": "Trigonometric Functions",
+          "number": 3,
+          "topics": [
+            {
+              "id": "angles",
+              "name": "Angles",
+              "difficulty": null
+            },
+            {
+              "id": "trigonometric-functions",
+              "name": "Trigonometric Functions",
+              "difficulty": null
+            },
+            {
+              "id": "trigonometric-functions-of-sum-and-difference-of-two-angles",
+              "name": "Trigonometric Functions of Sum and Difference of Two Angles",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-04-complex-numbers-and-quadratic-equations",
+          "name": "Complex Numbers and Quadratic Equations",
+          "number": 4,
+          "topics": [
+            {
+              "id": "complex-numbers",
+              "name": "Complex Numbers",
+              "difficulty": null
+            },
+            {
+              "id": "algebra-of-complex-numbers",
+              "name": "Algebra of Complex Numbers",
+              "difficulty": null
+            },
+            {
+              "id": "the-modulus-and-the-conjugate-of-a-complex-number",
+              "name": "The Modulus and the Conjugate of a Complex Number",
+              "difficulty": null
+            },
+            {
+              "id": "argand-plane-and-polar-representation",
+              "name": "Argand Plane and Polar Representation",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-05-linear-inequalities",
+          "name": "Linear Inequalities",
+          "number": 5,
+          "topics": [
+            {
+              "id": "inequalities",
+              "name": "Inequalities",
+              "difficulty": null
+            },
+            {
+              "id": "algebraic-solutions-of-linear-inequalities-in-one-variable-and-their-graphical-representation",
+              "name": "Algebraic Solutions of Linear Inequalities in One Variable and their Graphical Representation",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-06-permutations-and-combinations",
+          "name": "Permutations and Combinations",
+          "number": 6,
+          "topics": [
+            {
+              "id": "fundamental-principle-of-counting",
+              "name": "Fundamental Principle of Counting",
+              "difficulty": null
+            },
+            {
+              "id": "permutations",
+              "name": "Permutations",
+              "difficulty": null
+            },
+            {
+              "id": "combinations",
+              "name": "Combinations",
+              "difficulty": null
+            },
+            {
+              "id": "counting-principle",
+              "name": "Counting Principle",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-07-binomial-theorem",
+          "name": "Binomial Theorem",
+          "number": 7,
+          "topics": [
+            {
+              "id": "binomial-theorem-for-positive-integral-indices",
+              "name": "Binomial Theorem for Positive Integral Indices",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-08-sequences-and-series",
+          "name": "Sequences and Series",
+          "number": 8,
+          "topics": [
+            {
+              "id": "sequences",
+              "name": "Sequences",
+              "difficulty": null
+            },
+            {
+              "id": "series",
+              "name": "Series",
+              "difficulty": null
+            },
+            {
+              "id": "geometric-progression-g-p",
+              "name": "Geometric Progression (G.P.)",
+              "difficulty": null
+            },
+            {
+              "id": "relationship-between-a-m-and-g-m",
+              "name": "Relationship Between A.M. and G.M.",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-09-straight-lines",
+          "name": "Straight Lines",
+          "number": 9,
+          "topics": [
+            {
+              "id": "slope-of-a-line",
+              "name": "Slope of a Line",
+              "difficulty": null
+            },
+            {
+              "id": "various-forms-of-the-equation-of-a-line",
+              "name": "Various Forms of the Equation of a Line",
+              "difficulty": null
+            },
+            {
+              "id": "distance-of-a-point-from-a-line",
+              "name": "Distance of a Point From a Line",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-10-conic-sections",
+          "name": "Conic Sections",
+          "number": 10,
+          "topics": [
+            {
+              "id": "sections-of-a-cone",
+              "name": "Sections of a Cone",
+              "difficulty": null
+            },
+            {
+              "id": "circle",
+              "name": "Circle",
+              "difficulty": null
+            },
+            {
+              "id": "parabola",
+              "name": "Parabola",
+              "difficulty": null
+            },
+            {
+              "id": "ellipse",
+              "name": "Ellipse",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-11-introduction-to-three-dimensional-geometry",
+          "name": "Introduction to Three Dimensional Geometry",
+          "number": 11,
+          "topics": [
+            {
+              "id": "coordinate-axes-and-coordinate-planes-in-three-dimensional-space",
+              "name": "Coordinate Axes and Coordinate Planes in Three Dimensional Space",
+              "difficulty": null
+            },
+            {
+              "id": "coordinates-of-a-point-in-space",
+              "name": "Coordinates of a Point in Space",
+              "difficulty": null
+            },
+            {
+              "id": "distance-between-two-points",
+              "name": "Distance between Two Points",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-12-limits-and-derivatives",
+          "name": "Limits and Derivatives",
+          "number": 12,
+          "topics": [
+            {
+              "id": "intuitive-idea-of-derivatives",
+              "name": "Intuitive Idea of Derivatives",
+              "difficulty": null
+            },
+            {
+              "id": "limits",
+              "name": "Limits",
+              "difficulty": null
+            },
+            {
+              "id": "limits-of-trigonometric-functions",
+              "name": "Limits of Trigonometric Functions",
+              "difficulty": null
+            },
+            {
+              "id": "derivatives",
+              "name": "Derivatives",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-13-statistics",
+          "name": "Statistics",
+          "number": 13,
+          "topics": [
+            {
+              "id": "mean-median-and-mode",
+              "name": "Mean median and mode",
+              "difficulty": null
+            },
+            {
+              "id": "grouped-data",
+              "name": "Grouped data",
+              "difficulty": null
+            },
+            {
+              "id": "measures-of-spread",
+              "name": "Measures of spread",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-14-probability",
+          "name": "Probability",
+          "number": 14,
+          "topics": [
+            {
+              "id": "sample-space",
+              "name": "Sample space",
+              "difficulty": null
+            },
+            {
+              "id": "events",
+              "name": "Events",
+              "difficulty": null
+            },
+            {
+              "id": "calculating-probability",
+              "name": "Calculating probability",
+              "difficulty": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

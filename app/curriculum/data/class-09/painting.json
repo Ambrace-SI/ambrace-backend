@@ -1,0 +1,92 @@
+{
+  "id": "painting",
+  "name": "Painting",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Painting",
+      "chapters": [
+        {
+          "id": "ch-01-fundamentals-of-visual-arts",
+          "name": "Fundamentals of Visual Arts",
+          "number": 1,
+          "topics": [
+            {
+              "id": "elements",
+              "name": "Elements",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-02-methods-and-materials-of-painting",
+          "name": "Methods and Materials of Painting",
+          "number": 2,
+          "topics": [
+            {
+              "id": "tools",
+              "name": "Tools",
+              "difficulty": null
+            },
+            {
+              "id": "poster-colours",
+              "name": "Poster Colours",
+              "difficulty": null
+            },
+            {
+              "id": "water-colours",
+              "name": "Water Colours",
+              "difficulty": null
+            },
+            {
+              "id": "oil-pastels",
+              "name": "Oil Pastels",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-03-story-of-indian-art",
+          "name": "Story of Indian Art",
+          "number": 3,
+          "topics": [
+            {
+              "id": "wizards-dance-bhimbetka",
+              "name": "Wizard’s Dance — Bhimbetka",
+              "difficulty": null
+            },
+            {
+              "id": "yakshayakshi-ramkinker-baij",
+              "name": "Yaksha–Yakshi — Ramkinker Baij",
+              "difficulty": null
+            },
+            {
+              "id": "sun-temple-konark",
+              "name": "Sun Temple — Konark",
+              "difficulty": null
+            },
+            {
+              "id": "alpana-rangoli-and-mandana",
+              "name": "Alpana, Rangoli and Mandana",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-04-still-life",
+          "name": "Still Life",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-portfolio-assessment",
+          "name": "Portfolio Assessment",
+          "number": 5,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

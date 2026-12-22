@@ -1,0 +1,300 @@
+{
+  "id": "science",
+  "name": "Science",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Science",
+      "chapters": [
+        {
+          "id": "ch-01-exploring-the-investigative-world-of-science",
+          "name": "Exploring the Investigative World of Science",
+          "number": 1,
+          "topics": [
+            {
+              "id": "scientific-questions",
+              "name": "Scientific questions",
+              "difficulty": null
+            },
+            {
+              "id": "experiments",
+              "name": "Experiments",
+              "difficulty": null
+            },
+            {
+              "id": "evidence",
+              "name": "Evidence",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-02-the-invisible-living-world-beyond-our-naked-eye",
+          "name": "The Invisible Living World: Beyond Our Naked Eye",
+          "number": 2,
+          "topics": [
+            {
+              "id": "microorganisms",
+              "name": "Microorganisms",
+              "difficulty": null
+            },
+            {
+              "id": "useful-microbes",
+              "name": "Useful microbes",
+              "difficulty": null
+            },
+            {
+              "id": "harmful-microbes",
+              "name": "Harmful microbes",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-03-health-the-ultimate-treasure",
+          "name": "Health: The Ultimate Treasure",
+          "number": 3,
+          "topics": [
+            {
+              "id": "communicable-diseases",
+              "name": "Communicable diseases",
+              "difficulty": null
+            },
+            {
+              "id": "immunity",
+              "name": "Immunity",
+              "difficulty": null
+            },
+            {
+              "id": "prevention-of-disease",
+              "name": "Prevention of disease",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-04-electricity-magnetic-and-heating-effects",
+          "name": "Electricity: Magnetic and Heating Effects",
+          "number": 4,
+          "topics": [
+            {
+              "id": "heating-effect",
+              "name": "Heating effect",
+              "difficulty": null
+            },
+            {
+              "id": "magnetic-effect",
+              "name": "Magnetic effect",
+              "difficulty": null
+            },
+            {
+              "id": "electromagnets",
+              "name": "Electromagnets",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-05-exploring-forces",
+          "name": "Exploring Forces",
+          "number": 5,
+          "topics": [
+            {
+              "id": "types-of-forces",
+              "name": "Types of forces",
+              "difficulty": null
+            },
+            {
+              "id": "friction",
+              "name": "Friction",
+              "difficulty": null
+            },
+            {
+              "id": "effects-of-force",
+              "name": "Effects of force",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-06-pressure-winds-storms-and-cyclones",
+          "name": "Pressure, Winds, Storms, and Cyclones",
+          "number": 6,
+          "topics": [
+            {
+              "id": "pressure",
+              "name": "Pressure",
+              "difficulty": null
+            },
+            {
+              "id": "air-pressure",
+              "name": "Air pressure",
+              "difficulty": null
+            },
+            {
+              "id": "cyclones",
+              "name": "Cyclones",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-07-particulate-nature-of-matter",
+          "name": "Particulate Nature of Matter",
+          "number": 7,
+          "topics": [
+            {
+              "id": "particles-of-matter",
+              "name": "Particles of matter",
+              "difficulty": null
+            },
+            {
+              "id": "states-of-matter",
+              "name": "States of matter",
+              "difficulty": null
+            },
+            {
+              "id": "diffusion",
+              "name": "Diffusion",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-08-nature-of-matter-elements-compounds-and-mixtures",
+          "name": "Nature of Matter: Elements, Compounds, and Mixtures",
+          "number": 8,
+          "topics": [
+            {
+              "id": "elements",
+              "name": "Elements",
+              "difficulty": null
+            },
+            {
+              "id": "compounds",
+              "name": "Compounds",
+              "difficulty": null
+            },
+            {
+              "id": "mixtures",
+              "name": "Mixtures",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-09-the-amazing-world-of-solutes-solvents-and-solutions",
+          "name": "The Amazing World of Solutes, Solvents, and Solutions",
+          "number": 9,
+          "topics": [
+            {
+              "id": "solute-and-solvent",
+              "name": "Solute and solvent",
+              "difficulty": null
+            },
+            {
+              "id": "solubility",
+              "name": "Solubility",
+              "difficulty": null
+            },
+            {
+              "id": "saturated-solutions",
+              "name": "Saturated solutions",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-10-light-mirrors-and-lenses",
+          "name": "Light: Mirrors and Lenses",
+          "number": 10,
+          "topics": [
+            {
+              "id": "reflection",
+              "name": "Reflection",
+              "difficulty": null
+            },
+            {
+              "id": "refraction",
+              "name": "Refraction",
+              "difficulty": null
+            },
+            {
+              "id": "lenses",
+              "name": "Lenses",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-11-keeping-time-with-the-skies",
+          "name": "Keeping Time with the Skies",
+          "number": 11,
+          "topics": [
+            {
+              "id": "earth-s-rotation",
+              "name": "Earth's rotation",
+              "difficulty": null
+            },
+            {
+              "id": "earth-s-revolution",
+              "name": "Earth's revolution",
+              "difficulty": null
+            },
+            {
+              "id": "calendars",
+              "name": "Calendars",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-12-how-nature-works-in-harmony",
+          "name": "How Nature Works in Harmony",
+          "number": 12,
+          "topics": [
+            {
+              "id": "food-chains",
+              "name": "Food chains",
+              "difficulty": null
+            },
+            {
+              "id": "ecosystems",
+              "name": "Ecosystems",
+              "difficulty": null
+            },
+            {
+              "id": "balance-in-nature",
+              "name": "Balance in nature",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-13-our-home-earth-a-unique-life-sustaining-planet",
+          "name": "Our Home: Earth, a Unique Life Sustaining Planet",
+          "number": 13,
+          "topics": [
+            {
+              "id": "atmosphere",
+              "name": "Atmosphere",
+              "difficulty": null
+            },
+            {
+              "id": "water-on-earth",
+              "name": "Water on Earth",
+              "difficulty": null
+            },
+            {
+              "id": "life-on-earth",
+              "name": "Life on Earth",
+              "difficulty": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

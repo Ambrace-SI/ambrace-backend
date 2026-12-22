@@ -1,0 +1,58 @@
+{
+  "id": "knowledge-tradition-practices-india",
+  "name": "Knowledge Tradition - Practices India",
+  "streams": [
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Knowledge Tradition - Practices India",
+      "chapters": [
+        {
+          "id": "ch-01-agriculture-a-survey",
+          "name": "Agriculture: A Survey",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-architecture-a-survey",
+          "name": "Architecture: A Survey",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-dance-a-survey",
+          "name": "Dance: A Survey",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-education-systems-and-practices-a-survey",
+          "name": "Education Systems and Practices: A Survey",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-ethics-individual-and-social",
+          "name": "Ethics: Individual and Social",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-martial-arts-tradition-a-survey",
+          "name": "Martial Arts Tradition: A Survey",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-language-and-grammar",
+          "name": "Language and Grammar",
+          "number": 7,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

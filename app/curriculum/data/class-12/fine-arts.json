@@ -1,0 +1,102 @@
+{
+  "id": "fine-arts",
+  "name": "Fine Arts",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Fine Arts",
+      "chapters": [
+        {
+          "id": "ch-01-the-rajasthani-school-of-miniature-painting",
+          "name": "The Rajasthani School of Miniature Painting",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-pahari-school-of-miniature-painting",
+          "name": "Pahari School of Miniature Painting",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-the-mughal-school-of-miniature-painting",
+          "name": "The Mughal School of Miniature Painting",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-deccan-schools-of-miniature-painting",
+          "name": "Deccan Schools of Miniature Painting",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-the-bengal-school-of-painting",
+          "name": "The Bengal School of Painting",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-the-modern-trends-in-indian-art",
+          "name": "The Modern Trends in Indian Art",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-painting",
+          "name": "Painting",
+          "number": 7,
+          "topics": [
+            {
+              "id": "practical",
+              "name": "Practical",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-08-graphics",
+          "name": "Graphics",
+          "number": 8,
+          "topics": [
+            {
+              "id": "practical",
+              "name": "Practical",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-09-sculpture",
+          "name": "Sculpture",
+          "number": 9,
+          "topics": [
+            {
+              "id": "practical",
+              "name": "Practical",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-10-applied-art-commercial-art",
+          "name": "Applied Art (Commercial Art)",
+          "number": 10,
+          "topics": [
+            {
+              "id": "practical",
+              "name": "Practical",
+              "difficulty": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
