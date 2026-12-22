@@ -37,8 +37,7 @@ def _curriculum(profile: UserProfile | None) -> CurriculumForMe | None:
         catalog_version=catalog.manifest().catalog_version,
         subjects=[
             SubjectOption.model_validate(subject)
-            for subject in catalog.class_index(profile.class_level)
-            if subject.status == "ready"
+            for subject in catalog.ready_subjects(profile.class_level)
         ],
     )
 

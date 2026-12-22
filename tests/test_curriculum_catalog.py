@@ -9,10 +9,9 @@ DATA_DIR = Path(catalog.__file__).parent / "data"
 ID_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
-def test_manifest_lists_classes_and_tracks():
+def test_manifest_lists_classes_and_a_version():
     manifest = catalog.manifest()
     assert manifest.class_levels == (5, 6, 7, 8, 9, 10, 11, 12)
-    assert manifest.tracks == ("ncert", "foundation", "olympiad")
     assert manifest.catalog_version.startswith("sha256-")
 
 
@@ -37,7 +36,6 @@ def test_subject_keeps_existing_ids():
     sets = maths.chapter("ch-01-sets")
     assert sets is not None
     assert sets.topics[0].id == "types-of-sets"
-    assert sets.topics[0].tracks == ("ncert",)
 
 
 def test_unknown_class_or_subject_is_none_not_an_error():

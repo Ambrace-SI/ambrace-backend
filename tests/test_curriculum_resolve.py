@@ -6,20 +6,18 @@ from app.domain.curriculum import CurriculumSelection, SelectedChapter
 from app.schemas.viva import CurriculumScopeRequest, VivaStartRequest
 
 
-def scope(subject_id, chapters, track="ncert"):
+def scope(subject_id, chapter_id, topic_ids=(), custom_topics=()):
     return CurriculumScopeRequest(
         subject_id=subject_id,
-        track=track,
-        chapters=[
-            dict(id=chapter_id, topic_ids=topic_ids, custom_topics=custom)
-            for chapter_id, topic_ids, custom in chapters
-        ],
+        chapter_id=chapter_id,
+        topic_ids=list(topic_ids),
+        custom_topics=list(custom_topics),
     )
 
 
 def test_ids_resolve_to_catalog_names_and_version():
     selection, subject = resolve.resolve_scope(
-        11, scope("mathematics", [("ch-01-sets", ["venn-diagrams"], [])])
+        11, scope("mathematics", "ch-01-sets", ["venn-diagrams"])
     )
     assert subject.id == "mathematics"
     assert selection.class_level == 11
@@ -28,31 +26,16 @@ def test_ids_resolve_to_catalog_names_and_version():
     assert [t.name for t in selection.chapters[0].topics] == ["Venn diagrams"]
     assert selection.catalog_id == "ncert-cbse"
     assert selection.catalog_version == catalog.manifest().catalog_version
-    assert selection.track == "ncert"
 
 
 def test_custom_topics_follow_catalog_topics_with_reserved_ids():
     selection, _ = resolve.resolve_scope(
-        11, scope("mathematics", [("ch-01-sets", ["venn-diagrams"], ["Power set"])])
+        11, scope("mathematics", "ch-01-sets", ["venn-diagrams"], ["Power set"])
     )
     topics = selection.chapters[0].topics
     assert [(t.id, t.name) for t in topics] == [
         ("venn-diagrams", "Venn diagrams"),
         ("custom-topic-1", "Power set"),
-    ]
-
-
-def test_chapters_come_back_in_catalog_order():
-    selection, _ = resolve.resolve_scope(
-        11,
-        scope(
-            "mathematics",
-            [("ch-02-relations-and-functions", [], []), ("ch-01-sets", [], [])],
-        ),
-    )
-    assert [c.id for c in selection.chapters] == [
-        "ch-01-sets",
-        "ch-02-relations-and-functions",
     ]
 
 
@@ -70,27 +53,21 @@ def test_unknown_hidden_or_wrong_class_ids_are_refused(
     class_level, subject_id, chapter_id, topic_ids
 ):
     with pytest.raises(resolve.ScopeInvalid):
-        resolve.resolve_scope(
-            class_level, scope(subject_id, [(chapter_id, topic_ids, [])])
-        )
+        resolve.resolve_scope(class_level, scope(subject_id, chapter_id, topic_ids))
 
 
-def test_a_topic_outside_the_track_is_refused():
+def test_a_retired_topic_cannot_be_picked():
+    science = catalog.subject(9, "science")
+    cell = science.chapter("ch-02-cell-the-building-block-of-life")
+    assert cell.topic("cell-membrane").status == "retired"
     with pytest.raises(resolve.ScopeInvalid):
-        resolve.resolve_scope(
-            11,
-            scope("mathematics", [("ch-01-sets", ["venn-diagrams"], [])], "olympiad"),
-        )
+        resolve.resolve_scope(9, scope("science", cell.id, ["cell-membrane"]))
 
 
-def test_several_chapters_refuse_topic_picks():
-    with pytest.raises(ValidationError, match="only when one chapter"):
-        scope(
-            "mathematics",
-            [
-                ("ch-01-sets", ["venn-diagrams"], []),
-                ("ch-02-relations-and-functions", [], []),
-            ],
+def test_a_scope_is_one_chapter():
+    with pytest.raises(ValidationError):
+        CurriculumScopeRequest.model_validate(
+            {"subject_id": "mathematics", "chapters": [{"id": "ch-01-sets"}]}
         )
 
 
@@ -100,7 +77,7 @@ def test_several_chapters_refuse_topic_picks():
 )
 def test_custom_topics_keep_todays_limits(custom):
     with pytest.raises(ValidationError):
-        scope("mathematics", [("ch-01-sets", [], custom)])
+        scope("mathematics", "ch-01-sets", custom_topics=custom)
 
 
 def start_request(**fields):
@@ -120,19 +97,9 @@ OLD_SELECTION = dict(
 def test_scope_and_selection_together_are_refused():
     with pytest.raises(ValidationError, match="not both"):
         start_request(
-            curriculum_scope=scope("mathematics", [("ch-01-sets", [], [])]),
+            curriculum_scope=scope("mathematics", "ch-01-sets"),
             curriculum_selection=OLD_SELECTION,
         )
-
-
-def test_a_scope_may_hold_several_chapters_on_a_start_request():
-    request = start_request(
-        curriculum_scope=scope(
-            "mathematics",
-            [("ch-01-sets", [], []), ("ch-02-relations-and-functions", [], [])],
-        )
-    )
-    assert len(request.curriculum_scope.chapters) == 2
 
 
 def test_old_selection_with_known_ids_takes_catalog_names():
@@ -206,8 +173,3 @@ def test_a_retired_chapter_in_a_stored_selection_still_resolves(monkeypatch):
     )
     assert subject is not None
     assert adopted.chapters[0].name == "Sets"
-
-
-def test_a_released_app_cannot_choose_a_track():
-    with pytest.raises(ValidationError):
-        start_request(curriculum_selection=OLD_SELECTION | {"track": "olympiad"})

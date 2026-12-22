@@ -57,8 +57,7 @@ api_router.include_router(
     tags=["me"],
 )
 
-# The curriculum catalog, per subject:
-#   GET /v1/curriculum/classes/{class_level}/subjects/{subject_id}
+# The curriculum catalog: a class's subjects, and one subject's chapters.
 api_router.include_router(
     curriculum.router,
     prefix="/v1/curriculum",

@@ -20,7 +20,6 @@ from pathlib import Path
 import curriculum_research
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "app" / "curriculum" / "data"
-TRACKS = ["ncert", "foundation", "olympiad"]
 # The live examiner speaks English, Hindi and Hinglish only.
 UNSPEAKABLE_PREFIXES = ("sanskrit", "urdu")
 
@@ -108,7 +107,6 @@ def build(source_path: Path, research_dir: Path | None = None) -> None:
             "catalog_id": "ncert-cbse",
             "catalog_version": f"sha256-{digest.hexdigest()}",
             "class_levels": levels,
-            "tracks": TRACKS,
         },
     )
     lock_path.write_text(

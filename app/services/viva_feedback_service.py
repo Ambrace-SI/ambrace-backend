@@ -22,6 +22,7 @@ from typing import Literal, Protocol
 
 from app.db.models import VivaSession, utc_now
 from app.db.session_repository import SessionConflict, SessionRepository
+from app.domain.curriculum import CUSTOM_TOPIC_PREFIX
 from app.evaluation.contracts import EvaluationInput, Transcript, VivaReport
 from app.evaluation.ports import EvaluationFailed, VivaEvaluator
 from app.interfaces.transcript_store import TranscriptStore
@@ -52,18 +53,17 @@ class FeedbackFailed(Exception):
 def evaluation_input(session: VivaSession, transcript: Transcript) -> EvaluationInput:
     """What the agent may read: the transcript and the scope the student chose."""
     selection = session.curriculum_selection
-    chapters = selection.chapters if selection else []
-    topics = [topic for chapter in chapters for topic in chapter.topics]
+    chapter = selection.chapters[0] if selection and selection.chapters else None
+    topics = chapter.topics if chapter else []
     return EvaluationInput(
         transcript=transcript,
         class_level=int(session.class_level),
         topic=session.topic,
         board=session.board,
         subject=selection.subject_name if selection else None,
-        # A wider viva names every chapter it drew from.
-        chapter=", ".join(c.name for c in chapters) or None,
-        topics=[t.name for t in topics if not t.id.startswith("custom-topic-")],
-        custom_topics=[t.name for t in topics if t.id.startswith("custom-topic-")],
+        chapter=chapter.name if chapter else None,
+        topics=[t.name for t in topics if not t.id.startswith(CUSTOM_TOPIC_PREFIX)],
+        custom_topics=[t.name for t in topics if t.id.startswith(CUSTOM_TOPIC_PREFIX)],
         student_name=session.student_name,
     )
 

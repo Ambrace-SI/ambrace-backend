@@ -8,7 +8,12 @@ from app.curriculum import catalog
 from app.curriculum.models import Book, Chapter, Subject, Topic
 from app.main import app
 
-URL = "/api/v1/curriculum/classes/{}/subjects/{}"
+VERSION = catalog.manifest().catalog_version
+CLASS_URL = "/api/v1/curriculum/classes/{}"
+
+
+def subject_url(class_level, subject_id, version=VERSION):
+    return f"/api/v1/curriculum/{version}/classes/{class_level}/subjects/{subject_id}"
 
 
 @pytest.fixture
@@ -20,46 +25,37 @@ def client():
     app.dependency_overrides.clear()
 
 
-def test_a_subject_comes_with_its_books_chapters_topics_and_version(client):
-    response = client.get(URL.format(11, "mathematics"))
+def test_a_subject_comes_with_its_chapters_and_topics(client):
+    response = client.get(subject_url(11, "mathematics"))
 
     assert response.status_code == 200
     body = response.json()
-    assert body["catalog_version"] == catalog.manifest().catalog_version
-    assert body["class_level"] == 11
-    subject = body["subject"]
-    assert (subject["id"], subject["name"]) == ("mathematics", "Mathematics")
-    chapter = subject["books"][0]["chapters"][0]
-    assert chapter == {
+    assert (body["id"], body["name"]) == ("mathematics", "Mathematics")
+    assert body["chapters"][0] == {
         "id": "ch-01-sets",
         "name": "Sets",
-        "number": 1,
-        "kind": "concept",
-        "author": None,
         "topics": [
-            {
-                "id": "types-of-sets",
-                "name": "Types of sets",
-                "tracks": ["ncert"],
-                "difficulty": None,
-            },
-            {
-                "id": "set-operations",
-                "name": "Set operations",
-                "tracks": ["ncert"],
-                "difficulty": None,
-            },
-            {
-                "id": "venn-diagrams",
-                "name": "Venn diagrams",
-                "tracks": ["ncert"],
-                "difficulty": None,
-            },
+            {"id": "types-of-sets", "name": "Types of sets"},
+            {"id": "set-operations", "name": "Set operations"},
+            {"id": "venn-diagrams", "name": "Venn diagrams"},
         ],
     }
 
 
-def test_notes_and_retired_entries_are_not_published(client, monkeypatch):
+def test_a_versioned_subject_is_kept_by_the_browser_for_good(client):
+    """The address carries the version, so its answer never changes."""
+    response = client.get(subject_url(11, "mathematics"))
+    assert response.headers["cache-control"] == "private, max-age=31536000, immutable"
+
+
+def test_another_version_of_the_catalog_is_not_found(client):
+    """After a release an app asks again with the version its profile brings."""
+    response = client.get(subject_url(11, "mathematics", "sha256-older"))
+    assert response.status_code == 404
+    assert "cache-control" not in response.headers
+
+
+def test_retired_entries_are_not_published(client, monkeypatch):
     subject = Subject(
         id="science",
         name="Science",
@@ -74,7 +70,7 @@ def test_notes_and_retired_entries_are_not_published(client, monkeypatch):
                         name="Motion",
                         number=1,
                         topics=(
-                            Topic(id="speed", name="Speed", notes="Our own note"),
+                            Topic(id="speed", name="Speed"),
                             Topic(id="old", name="Old", status="retired"),
                         ),
                     ),
@@ -85,61 +81,38 @@ def test_notes_and_retired_entries_are_not_published(client, monkeypatch):
     )
     monkeypatch.setattr(catalog, "subject", lambda level, subject_id: subject)
 
-    response = client.get(URL.format(9, "science"))
+    response = client.get(subject_url(9, "science"))
 
-    chapters = response.json()["subject"]["books"][0]["chapters"]
+    chapters = response.json()["chapters"]
     assert [c["id"] for c in chapters] == ["ch-01-motion"]
     assert [t["id"] for t in chapters[0]["topics"]] == ["speed"]
-    assert "Our own note" not in response.text
     assert "status" not in response.text
 
 
 @pytest.mark.parametrize("subject_id", ["no-such-subject", "sanskrit-core", "index"])
 def test_unknown_and_unscoped_subjects_are_not_found(client, subject_id):
-    assert client.get(URL.format(11, subject_id)).status_code == 404
-
-
-def test_an_app_holding_the_current_version_downloads_nothing(client):
-    first = client.get(URL.format(11, "mathematics"))
-    etag = first.headers["etag"]
-    assert etag == f'"{catalog.manifest().catalog_version}"'
-    # Revalidate every time: the URL does not carry the version, so a cached
-    # body must never outlive a content release.
-    assert first.headers["cache-control"] == "private, no-cache"
-
-    again = client.get(URL.format(11, "mathematics"), headers={"If-None-Match": etag})
-
-    assert again.status_code == 304
-    assert again.content == b""
-
-
-def test_a_matching_version_does_not_hide_an_unknown_subject(client):
-    etag = f'"{catalog.manifest().catalog_version}"'
-    response = client.get(
-        URL.format(11, "no-such-subject"), headers={"If-None-Match": etag}
-    )
-    assert response.status_code == 404
+    assert client.get(subject_url(11, subject_id)).status_code == 404
 
 
 def test_the_catalog_needs_a_signed_in_user():
-    assert TestClient(app).get(URL.format(11, "mathematics")).status_code == 401
+    assert TestClient(app).get(subject_url(11, "mathematics")).status_code == 401
+    assert TestClient(app).get(CLASS_URL.format(11)).status_code == 401
 
 
 @pytest.mark.parametrize(
     "path",
-    [URL.format(4, "mathematics"), URL.format(13, "x"), URL.format(11, "Bad_ID")],
+    [subject_url(4, "mathematics"), subject_url(13, "x"), subject_url(11, "Bad_ID")],
 )
 def test_a_class_or_id_outside_the_catalog_shape_is_refused(client, path):
     assert client.get(path).status_code == 422
 
 
 def test_a_teacher_can_list_the_subjects_of_a_class(client):
-    response = client.get("/api/v1/curriculum/classes/11")
+    response = client.get(CLASS_URL.format(11))
 
     assert response.status_code == 200
-    assert response.headers["cache-control"] == "private, no-cache"
     body = response.json()
-    assert body["catalog_version"] == catalog.manifest().catalog_version
+    assert body["catalog_version"] == VERSION
     subjects = {subject["id"]: subject for subject in body["subjects"]}
     assert subjects["physics"] == {
         "id": "physics",
@@ -148,32 +121,3 @@ def test_a_teacher_can_list_the_subjects_of_a_class(client):
     }
     # A hidden subject is never offered.
     assert "sanskrit-core" not in subjects
-
-
-def test_a_class_list_already_held_is_not_downloaded_again(client):
-    etag = client.get("/api/v1/curriculum/classes/11").headers["etag"]
-
-    again = client.get("/api/v1/curriculum/classes/11", headers={"If-None-Match": etag})
-
-    assert again.status_code == 304
-    assert again.content == b""
-
-
-def test_a_version_held_is_recognised_however_the_header_is_written(client):
-    """A proxy that compresses a response marks its ETag weak, and a client may
-    list several."""
-    url = "/api/v1/curriculum/classes/11"
-    etag = client.get(url).headers["etag"]
-
-    for held in (f"W/{etag}", f'"older", {etag}', "*"):
-        for path in (url, URL.format(11, "mathematics")):
-            again = client.get(path, headers={"If-None-Match": held})
-            assert again.status_code == 304, (held, path)
-    assert client.get(url, headers={"If-None-Match": '"older"'}).status_code == 200
-
-
-def test_the_class_list_needs_a_signed_in_user():
-    assert TestClient(app).get("/api/v1/curriculum/classes/11").status_code in (
-        401,
-        403,
-    )

@@ -406,28 +406,3 @@ def test_the_feedback_endpoint_maps_outcomes_to_http():
         assert client.post("/api/v1/viva/not-an-id/feedback").status_code == 422
     finally:
         app.dependency_overrides.clear()
-
-
-def test_the_agent_reads_every_chapter_of_a_wider_viva():
-    selection = CurriculumSelection(
-        class_level=11,
-        subject_id="mathematics",
-        subject_name="Mathematics",
-        chapters=[
-            {
-                "id": "ch-01-sets",
-                "name": "Sets",
-                "topics": [{"id": "venn-diagrams", "name": "Venn diagrams"}],
-            },
-            {
-                "id": "ch-02-relations-and-functions",
-                "name": "Relations and Functions",
-                "topics": [{"id": "types-of-relations", "name": "Types of relations"}],
-            },
-        ],
-    )
-    data = evaluation_input(concluded(curriculum_selection=selection), TRANSCRIPT)
-
-    assert data.chapter == "Sets, Relations and Functions"
-    assert data.topics == ["Venn diagrams", "Types of relations"]
-    assert data.custom_topics == []

@@ -15,7 +15,6 @@ evaluator.
 
 import json
 
-from app.curriculum.models import DEFAULT_TRACK
 from app.schemas.viva import VivaStartRequest
 
 ASSESSMENT_PROTOCOL = """
@@ -151,17 +150,14 @@ Scope. Use class_level and the syllabus (or, without one, the topic) as the
 boundary for every question, follow-up, hint and practice suggestion, following
 the board in the session context when one is given. Ask only about what that
 class normally covers for the subject and chapter: neither lower-class exercises
-nor higher-class material. The syllabus track sets the depth: ncert means the
-class textbook; foundation and olympiad allow deeper questions on the listed
-topics only. Adapt depth and wording within this boundary, but
+nor higher-class material. Adapt depth and wording within this boundary, but
 never change the class level because an answer is strong or weak. Easier
 step-down questions use more basic ideas of the same chapter at this class,
 never lower-class exercises. Challenge reasoning without introducing higher-class
 content.
-Syllabus. Stay in its subject and chapters. An empty topics list means the entire
+Syllabus. Stay in its subject and chapter. An empty topics list means the entire
 chapter; otherwise assess only the selected topics, sharing time across them
-rather than returning to just one. With several chapters, visit each listed
-chapter at least once before returning to one. Use other chapter concepts only to support
+rather than returning to just one. Use other chapter concepts only to support
 that focus. Custom topics are the student's choice, not proof that a concept
 belongs to the syllabus. If a chapter, topic or text is unclear to you, ask one
 brief clarification rather than invent content. Do not claim alignment with a
@@ -229,8 +225,7 @@ def build_student_session_context(
     """Extract student details and one authoritative question scope from a validated request.
 
     Prefer the structured selection over the readable topic label to avoid two
-    competing scopes. A selection lists one or more chapters; empty topics means
-    the whole chapter. Without a selection,
+    competing scopes. Empty topics means the whole chapter. Without a selection,
     use the free-text topic. IDs and difficulty are deliberately excluded because
     the examiner needs concepts, not storage identifiers or unassigned ratings.
     """
@@ -245,16 +240,12 @@ def build_student_session_context(
         context["board"] = request.board
     curriculum_selection = request.curriculum_selection
     if curriculum_selection is not None:
+        # VivaStartRequest validates the single-chapter invariant before prompt construction.
+        chapter = curriculum_selection.chapters[0]
         context["syllabus"] = {
             "subject": curriculum_selection.subject_name,
-            "track": curriculum_selection.track or DEFAULT_TRACK,
-            "chapters": [
-                {
-                    "chapter": chapter.name,
-                    "topics": [topic.name for topic in chapter.topics],
-                }
-                for chapter in curriculum_selection.chapters
-            ],
+            "chapter": chapter.name,
+            "topics": [topic.name for topic in chapter.topics],
         }
     else:
         context["topic"] = request.topic

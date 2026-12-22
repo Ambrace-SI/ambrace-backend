@@ -189,9 +189,7 @@ class ClassInsightService:
         data = InsightInput(
             subject_name=selection.subject_name,
             class_level=selection.class_level,
-            # Every chapter by name: a title such as "Science: 4 chapters"
-            # would tell the generator nothing about what was examined.
-            chapter=", ".join(c.name for c in selection.chapters),
+            chapter=assignment.title,
             topics=[t.name for c in selection.chapters for t in c.topics],
             students=[
                 _evidence(r, student_to_ref[r.student_id], clean) for r in results

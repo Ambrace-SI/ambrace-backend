@@ -50,3 +50,13 @@ def subject(class_level: int, subject_id: str) -> Subject | None:
     if not any(s.id == subject_id for s in class_index(class_level)):
         return None
     return _subject(class_level, subject_id)
+
+
+def ready_subjects(class_level: int) -> list[SubjectSummary]:
+    """The subjects of a class a viva can be held on."""
+    return [s for s in class_index(class_level) if s.status == "ready"]
+
+
+def ready_subject(class_level: int, subject_id: str) -> Subject | None:
+    found = subject(class_level, subject_id)
+    return found if found and found.status == "ready" else None

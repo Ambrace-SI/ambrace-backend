@@ -14,7 +14,7 @@ from app.schemas.viva import CurriculumScopeRequest, CurriculumSelectionRequest
 class AssignmentCreateRequest(BaseModel):
     """What the group is examined on, exactly as a student would pick it.
 
-    curriculum_scope (catalog IDs, one or more chapters) is the current shape.
+    curriculum_scope (one chapter, as catalog IDs) is the current shape.
     curriculum_selection (one chapter, named by the client) stays for apps
     released before it.
     """

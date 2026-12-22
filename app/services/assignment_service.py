@@ -19,7 +19,7 @@ from app.db.assignment_repository import (
 from app.db.group_repository import Group, GroupNotFound, GroupRepository
 from app.db.models import AssignmentRef, VivaSession, new_session_id, utc_now
 from app.db.profile_repository import ProfileRepository, is_educator
-from app.domain.curriculum import CurriculumSelection, scope_label, viva_title
+from app.domain.curriculum import CurriculumSelection
 from app.domain.viva_language import DEFAULT_VIVA_LANGUAGE, VivaLanguage
 from app.schemas.assignment import (
     AssignmentCreateRequest,
@@ -30,7 +30,7 @@ from app.schemas.assignment import (
     StudentReportResponse,
     StudentResultRow,
 )
-from app.schemas.viva import VivaStartRequest
+from app.schemas.viva import CurriculumSelectionRequest, VivaStartRequest
 from app.services.class_summary import summarise
 from app.services.group_service import AccountTypeRequired
 from app.services.viva_service import VivaService
@@ -116,7 +116,7 @@ class AssignmentService:
         assignment = Assignment(
             assignment_id=new_session_id(now),
             group_id=group_id,
-            title=scope_label(selection),
+            title=selection.chapters[0].name,
             curriculum_selection=selection,
             due_on=request.due_on,
             created_at=now,
@@ -128,10 +128,10 @@ class AssignmentService:
     def _selection(
         group: Group, request: AssignmentCreateRequest
     ) -> CurriculumSelection:
-        """The scope to store: whole chapters, named by the catalog when IDs are sent.
+        """The scope to store, named by the catalog when IDs are sent.
 
-        A set viva keeps the chapters as chosen. Each student's spread of
-        topics is drawn when they start, so no two need be alike.
+        A set viva keeps the chapter as chosen. A whole chapter's topics are
+        drawn when each student starts, so no two need be alike.
         """
         if request.curriculum_scope is not None:
             if group.class_level is None:
@@ -299,15 +299,17 @@ class AssignmentService:
         if not await self.groups.is_member(user_id, group_id):
             raise GroupNotFound
         assignment = await self.assignments.get_assignment(group_id, assignment_id)
-        selection = assignment.curriculum_selection
-        # Attached after validation: a set viva may span several chapters, which
-        # a request from a client may not.
+        selection = CurriculumSelectionRequest.model_validate(
+            assignment.curriculum_selection.model_dump()
+        )
         request = VivaStartRequest(
             student_name=student.name,
-            topic=viva_title(selection),
+            # Replaced by the chapter and topics when the request is validated.
+            topic=assignment.title,
             class_level=str(selection.class_level),
+            curriculum_selection=selection,
             language=language,
-        ).model_copy(update={"curriculum_selection": selection})
+        )
         return await self.viva.start_new_viva_session(
             request,
             user_id,

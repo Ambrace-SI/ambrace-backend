@@ -701,11 +701,8 @@ def complete_topics(monkeypatch):
     monkeypatch.setattr(catalog, "subject", lambda level, subject_id: science)
 
 
-def scope(chapter_ids, **chapter_fields):
-    return {
-        "subject_id": "science",
-        "chapters": [{"id": cid, **chapter_fields} for cid in chapter_ids],
-    }
+def scope(chapter_id, **picks):
+    return {"subject_id": "science", "chapter_id": chapter_id, **picks}
 
 
 def start_practice(world, student, **body):
@@ -721,27 +718,25 @@ def stored(world, student, response):
     )
 
 
-def test_a_wide_scope_is_narrowed_to_a_spread_the_examiner_and_record_share(
+def test_a_whole_chapter_is_narrowed_to_topics_the_examiner_and_record_share(
     world, complete_topics
 ):
     from app.curriculum import catalog
 
-    response = start_practice(world, "riya", curriculum_scope=scope(SCIENCE))
+    response = start_practice(world, "riya", curriculum_scope=scope(SCIENCE[1]))
     assert response.status_code == 200, response.text
 
     session = stored(world, "riya", response)
     plan = session.curriculum_selection
-    # Five-minute viva: three ideas, one per chapter, all from the request.
-    # Chapter 1 is outside the CBSE syllabus, has no topics and counts whole.
-    assert len(plan.chapters) == 3
-    assert all(
-        len(chapter.topics) == (0 if chapter.id == SCIENCE[0] else 1)
-        for chapter in plan.chapters
-    )
-    assert {chapter.id for chapter in plan.chapters} <= set(SCIENCE)
-    assert plan.track == "ncert"
+    # Five-minute viva: three ideas, drawn from the chapter's own topics.
+    [chapter] = plan.chapters
+    source = catalog.subject(9, "science").chapter(SCIENCE[1])
+    assert chapter.id == SCIENCE[1]
+    assert len(chapter.topics) == 3
+    assert {t.id for t in chapter.topics} <= {t.id for t in source.active_topics}
     assert plan.catalog_version == catalog.manifest().catalog_version
-    assert session.title == "Science: 4 chapters"
+    # The title is what the student chose, not the topics drawn for them.
+    assert session.title == source.name
     sent = world.llm.create_ephemeral_token.await_args.args[0]
     assert sent.curriculum_selection == plan
     assert sent.curriculum_scope is None
@@ -751,7 +746,7 @@ def test_one_chapter_with_picks_keeps_todays_title_and_topics(world):
     response = start_practice(
         world,
         "riya",
-        curriculum_scope=scope(SCIENCE[1:2], custom_topics=["Stem cells"]),
+        curriculum_scope=scope(SCIENCE[1], custom_topics=["Stem cells"]),
     )
     session = stored(world, "riya", response)
     chapter = session.curriculum_selection.chapters[0]
@@ -763,7 +758,7 @@ def test_one_chapter_with_picks_keeps_todays_title_and_topics(world):
 
 def test_an_unknown_chapter_is_refused_before_a_token_is_minted(world):
     response = start_practice(
-        world, "riya", curriculum_scope=scope(["ch-99-not-in-the-catalog"])
+        world, "riya", curriculum_scope=scope("ch-99-not-in-the-catalog")
     )
     assert response.status_code == 422
     assert "no longer available" in response.json()["detail"]
@@ -794,24 +789,26 @@ def test_a_released_app_choosing_a_whole_chapter_gets_the_catalog_topics(
     assert session.title == "Cell: The Building Block of Life"
 
 
-def test_a_teacher_sets_several_chapters_and_each_student_gets_a_spread(world, group):
+def test_a_teacher_sets_a_chapter_by_id_and_each_student_gets_its_topics(
+    world, group, complete_topics
+):
     created = world.api("teacher").post(
         f"/api/v1/groups/{group}/assignments",
-        json={"curriculum_scope": scope(SCIENCE)},
+        json={"curriculum_scope": scope(SCIENCE[1])},
     )
     assert created.status_code == 201, created.text
     viva = created.json()
-    assert viva["title"] == "Science: 4 chapters"
-    # The set viva keeps whole chapters; the spread is drawn per student.
-    assert [c["id"] for c in viva["curriculum_selection"]["chapters"]] == SCIENCE
-    assert all(not c["topics"] for c in viva["curriculum_selection"]["chapters"])
+    assert viva["title"] == "Cell: The Building Block of Life"
+    # The set viva keeps the whole chapter; topics are drawn per student.
+    [chapter] = viva["curriculum_selection"]["chapters"]
+    assert (chapter["id"], chapter["topics"]) == (SCIENCE[1], [])
 
     for student in ("riya", "aman"):
         started = start(world, student, group, viva["assignment_id"])
         assert started.status_code == 200, started.text
-        plan = stored(world, student, started).curriculum_selection
-        assert len(plan.chapters) == 3
-        assert {c.id for c in plan.chapters} <= set(SCIENCE)
+        [planned] = stored(world, student, started).curriculum_selection.chapters
+        assert planned.id == SCIENCE[1]
+        assert len(planned.topics) == 3
 
 
 def test_a_set_viva_needs_one_scope_and_valid_ids(world, group):
@@ -821,11 +818,14 @@ def test_a_set_viva_needs_one_scope_and_valid_ids(world, group):
     assert post({}).status_code == 422
     assert (
         post(
-            {"curriculum_scope": scope(SCIENCE), "curriculum_selection": selection()}
+            {
+                "curriculum_scope": scope(SCIENCE[1]),
+                "curriculum_selection": selection(),
+            }
         ).status_code
         == 422
     )
-    assert post({"curriculum_scope": scope(["ch-99-nope"])}).status_code == 422
+    assert post({"curriculum_scope": scope("ch-99-nope")}).status_code == 422
 
 
 def test_a_whole_chapter_stays_whole_until_its_real_topics_are_imported(
@@ -843,7 +843,6 @@ def test_a_whole_chapter_stays_whole_until_its_real_topics_are_imported(
     chapter = session.curriculum_selection.chapters[0]
     assert chapter.name == "Cell: The Building Block of Life"
     assert chapter.topics == []
-    assert session.curriculum_selection.track == "ncert"
 
 
 @pytest.mark.parametrize(
@@ -857,7 +856,7 @@ def test_a_whole_chapter_stays_whole_until_its_real_topics_are_imported(
 def test_a_set_viva_stored_before_this_change_is_planned_from_the_catalog(
     world, group, complete_topics, picked, expected
 ):
-    """Stored with the old shape and no track: it must start, draw its topics
+    """Stored with the old shape: it must start, draw its topics
     from the catalog, and keep any topics the teacher picked."""
     viva = set_viva(
         world,
@@ -869,7 +868,6 @@ def test_a_set_viva_stored_before_this_change_is_planned_from_the_catalog(
     started = start(world, "riya", group, viva["assignment_id"])
     assert started.status_code == 200, started.text
     plan = stored(world, "riya", started).curriculum_selection
-    assert plan.track == "ncert"
     assert plan.chapters[0].name == "Cell: The Building Block of Life"
     topic_ids = [t.id for t in plan.chapters[0].topics]
     assert len(topic_ids) == len(expected)
@@ -878,8 +876,8 @@ def test_a_set_viva_stored_before_this_change_is_planned_from_the_catalog(
         assert topic_ids == expected
 
 
-def test_a_set_viva_stored_before_tracks_existed_still_starts(world, group):
-    viva = set_viva(world, group)  # the old shape, one chapter, no track
+def test_a_set_viva_the_catalog_does_not_know_still_starts(world, group):
+    viva = set_viva(world, group)  # the old shape, a chapter ID of the app's own
     started = start(world, "riya", group, viva["assignment_id"])
     assert started.status_code == 200, started.text
     plan = stored(world, "riya", started).curriculum_selection
