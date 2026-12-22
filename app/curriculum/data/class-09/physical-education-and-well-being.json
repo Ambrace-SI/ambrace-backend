@@ -1,0 +1,152 @@
+{
+  "id": "physical-education-and-well-being",
+  "name": "Physical Education and Well-being",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Physical Education and Well-being",
+      "chapters": [
+        {
+          "id": "ch-01-physical-education-and-well-being",
+          "name": "Physical Education and Well-being",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-history-and-culture-of-physical-education-in-india",
+          "name": "History and Culture of Physical Education in India",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-careers-in-physical-education",
+          "name": "Careers in Physical Education",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-fitness-and-its-components",
+          "name": "Fitness and its Components",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-understanding-our-body",
+          "name": "Understanding Our Body",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-cardiorespiratory-system",
+          "name": "Cardiorespiratory System",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-growth-development-and-maturation",
+          "name": "Growth, Development, and Maturation",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-first-aid",
+          "name": "First Aid",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-olympic-values",
+          "name": "Olympic Values",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-the-ancient-olympic-games",
+          "name": "The Ancient Olympic Games",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-the-modern-olympic-games",
+          "name": "The Modern Olympic Games",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-sports-and-inclusivity",
+          "name": "Sports and Inclusivity",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-sports-and-disability",
+          "name": "Sports and Disability",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-disability-etiquettes-respecting-everyone-with-dignity",
+          "name": "Disability Etiquettes: Respecting Everyone with Dignity",
+          "number": 14,
+          "topics": []
+        },
+        {
+          "id": "ch-15-young-athlete",
+          "name": "Young Athlete",
+          "number": 15,
+          "topics": []
+        },
+        {
+          "id": "ch-16-women-in-sports",
+          "name": "Women in Sports",
+          "number": 16,
+          "topics": []
+        },
+        {
+          "id": "ch-17-age-is-just-a-number",
+          "name": "Age is Just a Number",
+          "number": 17,
+          "topics": []
+        },
+        {
+          "id": "ch-18-indigenous-martial-arts-and-sport",
+          "name": "Indigenous Martial Arts and Sport",
+          "number": 18,
+          "topics": []
+        },
+        {
+          "id": "ch-19-combat-sports",
+          "name": "Combat Sports",
+          "number": 19,
+          "topics": []
+        },
+        {
+          "id": "ch-20-outdoor-sports",
+          "name": "Outdoor Sports",
+          "number": 20,
+          "topics": []
+        },
+        {
+          "id": "ch-21-samagra-sv-sthya-yoga-for-holistic-health",
+          "name": "Samagra Svāsthya (Yoga for Holistic Health)",
+          "number": 21,
+          "topics": []
+        },
+        {
+          "id": "ch-22-yogamaya-j-vana-lifestyle-for-holistic-health",
+          "name": "Yogamaya Jīvana (Lifestyle for Holistic Health)",
+          "number": 22,
+          "topics": []
+        },
+        {
+          "id": "ch-23-yoga-for-personal-excellence",
+          "name": "Yoga for Personal Excellence",
+          "number": 23,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

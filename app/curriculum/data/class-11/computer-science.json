@@ -1,0 +1,195 @@
+{
+  "id": "computer-science",
+  "name": "Computer Science",
+  "streams": [
+    "science",
+    "commerce"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Computer Science",
+      "chapters": [
+        {
+          "id": "ch-01-computer-system",
+          "name": "Computer System",
+          "number": 1,
+          "topics": [
+            {
+              "id": "hardware-and-software",
+              "name": "Hardware and software",
+              "difficulty": null
+            },
+            {
+              "id": "memory",
+              "name": "Memory",
+              "difficulty": null
+            },
+            {
+              "id": "input-and-output-devices",
+              "name": "Input and output devices",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-02-encoding-schemes-and-number-system",
+          "name": "Encoding Schemes and Number System",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-emerging-trends",
+          "name": "Emerging Trends",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-introduction-to-problem-solving",
+          "name": "Introduction to Problem Solving",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-getting-started-with-python",
+          "name": "Getting Started with Python",
+          "number": 5,
+          "topics": [
+            {
+              "id": "variables",
+              "name": "Variables",
+              "difficulty": null
+            },
+            {
+              "id": "data-types",
+              "name": "Data types",
+              "difficulty": null
+            },
+            {
+              "id": "operators",
+              "name": "Operators",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-06-flow-of-control",
+          "name": "Flow of Control",
+          "number": 6,
+          "topics": [
+            {
+              "id": "conditional-statements",
+              "name": "Conditional statements",
+              "difficulty": null
+            },
+            {
+              "id": "loops",
+              "name": "Loops",
+              "difficulty": null
+            },
+            {
+              "id": "loop-control",
+              "name": "Loop control",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-07-functions",
+          "name": "Functions",
+          "number": 7,
+          "topics": [
+            {
+              "id": "function-parameters",
+              "name": "Function parameters",
+              "difficulty": null
+            },
+            {
+              "id": "return-values",
+              "name": "Return values",
+              "difficulty": null
+            },
+            {
+              "id": "scope",
+              "name": "Scope",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-08-strings",
+          "name": "Strings",
+          "number": 8,
+          "topics": [
+            {
+              "id": "string-indexing",
+              "name": "String indexing",
+              "difficulty": null
+            },
+            {
+              "id": "string-methods",
+              "name": "String methods",
+              "difficulty": null
+            },
+            {
+              "id": "string-slicing",
+              "name": "String slicing",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-09-lists",
+          "name": "Lists",
+          "number": 9,
+          "topics": [
+            {
+              "id": "list-operations",
+              "name": "List operations",
+              "difficulty": null
+            },
+            {
+              "id": "list-methods",
+              "name": "List methods",
+              "difficulty": null
+            },
+            {
+              "id": "traversal",
+              "name": "Traversal",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-10-tuples-and-dictionaries",
+          "name": "Tuples and Dictionaries",
+          "number": 10,
+          "topics": [
+            {
+              "id": "tuple-operations",
+              "name": "Tuple operations",
+              "difficulty": null
+            },
+            {
+              "id": "dictionary-keys-and-values",
+              "name": "Dictionary keys and values",
+              "difficulty": null
+            },
+            {
+              "id": "dictionary-methods",
+              "name": "Dictionary methods",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-11-societal-impact",
+          "name": "Societal Impact",
+          "number": 11,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

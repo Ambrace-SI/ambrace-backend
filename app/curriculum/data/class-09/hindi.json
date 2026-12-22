@@ -1,0 +1,86 @@
+{
+  "id": "hindi",
+  "name": "Hindi",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Hindi",
+      "chapters": [
+        {
+          "id": "ch-01-lesson-2a74c11c1f4d",
+          "name": "दो बैलों की कथा",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-lesson-4376ae2dad2a",
+          "name": "क्या लिखूँ?",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-lesson-53df8bc1614a",
+          "name": "संवादहीन",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-lesson-da8c1d1b1865",
+          "name": "ऐसी भी बातें होती हैं (लता मंगेशकर से साक्षात्कार)",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-lesson-be80def616f1",
+          "name": "आखिरी चट्टान तक",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-lesson-eb5f2fb4a225",
+          "name": "रीढ़ की हड्डी",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-lesson-77ff8502016a",
+          "name": "मैं और मेरा देश",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-lesson-dbf114af04d9",
+          "name": "पद",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-lesson-d0a2c5f3258d",
+          "name": "राम-लक्ष्मण-परशुराम संवाद",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-lesson-ea8426dfcf79",
+          "name": "भारति, जय, विजयकरो!",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-lesson-1b247342a87a",
+          "name": "झाँसी की रानी",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-lesson-7b92dd0961ca",
+          "name": "घर की याद",
+          "number": 12,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

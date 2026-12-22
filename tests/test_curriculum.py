@@ -135,7 +135,13 @@ def test_selection_is_persisted_without_losing_topics(monkeypatch):
         VivaService(llm, repository).start_new_viva_session(selection_request(), "user")
     )
     saved = repository.create_session.await_args.args[0]
-    assert saved.curriculum_selection.model_dump() == CURRICULUM_SELECTION
+    # The chapter is in the server's catalog, so the record carries the
+    # server's catalog revision; the student's picks are untouched.
+    from app.curriculum import catalog
+
+    assert saved.curriculum_selection.model_dump() == CURRICULUM_SELECTION | {
+        "catalog_version": catalog.manifest().catalog_version
+    }
 
 
 def test_entire_chapter_remains_supported():

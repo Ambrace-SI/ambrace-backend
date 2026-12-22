@@ -1,0 +1,789 @@
+{
+  "id": "hindi-course-a",
+  "name": "Hindi Course-A",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Hindi Course-A",
+      "chapters": [
+        {
+          "id": "ch-01-lesson-2c997efd8e35",
+          "name": "पद — सूरदास",
+          "number": 1,
+          "topics": [
+            {
+              "id": "t-1-a",
+              "name": "कवि परिचय",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-b",
+              "name": "भ्रमरगीत प्रसंग",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-c",
+              "name": "पदों का भाव (चारों पद)",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-d",
+              "name": "गोपियों का वाक्चातुर्य और चरित्र",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-e",
+              "name": "काव्य-सौंदर्य / शिल्प",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-02-lesson-d0a2c5f3258d",
+          "name": "राम-लक्ष्मण-परशुराम संवाद",
+          "number": 2,
+          "topics": [
+            {
+              "id": "t-2-a",
+              "name": "कवि परिचय",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-b",
+              "name": "प्रसंग",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-c",
+              "name": "संवाद का भाव",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-d",
+              "name": "पात्रों का स्वभाव",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-e",
+              "name": "काव्य-सौंदर्य / शिल्प",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-03-lesson-a9b1fd876983",
+          "name": "आत्मकथ्य",
+          "number": 3,
+          "topics": [
+            {
+              "id": "t-3-a",
+              "name": "कवि परिचय",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-b",
+              "name": "कविता की पृष्ठभूमि",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-c",
+              "name": "कविता का भाव",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-d",
+              "name": "काव्य-सौंदर्य / शिल्प",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-04-lesson-8ea8115b4d95",
+          "name": "उत्साह",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-lesson-cd43d23827d3",
+          "name": "अट नहीं रही है",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-lesson-b4a9d98bfecf",
+          "name": "यह दंतुरित मुस्कान",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-lesson-74a41ac7431c",
+          "name": "फसल",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-lesson-9eb171bd4657",
+          "name": "संगतकार",
+          "number": 8,
+          "topics": [
+            {
+              "id": "t-6-a",
+              "name": "कवि परिचय",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-b",
+              "name": "संगतकार की भूमिका",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-c",
+              "name": "संगीत के पारिभाषिक शब्द",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-d",
+              "name": "काव्य-सौंदर्य / शिल्प",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-09-lesson-217f9c6d9ac3",
+          "name": "नेताजी का चश्मा",
+          "number": 9,
+          "topics": [
+            {
+              "id": "t-7-a",
+              "name": "लेखक परिचय",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-b",
+              "name": "कहानी का कथानक",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-c",
+              "name": "पात्र-चित्रण",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-d",
+              "name": "प्रतीक और संदेश",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-e",
+              "name": "भाषा-शैली",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-10-lesson-2b541830e482",
+          "name": "बालगोबिन भगत",
+          "number": 10,
+          "topics": [
+            {
+              "id": "t-8-a",
+              "name": "लेखक परिचय",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-b",
+              "name": "भगत का व्यक्तित्व और वेशभूषा",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-c",
+              "name": "भगत का संगीत और ऋतुएँ",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-d",
+              "name": "सामाजिक रूढ़ियों पर प्रहार",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-e",
+              "name": "गंगा-स्नान और अंत",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-f",
+              "name": "विधा और भाषा-शैली",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-11-lesson-beca0afb104f",
+          "name": "लखनवी अंदाज़",
+          "number": 11,
+          "topics": [
+            {
+              "id": "t-9-a",
+              "name": "लेखक परिचय",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9-b",
+              "name": "घटनाक्रम",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9-c",
+              "name": "व्यंग्य और संदेश",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9-d",
+              "name": "पात्र-चित्रण",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9-e",
+              "name": "भाषा-शैली",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-12-lesson-eed6aeb30758",
+          "name": "एक कहानी यह भी",
+          "number": 12,
+          "topics": [
+            {
+              "id": "t-10-a",
+              "name": "लेखिका परिचय",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-10-b",
+              "name": "पिता का व्यक्तित्व",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-10-c",
+              "name": "माँ और परिवार",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-10-d",
+              "name": "पड़ोस-कल्चर",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-10-e",
+              "name": "शीला अग्रवाल का प्रभाव",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-10-f",
+              "name": "स्वतंत्रता आंदोलन में भागीदारी (1946-47)",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-10-g",
+              "name": "भाषा-शैली",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-13-lesson-ef8b54c2297e",
+          "name": "नौबतखाने में इबादत",
+          "number": 13,
+          "topics": [
+            {
+              "id": "t-11-a",
+              "name": "लेखक परिचय",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-11-b",
+              "name": "बिस्मिल्ला खाँ का बचपन और परिवार",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-11-c",
+              "name": "शहनाई और संगीत-साधना",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-11-d",
+              "name": "धर्म और संस्कृति",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-11-e",
+              "name": "व्यक्तित्व",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-11-f",
+              "name": "भाषा-शैली",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-14-lesson-474fefbd6485",
+          "name": "संस्कृति",
+          "number": 14,
+          "topics": [
+            {
+              "id": "t-12-a",
+              "name": "लेखक परिचय",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-12-b",
+              "name": "सभ्यता और संस्कृति की परिभाषा",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-12-c",
+              "name": "आविष्कार की प्रेरणाएँ",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-12-d",
+              "name": "असंस्कृति और संस्कृति का बँटवारा",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-12-e",
+              "name": "भाषा-शैली",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-15-lesson-c7640806f9b8",
+          "name": "माता का अँचल",
+          "number": 15,
+          "topics": [
+            {
+              "id": "t-1-a",
+              "name": "लेखक परिचय",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-b",
+              "name": "पिता-पुत्र संबंध",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-c",
+              "name": "माँ का वात्सल्य",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-d",
+              "name": "बच्चों के खेल और ग्राम्य संस्कृति",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-e",
+              "name": "घटनाएँ",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-f",
+              "name": "भाषा-शैली",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-16-lesson-6260ba598059",
+          "name": "साना-साना हाथ जोड़ि",
+          "number": 16,
+          "topics": [
+            {
+              "id": "t-2-a",
+              "name": "लेखिका परिचय",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-b",
+              "name": "गंतोक और प्रार्थना",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-c",
+              "name": "यात्रा के पड़ाव",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-d",
+              "name": "जितेन नार्गे: कुशल गाइड",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-e",
+              "name": "हिमालय के रूप और लेखिका की अनुभूति",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-f",
+              "name": "श्रम और जीवन का यथार्थ",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-g",
+              "name": "पर्यावरण और प्रदूषण",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-h",
+              "name": "सीमा पर फ़ौजी",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-i",
+              "name": "भाषा-शैली",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-17-lesson-c4799e6ebe89",
+          "name": "मैं क्यों लिखता हूँ?",
+          "number": 17,
+          "topics": [
+            {
+              "id": "t-3-a",
+              "name": "लेखक परिचय",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-b",
+              "name": "लिखने के कारण",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-c",
+              "name": "अनुभव बनाम अनुभूति",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-d",
+              "name": "हिरोशिमा प्रसंग",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-e",
+              "name": "विज्ञान का दुरुपयोग और नागरिक की भूमिका",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-f",
+              "name": "‘हिरोशिमा’ कविता (पाठ के अंत में दी गई)",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apathit",
+      "name": "अपठित बोध",
+      "chapters": [
+        {
+          "id": "apathit-apathit-bodh",
+          "name": "अपठित बोध (अपठित गद्यांश और काव्यांश)",
+          "number": 18,
+          "topics": []
+        }
+      ]
+    },
+    {
+      "id": "rachnatmak-lekhan",
+      "name": "रचनात्मक लेखन",
+      "chapters": [
+        {
+          "id": "rachnatmak-lekhan-01-anuchchhed-lekhan",
+          "name": "अनुच्छेद लेखन",
+          "number": 19,
+          "topics": []
+        },
+        {
+          "id": "rachnatmak-lekhan-02-patra-lekhan",
+          "name": "पत्र लेखन (औपचारिक या अनौपचारिक)",
+          "number": 20,
+          "topics": []
+        },
+        {
+          "id": "rachnatmak-lekhan-03-swavritt-lekhan",
+          "name": "स्ववृत्त लेखन",
+          "number": 21,
+          "topics": []
+        },
+        {
+          "id": "rachnatmak-lekhan-04-email-lekhan",
+          "name": "ई-मेल लेखन",
+          "number": 22,
+          "topics": []
+        },
+        {
+          "id": "rachnatmak-lekhan-05-vigyapan-lekhan",
+          "name": "विज्ञापन लेखन",
+          "number": 23,
+          "topics": []
+        },
+        {
+          "id": "rachnatmak-lekhan-06-sandesh-lekhan",
+          "name": "संदेश लेखन",
+          "number": 24,
+          "topics": []
+        }
+      ]
+    },
+    {
+      "id": "vyakaran",
+      "name": "व्याकरण",
+      "chapters": [
+        {
+          "id": "vyakaran-01-rachna-ke-aadhar-par-vakya-bhed",
+          "name": "रचना के आधार पर वाक्य भेद",
+          "number": 25,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "वाक्य और उसके अंग",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "रचना के आधार पर वाक्य के तीन भेद",
+              "difficulty": null,
+              "subtopics": [
+                "सरल (साधारण) वाक्य",
+                "संयुक्त वाक्य",
+                "मिश्र वाक्य"
+              ]
+            },
+            {
+              "id": "t-3",
+              "name": "आश्रित उपवाक्य के भेद (मिश्र वाक्य में)",
+              "difficulty": null,
+              "subtopics": [
+                "संज्ञा आश्रित उपवाक्य",
+                "विशेषण आश्रित उपवाक्य",
+                "क्रियाविशेषण आश्रित उपवाक्य"
+              ]
+            },
+            {
+              "id": "t-4",
+              "name": "वाक्य रूपांतरण के नियम",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "सामान्य भूलें",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "vyakaran-02-vachya",
+          "name": "वाच्य",
+          "number": 26,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "वाच्य की परिभाषा",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "वाच्य के तीन भेद",
+              "difficulty": null,
+              "subtopics": [
+                "कर्तृवाच्य",
+                "कर्मवाच्य",
+                "भाववाच्य"
+              ]
+            },
+            {
+              "id": "t-3",
+              "name": "वाच्य परिवर्तन के नियम",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "पहचान के संकेत",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "vyakaran-03-pad-parichay",
+          "name": "पद परिचय",
+          "number": 27,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "पद और पद परिचय",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "किस पद में क्या बताना है",
+              "difficulty": null,
+              "subtopics": [
+                "संज्ञा",
+                "सर्वनाम",
+                "विशेषण",
+                "क्रिया",
+                "क्रियाविशेषण",
+                "अव्यय के अन्य भेद"
+              ]
+            },
+            {
+              "id": "t-3",
+              "name": "उत्तर लिखने का क्रम",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "vyakaran-04-alankar",
+          "name": "अलंकार (अर्थालंकार)",
+          "number": 28,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "अलंकार: परिचय",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "उपमा",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "रूपक",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "उत्प्रेक्षा",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "अतिशयोक्ति",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "मानवीकरण",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "अंतर पहचानना",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "topics_complete": true
+}

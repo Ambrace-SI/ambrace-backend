@@ -1,0 +1,75 @@
+{
+  "id": "applied-mathematics",
+  "name": "Applied Mathematics",
+  "streams": [
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Applied Mathematics",
+      "chapters": [
+        {
+          "id": "ch-01-numbers-quantification-and-numerical-applications",
+          "name": "Numbers, Quantification and Numerical Applications",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-algebra",
+          "name": "Algebra",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-calculus",
+          "name": "Calculus",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-permutations-and-combinations-probability",
+          "name": "Permutations and Combinations & Probability",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-descriptive-statistics",
+          "name": "Descriptive Statistics",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-financial-mathematics",
+          "name": "Financial Mathematics",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-coordinate-geometry",
+          "name": "Coordinate Geometry",
+          "number": 7,
+          "topics": [
+            {
+              "id": "cartesian-plane",
+              "name": "Cartesian plane",
+              "difficulty": null
+            },
+            {
+              "id": "distance-formula",
+              "name": "Distance formula",
+              "difficulty": null
+            },
+            {
+              "id": "section-formula",
+              "name": "Section formula",
+              "difficulty": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

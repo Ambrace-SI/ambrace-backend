@@ -1,0 +1,74 @@
+{
+  "id": "hindi",
+  "name": "Hindi",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Hindi",
+      "chapters": [
+        {
+          "id": "ch-01-lesson-034213ef77d5",
+          "name": "स्वदेश",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-lesson-105e1690e8cb",
+          "name": "दो गौरैया",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-lesson-dfdcbf0fb662",
+          "name": "एक आशीर्वाद",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-lesson-eb09dcf22ed2",
+          "name": "हरिद्वार",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-lesson-467db8953273",
+          "name": "कबीर के दोहे",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-lesson-0ed9d83e53ba",
+          "name": "एक टोकरी भर मिट्टी",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-lesson-eef428d96b48",
+          "name": "मत बाँधो",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-lesson-1dbb456adc69",
+          "name": "नए मेहमान",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-lesson-105458010c0e",
+          "name": "आदमी का अनुपात",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-lesson-97a89ecdd034",
+          "name": "तरुण के स्वप्न",
+          "number": 10,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

@@ -21,6 +21,7 @@ from app.db.profile_repository import (
 )
 from app.domain.viva_language import VivaLanguage
 from app.schemas.text import reject_control_characters
+from app.schemas.viva import CurriculumId
 
 _SEPARATORS = re.compile(r"[ ().-]")
 _INDIAN_MOBILE = re.compile(r"0?([6-9][0-9]{9})")
@@ -74,6 +75,16 @@ class ProfileUpdateRequest(BaseModel):
     # Left out (or null) keeps the saved language, so an older app that does
     # not send it cannot reset it.
     preferred_language: VivaLanguage | None = None
+    # A display filter, so only its shape is checked: the apps ignore IDs the
+    # catalog lacks. Left out (or null) keeps the saved list, like the language.
+    subject_ids: list[CurriculumId] | None = Field(default=None, max_length=12)
+
+    @field_validator("subject_ids", mode="after")
+    @classmethod
+    def unique_subjects(cls, value: list[str] | None) -> list[str] | None:
+        if value is not None and len(set(value)) != len(value):
+            raise ValueError("subject_ids must be unique")
+        return value
 
     @field_validator("phone_number", mode="after")
     @classmethod
@@ -98,6 +109,8 @@ class ProfileUpdateRequest(BaseModel):
             raise ValueError("class_level is required for a student")
         if self.account_type != "student" and self.class_level is not None:
             raise ValueError("class_level applies only to a student")
+        if self.account_type != "student" and self.subject_ids:
+            raise ValueError("subject_ids applies only to a student")
         return self
 
     @field_validator("school_name", "school_address", mode="after")
@@ -127,8 +140,30 @@ class ProfileResponse(BaseModel):
     school_name: str | None
     school_address: str | None
     preferred_language: VivaLanguage
+    subject_ids: list[str]
     created_at: datetime.datetime
     updated_at: datetime.datetime
+
+
+class SubjectOption(BaseModel):
+    """A subject a student of this class can be examined on."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    name: str
+    streams: list[str]
+
+
+class CurriculumForMe(BaseModel):
+    """What the apps need to offer subjects without another request.
+
+    catalog_version tells an app whether the chapters and topics it has
+    stored on the device are still current.
+    """
+
+    catalog_version: str
+    subjects: list[SubjectOption]
 
 
 class MeResponse(BaseModel):
@@ -137,3 +172,5 @@ class MeResponse(BaseModel):
     user_id: str
     onboarding_complete: bool
     profile: ProfileResponse | None
+    # Only for a student, whose class decides the subjects.
+    curriculum: CurriculumForMe | None = None

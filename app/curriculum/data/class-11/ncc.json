@@ -1,0 +1,204 @@
+{
+  "id": "ncc",
+  "name": "NCC",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "NCC",
+      "chapters": [
+        {
+          "id": "ch-01-the-ncc",
+          "name": "The NCC",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-national-integration-and-awareness",
+          "name": "National Integration and Awareness",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-drill",
+          "name": "Drill",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-weapon-training",
+          "name": "Weapon Training",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-personality-development-and-leadership",
+          "name": "Personality Development and Leadership",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-disaster-management-and-civil-affairs",
+          "name": "Disaster Management and Civil Affairs",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-social-awareness-and-community-development",
+          "name": "Social Awareness and Community Development",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-health-and-hygiene",
+          "name": "Health and Hygiene",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-adventure-and-obstacle-training",
+          "name": "Adventure and Obstacle Training",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-environment-awareness-and-conservation",
+          "name": "Environment Awareness and Conservation",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-army-armed-forces",
+          "name": "Army — Armed Forces",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-army-map-reading",
+          "name": "Army — Map Reading",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-army-field-craft-and-battle-craft",
+          "name": "Army — Field Craft and Battle Craft",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-army-introduction-to-infantry-weapons-and-equipment",
+          "name": "Army — Introduction to Infantry Weapons and Equipment",
+          "number": 14,
+          "topics": []
+        },
+        {
+          "id": "ch-15-army-military-history",
+          "name": "Army — Military History",
+          "number": 15,
+          "topics": []
+        },
+        {
+          "id": "ch-16-army-communication",
+          "name": "Army — Communication",
+          "number": 16,
+          "topics": []
+        },
+        {
+          "id": "ch-17-navy-naval-orientation-and-service-subjects",
+          "name": "Navy — Naval Orientation and Service Subjects",
+          "number": 17,
+          "topics": []
+        },
+        {
+          "id": "ch-18-navy-naval-communication",
+          "name": "Navy — Naval Communication",
+          "number": 18,
+          "topics": []
+        },
+        {
+          "id": "ch-19-navy-seamanship",
+          "name": "Navy — Seamanship",
+          "number": 19,
+          "topics": []
+        },
+        {
+          "id": "ch-20-navy-rigging",
+          "name": "Navy — Rigging",
+          "number": 20,
+          "topics": []
+        },
+        {
+          "id": "ch-21-navy-boat-work",
+          "name": "Navy — Boat Work",
+          "number": 21,
+          "topics": []
+        },
+        {
+          "id": "ch-22-navy-ship-and-boat-modeling",
+          "name": "Navy — Ship and Boat Modeling",
+          "number": 22,
+          "topics": []
+        },
+        {
+          "id": "ch-23-navy-search-and-rescue",
+          "name": "Navy — Search and Rescue",
+          "number": 23,
+          "topics": []
+        },
+        {
+          "id": "ch-24-air-force-general-service-knowledge",
+          "name": "Air Force — General Service Knowledge",
+          "number": 24,
+          "topics": []
+        },
+        {
+          "id": "ch-25-air-force-principles-of-flight",
+          "name": "Air Force — Principles of Flight",
+          "number": 25,
+          "topics": []
+        },
+        {
+          "id": "ch-26-air-force-airmanship",
+          "name": "Air Force — Airmanship",
+          "number": 26,
+          "topics": []
+        },
+        {
+          "id": "ch-27-air-force-aero-engines",
+          "name": "Air Force — Aero Engines",
+          "number": 27,
+          "topics": []
+        },
+        {
+          "id": "ch-28-air-force-air-frames",
+          "name": "Air Force — Air Frames",
+          "number": 28,
+          "topics": []
+        },
+        {
+          "id": "ch-29-air-force-instruments",
+          "name": "Air Force — Instruments",
+          "number": 29,
+          "topics": []
+        },
+        {
+          "id": "ch-30-air-force-aircraft-particulars",
+          "name": "Air Force — Aircraft Particulars",
+          "number": 30,
+          "topics": []
+        },
+        {
+          "id": "ch-31-air-force-aero-modeling",
+          "name": "Air Force — Aero-modeling",
+          "number": 31,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

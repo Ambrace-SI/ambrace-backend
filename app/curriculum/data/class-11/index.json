@@ -1,0 +1,306 @@
+{
+  "subjects": [
+    {
+      "id": "mathematics",
+      "name": "Mathematics",
+      "streams": [
+        "science",
+        "commerce",
+        "humanities"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "accountancy",
+      "name": "Accountancy",
+      "streams": [
+        "commerce"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "applied-mathematics",
+      "name": "Applied Mathematics",
+      "streams": [
+        "commerce",
+        "humanities"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "biology",
+      "name": "Biology",
+      "streams": [
+        "science"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "biotechnology",
+      "name": "Biotechnology",
+      "streams": [
+        "science"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "business-studies",
+      "name": "Business Studies",
+      "streams": [
+        "commerce"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "chemistry",
+      "name": "Chemistry",
+      "streams": [
+        "science"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "computer-science",
+      "name": "Computer Science",
+      "streams": [
+        "science",
+        "commerce"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "dance",
+      "name": "Dance",
+      "streams": [
+        "science",
+        "commerce",
+        "humanities"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "economics",
+      "name": "Economics",
+      "streams": [
+        "science",
+        "commerce",
+        "humanities"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "engineering-graphics",
+      "name": "Engineering Graphics",
+      "streams": [
+        "science"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "english-core",
+      "name": "English Core",
+      "streams": [
+        "science",
+        "commerce",
+        "humanities"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "english-elective",
+      "name": "English Elective",
+      "streams": [
+        "science",
+        "commerce",
+        "humanities"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "entrepreneurship",
+      "name": "Entrepreneurship",
+      "streams": [
+        "commerce",
+        "humanities"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "fine-arts",
+      "name": "Fine Arts",
+      "streams": [
+        "science",
+        "commerce",
+        "humanities"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "geography",
+      "name": "Geography",
+      "streams": [
+        "science",
+        "humanities"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "hindi-core",
+      "name": "Hindi Core",
+      "streams": [
+        "science",
+        "commerce",
+        "humanities"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "hindi-elective",
+      "name": "Hindi Elective",
+      "streams": [
+        "science",
+        "commerce",
+        "humanities"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "history",
+      "name": "History",
+      "streams": [
+        "humanities"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "home-science",
+      "name": "Home Science",
+      "streams": [
+        "science",
+        "humanities"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "informatics-practices",
+      "name": "Informatics Practices",
+      "streams": [
+        "science",
+        "commerce",
+        "humanities"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "knowledge-tradition-practices-india",
+      "name": "Knowledge Tradition - Practices India",
+      "streams": [
+        "humanities"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "legal-studies",
+      "name": "Legal Studies",
+      "streams": [
+        "commerce",
+        "humanities"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "ncc",
+      "name": "NCC",
+      "streams": [
+        "science",
+        "commerce",
+        "humanities"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "physical-education",
+      "name": "Physical Education",
+      "streams": [
+        "science",
+        "commerce",
+        "humanities"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "physics",
+      "name": "Physics",
+      "streams": [
+        "science"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "political-science",
+      "name": "Political Science",
+      "streams": [
+        "humanities"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "psychology",
+      "name": "Psychology",
+      "streams": [
+        "science",
+        "commerce",
+        "humanities"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "sanskrit-core",
+      "name": "Sanskrit Core",
+      "streams": [
+        "science",
+        "commerce",
+        "humanities"
+      ],
+      "status": "unscoped"
+    },
+    {
+      "id": "sanskrit-elective",
+      "name": "Sanskrit Elective",
+      "streams": [
+        "science",
+        "commerce",
+        "humanities"
+      ],
+      "status": "unscoped"
+    },
+    {
+      "id": "sociology",
+      "name": "Sociology",
+      "streams": [
+        "humanities"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "urdu-core",
+      "name": "Urdu Core",
+      "streams": [
+        "science",
+        "commerce",
+        "humanities"
+      ],
+      "status": "unscoped"
+    },
+    {
+      "id": "urdu-elective",
+      "name": "Urdu Elective",
+      "streams": [
+        "science",
+        "commerce",
+        "humanities"
+      ],
+      "status": "unscoped"
+    }
+  ]
+}

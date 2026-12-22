@@ -1,0 +1,128 @@
+{
+  "id": "arts",
+  "name": "Arts",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Arts",
+      "chapters": [
+        {
+          "id": "ch-01-bringing-words-alive-play-reading",
+          "name": "Bringing Words Alive — Play Reading",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-one-stage-many-scripts",
+          "name": "One Stage, Many Scripts",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-from-page-to-stage",
+          "name": "From Page to Stage",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-applause-and-advice",
+          "name": "Applause and Advice",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-discovering-the-elements-of-music",
+          "name": "Discovering the Elements of Music",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-musical-instruments",
+          "name": "Musical Instruments",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-indian-classical-music",
+          "name": "Indian Classical Music",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-inspiration-and-imagination",
+          "name": "Inspiration and Imagination",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-my-world-of-music",
+          "name": "My World of Music",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-inner-dynamics-of-dance",
+          "name": "Inner Dynamics of Dance",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-pan-indian-dance-forms",
+          "name": "Pan Indian Dance Forms",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-dance-for-well-being",
+          "name": "Dance for Well-being",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-innovation-inclusivity-and-inspiring-change",
+          "name": "Innovation, Inclusivity and Inspiring Change",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-a-presentation-of-dance-and-choreography",
+          "name": "A Presentation of Dance and Choreography",
+          "number": 14,
+          "topics": []
+        },
+        {
+          "id": "ch-15-elements-and-principles-of-visual-art-and-design",
+          "name": "Elements and Principles of Visual Art and Design",
+          "number": 15,
+          "topics": []
+        },
+        {
+          "id": "ch-16-still-life-in-colour",
+          "name": "Still Life in Colour",
+          "number": 16,
+          "topics": []
+        },
+        {
+          "id": "ch-17-people-in-places",
+          "name": "People in Places",
+          "number": 17,
+          "topics": []
+        },
+        {
+          "id": "ch-18-arts-of-the-people-with-the-people-for-the-people",
+          "name": "Arts of the People, With the People, For the People",
+          "number": 18,
+          "topics": []
+        },
+        {
+          "id": "ch-19-campaign-for-art-awareness",
+          "name": "Campaign for Art Awareness",
+          "number": 19,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

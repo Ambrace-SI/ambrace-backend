@@ -1,0 +1,324 @@
+{
+  "id": "physics",
+  "name": "Physics",
+  "streams": [
+    "science"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Physics",
+      "chapters": [
+        {
+          "id": "ch-01-electric-charges-and-fields",
+          "name": "Electric Charges and Fields",
+          "number": 1,
+          "topics": [
+            {
+              "id": "coulomb-s-law",
+              "name": "Coulomb's law",
+              "difficulty": null
+            },
+            {
+              "id": "electric-field",
+              "name": "Electric field",
+              "difficulty": null
+            },
+            {
+              "id": "gauss-s-law",
+              "name": "Gauss's law",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-02-electrostatic-potential-and-capacitance",
+          "name": "Electrostatic Potential and Capacitance",
+          "number": 2,
+          "topics": [
+            {
+              "id": "electric-potential",
+              "name": "Electric potential",
+              "difficulty": null
+            },
+            {
+              "id": "capacitors",
+              "name": "Capacitors",
+              "difficulty": null
+            },
+            {
+              "id": "capacitance",
+              "name": "Capacitance",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-03-current-electricity",
+          "name": "Current Electricity",
+          "number": 3,
+          "topics": [
+            {
+              "id": "ohm-s-law",
+              "name": "Ohm s law",
+              "difficulty": null
+            },
+            {
+              "id": "kirchhoff-s-laws",
+              "name": "Kirchhoff's laws",
+              "difficulty": null
+            },
+            {
+              "id": "resistivity",
+              "name": "Resistivity",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-04-moving-charges-and-magnetism",
+          "name": "Moving Charges and Magnetism",
+          "number": 4,
+          "topics": [
+            {
+              "id": "magnetic-force",
+              "name": "Magnetic force",
+              "difficulty": null
+            },
+            {
+              "id": "biot-savart-law",
+              "name": "Biot-Savart law",
+              "difficulty": null
+            },
+            {
+              "id": "ampere-s-law",
+              "name": "Ampere's law",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-05-magnetism-and-matter",
+          "name": "Magnetism and Matter",
+          "number": 5,
+          "topics": [
+            {
+              "id": "bar-magnets",
+              "name": "Bar Magnets",
+              "difficulty": null
+            },
+            {
+              "id": "earths-magnetism",
+              "name": "Earth’s Magnetism",
+              "difficulty": null
+            },
+            {
+              "id": "magnetic-materials",
+              "name": "Magnetic Materials",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-06-electromagnetic-induction",
+          "name": "Electromagnetic Induction",
+          "number": 6,
+          "topics": [
+            {
+              "id": "faraday-s-law",
+              "name": "Faraday's law",
+              "difficulty": null
+            },
+            {
+              "id": "lenz-s-law",
+              "name": "Lenz's law",
+              "difficulty": null
+            },
+            {
+              "id": "induced-emf",
+              "name": "Induced emf",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-07-alternating-current",
+          "name": "Alternating Current",
+          "number": 7,
+          "topics": [
+            {
+              "id": "ac-circuits",
+              "name": "AC circuits",
+              "difficulty": null
+            },
+            {
+              "id": "reactance",
+              "name": "Reactance",
+              "difficulty": null
+            },
+            {
+              "id": "transformers",
+              "name": "Transformers",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-08-electromagnetic-waves",
+          "name": "Electromagnetic Waves",
+          "number": 8,
+          "topics": [
+            {
+              "id": "electromagnetic-spectrum",
+              "name": "Electromagnetic spectrum",
+              "difficulty": null
+            },
+            {
+              "id": "wave-properties",
+              "name": "Wave properties",
+              "difficulty": null
+            },
+            {
+              "id": "uses-of-electromagnetic-waves",
+              "name": "Uses of electromagnetic waves",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-09-ray-optics-and-optical-instruments",
+          "name": "Ray Optics and Optical Instruments",
+          "number": 9,
+          "topics": [
+            {
+              "id": "reflection-and-refraction",
+              "name": "Reflection and refraction",
+              "difficulty": null
+            },
+            {
+              "id": "lens-formula",
+              "name": "Lens formula",
+              "difficulty": null
+            },
+            {
+              "id": "optical-instruments",
+              "name": "Optical instruments",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-10-wave-optics",
+          "name": "Wave Optics",
+          "number": 10,
+          "topics": [
+            {
+              "id": "interference",
+              "name": "Interference",
+              "difficulty": null
+            },
+            {
+              "id": "diffraction",
+              "name": "Diffraction",
+              "difficulty": null
+            },
+            {
+              "id": "polarisation",
+              "name": "Polarisation",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-11-dual-nature-of-radiation-and-matter",
+          "name": "Dual Nature of Radiation and Matter",
+          "number": 11,
+          "topics": [
+            {
+              "id": "photoelectric-effect",
+              "name": "Photoelectric effect",
+              "difficulty": null
+            },
+            {
+              "id": "matter-waves",
+              "name": "Matter waves",
+              "difficulty": null
+            },
+            {
+              "id": "de-broglie-wavelength",
+              "name": "de Broglie wavelength",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-12-atoms",
+          "name": "Atoms",
+          "number": 12,
+          "topics": [
+            {
+              "id": "atomic-models",
+              "name": "Atomic models",
+              "difficulty": null
+            },
+            {
+              "id": "bohr-model",
+              "name": "Bohr model",
+              "difficulty": null
+            },
+            {
+              "id": "atomic-spectra",
+              "name": "Atomic spectra",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-13-nuclei",
+          "name": "Nuclei",
+          "number": 13,
+          "topics": [
+            {
+              "id": "radioactivity",
+              "name": "Radioactivity",
+              "difficulty": null
+            },
+            {
+              "id": "binding-energy",
+              "name": "Binding energy",
+              "difficulty": null
+            },
+            {
+              "id": "fission-and-fusion",
+              "name": "Fission and fusion",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-14-semiconductor-electronics-materials-devices-and-simple-circuits",
+          "name": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+          "number": 14,
+          "topics": [
+            {
+              "id": "semiconductors",
+              "name": "Semiconductors",
+              "difficulty": null
+            },
+            {
+              "id": "p-n-junction",
+              "name": "p-n junction",
+              "difficulty": null
+            },
+            {
+              "id": "rectifiers",
+              "name": "Rectifiers",
+              "difficulty": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

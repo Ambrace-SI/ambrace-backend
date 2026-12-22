@@ -1,0 +1,192 @@
+{
+  "id": "urdu-elective",
+  "name": "Urdu Elective",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "unscoped",
+  "books": [
+    {
+      "id": "main",
+      "name": "Urdu Elective",
+      "chapters": [
+        {
+          "id": "ch-01-lesson-0704335b7bdf",
+          "name": "سرگزشت آزاد بخت و داستان کاکی",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-lesson-493d6e1da442",
+          "name": "مردوں کی تاریخ",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-lesson-3461d466559c",
+          "name": "سویرے جو کل آنکھ میری کھلی",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-lesson-e22e14bd9215",
+          "name": "یادش بخیریا",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-lesson-d0b5f0372565",
+          "name": "میر باقر علی داستان گو",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-lesson-47ef6fb39d9e",
+          "name": "گوری ہو گوری",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-lesson-c21789baccb0",
+          "name": "چوتھی کا جوڑا",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-lesson-ea244e89684c",
+          "name": "سرسید مرحوم اور اردو لٹریچر",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-lesson-ad5337f85098",
+          "name": "ہماری کہاوتیں",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-lesson-1d024b5a7616",
+          "name": "کیا مجھ عشق نے ظالم کوں آب آہستہ آہستہ",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-lesson-77ecc032fa70",
+          "name": "ارض و سما کہاں تری وسعت کو پا سکے",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-lesson-212288e2331c",
+          "name": "جس سر کو غرور آج ہے یاں تاجوری کا",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-lesson-e1ad8a5076c2",
+          "name": "یہ آرزو تھی تجھے گل کے روبرو کرتے",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-lesson-c18c89345992",
+          "name": "ابن مریم ہوا کرے کوئی",
+          "number": 14,
+          "topics": []
+        },
+        {
+          "id": "ch-15-lesson-46ca563e52be",
+          "name": "پنچ بجا کا کال اور اخلاقیات زمن الملوک میں",
+          "number": 15,
+          "topics": []
+        },
+        {
+          "id": "ch-16-lesson-9aae8362e7ba",
+          "name": "ہاں مدینہ نہیں ہم اس کا نام",
+          "number": 16,
+          "topics": []
+        },
+        {
+          "id": "ch-17-lesson-e68b79467c25",
+          "name": "شہادت حضرت عباس",
+          "number": 17,
+          "topics": []
+        },
+        {
+          "id": "ch-18-lesson-fc5fc93cf126",
+          "name": "مستقبل",
+          "number": 18,
+          "topics": []
+        },
+        {
+          "id": "ch-19-lesson-4013e84307ff",
+          "name": "شعاع امید",
+          "number": 19,
+          "topics": []
+        },
+        {
+          "id": "ch-20-lesson-7ac45d86516a",
+          "name": "آدمی نامہ",
+          "number": 20,
+          "topics": []
+        },
+        {
+          "id": "ch-21-lesson-f4dc25d88813",
+          "name": "آپ زلال",
+          "number": 21,
+          "topics": []
+        },
+        {
+          "id": "ch-22-lesson-acb9eef84937",
+          "name": "مادر وطن",
+          "number": 22,
+          "topics": []
+        },
+        {
+          "id": "ch-23-lesson-234d81e4dcbe",
+          "name": "اردو",
+          "number": 23,
+          "topics": []
+        },
+        {
+          "id": "ch-24-lesson-4852818d3eac",
+          "name": "ایک لڑکا",
+          "number": 24,
+          "topics": []
+        },
+        {
+          "id": "ch-25-lesson-60bf15f4fa94",
+          "name": "پیارا پیارا دیس ہمارا",
+          "number": 25,
+          "topics": []
+        },
+        {
+          "id": "ch-26-lesson-878589996f52",
+          "name": "رخصت ہوتی سہیلی",
+          "number": 26,
+          "topics": []
+        },
+        {
+          "id": "ch-27-lesson-17fd16aefacf",
+          "name": "روک کا راگ",
+          "number": 27,
+          "topics": []
+        },
+        {
+          "id": "ch-28-lesson-5227f0c5baf8",
+          "name": "پریت ہے من کا روگ",
+          "number": 28,
+          "topics": []
+        },
+        {
+          "id": "ch-29-lesson-f573f71ec991",
+          "name": "گیتوں کے ہراو آگ خوش آگ",
+          "number": 29,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "id": "mathematics",
+  "name": "Mathematics",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Mathematics",
+      "chapters": [
+        {
+          "id": "ch-01-patterns-in-mathematics",
+          "name": "Patterns in Mathematics",
+          "number": 1,
+          "topics": [
+            {
+              "id": "number-patterns",
+              "name": "Number patterns",
+              "difficulty": null
+            },
+            {
+              "id": "shape-patterns",
+              "name": "Shape patterns",
+              "difficulty": null
+            },
+            {
+              "id": "sequences",
+              "name": "Sequences",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-02-lines-and-angles",
+          "name": "Lines and Angles",
+          "number": 2,
+          "topics": [
+            {
+              "id": "types-of-angles",
+              "name": "Types of angles",
+              "difficulty": null
+            },
+            {
+              "id": "parallel-lines",
+              "name": "Parallel lines",
+              "difficulty": null
+            },
+            {
+              "id": "intersecting-lines",
+              "name": "Intersecting lines",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-03-number-play",
+          "name": "Number Play",
+          "number": 3,
+          "topics": [
+            {
+              "id": "number-patterns",
+              "name": "Number patterns",
+              "difficulty": null
+            },
+            {
+              "id": "factors-and-multiples",
+              "name": "Factors and multiples",
+              "difficulty": null
+            },
+            {
+              "id": "divisibility",
+              "name": "Divisibility",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-04-data-handling",
+          "name": "Data Handling",
+          "number": 4,
+          "topics": [
+            {
+              "id": "collecting-data",
+              "name": "Collecting data",
+              "difficulty": null
+            },
+            {
+              "id": "bar-graphs",
+              "name": "Bar graphs",
+              "difficulty": null
+            },
+            {
+              "id": "frequency-tables",
+              "name": "Frequency tables",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-05-prime-time",
+          "name": "Prime Time",
+          "number": 5,
+          "topics": [
+            {
+              "id": "prime-numbers",
+              "name": "Prime numbers",
+              "difficulty": null
+            },
+            {
+              "id": "prime-factorisation",
+              "name": "Prime factorisation",
+              "difficulty": null
+            },
+            {
+              "id": "hcf-and-lcm",
+              "name": "HCF and LCM",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-06-perimeter-and-area",
+          "name": "Perimeter and Area",
+          "number": 6,
+          "topics": [
+            {
+              "id": "perimeter",
+              "name": "Perimeter",
+              "difficulty": null
+            },
+            {
+              "id": "area-of-rectangles",
+              "name": "Area of rectangles",
+              "difficulty": null
+            },
+            {
+              "id": "area-of-squares",
+              "name": "Area of squares",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-07-fractions",
+          "name": "Fractions",
+          "number": 7,
+          "topics": [
+            {
+              "id": "equivalent-fractions",
+              "name": "Equivalent fractions",
+              "difficulty": null
+            },
+            {
+              "id": "comparing-fractions",
+              "name": "Comparing fractions",
+              "difficulty": null
+            },
+            {
+              "id": "adding-fractions",
+              "name": "Adding fractions",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-08-playing-with-constructions",
+          "name": "Playing with Constructions",
+          "number": 8,
+          "topics": [
+            {
+              "id": "using-a-compass",
+              "name": "Using a compass",
+              "difficulty": null
+            },
+            {
+              "id": "constructing-squares",
+              "name": "Constructing squares",
+              "difficulty": null
+            },
+            {
+              "id": "constructing-rectangles",
+              "name": "Constructing rectangles",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-09-symmetry",
+          "name": "Symmetry",
+          "number": 9,
+          "topics": [
+            {
+              "id": "lines-of-symmetry",
+              "name": "Lines of symmetry",
+              "difficulty": null
+            },
+            {
+              "id": "reflection",
+              "name": "Reflection",
+              "difficulty": null
+            },
+            {
+              "id": "rotational-symmetry",
+              "name": "Rotational symmetry",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-10-the-other-side-of-zero",
+          "name": "The Other Side of Zero",
+          "number": 10,
+          "topics": [
+            {
+              "id": "positive-and-negative-numbers",
+              "name": "Positive and negative numbers",
+              "difficulty": null
+            },
+            {
+              "id": "number-line",
+              "name": "Number line",
+              "difficulty": null
+            },
+            {
+              "id": "comparing-integers",
+              "name": "Comparing integers",
+              "difficulty": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

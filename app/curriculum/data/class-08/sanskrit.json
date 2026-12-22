@@ -1,0 +1,92 @@
+{
+  "id": "sanskrit",
+  "name": "Sanskrit",
+  "streams": [],
+  "status": "unscoped",
+  "books": [
+    {
+      "id": "main",
+      "name": "Sanskrit",
+      "chapters": [
+        {
+          "id": "ch-01-lesson-545c3f2da50b",
+          "name": "संगच्छध्वं संवदध्वम्",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-lesson-aebefdf3c4b3",
+          "name": "अल्पानामपि वस्तूनां संहतिः कार्यसाधिका",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-lesson-36b44a3ddc07",
+          "name": "सुभाषितरसं पीत्वा जीवनं सफलं कुरु",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-lesson-3a083cba1108",
+          "name": "प्रणम्यो देशभक्तोऽयं गोपबन्धुर्महामनाः",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-lesson-d356a7c27f6a",
+          "name": "गीता सुगीता कर्तव्या",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-lesson-16c84a473106",
+          "name": "डिजिभारतम् – युगपरिवर्तनम्",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-lesson-3747dac83942",
+          "name": "मञ्जुलमञ्जूषा सुन्दरसुरभाषा",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-lesson-471af924fe93",
+          "name": "पश्यत कोणमैशानं भारतस्य मनोहरम्",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-lesson-2b0dfaf4fe68",
+          "name": "कोऽरुक्? कोऽरुक्? कोऽरुक्?",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-lesson-06dc58876463",
+          "name": "सन्निमित्ते वरं त्यागः (क-भागः)",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-lesson-db8647b6196c",
+          "name": "सन्निमित्ते वरं त्यागः (ख-भागः)",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-lesson-f1315bf771f9",
+          "name": "सम्यग्वर्णप्रयोगेण ब्रह्मलोके महीयते",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-lesson-6f70ed2f6929",
+          "name": "वर्णोच्चारण-शिक्षा १",
+          "number": 13,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

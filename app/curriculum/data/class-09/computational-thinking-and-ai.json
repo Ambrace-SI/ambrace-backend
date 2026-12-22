@@ -1,0 +1,116 @@
+{
+  "id": "computational-thinking-and-ai",
+  "name": "Computational Thinking and AI",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Computational Thinking and AI",
+      "chapters": [
+        {
+          "id": "ch-01-ai-reflection-project-cycle-and-ethics",
+          "name": "AI Reflection, Project Cycle and Ethics",
+          "number": 1,
+          "topics": [
+            {
+              "id": "ai-reflection",
+              "name": "AI Reflection",
+              "difficulty": null
+            },
+            {
+              "id": "problem-scoping",
+              "name": "Problem Scoping",
+              "difficulty": null
+            },
+            {
+              "id": "data-acquisition",
+              "name": "Data Acquisition",
+              "difficulty": null
+            },
+            {
+              "id": "data-exploration",
+              "name": "Data Exploration",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-02-data-literacy",
+          "name": "Data Literacy",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-math-for-ai-statistics-probability",
+          "name": "Math for AI (Statistics & Probability)",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-introduction-to-generative-ai",
+          "name": "Introduction to Generative AI",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-introduction-to-python",
+          "name": "Introduction to Python",
+          "number": 5,
+          "topics": [
+            {
+              "id": "input-and-output",
+              "name": "Input and Output",
+              "difficulty": null
+            },
+            {
+              "id": "variables-arithmetic-operators-expressions-and-data-types",
+              "name": "Variables, Arithmetic Operators, Expressions and Data Types",
+              "difficulty": null
+            },
+            {
+              "id": "flow-of-control-and-conditions",
+              "name": "Flow of Control and Conditions",
+              "difficulty": null
+            },
+            {
+              "id": "lists",
+              "name": "Lists",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-06-communication-skills-i",
+          "name": "Communication Skills-I",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-self-management-skills-i",
+          "name": "Self-Management Skills-I",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-ict-skills-i",
+          "name": "ICT Skills-I",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-entrepreneurial-skills-i",
+          "name": "Entrepreneurial Skills-I",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-green-skills-i",
+          "name": "Green Skills-I",
+          "number": 10,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

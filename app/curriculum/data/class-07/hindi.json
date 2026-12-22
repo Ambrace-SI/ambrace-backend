@@ -1,0 +1,74 @@
+{
+  "id": "hindi",
+  "name": "Hindi",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Hindi",
+      "chapters": [
+        {
+          "id": "ch-01-lesson-fd771ed647a2",
+          "name": "माँ, कह एक कहानी",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-lesson-d8ac26298dca",
+          "name": "तीन बुद्धिमान",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-lesson-510f270a3687",
+          "name": "फूल और काँटा",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-lesson-41efd3bb1194",
+          "name": "पानी रे पानी",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-lesson-616f05097cda",
+          "name": "नहीं होना बीमार",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-lesson-7095ce7fb323",
+          "name": "गिरिधर कविराय की कुंडलिया",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-lesson-2c6b02e1bcd7",
+          "name": "वर्षा-बहार",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-lesson-6211bccd982b",
+          "name": "बिरजू महाराज से साक्षात्कार",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-lesson-fa629d18366c",
+          "name": "चिड़िया",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-lesson-ea8e63d7ab17",
+          "name": "मीरा के पद",
+          "number": 10,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

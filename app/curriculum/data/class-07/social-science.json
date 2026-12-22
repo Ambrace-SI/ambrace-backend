@@ -1,0 +1,230 @@
+{
+  "id": "social-science",
+  "name": "Social Science",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Social Science",
+      "chapters": [
+        {
+          "id": "ch-01-geographical-diversity-of-india",
+          "name": "Geographical Diversity of India",
+          "number": 1,
+          "topics": [
+            {
+              "id": "mountains-and-plains",
+              "name": "Mountains and plains",
+              "difficulty": null
+            },
+            {
+              "id": "rivers",
+              "name": "Rivers",
+              "difficulty": null
+            },
+            {
+              "id": "coasts-and-islands",
+              "name": "Coasts and islands",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-02-understanding-the-weather",
+          "name": "Understanding the Weather",
+          "number": 2,
+          "topics": [
+            {
+              "id": "weather-elements",
+              "name": "Weather elements",
+              "difficulty": null
+            },
+            {
+              "id": "rainfall",
+              "name": "Rainfall",
+              "difficulty": null
+            },
+            {
+              "id": "weather-instruments",
+              "name": "Weather instruments",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-03-climates-of-india",
+          "name": "Climates of India",
+          "number": 3,
+          "topics": [
+            {
+              "id": "monsoon",
+              "name": "Monsoon",
+              "difficulty": null
+            },
+            {
+              "id": "seasons",
+              "name": "Seasons",
+              "difficulty": null
+            },
+            {
+              "id": "factors-affecting-climate",
+              "name": "Factors affecting climate",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-04-new-beginnings-cities-and-states",
+          "name": "New Beginnings: Cities and States",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-the-rise-of-empires",
+          "name": "The Rise of Empires",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-the-age-of-reorganisation",
+          "name": "The Age of Reorganisation",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-the-gupta-era-an-age-of-tireless-creativity",
+          "name": "The Gupta Era: An Age of Tireless Creativity",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-how-the-land-becomes-sacred",
+          "name": "How the Land Becomes Sacred",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-from-the-rulers-to-the-ruled-types-of-governments",
+          "name": "From the Rulers to the Ruled: Types of Governments",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-the-constitution-of-india-an-introduction",
+          "name": "The Constitution of India — An Introduction",
+          "number": 10,
+          "topics": [
+            {
+              "id": "constitution",
+              "name": "Constitution",
+              "difficulty": null
+            },
+            {
+              "id": "fundamental-rights",
+              "name": "Fundamental rights",
+              "difficulty": null
+            },
+            {
+              "id": "duties",
+              "name": "Duties",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-11-from-barter-to-money",
+          "name": "From Barter to Money",
+          "number": 11,
+          "topics": [
+            {
+              "id": "barter",
+              "name": "Barter",
+              "difficulty": null
+            },
+            {
+              "id": "functions-of-money",
+              "name": "Functions of money",
+              "difficulty": null
+            },
+            {
+              "id": "currency",
+              "name": "Currency",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-12-understanding-markets",
+          "name": "Understanding Markets",
+          "number": 12,
+          "topics": [
+            {
+              "id": "buyers-and-sellers",
+              "name": "Buyers and sellers",
+              "difficulty": null
+            },
+            {
+              "id": "types-of-markets",
+              "name": "Types of markets",
+              "difficulty": null
+            },
+            {
+              "id": "prices",
+              "name": "Prices",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-13-the-story-of-indian-farming",
+          "name": "The Story of Indian Farming",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-india-and-her-neighbours",
+          "name": "India and Her Neighbours",
+          "number": 14,
+          "topics": []
+        },
+        {
+          "id": "ch-15-empires-and-kingdoms-6th-to-10th-centuries",
+          "name": "Empires and Kingdoms: 6th to 10th Centuries",
+          "number": 15,
+          "topics": []
+        },
+        {
+          "id": "ch-16-turning-tides-11th-and-12th-centuries",
+          "name": "Turning Tides: 11th and 12th Centuries",
+          "number": 16,
+          "topics": []
+        },
+        {
+          "id": "ch-17-india-a-home-to-many",
+          "name": "India, a Home to Many",
+          "number": 17,
+          "topics": []
+        },
+        {
+          "id": "ch-18-the-state-the-government-and-you",
+          "name": "The State, the Government, and You",
+          "number": 18,
+          "topics": []
+        },
+        {
+          "id": "ch-19-infrastructure-engine-of-india-s-development",
+          "name": "Infrastructure: Engine of India’s Development",
+          "number": 19,
+          "topics": []
+        },
+        {
+          "id": "ch-20-banks-and-the-magic-of-finance",
+          "name": "Banks and the Magic of Finance",
+          "number": 20,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

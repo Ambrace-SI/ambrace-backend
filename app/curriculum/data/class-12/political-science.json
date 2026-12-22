@@ -1,0 +1,106 @@
+{
+  "id": "political-science",
+  "name": "Political Science",
+  "streams": [
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Political Science",
+      "chapters": [
+        {
+          "id": "ch-01-the-end-of-bipolarity",
+          "name": "The End of Bipolarity",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-contemporary-centres-of-power",
+          "name": "Contemporary Centres of Power",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-contemporary-south-asia",
+          "name": "Contemporary South Asia",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-international-organizations",
+          "name": "International Organizations",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-security-in-the-contemporary-world",
+          "name": "Security in the Contemporary World",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-environment-and-natural-resources",
+          "name": "Environment and Natural Resources",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-globalisation",
+          "name": "Globalisation",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-challenges-of-nation-building",
+          "name": "Challenges of Nation Building",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-era-of-one-party-dominance",
+          "name": "Era of One-Party Dominance",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-politics-of-planned-development",
+          "name": "Politics of Planned Development",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-india-s-external-relations",
+          "name": "India’s External Relations",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-challenges-to-and-restoration-of-the-congress-system",
+          "name": "Challenges to and Restoration of the Congress System",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-the-crisis-of-democratic-order",
+          "name": "The Crisis of Democratic Order",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-regional-aspirations",
+          "name": "Regional Aspirations",
+          "number": 14,
+          "topics": []
+        },
+        {
+          "id": "ch-15-recent-developments-in-indian-politics",
+          "name": "Recent Developments in Indian Politics",
+          "number": 15,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

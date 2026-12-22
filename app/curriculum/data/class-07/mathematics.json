@@ -1,0 +1,344 @@
+{
+  "id": "mathematics",
+  "name": "Mathematics",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Mathematics",
+      "chapters": [
+        {
+          "id": "ch-01-large-numbers-around-us",
+          "name": "Large Numbers Around Us",
+          "number": 1,
+          "topics": [
+            {
+              "id": "place-value",
+              "name": "Place value",
+              "difficulty": null
+            },
+            {
+              "id": "reading-large-numbers",
+              "name": "Reading large numbers",
+              "difficulty": null
+            },
+            {
+              "id": "estimation",
+              "name": "Estimation",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-02-arithmetic-expressions",
+          "name": "Arithmetic Expressions",
+          "number": 2,
+          "topics": [
+            {
+              "id": "order-of-operations",
+              "name": "Order of operations",
+              "difficulty": null
+            },
+            {
+              "id": "brackets",
+              "name": "Brackets",
+              "difficulty": null
+            },
+            {
+              "id": "simplifying-expressions",
+              "name": "Simplifying expressions",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-03-a-peek-beyond-the-point",
+          "name": "A Peek Beyond the Point",
+          "number": 3,
+          "topics": [
+            {
+              "id": "place-value-in-decimals",
+              "name": "Place value in decimals",
+              "difficulty": null
+            },
+            {
+              "id": "comparing-decimals",
+              "name": "Comparing decimals",
+              "difficulty": null
+            },
+            {
+              "id": "adding-decimals",
+              "name": "Adding decimals",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-04-expressions-using-letter-numbers",
+          "name": "Expressions using Letter-Numbers",
+          "number": 4,
+          "topics": [
+            {
+              "id": "variables",
+              "name": "Variables",
+              "difficulty": null
+            },
+            {
+              "id": "algebraic-expressions",
+              "name": "Algebraic expressions",
+              "difficulty": null
+            },
+            {
+              "id": "substitution",
+              "name": "Substitution",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-05-parallel-and-intersecting-lines",
+          "name": "Parallel and Intersecting Lines",
+          "number": 5,
+          "topics": [
+            {
+              "id": "parallel-lines",
+              "name": "Parallel lines",
+              "difficulty": null
+            },
+            {
+              "id": "transversals",
+              "name": "Transversals",
+              "difficulty": null
+            },
+            {
+              "id": "angle-relationships",
+              "name": "Angle relationships",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-06-number-play",
+          "name": "Number Play",
+          "number": 6,
+          "topics": [
+            {
+              "id": "number-patterns",
+              "name": "Number patterns",
+              "difficulty": null
+            },
+            {
+              "id": "factors-and-multiples",
+              "name": "Factors and multiples",
+              "difficulty": null
+            },
+            {
+              "id": "divisibility",
+              "name": "Divisibility",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-07-a-tale-of-three-intersecting-lines",
+          "name": "A Tale of Three Intersecting Lines",
+          "number": 7,
+          "topics": [
+            {
+              "id": "angles-in-a-triangle",
+              "name": "Angles in a triangle",
+              "difficulty": null
+            },
+            {
+              "id": "exterior-angles",
+              "name": "Exterior angles",
+              "difficulty": null
+            },
+            {
+              "id": "triangle-inequality",
+              "name": "Triangle inequality",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-08-working-with-fractions",
+          "name": "Working with Fractions",
+          "number": 8,
+          "topics": [
+            {
+              "id": "multiplying-fractions",
+              "name": "Multiplying fractions",
+              "difficulty": null
+            },
+            {
+              "id": "dividing-fractions",
+              "name": "Dividing fractions",
+              "difficulty": null
+            },
+            {
+              "id": "mixed-numbers",
+              "name": "Mixed numbers",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-09-geometric-twins",
+          "name": "Geometric Twins",
+          "number": 9,
+          "topics": [
+            {
+              "id": "congruent-figures",
+              "name": "Congruent figures",
+              "difficulty": null
+            },
+            {
+              "id": "congruent-triangles",
+              "name": "Congruent triangles",
+              "difficulty": null
+            },
+            {
+              "id": "corresponding-sides-and-angles",
+              "name": "Corresponding sides and angles",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-10-operations-with-integers",
+          "name": "Operations with Integers",
+          "number": 10,
+          "topics": [
+            {
+              "id": "adding-integers",
+              "name": "Adding integers",
+              "difficulty": null
+            },
+            {
+              "id": "multiplying-integers",
+              "name": "Multiplying integers",
+              "difficulty": null
+            },
+            {
+              "id": "dividing-integers",
+              "name": "Dividing integers",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-11-finding-common-ground",
+          "name": "Finding Common Ground",
+          "number": 11,
+          "topics": [
+            {
+              "id": "common-factors",
+              "name": "Common factors",
+              "difficulty": null
+            },
+            {
+              "id": "hcf",
+              "name": "HCF",
+              "difficulty": null
+            },
+            {
+              "id": "lcm",
+              "name": "LCM",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-12-another-peek-beyond-the-point",
+          "name": "Another Peek Beyond the Point",
+          "number": 12,
+          "topics": [
+            {
+              "id": "multiplying-decimals",
+              "name": "Multiplying decimals",
+              "difficulty": null
+            },
+            {
+              "id": "dividing-decimals",
+              "name": "Dividing decimals",
+              "difficulty": null
+            },
+            {
+              "id": "decimal-word-problems",
+              "name": "Decimal word problems",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-13-connecting-the-dots",
+          "name": "Connecting the Dots...",
+          "number": 13,
+          "topics": [
+            {
+              "id": "coordinates",
+              "name": "Coordinates",
+              "difficulty": null
+            },
+            {
+              "id": "plotting-points",
+              "name": "Plotting points",
+              "difficulty": null
+            },
+            {
+              "id": "reading-graphs",
+              "name": "Reading graphs",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-14-constructions-and-tilings",
+          "name": "Constructions and Tilings",
+          "number": 14,
+          "topics": [
+            {
+              "id": "geometric-constructions",
+              "name": "Geometric constructions",
+              "difficulty": null
+            },
+            {
+              "id": "tessellations",
+              "name": "Tessellations",
+              "difficulty": null
+            },
+            {
+              "id": "patterns-in-tiling",
+              "name": "Patterns in tiling",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-15-finding-the-unknown",
+          "name": "Finding the Unknown",
+          "number": 15,
+          "topics": [
+            {
+              "id": "linear-equations",
+              "name": "Linear equations",
+              "difficulty": null
+            },
+            {
+              "id": "solving-equations",
+              "name": "Solving equations",
+              "difficulty": null
+            },
+            {
+              "id": "equation-word-problems",
+              "name": "Equation word problems",
+              "difficulty": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

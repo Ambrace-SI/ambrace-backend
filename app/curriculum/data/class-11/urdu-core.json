@@ -1,0 +1,114 @@
+{
+  "id": "urdu-core",
+  "name": "Urdu Core",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "unscoped",
+  "books": [
+    {
+      "id": "main",
+      "name": "Urdu Core",
+      "chapters": [
+        {
+          "id": "ch-01-lesson-c824a75f77c9",
+          "name": "خواجہ معین الدین چشتی",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-lesson-5c16f13d04d1",
+          "name": "سجکا قیدی",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-lesson-d9f1beb950a9",
+          "name": "ہزاروں سال کی رات",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-lesson-f6d50f27158b",
+          "name": "میاں نصیرالدین",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-lesson-6fb41f27fc2f",
+          "name": "کلکتہ",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-lesson-fa9642c5d61a",
+          "name": "خالا نے خط لکھوایا",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-lesson-528fdbcd41fd",
+          "name": "کفن",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-lesson-154ac667d128",
+          "name": "بچی کی ضد، روحانی خوشی",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-lesson-87493a7a20a3",
+          "name": "مندر و مسجد",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-lesson-bfabe9dd8f4b",
+          "name": "صید ہوس",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-lesson-383ed8f43eb5",
+          "name": "اجنتا اور ایلورا",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-lesson-16f0ed8a1ab5",
+          "name": "جامن کا پیڑ",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-lesson-35a6ad0a3e97",
+          "name": "جس کو غم و رنج ہے یہاں تو جوش کا",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-lesson-afb5eb2a3dd8",
+          "name": "دنیا مری بلا جانے",
+          "number": 14,
+          "topics": []
+        },
+        {
+          "id": "ch-15-lesson-19baa4acea67",
+          "name": "لو پھر بسنت آئی",
+          "number": 15,
+          "topics": []
+        },
+        {
+          "id": "ch-16-lesson-25671da2fd7f",
+          "name": "ترانہ اردو",
+          "number": 16,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

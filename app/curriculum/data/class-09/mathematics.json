@@ -1,0 +1,1309 @@
+{
+  "id": "mathematics",
+  "name": "Mathematics",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Mathematics",
+      "chapters": [
+        {
+          "id": "ch-01-coordinate-geometry",
+          "name": "Coordinate Geometry",
+          "number": 1,
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "What a system of coordinates is",
+                "Grid-based thinking in Bhārat",
+                "History of coordinates across the world"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "Settling In",
+              "difficulty": null,
+              "subtopics": [
+                "Story context: Reiaan's room"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "The 2-d Cartesian Coordinate System",
+              "difficulty": null,
+              "subtopics": [
+                "Axes and origin",
+                "Points on the axes",
+                "Cartesian plane and quadrants",
+                "Order matters in (x, y)"
+              ]
+            },
+            {
+              "id": "t-1-4",
+              "name": "Distance Between Two Points in the 2-D Plane",
+              "difficulty": null,
+              "subtopics": [
+                "Distance along a line parallel to an axis",
+                "Distance formula from the Baudhāyana–Pythagoras theorem",
+                "Reflection preserves distance"
+              ]
+            },
+            {
+              "id": "t-1-5",
+              "name": "Midpoint of a line segment (exercise-only)",
+              "difficulty": null,
+              "subtopics": [
+                "Discovering the midpoint relation"
+              ]
+            },
+            {
+              "id": "t-1-6",
+              "name": "Collinearity, right triangles and circles using coordinates (exercise-only)",
+              "difficulty": null,
+              "subtopics": [
+                "Applications in exercises"
+              ]
+            },
+            {
+              "id": "t-1-7",
+              "name": "Chapter Summary",
+              "difficulty": null,
+              "subtopics": [
+                "Summary points"
+              ]
+            },
+            {
+              "id": "cartesian-plane",
+              "name": "Cartesian plane",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "distance-formula",
+              "name": "Distance formula",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "section-formula",
+              "name": "Section formula",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-02-introduction-to-polynomials",
+          "name": "Introduction to Polynomials",
+          "number": 2,
+          "topics": [
+            {
+              "id": "t-2-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Algebraic expressions: terms, variables, coefficients, constants",
+                "Polynomials in one variable and degree"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "Linear Polynomials",
+              "difficulty": null,
+              "subtopics": [
+                "Examples of linear polynomials",
+                "Linear patterns",
+                "Linear equations from linear polynomials",
+                "Polynomials as input–output processes (functions)"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "Exploring linear patterns",
+              "difficulty": null,
+              "subtopics": [
+                "Growing pattern of square tiles",
+                "Real-life linear patterns"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Linear growth and linear decay",
+              "difficulty": null,
+              "subtopics": [
+                "Linear growth",
+                "Linear decay"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "Linear Relationships",
+              "difficulty": null,
+              "subtopics": [
+                "y = ax + b",
+                "Finding a and b from two data points"
+              ]
+            },
+            {
+              "id": "t-2-6",
+              "name": "Visualising linear relationships",
+              "difficulty": null,
+              "subtopics": [
+                "Plotting a line from two points",
+                "Guessing the equation from plotted points",
+                "Slope of y = ax",
+                "y-intercept and parallel lines"
+              ]
+            },
+            {
+              "id": "t-2-7",
+              "name": "Chapter summary",
+              "difficulty": null,
+              "subtopics": [
+                "Summary points"
+              ]
+            },
+            {
+              "id": "algebraic-expressions",
+              "name": "Algebraic expressions",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "definition-and-degree-of-a-polynomial",
+              "name": "Definition and degree of a polynomial",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "linear-polynomials-and-applications",
+              "name": "Linear polynomials and applications",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "linear-growth-and-decay",
+              "name": "Linear growth and decay",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-03-number-systems",
+          "name": "Number Systems",
+          "number": 3,
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "The Dawn of Mathematics: The Human Need to Count",
+              "difficulty": null,
+              "subtopics": [
+                "One-to-one correspondence and natural numbers",
+                "A History Written in Bone",
+                "The Indian Context: Trade and Astronomy"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "The Revolution of Śhūnya: When Nothing Became Something",
+              "difficulty": null,
+              "subtopics": [
+                "Placeholders vs zero as a number",
+                "From Philosophy to Mathematics: The Concept of Śhūnyatā",
+                "The Bakhśhālī Manuscript and Brahmagupta's Rules"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Integers: Expanding the Horizon",
+              "difficulty": null,
+              "subtopics": [
+                "Negative numbers as debts",
+                "The Arithmetic of Integers"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "Filling the Spaces: Fractions and Rational Numbers",
+              "difficulty": null,
+              "subtopics": [
+                "Definition and properties of rational numbers",
+                "Representation of Rational Numbers on the Number Line",
+                "The Density of Rational Numbers"
+              ]
+            },
+            {
+              "id": "t-3-5",
+              "name": "Irrational Numbers",
+              "difficulty": null,
+              "subtopics": [
+                "Lengths that are not fractions",
+                "The Proof of Irrationality of √2",
+                "Construction of Length",
+                "The Story of Pi (π) and Madhava's Infinite Series"
+              ]
+            },
+            {
+              "id": "t-3-6",
+              "name": "Real Numbers: Decimals and Cyclic Patterns",
+              "difficulty": null,
+              "subtopics": [
+                "Real numbers ℝ",
+                "Rational Decimals: Terminating and Repeating",
+                "The Magic of Cyclic Numbers",
+                "Irrational Decimals: Chaos and Infinity"
+              ]
+            },
+            {
+              "id": "t-3-7",
+              "name": "Conclusion: The Never-Ending Journey",
+              "difficulty": null,
+              "subtopics": [
+                "The Evolution of Our World of Numbers"
+              ]
+            },
+            {
+              "id": "t-3-8",
+              "name": "Chapter Summary",
+              "difficulty": null,
+              "subtopics": [
+                "Summary points"
+              ]
+            },
+            {
+              "id": "rational-and-irrational-numbers",
+              "name": "Rational and irrational numbers",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "real-numbers",
+              "name": "Real numbers",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "number-line",
+              "name": "Number line",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-04-exploring-algebraic-identities",
+          "name": "Exploring Algebraic Identities",
+          "number": 4,
+          "topics": [
+            {
+              "id": "t-4-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "A pattern with consecutive squares"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "Visualising Identities",
+              "difficulty": null,
+              "subtopics": [
+                "(a + b)² = a² + 2ab + b² as areas",
+                "Checking for negative and rational values",
+                "Equation vs identity",
+                "Comparing (a + b)² with a² + b²",
+                "Using the identity"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "Factorisation of Algebraic Expressions Using Identities",
+              "difficulty": null,
+              "subtopics": [
+                "Perfect-square trinomials",
+                "(a − b)² = a² − 2ab + b²"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "More Identities",
+              "difficulty": null,
+              "subtopics": [
+                "(a + b + c)²",
+                "a² − b² = (a + b)(a − b) and Śhrīdharāchārya's squaring method"
+              ]
+            },
+            {
+              "id": "t-4-5",
+              "name": "Factorisation Using Algebra Tiles",
+              "difficulty": null,
+              "subtopics": [
+                "Algebra-tile rectangles",
+                "Generalising"
+              ]
+            },
+            {
+              "id": "t-4-6",
+              "name": "Factorisation Without Using Algebra Tiles",
+              "difficulty": null,
+              "subtopics": [
+                "Splitting the middle term"
+              ]
+            },
+            {
+              "id": "t-4-7",
+              "name": "Finding New Identities",
+              "difficulty": null,
+              "subtopics": [
+                "Cube identities",
+                "Sum and difference of cubes",
+                "x³ + y³ + z³ − 3xyz"
+              ]
+            },
+            {
+              "id": "t-4-8",
+              "name": "Simplifying Rational Expressions",
+              "difficulty": null,
+              "subtopics": [
+                "Cancelling common factors",
+                "Applications of factorisation"
+              ]
+            },
+            {
+              "id": "t-4-9",
+              "name": "Chapter summary",
+              "difficulty": null,
+              "subtopics": [
+                "Summary points and identity list"
+              ]
+            },
+            {
+              "id": "revisiting-algebraic-identities",
+              "name": "Revisiting algebraic identities",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "visualising-identities-using-geometric-models",
+              "name": "Visualising identities using geometric models",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "factorisation-using-identities",
+              "name": "Factorisation using identities",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "more-identities-and-applications",
+              "name": "More identities and applications",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-05-circles",
+          "name": "Circles",
+          "number": 5,
+          "topics": [
+            {
+              "id": "t-5-0",
+              "name": "Introduction: circles around us",
+              "difficulty": null,
+              "subtopics": [
+                "Circles in nature and early art"
+              ]
+            },
+            {
+              "id": "t-5-1",
+              "name": "Definitions",
+              "difficulty": null,
+              "subtopics": [
+                "Circle, locus, centre, radius, chord, diameter"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Symmetries of a Circle",
+              "difficulty": null,
+              "subtopics": [
+                "Rotational and reflection symmetry"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "How Many Circles?",
+              "difficulty": null,
+              "subtopics": [
+                "Circles through two points",
+                "Circle through three points (Theorem 1)",
+                "Circumcircle and circumcentre"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "Chords and the Angles They Subtend",
+              "difficulty": null,
+              "subtopics": [
+                "Equal chords and central angles"
+              ]
+            },
+            {
+              "id": "t-5-5",
+              "name": "Midpoints and Perpendicular Bisectors of Chords",
+              "difficulty": null,
+              "subtopics": [
+                "Centre–midpoint line and perpendicular from centre"
+              ]
+            },
+            {
+              "id": "t-5-6",
+              "name": "Distance of Chords from the Centre",
+              "difficulty": null,
+              "subtopics": [
+                "Equal chords and distance",
+                "Which of the two unequal chords is farther from the centre?"
+              ]
+            },
+            {
+              "id": "t-5-7",
+              "name": "Angles Subtended by an Arc",
+              "difficulty": null,
+              "subtopics": [
+                "Arcs",
+                "Angle subtended by an arc at a point on the circle outside the arc"
+              ]
+            },
+            {
+              "id": "t-5-8",
+              "name": "Concyclicity of Points",
+              "difficulty": null,
+              "subtopics": [
+                "When four points lie on a circle",
+                "Opposite angles of a cyclic quadrilateral"
+              ]
+            },
+            {
+              "id": "t-5-9",
+              "name": "Chapter Summary",
+              "difficulty": null,
+              "subtopics": [
+                "Summary points"
+              ]
+            },
+            {
+              "id": "tangents",
+              "name": "Tangents",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "angles-in-circles",
+              "name": "Angles in circles",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "chords",
+              "name": "Chords",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-06-mensuration-area-and-perimeter",
+          "name": "Mensuration: Area and Perimeter",
+          "number": 6,
+          "topics": [
+            {
+              "id": "t-6-0",
+              "name": "Introduction: the 4 × 100 m relay stagger",
+              "difficulty": null,
+              "subtopics": [
+                "Why runners start at different lines"
+              ]
+            },
+            {
+              "id": "t-6-1",
+              "name": "Perimeter of a Shape",
+              "difficulty": null,
+              "subtopics": [
+                "Perimeter"
+              ]
+            },
+            {
+              "id": "t-6-2",
+              "name": "Perimeter of a Circle — The C/D Ratio",
+              "difficulty": null,
+              "subtopics": [
+                "The C/D ratio",
+                "C/D's Adventurous Journey: From Ancient Approximations to the Exact Formula of Mādhava"
+              ]
+            },
+            {
+              "id": "t-6-3",
+              "name": "π Is Irrational",
+              "difficulty": null,
+              "subtopics": [
+                "Irrationality of π"
+              ]
+            },
+            {
+              "id": "t-6-4",
+              "name": "Length of an Arc of a Circle",
+              "difficulty": null,
+              "subtopics": [
+                "Arc length from symmetry",
+                "A Closer Look at a 400 m Athletics Track"
+              ]
+            },
+            {
+              "id": "t-6-5",
+              "name": "Problems, Puzzles, and Paradoxes on Perimeter",
+              "difficulty": null,
+              "subtopics": [
+                "Arc puzzles"
+              ]
+            },
+            {
+              "id": "t-6-6",
+              "name": "Area of a Rectangle",
+              "difficulty": null,
+              "subtopics": [
+                "Unit square and rectangle"
+              ]
+            },
+            {
+              "id": "t-6-7",
+              "name": "Area of a Parallelogram",
+              "difficulty": null,
+              "subtopics": [
+                "Base × height"
+              ]
+            },
+            {
+              "id": "t-6-8",
+              "name": "Area of a Triangle",
+              "difficulty": null,
+              "subtopics": [
+                "½ × base × height",
+                "Heron's formula",
+                "Brahmagupta's Formula for the Area of a Cyclic 4-gon",
+                "Special Cases and Generalisation in Mathematics",
+                "Brahmagupta's Formula Generalises Heron's Formula"
+              ]
+            },
+            {
+              "id": "t-6-9",
+              "name": "Squaring a Rectangle",
+              "difficulty": null,
+              "subtopics": [
+                "Baudhāyana's construction (Śhulbasūtra, 800 BCE)"
+              ]
+            },
+            {
+              "id": "t-6-10",
+              "name": "Area of a Circle",
+              "difficulty": null,
+              "subtopics": [
+                "History and derivation",
+                "Area of Sector of a Circle"
+              ]
+            },
+            {
+              "id": "t-6-11",
+              "name": "Chapter Summary",
+              "difficulty": null,
+              "subtopics": [
+                "Summary points"
+              ]
+            },
+            {
+              "id": "perimeter-of-shapes",
+              "name": "Perimeter of shapes",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "circumference-and-pi",
+              "name": "Circumference and pi",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "arc-length",
+              "name": "Arc length",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "areas-of-rectangles-parallelograms-and-triangles",
+              "name": "Areas of rectangles, parallelograms and triangles",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-07-introduction-to-probability",
+          "name": "Introduction to Probability",
+          "number": 7,
+          "topics": [
+            {
+              "id": "t-7-1",
+              "name": "What is Probability?",
+              "difficulty": null,
+              "subtopics": [
+                "Probability as a measurement of likelihood",
+                "What is Randomness?",
+                "The Probability Scale"
+              ]
+            },
+            {
+              "id": "t-7-2",
+              "name": "Measuring Probability Objectively",
+              "difficulty": null,
+              "subtopics": [
+                "Two objective approaches",
+                "Experimental Probability: Performing Observations or Experiments",
+                "Theoretical Probability",
+                "Analysing Statistical Data Using Probability"
+              ]
+            },
+            {
+              "id": "t-7-3",
+              "name": "Elements of Probability: Sample Spaces and Events",
+              "difficulty": null,
+              "subtopics": [
+                "Sample Space",
+                "Events"
+              ]
+            },
+            {
+              "id": "t-7-4",
+              "name": "Tree diagrams",
+              "difficulty": null,
+              "subtopics": [
+                "Multi-step experiments"
+              ]
+            },
+            {
+              "id": "t-7-5",
+              "name": "Chapter Summary",
+              "difficulty": null,
+              "subtopics": [
+                "Summary points"
+              ]
+            },
+            {
+              "id": "probability-and-randomness",
+              "name": "Probability and randomness",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "probability-scale",
+              "name": "Probability scale",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "empirical-probability",
+              "name": "Empirical probability",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "theoretical-probability",
+              "name": "Theoretical probability",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-08-sequences-and-progressions",
+          "name": "Sequences and Progressions",
+          "number": 8,
+          "topics": [
+            {
+              "id": "t-8-1",
+              "name": "Introduction to Sequences",
+              "difficulty": null,
+              "subtopics": [
+                "Familiar sequences",
+                "Notation"
+              ]
+            },
+            {
+              "id": "t-8-2",
+              "name": "Explicit Rule for a Sequence",
+              "difficulty": null,
+              "subtopics": [
+                "nth term formula"
+              ]
+            },
+            {
+              "id": "t-8-3",
+              "name": "Recursive Rule for a Sequence",
+              "difficulty": null,
+              "subtopics": [
+                "Defining terms from earlier terms",
+                "Virahānka–Fibonacci sequence"
+              ]
+            },
+            {
+              "id": "t-8-4",
+              "name": "Arithmetic Progressions",
+              "difficulty": null,
+              "subtopics": [
+                "Definition and nth term",
+                "Visualising an AP"
+              ]
+            },
+            {
+              "id": "t-8-5",
+              "name": "Sum of the First n Natural Numbers",
+              "difficulty": null,
+              "subtopics": [
+                "Pairing method and picture"
+              ]
+            },
+            {
+              "id": "t-8-6",
+              "name": "Geometric Progressions",
+              "difficulty": null,
+              "subtopics": [
+                "Definition and nth term",
+                "Fun with Fractals",
+                "Visualising a GP"
+              ]
+            },
+            {
+              "id": "t-8-7",
+              "name": "Tower of Hanoi puzzle (not in book)",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-8",
+              "name": "Chapter Summary",
+              "difficulty": null,
+              "subtopics": [
+                "Summary points"
+              ]
+            },
+            {
+              "id": "sequences",
+              "name": "Sequences",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "explicit-rule",
+              "name": "Explicit rule",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "recursive-rule",
+              "name": "Recursive rule",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "arithmetic-progressions",
+              "name": "Arithmetic progressions",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-09-introduction-to-euclid-s-geometry-axioms-and-postulates",
+          "name": "Introduction to Euclid's Geometry: Axioms and Postulates",
+          "number": 9,
+          "topics": [
+            {
+              "id": "history-of-geometry",
+              "name": "History of geometry",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "baudhayana-s-construction-of-a-square",
+              "name": "Baudhayana's construction of a square",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "euclid-s-definitions",
+              "name": "Euclid's definitions",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "axioms-of-measurement",
+              "name": "Axioms of measurement",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-10-lines-and-angles",
+          "name": "Lines and Angles",
+          "number": 10,
+          "topics": [
+            {
+              "id": "types-of-angles",
+              "name": "Types of angles",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "parallel-lines",
+              "name": "Parallel lines",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "intersecting-lines",
+              "name": "Intersecting lines",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-11-triangles-congruence-theorems",
+          "name": "Triangles: Congruence Theorems",
+          "number": 11,
+          "topics": [
+            {
+              "id": "t-9-0",
+              "name": "Propositions and converses",
+              "difficulty": null,
+              "subtopics": [
+                "What is a proposition?"
+              ]
+            },
+            {
+              "id": "t-9-1",
+              "name": "Counterexamples",
+              "difficulty": null,
+              "subtopics": [
+                "True proposition, false converse"
+              ]
+            },
+            {
+              "id": "t-9-2",
+              "name": "When both a proposition and its converse are true",
+              "difficulty": null,
+              "subtopics": [
+                "Perfect squares and odd number of factors",
+                "Mixed cases"
+              ]
+            },
+            {
+              "id": "t-9-3",
+              "name": "Converse of the Baudhāyana–Pythagoras Theorem",
+              "difficulty": null,
+              "subtopics": [
+                "Proof of the converse"
+              ]
+            },
+            {
+              "id": "t-9-4",
+              "name": "Other ways to write 'if X then Y'",
+              "difficulty": null,
+              "subtopics": [
+                "A Note"
+              ]
+            },
+            {
+              "id": "t-9-5",
+              "name": "Chapter Summary",
+              "difficulty": null,
+              "subtopics": [
+                "Summary points"
+              ]
+            },
+            {
+              "id": "applications-of-triangles",
+              "name": "Applications of triangles",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "conditions-of-congruence-and-proofs",
+              "name": "Conditions of congruence and proofs",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "theorems-on-triangles",
+              "name": "Theorems on triangles",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "propositions-and-converses",
+              "name": "Propositions and converses",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-12-quadrilaterals",
+          "name": "Quadrilaterals",
+          "number": 12,
+          "topics": [
+            {
+              "id": "t-12-0",
+              "name": "Opening: tiling the plane with quadrilaterals",
+              "difficulty": null,
+              "subtopics": [
+                "Tiling and a parallelogram grid"
+              ]
+            },
+            {
+              "id": "t-12-1",
+              "name": "What Exactly is a Quadrilateral?",
+              "difficulty": null,
+              "subtopics": [
+                "Need for a precise definition",
+                "Convex Quadrilaterals"
+              ]
+            },
+            {
+              "id": "t-12-2",
+              "name": "Parallelograms",
+              "difficulty": null,
+              "subtopics": [
+                "Properties of a parallelogram (Theorem 1)",
+                "Converses: tests for a parallelogram"
+              ]
+            },
+            {
+              "id": "t-12-3",
+              "name": "Applications of Parallelograms",
+              "difficulty": null,
+              "subtopics": [
+                "Linkages",
+                "An Important Property of Triangles",
+                "A Surprising Property of Medians",
+                "Midpoints of the sides of a quadrilateral"
+              ]
+            },
+            {
+              "id": "t-12-4",
+              "name": "Tiling the Plane Using Any 4-gon",
+              "difficulty": null,
+              "subtopics": [
+                "Tilings around us",
+                "Fitting copies around a vertex",
+                "Method 1: rotation by 180° about midpoints of sides",
+                "Method 2: using the grid of Varignon parallelograms",
+                "Aperiodic tilings"
+              ]
+            },
+            {
+              "id": "t-12-5",
+              "name": "Chapter Summary",
+              "difficulty": null,
+              "subtopics": [
+                "Summary points"
+              ]
+            },
+            {
+              "id": "properties-of-quadrilaterals",
+              "name": "Properties of quadrilaterals",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "parallelograms",
+              "name": "Parallelograms",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "angle-sums",
+              "name": "Angle sums",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-13-linear-equations-in-two-variables",
+          "name": "Linear Equations in Two Variables",
+          "number": 13,
+          "topics": [
+            {
+              "id": "t-13-0",
+              "name": "Introduction (link to Chapter 2, Linear Polynomials)",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-13-1",
+              "name": "Linear Equations in Two Variables",
+              "difficulty": null,
+              "subtopics": [
+                "A practical example",
+                "Standard Form of Linear Equations in Two Variables"
+              ]
+            },
+            {
+              "id": "t-13-2",
+              "name": "Solution of Linear Equation in Two Variables",
+              "difficulty": null,
+              "subtopics": [
+                "Algebraic Meaning of Solution",
+                "Geometric Visualisation of Solutions"
+              ]
+            },
+            {
+              "id": "t-13-3",
+              "name": "Slope-intercept form of a Linear Equation in Two Variables",
+              "difficulty": null,
+              "subtopics": [
+                "Understanding Slope",
+                "Slope-Intercept Form"
+              ]
+            },
+            {
+              "id": "t-13-4",
+              "name": "Pair of Linear Equations in Two Variables",
+              "difficulty": null,
+              "subtopics": [
+                "Situations giving a pair of equations"
+              ]
+            },
+            {
+              "id": "t-13-5",
+              "name": "Finding Solutions to a Pair of Linear Equations",
+              "difficulty": null,
+              "subtopics": [
+                "Algebraic Methods for Solving a Pair of Linear Equations",
+                "Nature of solutions (consistency and inconsistency)"
+              ]
+            },
+            {
+              "id": "t-13-6",
+              "name": "Graphical Method for Solving A Pair of Linear Equations in Two Variables",
+              "difficulty": null,
+              "subtopics": [
+                "Intersecting, parallel and coincident lines"
+              ]
+            },
+            {
+              "id": "t-13-7",
+              "name": "Chapter Summary",
+              "difficulty": null,
+              "subtopics": [
+                "Summary points"
+              ]
+            },
+            {
+              "id": "linear-equations-in-two-variables",
+              "name": "Linear equations in two variables",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "graphical-representation",
+              "name": "Graphical representation",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "slope-intercept-form",
+              "name": "Slope-intercept form",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "pair-of-linear-equations",
+              "name": "Pair of linear equations",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-14-mensuration-surface-area-and-volume",
+          "name": "Mensuration: Surface Area and Volume",
+          "number": 14,
+          "topics": [
+            {
+              "id": "t-14-0",
+              "name": "Introduction: nets from the previous grade; surface and volume",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-14-1",
+              "name": "Cuboids and Cubes",
+              "difficulty": null,
+              "subtopics": [
+                "Cuboid: surface area",
+                "Cuboid: volume",
+                "Cube as a special case"
+              ]
+            },
+            {
+              "id": "t-14-2",
+              "name": "Right Circular Cylinder",
+              "difficulty": null,
+              "subtopics": [
+                "Cylinder, cross-sections and formulas",
+                "Another Way of Understanding Why the Above Formulas Are True"
+              ]
+            },
+            {
+              "id": "t-14-3",
+              "name": "Cones",
+              "difficulty": null,
+              "subtopics": [
+                "Right circular cone and its curved surface",
+                "Volume of a cone"
+              ]
+            },
+            {
+              "id": "t-14-4",
+              "name": "Pyramidal Shapes",
+              "difficulty": null,
+              "subtopics": [
+                "Pyramids"
+              ]
+            },
+            {
+              "id": "t-14-5",
+              "name": "Spheres and Hemispheres",
+              "difficulty": null,
+              "subtopics": [
+                "Sphere: surface area and volume",
+                "Hands-on Activity to Verify the Formula for Surface Area of a Sphere",
+                "Hemisphere"
+              ]
+            },
+            {
+              "id": "t-14-6",
+              "name": "Areas and Volumes Around Us",
+              "difficulty": null,
+              "subtopics": [
+                "Shapes around us",
+                "Guesstimates: Did You Ever Wonder?"
+              ]
+            },
+            {
+              "id": "t-14-7",
+              "name": "Chapter Summary",
+              "difficulty": null,
+              "subtopics": [
+                "Summary table"
+              ]
+            },
+            {
+              "id": "t-lm",
+              "name": "Learning Material (end of Part II)",
+              "difficulty": null,
+              "subtopics": [
+                "Cut-outs"
+              ]
+            },
+            {
+              "id": "surface-areas-and-volumes-of-cuboids-and-cubes",
+              "name": "Surface areas and volumes of cuboids and cubes",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "right-circular-cylinders",
+              "name": "Right circular cylinders",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "cones",
+              "name": "Cones",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "pyramids",
+              "name": "Pyramids",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-15-statistics",
+          "name": "Statistics",
+          "number": 15,
+          "topics": [
+            {
+              "id": "t-10-1",
+              "name": "Combining Things",
+              "difficulty": null,
+              "subtopics": [
+                "Average of Averages",
+                "Mixtures",
+                "Custom Weights"
+              ]
+            },
+            {
+              "id": "t-10-2",
+              "name": "Visualising and Interpreting Data",
+              "difficulty": null,
+              "subtopics": [
+                "Stacking Columns",
+                "An Alternative to Pie Chart"
+              ]
+            },
+            {
+              "id": "t-10-3",
+              "name": "Chapter Summary",
+              "difficulty": null,
+              "subtopics": [
+                "Summary points"
+              ]
+            },
+            {
+              "id": "mean-median-and-mode",
+              "name": "Mean median and mode",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "grouped-data",
+              "name": "Grouped data",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "measures-of-spread",
+              "name": "Measures of spread",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "topics_complete": true
+}

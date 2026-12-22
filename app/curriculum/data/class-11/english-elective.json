@@ -1,0 +1,150 @@
+{
+  "id": "english-elective",
+  "name": "English Elective",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "English Elective",
+      "chapters": [
+        {
+          "id": "ch-01-the-lament",
+          "name": "The Lament",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-a-pair-of-mustachios",
+          "name": "A Pair of Mustachios",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-the-rocking-horse-winner",
+          "name": "The Rocking-horse Winner",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-the-adventure-of-the-three-garridebs",
+          "name": "The Adventure of the Three Garridebs",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-pappachi-s-moth",
+          "name": "Pappachi’s Moth",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-the-third-and-final-continent",
+          "name": "The Third and Final Continent",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-the-peacock",
+          "name": "The Peacock",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-let-me-not-to-the-marriage-of-true-minds",
+          "name": "Let Me Not to the Marriage of True Minds",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-coming",
+          "name": "Coming",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-telephone-conversation",
+          "name": "Telephone Conversation",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-the-world-is-too-much-with-us",
+          "name": "The World is too Much with Us",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-mother-tongue",
+          "name": "Mother Tongue",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-hawk-roosting",
+          "name": "Hawk Roosting",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-ode-to-a-nightingale",
+          "name": "Ode to a Nightingale",
+          "number": 14,
+          "topics": []
+        },
+        {
+          "id": "ch-15-my-watch",
+          "name": "My Watch",
+          "number": 15,
+          "topics": []
+        },
+        {
+          "id": "ch-16-my-three-passions",
+          "name": "My Three Passions",
+          "number": 16,
+          "topics": []
+        },
+        {
+          "id": "ch-17-patterns-of-creativity",
+          "name": "Patterns of Creativity",
+          "number": 17,
+          "topics": []
+        },
+        {
+          "id": "ch-18-tribal-verse",
+          "name": "Tribal Verse",
+          "number": 18,
+          "topics": []
+        },
+        {
+          "id": "ch-19-what-is-a-good-book",
+          "name": "What is a Good Book?",
+          "number": 19,
+          "topics": []
+        },
+        {
+          "id": "ch-20-the-story",
+          "name": "The Story",
+          "number": 20,
+          "topics": []
+        },
+        {
+          "id": "ch-21-the-old-man-and-the-sea",
+          "name": "The Old Man and the Sea",
+          "number": 21,
+          "topics": []
+        },
+        {
+          "id": "ch-22-arms-and-the-man",
+          "name": "Arms and the Man",
+          "number": 22,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,858 @@
+{
+  "id": "economics",
+  "name": "Economics",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Economics",
+      "chapters": [
+        {
+          "id": "ch-01-introduction",
+          "name": "Introduction",
+          "number": 1,
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "Why Economics?",
+              "difficulty": null,
+              "subtopics": [
+                "Ordinary business of life",
+                "We cannot get something for nothing: scarcity",
+                "Consumption, production and distribution"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "Statistics in Economics",
+              "difficulty": null,
+              "subtopics": [
+                "Data, analysis and policy"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "What is Statistics?",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning and types of data"
+              ]
+            },
+            {
+              "id": "t-1-4",
+              "name": "What Statistics does?",
+              "difficulty": null,
+              "subtopics": [
+                "Functions of statistics"
+              ]
+            },
+            {
+              "id": "t-1-5",
+              "name": "Conclusion",
+              "difficulty": null,
+              "subtopics": [
+                "Importance in policy",
+                "Box: Statistical methods are no substitute for common sense"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-02-collection-of-data",
+          "name": "Collection of Data",
+          "number": 2,
+          "topics": [
+            {
+              "id": "t-2-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Purpose of data; variables"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "What are the sources of data?",
+              "difficulty": null,
+              "subtopics": [
+                "Primary and secondary data"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "How do we collect the data?",
+              "difficulty": null,
+              "subtopics": [
+                "Survey",
+                "Preparation of instrument: questionnaire/interview schedule",
+                "Closed-ended and open-ended questions",
+                "Mode of data collection",
+                "Table: advantages and disadvantages of the three modes",
+                "Pilot survey"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Census and sample surveys",
+              "difficulty": null,
+              "subtopics": [
+                "Census or complete enumeration",
+                "Population and sample",
+                "Random sampling",
+                "Non-random sampling"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "Sampling and non-sampling errors",
+              "difficulty": null,
+              "subtopics": [
+                "Sampling error",
+                "Non-sampling errors"
+              ]
+            },
+            {
+              "id": "t-2-6",
+              "name": "Census of India and NSSO",
+              "difficulty": null,
+              "subtopics": [
+                "Agencies of secondary data"
+              ]
+            },
+            {
+              "id": "t-2-7",
+              "name": "Conclusion",
+              "difficulty": null,
+              "subtopics": [
+                "Summary"
+              ]
+            },
+            {
+              "id": "primary-and-secondary-data",
+              "name": "Primary and secondary data",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "sampling",
+              "name": "Sampling",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "surveys",
+              "name": "Surveys",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-03-organisation-of-data",
+          "name": "Organisation of Data",
+          "number": 3,
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "Introduction: classification",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning of classification"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "Raw data",
+              "difficulty": null,
+              "subtopics": [
+                "Unclassified data"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Classification of data",
+              "difficulty": null,
+              "subtopics": [
+                "Types of classification"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "Variables: continuous and discrete",
+              "difficulty": null,
+              "subtopics": [
+                "Two types of variables"
+              ]
+            },
+            {
+              "id": "t-3-5",
+              "name": "What is a frequency distribution?",
+              "difficulty": null,
+              "subtopics": [
+                "Terms",
+                "How to prepare a frequency distribution: five questions",
+                "Inclusive and exclusive class intervals",
+                "Adjustment in class interval",
+                "Finding class frequency by tally marking",
+                "Loss of information",
+                "Frequency distribution with unequal classes",
+                "Frequency array"
+              ]
+            },
+            {
+              "id": "t-3-6",
+              "name": "Bivariate frequency distribution",
+              "difficulty": null,
+              "subtopics": [
+                "Two variables"
+              ]
+            },
+            {
+              "id": "t-3-7",
+              "name": "Conclusion",
+              "difficulty": null,
+              "subtopics": [
+                "Summary"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-04-presentation-of-data",
+          "name": "Presentation of Data",
+          "number": 4,
+          "topics": [
+            {
+              "id": "t-4-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Forms of presentation"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "Textual presentation of data",
+              "difficulty": null,
+              "subtopics": [
+                "Data described in text"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "Tabular presentation of data",
+              "difficulty": null,
+              "subtopics": [
+                "Rows, columns and cells",
+                "Four kinds of classification in tables"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Tabulation of data and parts of a table",
+              "difficulty": null,
+              "subtopics": [
+                "Parts of a good table"
+              ]
+            },
+            {
+              "id": "t-4-5",
+              "name": "Diagrammatic presentation of data",
+              "difficulty": null,
+              "subtopics": [
+                "Why diagrams",
+                "Geometric diagram: bar diagrams",
+                "Geometric diagram: pie diagram",
+                "Frequency diagrams: histogram",
+                "Frequency polygon and frequency curve",
+                "Ogive",
+                "Arithmetic line graph"
+              ]
+            },
+            {
+              "id": "t-4-6",
+              "name": "Conclusion",
+              "difficulty": null,
+              "subtopics": [
+                "Summary"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-05-measures-of-central-tendency",
+          "name": "Measures of Central Tendency",
+          "number": 5,
+          "topics": [
+            {
+              "id": "t-5-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Why summarise data by one value"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Arithmetic mean",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning and formula",
+                "Ungrouped data: direct method",
+                "Ungrouped data: assumed mean method",
+                "Grouped data: discrete series",
+                "Grouped data: continuous series",
+                "Two interesting properties of arithmetic mean (box)",
+                "Weighted arithmetic mean"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "Median",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning",
+                "Computation for ungrouped data",
+                "Discrete series",
+                "Continuous series"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "Mode",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning",
+                "Discrete series",
+                "Continuous series"
+              ]
+            },
+            {
+              "id": "t-5-5",
+              "name": "Relative position of arithmetic mean, median and mode",
+              "difficulty": null,
+              "subtopics": [
+                "Order of magnitude"
+              ]
+            },
+            {
+              "id": "t-5-6",
+              "name": "Conclusion",
+              "difficulty": null,
+              "subtopics": [
+                "Choosing an average"
+              ]
+            },
+            {
+              "id": "mean",
+              "name": "Mean",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "median",
+              "name": "Median",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "mode",
+              "name": "Mode",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-06-correlation",
+          "name": "Correlation",
+          "number": 6,
+          "topics": [
+            {
+              "id": "t-6-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Relationship between two variables"
+              ]
+            },
+            {
+              "id": "t-6-2",
+              "name": "Types of relationship",
+              "difficulty": null,
+              "subtopics": [
+                "Cause and effect, coincidence and third variable",
+                "What does correlation measure?",
+                "Types of correlation"
+              ]
+            },
+            {
+              "id": "t-6-3",
+              "name": "Techniques for measuring correlation",
+              "difficulty": null,
+              "subtopics": [
+                "Three tools",
+                "Scatter diagram",
+                "Karl Pearson's coefficient of correlation",
+                "Properties of correlation coefficient",
+                "Calculating and interpreting r",
+                "Step deviation method",
+                "Spearman's rank correlation",
+                "Calculation of rank correlation: three situations"
+              ]
+            },
+            {
+              "id": "t-6-4",
+              "name": "Conclusion",
+              "difficulty": null,
+              "subtopics": [
+                "Summary"
+              ]
+            },
+            {
+              "id": "scatter-diagrams",
+              "name": "Scatter diagrams",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "correlation-coefficient",
+              "name": "Correlation coefficient",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "positive-and-negative-correlation",
+              "name": "Positive and negative correlation",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-07-index-numbers",
+          "name": "Index Numbers",
+          "number": 7,
+          "topics": [
+            {
+              "id": "t-7-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Need for a single summary of change"
+              ]
+            },
+            {
+              "id": "t-7-2",
+              "name": "What is an index number",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning"
+              ]
+            },
+            {
+              "id": "t-7-3",
+              "name": "Construction of an index number",
+              "difficulty": null,
+              "subtopics": [
+                "Simple aggregative method",
+                "Weighted aggregative method: Laspeyre's and Paasche's",
+                "Method of averaging relatives"
+              ]
+            },
+            {
+              "id": "t-7-4",
+              "name": "Some important index numbers",
+              "difficulty": null,
+              "subtopics": [
+                "Consumer price index (CPI)",
+                "Wholesale price index (WPI)",
+                "Index of Industrial Production (IIP)"
+              ]
+            },
+            {
+              "id": "t-7-5",
+              "name": "Issues in the construction of an index number",
+              "difficulty": null,
+              "subtopics": [
+                "Points to keep in mind"
+              ]
+            },
+            {
+              "id": "t-7-6",
+              "name": "Index number in economics",
+              "difficulty": null,
+              "subtopics": [
+                "Uses of index numbers"
+              ]
+            },
+            {
+              "id": "t-7-7",
+              "name": "Conclusion",
+              "difficulty": null,
+              "subtopics": [
+                "Summary"
+              ]
+            },
+            {
+              "id": "t-7-8",
+              "name": "Weighted average GST rate (exercise 22 worked solution)",
+              "difficulty": null,
+              "subtopics": [
+                "Average tax rate for a family"
+              ]
+            },
+            {
+              "id": "price-index",
+              "name": "Price index",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "consumer-price-index",
+              "name": "Consumer price index",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "uses-of-index-numbers",
+              "name": "Uses of index numbers",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-08-use-of-statistical-tools",
+          "name": "Use of Statistical Tools",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-04-introductory-microeconomics-introduction",
+          "name": "Introductory Microeconomics — Introduction",
+          "number": 9,
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "A simple economy",
+              "difficulty": null,
+              "subtopics": [
+                "Needs, resources and choice"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "Central problems of an economy",
+              "difficulty": null,
+              "subtopics": [
+                "What, how and for whom",
+                "Production possibility frontier and opportunity cost"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "Organisation of economic activities",
+              "difficulty": null,
+              "subtopics": [
+                "The centrally planned economy",
+                "The market economy",
+                "Mixed economies"
+              ]
+            },
+            {
+              "id": "t-1-4",
+              "name": "Positive and normative economics",
+              "difficulty": null,
+              "subtopics": [
+                "Positive versus normative analysis"
+              ]
+            },
+            {
+              "id": "t-1-5",
+              "name": "Microeconomics and macroeconomics",
+              "difficulty": null,
+              "subtopics": [
+                "Two branches"
+              ]
+            },
+            {
+              "id": "t-1-6",
+              "name": "Plan of the book",
+              "difficulty": null,
+              "subtopics": [
+                "Chapters"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-10-introductory-microeconomics-theory-of-consumer-behaviour",
+          "name": "Introductory Microeconomics — Theory of consumer behaviour",
+          "number": 10,
+          "topics": [
+            {
+              "id": "t-2-0",
+              "name": "Introduction, notations and assumptions",
+              "difficulty": null,
+              "subtopics": [
+                "The consumer's problem of choice"
+              ]
+            },
+            {
+              "id": "t-2-1",
+              "name": "Utility",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning of utility",
+                "Cardinal utility analysis: TU and MU",
+                "Law of diminishing marginal utility",
+                "Derivation of demand curve for a single commodity using LDMU",
+                "Ordinal utility analysis: indifference curve and MRS",
+                "Shape of an indifference curve",
+                "Monotonic preferences and indifference map",
+                "Features of indifference curves"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "The consumer's budget",
+              "difficulty": null,
+              "subtopics": [
+                "Budget set and budget line",
+                "Changes in the budget set"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "Optimal choice of the consumer (consumer's equilibrium)",
+              "difficulty": null,
+              "subtopics": [
+                "Equilibrium with indifference curves"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Demand",
+              "difficulty": null,
+              "subtopics": [
+                "Demand curve and the law of demand",
+                "Deriving a demand curve from indifference curves and budget constraints",
+                "Normal and inferior goods",
+                "Substitutes and complements",
+                "Shifts in the demand curve",
+                "Movements along versus shifts in the demand curve"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "Market demand",
+              "difficulty": null,
+              "subtopics": [
+                "Horizontal summation"
+              ]
+            },
+            {
+              "id": "t-2-6",
+              "name": "Elasticity of demand",
+              "difficulty": null,
+              "subtopics": [
+                "Price elasticity of demand: percentage method",
+                "Elasticity along a linear demand curve",
+                "Factors determining price elasticity of demand",
+                "Elasticity and expenditure (total expenditure method)"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-11-introductory-microeconomics-production-and-costs",
+          "name": "Introductory Microeconomics — Production and costs",
+          "number": 11,
+          "topics": [
+            {
+              "id": "t-3-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Production, cost, revenue and profit"
+              ]
+            },
+            {
+              "id": "t-3-1",
+              "name": "Production function",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "The short run and the long run",
+              "difficulty": null,
+              "subtopics": [
+                "Fixed and variable factors"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Total product, average product and marginal product",
+              "difficulty": null,
+              "subtopics": [
+                "Total product",
+                "Average product",
+                "Marginal product"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "The law of diminishing marginal product and the law of variable proportions",
+              "difficulty": null,
+              "subtopics": [
+                "Returns to a factor"
+              ]
+            },
+            {
+              "id": "t-3-5",
+              "name": "Shapes of total product, marginal product and average product curves",
+              "difficulty": null,
+              "subtopics": [
+                "TP, MP and AP curves"
+              ]
+            },
+            {
+              "id": "t-3-7",
+              "name": "Costs",
+              "difficulty": null,
+              "subtopics": [
+                "Cost function",
+                "Short run costs",
+                "Shapes of short run cost curves"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-12-introductory-microeconomics-the-theory-of-the-firm-under-perfect-competition",
+          "name": "Introductory Microeconomics — The theory of the firm under perfect competition",
+          "number": 12,
+          "topics": [
+            {
+              "id": "t-4-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "How much does a firm produce?"
+              ]
+            },
+            {
+              "id": "t-4-1",
+              "name": "Perfect competition: defining features",
+              "difficulty": null,
+              "subtopics": [
+                "Features and price-taking"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "Revenue",
+              "difficulty": null,
+              "subtopics": [
+                "TR, AR and MR under perfect competition"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "Profit maximisation (producer's equilibrium)",
+              "difficulty": null,
+              "subtopics": [
+                "Three conditions",
+                "Condition 1: MR = MC",
+                "Condition 2: MC must not slope downward",
+                "Condition 3: price and average costs",
+                "Graphical representation"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Supply curve of a firm",
+              "difficulty": null,
+              "subtopics": [
+                "Supply, supply schedule and supply curve",
+                "Short run supply curve"
+              ]
+            },
+            {
+              "id": "t-4-5",
+              "name": "Determinants of a firm's supply curve",
+              "difficulty": null,
+              "subtopics": [
+                "Technological progress",
+                "Input prices",
+                "Impact of a unit tax on supply (box)"
+              ]
+            },
+            {
+              "id": "t-4-6",
+              "name": "Market supply curve",
+              "difficulty": null,
+              "subtopics": [
+                "Horizontal summation"
+              ]
+            },
+            {
+              "id": "t-4-7",
+              "name": "Price elasticity of supply",
+              "difficulty": null,
+              "subtopics": [
+                "Percentage method"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-13-introductory-microeconomics-market-equilibrium",
+          "name": "Introductory Microeconomics — Market equilibrium",
+          "number": 13,
+          "topics": [
+            {
+              "id": "t-5-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Combining demand and supply"
+              ]
+            },
+            {
+              "id": "t-5-1",
+              "name": "Equilibrium, excess demand, excess supply",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning of equilibrium",
+                "Market equilibrium: fixed number of firms",
+                "Shifts in demand (fixed number of firms)",
+                "Shifts in supply (fixed number of firms)",
+                "Simultaneous shifts of demand and supply"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Applications",
+              "difficulty": null,
+              "subtopics": [
+                "Price ceiling",
+                "Price floor"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "topics_complete": true
+}

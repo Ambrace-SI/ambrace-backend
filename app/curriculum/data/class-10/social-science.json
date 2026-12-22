@@ -1,0 +1,1807 @@
+{
+  "id": "social-science",
+  "name": "Social Science",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Social Science",
+      "chapters": [
+        {
+          "id": "ch-01-the-rise-of-nationalism-in-europe",
+          "name": "The Rise of Nationalism in Europe",
+          "number": 1,
+          "topics": [
+            {
+              "id": "t-0",
+              "name": "Introduction (un-numbered opening section)",
+              "difficulty": null,
+              "subtopics": [
+                "Sorrieu's vision and the idea of the nation-state"
+              ]
+            },
+            {
+              "id": "t-1",
+              "name": "The French Revolution and the Idea of the Nation",
+              "difficulty": null,
+              "subtopics": [
+                "French Revolution and Napoleon"
+              ]
+            },
+            {
+              "id": "t-2",
+              "name": "The Making of Nationalism in Europe",
+              "difficulty": null,
+              "subtopics": [
+                "Europe before nation-states (intro)",
+                "The Aristocracy and the New Middle Class",
+                "What did Liberal Nationalism Stand for?",
+                "A New Conservatism after 1815",
+                "The Revolutionaries"
+              ]
+            },
+            {
+              "id": "t-3",
+              "name": "The Age of Revolutions: 1830-1848",
+              "difficulty": null,
+              "subtopics": [
+                "Revolutions of 1830 and Greek independence (intro)",
+                "The Romantic Imagination and National Feeling",
+                "Hunger, Hardship and Popular Revolt",
+                "1848: The Revolution of the Liberals"
+              ]
+            },
+            {
+              "id": "t-4",
+              "name": "The Making of Germany and Italy",
+              "difficulty": null,
+              "subtopics": [
+                "Germany – Can the Army be the Architect of a Nation?",
+                "Italy Unified",
+                "The Strange Case of Britain"
+              ]
+            },
+            {
+              "id": "t-5",
+              "name": "Visualising the Nation",
+              "difficulty": null,
+              "subtopics": [
+                "Personifying the nation"
+              ]
+            },
+            {
+              "id": "t-6",
+              "name": "Nationalism and Imperialism",
+              "difficulty": null,
+              "subtopics": [
+                "From liberal nationalism to the First World War"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-02-nationalism-in-india",
+          "name": "Nationalism in India",
+          "number": 2,
+          "topics": [
+            {
+              "id": "t-0",
+              "name": "Introduction (un-numbered opening)",
+              "difficulty": null,
+              "subtopics": [
+                "Nationalism and the anti-colonial movement"
+              ]
+            },
+            {
+              "id": "t-1",
+              "name": "The First World War, Khilafat and Non-Cooperation",
+              "difficulty": null,
+              "subtopics": [
+                "Effects of the First World War",
+                "The Idea of Satyagraha",
+                "The Rowlatt Act",
+                "Why Non-cooperation?"
+              ]
+            },
+            {
+              "id": "t-2",
+              "name": "Differing Strands within the Movement",
+              "difficulty": null,
+              "subtopics": [
+                "Intro",
+                "The Movement in the Towns",
+                "Rebellion in the Countryside",
+                "Swaraj in the Plantations"
+              ]
+            },
+            {
+              "id": "t-3",
+              "name": "Towards Civil Disobedience",
+              "difficulty": null,
+              "subtopics": [
+                "From withdrawal to Purna Swaraj",
+                "The Salt March and the Civil Disobedience Movement",
+                "How Participants saw the Movement",
+                "The Limits of Civil Disobedience"
+              ]
+            },
+            {
+              "id": "t-4",
+              "name": "The Sense of Collective Belonging",
+              "difficulty": null,
+              "subtopics": [
+                "Cultural processes of nationalism"
+              ]
+            },
+            {
+              "id": "t-c",
+              "name": "Conclusion",
+              "difficulty": null,
+              "subtopics": [
+                "A nation with many voices"
+              ]
+            },
+            {
+              "id": "non-cooperation-movement",
+              "name": "Non-Cooperation Movement",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "civil-disobedience-movement",
+              "name": "Civil Disobedience Movement",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "salt-march",
+              "name": "Salt March",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-03-the-making-of-a-global-world",
+          "name": "The Making of a Global World",
+          "number": 3,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "The Pre-modern World",
+              "difficulty": null,
+              "subtopics": [
+                "Intro: a long history of global links",
+                "Silk Routes Link the World",
+                "Food Travels: Spaghetti and Potato",
+                "Conquest, Disease and Trade"
+              ]
+            },
+            {
+              "id": "t-2",
+              "name": "The Nineteenth Century (1815-1914)",
+              "difficulty": null,
+              "subtopics": [
+                "Three flows",
+                "A World Economy Takes Shape",
+                "Role of Technology",
+                "Late nineteenth-century Colonialism",
+                "Rinderpest, or the Cattle Plague",
+                "Indentured Labour Migration from India",
+                "Indian Entrepreneurs Abroad",
+                "Indian Trade, Colonialism and the Global System"
+              ]
+            },
+            {
+              "id": "t-3",
+              "name": "The Inter-war Economy",
+              "difficulty": null,
+              "subtopics": [
+                "Intro",
+                "Wartime Transformations",
+                "Post-war Recovery",
+                "Rise of Mass Production and Consumption",
+                "The Great Depression",
+                "India and the Great Depression"
+              ]
+            },
+            {
+              "id": "t-4",
+              "name": "Rebuilding a World Economy: The Post-war Era",
+              "difficulty": null,
+              "subtopics": [
+                "Second World War",
+                "Post-war Settlement and the Bretton Woods Institutions",
+                "The Early Post-war Years",
+                "Decolonisation and Independence",
+                "End of Bretton Woods and the Beginning of 'Globalisation'"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-04-the-age-of-industrialisation",
+          "name": "The Age of Industrialisation",
+          "number": 4,
+          "topics": [
+            {
+              "id": "t-0",
+              "name": "Introduction (un-numbered opening)",
+              "difficulty": null,
+              "subtopics": [
+                "Images of progress"
+              ]
+            },
+            {
+              "id": "t-1",
+              "name": "Before the Industrial Revolution",
+              "difficulty": null,
+              "subtopics": [
+                "Proto-industrialisation",
+                "The Coming Up of the Factory",
+                "The Pace of Industrial Change"
+              ]
+            },
+            {
+              "id": "t-2",
+              "name": "Hand Labour and Steam Power",
+              "difficulty": null,
+              "subtopics": [
+                "Why industrialists preferred hand labour",
+                "Life of the Workers"
+              ]
+            },
+            {
+              "id": "t-3",
+              "name": "Industrialisation in the Colonies",
+              "difficulty": null,
+              "subtopics": [
+                "The Age of Indian Textiles",
+                "What Happened to Weavers?",
+                "Manchester Comes to India"
+              ]
+            },
+            {
+              "id": "t-4",
+              "name": "Factories Come Up",
+              "difficulty": null,
+              "subtopics": [
+                "Early mills",
+                "The Early Entrepreneurs",
+                "Where Did the Workers Come From?"
+              ]
+            },
+            {
+              "id": "t-5",
+              "name": "The Peculiarities of Industrial Growth",
+              "difficulty": null,
+              "subtopics": [
+                "Pattern of Indian industrial growth",
+                "Small-scale Industries Predominate"
+              ]
+            },
+            {
+              "id": "t-6",
+              "name": "Market for Goods",
+              "difficulty": null,
+              "subtopics": [
+                "Advertising and new consumers",
+                "Conclusion"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-05-print-culture-and-the-modern-world",
+          "name": "Print Culture and the Modern World",
+          "number": 5,
+          "topics": [
+            {
+              "id": "t-0",
+              "name": "Introduction (un-numbered opening)",
+              "difficulty": null,
+              "subtopics": [
+                "A world of print"
+              ]
+            },
+            {
+              "id": "t-1",
+              "name": "The First Printed Books",
+              "difficulty": null,
+              "subtopics": [
+                "Print in China",
+                "Print in Japan"
+              ]
+            },
+            {
+              "id": "t-2",
+              "name": "Print Comes to Europe",
+              "difficulty": null,
+              "subtopics": [
+                "Paper and woodblocks reach Europe",
+                "Gutenberg and the Printing Press"
+              ]
+            },
+            {
+              "id": "t-3",
+              "name": "The Print Revolution and Its Impact",
+              "difficulty": null,
+              "subtopics": [
+                "What was the print revolution?",
+                "A New Reading Public",
+                "Religious Debates and the Fear of Print",
+                "Print and Dissent"
+              ]
+            },
+            {
+              "id": "t-4",
+              "name": "The Reading Mania",
+              "difficulty": null,
+              "subtopics": [
+                "Literacy and new popular literature",
+                "'Tremble, therefore, tyrants of the world!'",
+                "Print Culture and the French Revolution"
+              ]
+            },
+            {
+              "id": "t-5",
+              "name": "The Nineteenth Century",
+              "difficulty": null,
+              "subtopics": [
+                "Mass literacy",
+                "Children, Women and Workers",
+                "Further Innovations"
+              ]
+            },
+            {
+              "id": "t-6",
+              "name": "India and the World of Print",
+              "difficulty": null,
+              "subtopics": [
+                "Manuscripts Before the Age of Print",
+                "Print Comes to India"
+              ]
+            },
+            {
+              "id": "t-7",
+              "name": "Religious Reform and Public Debates",
+              "difficulty": null,
+              "subtopics": [
+                "Print and religious debate"
+              ]
+            },
+            {
+              "id": "t-8",
+              "name": "New Forms of Publication",
+              "difficulty": null,
+              "subtopics": [
+                "New literary and visual forms",
+                "Women and Print",
+                "Print and the Poor People"
+              ]
+            },
+            {
+              "id": "t-9",
+              "name": "Print and Censorship",
+              "difficulty": null,
+              "subtopics": [
+                "Colonial control of the press"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-06-resources-and-development",
+          "name": "Resources and Development",
+          "number": 6,
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "Resource and types of resources",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-2",
+              "name": "Development of resources",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-3",
+              "name": "Resource planning",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-3-1",
+              "name": "Resource planning in India",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-3-2",
+              "name": "Conservation of resources",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-4",
+              "name": "Land resources",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-5",
+              "name": "Land utilisation",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-6",
+              "name": "Land use pattern in India",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-7",
+              "name": "Land degradation and conservation measures",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-8",
+              "name": "Soil as a resource",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-9",
+              "name": "Classification of soils",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-10",
+              "name": "Soil erosion and soil conservation",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "types-of-resources",
+              "name": "Types of resources",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "resource-planning",
+              "name": "Resource planning",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "sustainable-development",
+              "name": "Sustainable development",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-07-forest-and-wildlife-resources",
+          "name": "Forest and Wildlife Resources",
+          "number": 7,
+          "topics": [
+            {
+              "id": "t-2-1",
+              "name": "Introduction – biodiversity",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-2",
+              "name": "Flora and fauna in India",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-3",
+              "name": "Conservation of forest and wildlife in India",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-3-1",
+              "name": "Project Tiger (box)",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-4",
+              "name": "Types and distribution of forest and wildlife resources",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-5",
+              "name": "Community and conservation",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-5-1",
+              "name": "Sacred groves – a wealth of diverse and rare species (box)",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-08-water-resources",
+          "name": "Water Resources",
+          "number": 8,
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "Introduction – water as a renewable resource",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-2",
+              "name": "Water scarcity and the need for water conservation and management",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-3",
+              "name": "Multi-purpose river projects and integrated water resources management",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-3-1",
+              "name": "Criticism of multi-purpose projects and large dams",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-3-2",
+              "name": "Pradhan Mantri Krishi Sinchayee Yojana",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-4",
+              "name": "Rainwater harvesting",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-4-1",
+              "name": "Tankas in Rajasthan",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-4-2",
+              "name": "Modern adaptations – Gendathur and Tamil Nadu",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-4-3",
+              "name": "Bamboo drip irrigation system (box)",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "water-scarcity",
+              "name": "Water scarcity",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "rainwater-harvesting",
+              "name": "Rainwater harvesting",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "dams",
+              "name": "Dams",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-09-agriculture",
+          "name": "Agriculture",
+          "number": 9,
+          "topics": [
+            {
+              "id": "t-4-1",
+              "name": "Introduction – importance of agriculture",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-2",
+              "name": "Types of farming",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-2-1",
+              "name": "Primitive subsistence farming",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-2-2",
+              "name": "Intensive subsistence farming",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-2-3",
+              "name": "Commercial farming",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-2-4",
+              "name": "Plantation",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-3",
+              "name": "Cropping pattern – cropping seasons",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-4",
+              "name": "Major crops",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-4-1",
+              "name": "Rice",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-4-2",
+              "name": "Wheat",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-4-3",
+              "name": "Millets – jowar, bajra, ragi",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-4-4",
+              "name": "Maize",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-4-5",
+              "name": "Pulses",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-4-6",
+              "name": "Food crops other than grains – sugarcane",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-4-7",
+              "name": "Oil seeds",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-4-8",
+              "name": "Tea",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-4-9",
+              "name": "Coffee",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-4-10",
+              "name": "Horticulture crops",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-4-11",
+              "name": "Non-food crops – rubber",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-4-12",
+              "name": "Fibre crops – cotton and jute",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-5",
+              "name": "Technological and institutional reforms",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-5-1",
+              "name": "Bhoodan – Gramdan (box)",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "types-of-farming",
+              "name": "Types of farming",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "major-crops",
+              "name": "Major crops",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "farming-practices",
+              "name": "Farming practices",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-10-minerals-and-energy-resources",
+          "name": "Minerals and Energy Resources",
+          "number": 10,
+          "topics": [
+            {
+              "id": "t-5-1",
+              "name": "Introduction – minerals in our lives",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-2",
+              "name": "What is a mineral?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-3",
+              "name": "Classification of minerals (Fig. 5.1)",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-4",
+              "name": "Mode of occurrence of minerals",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-5",
+              "name": "Distribution of minerals in India",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-6",
+              "name": "Ferrous minerals – iron ore",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-7",
+              "name": "Manganese",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-8",
+              "name": "Non-ferrous minerals – copper and bauxite",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-9",
+              "name": "Non-metallic minerals – mica",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-10",
+              "name": "Rock minerals – limestone",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-11",
+              "name": "Hazards of mining",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-12",
+              "name": "Conservation of minerals",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-13",
+              "name": "Energy resources – conventional and non-conventional",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-14",
+              "name": "Coal",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-15",
+              "name": "Petroleum",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-16",
+              "name": "Natural gas",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-17",
+              "name": "Electricity – hydel and thermal",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-18",
+              "name": "Non-conventional sources of energy",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-18-1",
+              "name": "Nuclear or atomic energy",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-18-2",
+              "name": "Solar energy",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-18-3",
+              "name": "Wind power",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-18-4",
+              "name": "Biogas",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-18-5",
+              "name": "Tidal energy",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-18-6",
+              "name": "Geothermal energy",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-19",
+              "name": "Conservation of energy resources",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-11-manufacturing-industries",
+          "name": "Manufacturing Industries",
+          "number": 11,
+          "topics": [
+            {
+              "id": "t-6-1",
+              "name": "Introduction – what is manufacturing",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-2",
+              "name": "Importance of manufacturing",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-3",
+              "name": "Classification of industries (box)",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-4",
+              "name": "Agro-based industries – textile industry",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-4-1",
+              "name": "Cotton textiles",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-4-2",
+              "name": "Jute textiles",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-4-3",
+              "name": "Sugar industry",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-5",
+              "name": "Mineral-based industries – iron and steel",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-6",
+              "name": "Aluminium smelting",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-7",
+              "name": "Chemical industries",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-8",
+              "name": "Fertilizer industry",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-9",
+              "name": "Cement industry",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-10",
+              "name": "Automobile industry",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-11",
+              "name": "Information technology and electronics industry",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-12",
+              "name": "Industrial pollution and environmental degradation",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-13",
+              "name": "Control of environmental degradation",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-13-1",
+              "name": "NTPC shows the way (box)",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-12-lifelines-of-national-economy",
+          "name": "Lifelines of National Economy",
+          "number": 12,
+          "topics": [
+            {
+              "id": "t-7-1",
+              "name": "Introduction – transport, communication and trade",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-2",
+              "name": "Roadways",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-2-1",
+              "name": "Six classes of roads",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-3",
+              "name": "Railways",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-4",
+              "name": "Pipelines",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-5",
+              "name": "Waterways",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-6",
+              "name": "Major sea ports",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-7",
+              "name": "Airways",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-8",
+              "name": "Communication",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-9",
+              "name": "International trade",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-10",
+              "name": "Tourism as a trade",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-13-power-sharing",
+          "name": "Power-sharing",
+          "number": 13,
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "Belgium and Sri Lanka",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-2",
+              "name": "Majoritarianism in Sri Lanka",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-3",
+              "name": "Accommodation in Belgium",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-4",
+              "name": "Why power sharing is desirable?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-5",
+              "name": "Forms of power-sharing",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "forms-of-power-sharing",
+              "name": "Forms of power sharing",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "belgium-and-sri-lanka",
+              "name": "Belgium and Sri Lanka",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "democracy",
+              "name": "Democracy",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-14-federalism",
+          "name": "Federalism",
+          "number": 14,
+          "topics": [
+            {
+              "id": "t-2-1",
+              "name": "What is federalism?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-2",
+              "name": "What makes India a federal country?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-3",
+              "name": "How is federalism practised?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-4",
+              "name": "Linguistic diversity of India (special '+' box)",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-5",
+              "name": "Decentralisation in India",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "levels-of-government",
+              "name": "Levels of government",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "division-of-powers",
+              "name": "Division of powers",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "decentralisation",
+              "name": "Decentralisation",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-15-gender-religion-and-caste",
+          "name": "Gender, Religion and Caste",
+          "number": 15,
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "Gender and politics",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-1-1",
+              "name": "Public/private division",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-1-2",
+              "name": "Disadvantages faced by women in India",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-1-3",
+              "name": "Women's political representation",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-2",
+              "name": "Religion, communalism and politics",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-2-1",
+              "name": "Communalism",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-2-2",
+              "name": "Secular state",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-3",
+              "name": "Caste and politics",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-3-1",
+              "name": "Caste inequalities",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-3-2",
+              "name": "Caste in politics",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-3-3",
+              "name": "Politics in caste",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-16-political-parties",
+          "name": "Political Parties",
+          "number": 16,
+          "topics": [
+            {
+              "id": "t-4-1",
+              "name": "Why do we need political parties?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-1-1",
+              "name": "Meaning",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-1-2",
+              "name": "Functions",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-1-3",
+              "name": "Necessity",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-2",
+              "name": "How many parties should we have?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-3",
+              "name": "Popular participation in political parties (special box)",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-4",
+              "name": "National parties",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-5",
+              "name": "State parties",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-6",
+              "name": "Challenges to political parties",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-7",
+              "name": "How can parties be reformed?",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-17-outcomes-of-democracy",
+          "name": "Outcomes of Democracy",
+          "number": 17,
+          "topics": [
+            {
+              "id": "t-5-1",
+              "name": "How do we assess democracy's outcomes?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-2",
+              "name": "Accountable, responsive and legitimate government",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-3",
+              "name": "Economic growth and development",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-4",
+              "name": "Economic outcomes of democracy (special box with tables)",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-5",
+              "name": "Reduction of inequality and poverty",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-6",
+              "name": "Accommodation of social diversity",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-7",
+              "name": "Dignity and freedom of the citizens",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-18-development",
+          "name": "Development",
+          "number": 18,
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "What development promises – different people, different goals",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-2",
+              "name": "Income and other goals",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-3",
+              "name": "National development",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-4",
+              "name": "How to compare different countries or states?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-5",
+              "name": "Income and other criteria",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-5-1",
+              "name": "Public facilities",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-6",
+              "name": "Human Development Report",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-7",
+              "name": "Sustainability of development",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "development-goals",
+              "name": "Development goals",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "income-and-well-being",
+              "name": "Income and well-being",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "human-development",
+              "name": "Human development",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-19-sectors-of-the-indian-economy",
+          "name": "Sectors of the Indian Economy",
+          "number": 19,
+          "topics": [
+            {
+              "id": "t-2-1",
+              "name": "Sectors of economic activities",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-2",
+              "name": "Comparing the three sectors",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-2-1",
+              "name": "Historical change in sectors",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-3",
+              "name": "Primary, secondary and tertiary sectors in India",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-3-1",
+              "name": "How to create more employment?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-4",
+              "name": "Division of sectors as organised and unorganised",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-4-1",
+              "name": "How to protect workers in the unorganised sector?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-5",
+              "name": "Let's recall (box)",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-6",
+              "name": "Sectors in terms of ownership: public and private sectors",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-7",
+              "name": "Summing up",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "primary-secondary-and-tertiary-sectors",
+              "name": "Primary secondary and tertiary sectors",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "organised-and-unorganised-sectors",
+              "name": "Organised and unorganised sectors",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "employment",
+              "name": "Employment",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-20-money-and-credit",
+          "name": "Money and Credit",
+          "number": 20,
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "Money as a medium of exchange",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-2",
+              "name": "Modern forms of money",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-2-1",
+              "name": "Currency",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-2-2",
+              "name": "Deposits with banks",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-3",
+              "name": "Loan activities of banks",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-4",
+              "name": "Two different credit situations",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-5",
+              "name": "Terms of credit",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-6",
+              "name": "Variety of credit arrangements",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-7",
+              "name": "Formal sector credit in India",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-7-1",
+              "name": "Formal and informal credit: who gets what?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-8",
+              "name": "Self-help groups for the poor",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-8-1",
+              "name": "Grameen Bank of Bangladesh (box)",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-9",
+              "name": "Summing up",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "credit",
+              "name": "Credit",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "banks",
+              "name": "Banks",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "self-help-groups",
+              "name": "Self-help groups",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-21-globalisation-and-the-indian-economy",
+          "name": "Globalisation and the Indian Economy",
+          "number": 21,
+          "topics": [
+            {
+              "id": "t-4-1",
+              "name": "Production across countries",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-2",
+              "name": "Interlinking production across countries",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-3",
+              "name": "Foreign trade and integration of markets",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-4",
+              "name": "What is globalisation?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-5",
+              "name": "Factors that have enabled globalisation",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-5-1",
+              "name": "Technology",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-5-2",
+              "name": "Liberalisation of foreign trade and foreign investment policy",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-6",
+              "name": "World Trade Organisation",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-7",
+              "name": "Impact of globalisation in India",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-7-1",
+              "name": "Small producers: compete or perish",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-7-2",
+              "name": "Competition and uncertain employment",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-8",
+              "name": "The struggle for a fair globalisation",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-9",
+              "name": "Summing up",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "foreign-trade",
+              "name": "Foreign trade",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "multinational-companies",
+              "name": "Multinational companies",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "globalisation",
+              "name": "Globalisation",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-22-consumer-rights",
+          "name": "Consumer Rights",
+          "number": 22,
+          "topics": [
+            {
+              "id": "consumer-protection",
+              "name": "Consumer protection",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "consumer-responsibilities",
+              "name": "Consumer responsibilities",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "consumer-courts",
+              "name": "Consumer courts",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "topics_complete": true
+}

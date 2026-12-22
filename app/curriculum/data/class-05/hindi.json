@@ -1,0 +1,86 @@
+{
+  "id": "hindi",
+  "name": "Hindi",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Hindi",
+      "chapters": [
+        {
+          "id": "ch-01-lesson-40b1f3cc393f",
+          "name": "किरन",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-lesson-a2c9b9887d82",
+          "name": "न्याय की कुर्सी",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-lesson-f86549bfc84b",
+          "name": "चाँद का कुरता",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-lesson-7fc44fbb3470",
+          "name": "साङ्केन",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-lesson-c35048e7a0b9",
+          "name": "सुंदरिया",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-lesson-a9b20d18c983",
+          "name": "चतुर चित्रकार",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-lesson-828d85ff4a2d",
+          "name": "मेरा बचपन",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-lesson-c69b36fb43fd",
+          "name": "काजीरंगा राष्ट्रीय उद्यान की यात्रा",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-lesson-490515de6e55",
+          "name": "न्याय",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-lesson-9bcd9eb576a3",
+          "name": "तीन मछलियाँ",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-lesson-44f53ec284b6",
+          "name": "हमारे ये कलामंदिर",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-lesson-b35f508c7d8a",
+          "name": "गंगा की कहानी",
+          "number": 12,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

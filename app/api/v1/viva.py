@@ -14,6 +14,7 @@ from app.api.deps import (
     get_viva_feedback_service,
     get_viva_service,
 )
+from app.curriculum.resolve import ScopeInvalid
 from app.db.account_fence import AccountClosed
 from app.db.models import SESSION_ID_PATTERN
 from app.db.session_repository import (
@@ -59,6 +60,9 @@ async def _run[T](operation: Awaitable[T], event: str, failure: str) -> T:
     except AccountClosed:
         # Deleted while this request was running: its writes were refused.
         raise account_deleted_error() from None
+    except ScopeInvalid as invalid:
+        # Our own sentence about the catalog; it contains no personal data.
+        raise HTTPException(422, str(invalid)) from None
     except SessionNotFound:
         raise HTTPException(404, "Session not found") from None
     except SessionConflict:

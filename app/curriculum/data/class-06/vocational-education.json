@@ -1,0 +1,50 @@
+{
+  "id": "vocational-education",
+  "name": "Vocational Education",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Vocational Education",
+      "chapters": [
+        {
+          "id": "ch-01-school-kitchen-garden",
+          "name": "School Kitchen Garden",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-biodiversity-register",
+          "name": "Biodiversity Register",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-maker-skills",
+          "name": "Maker Skills",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-animation-and-games",
+          "name": "Animation and Games",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-school-museum",
+          "name": "School Museum",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-cooking-without-fire",
+          "name": "Cooking without Fire",
+          "number": 6,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

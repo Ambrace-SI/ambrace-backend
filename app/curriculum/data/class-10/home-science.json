@@ -1,0 +1,50 @@
+{
+  "id": "home-science",
+  "name": "Home Science",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Home Science",
+      "chapters": [
+        {
+          "id": "ch-01-human-growth-and-development-ii",
+          "name": "Human Growth and Development – II",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-management-of-resources-time-and-energy",
+          "name": "Management of Resources: Time and Energy",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-food-and-personal-hygiene",
+          "name": "Food and Personal Hygiene",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-meal-planning",
+          "name": "Meal Planning",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-food-safety-and-consumer-education",
+          "name": "Food Safety and Consumer Education",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-care-and-maintenance-of-fabrics-and-apparel",
+          "name": "Care and Maintenance of Fabrics and Apparel",
+          "number": 6,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

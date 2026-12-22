@@ -1,0 +1,1154 @@
+{
+  "id": "science",
+  "name": "Science",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Science",
+      "chapters": [
+        {
+          "id": "ch-01-exploration-entering-the-world-of-secondary-science",
+          "name": "Exploration: Entering the World of Secondary Science",
+          "number": 1,
+          "topics": [
+            {
+              "id": "scientific-method",
+              "name": "Scientific method",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "experiments",
+              "name": "Experiments",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "evidence",
+              "name": "Evidence",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-02-cell-the-building-block-of-life",
+          "name": "Cell: The Building Block of Life",
+          "number": 2,
+          "topics": [
+            {
+              "id": "t-2-0",
+              "name": "Introduction: origin of life and levels of organisation",
+              "difficulty": null,
+              "subtopics": [
+                "Life may have begun in water",
+                "Cells, tissues, organs, organ systems"
+              ]
+            },
+            {
+              "id": "t-2-1",
+              "name": "How to Study Cells?",
+              "difficulty": null,
+              "subtopics": [
+                "Limit of resolution of the human eye",
+                "Discovery of the cell and the light microscope",
+                "Estimating cell size"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "Structure of a Cell",
+              "difficulty": null,
+              "subtopics": [
+                "Cells interact at the cell boundary",
+                "Cell membrane — The universal feature of a cell",
+                "Cell wall — The outer covering of cells"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "The Cell Interior — A Coordinated Working System",
+              "difficulty": null,
+              "subtopics": [
+                "Prokaryotic and eukaryotic cells",
+                "Why do eukaryotic cells need these organelles?"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "How do Normal Cells Grow and Divide?",
+              "difficulty": null,
+              "subtopics": [
+                "Growth by cell division",
+                "Cell division"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "Cell Theory — The Unifying Principle of Biology",
+              "difficulty": null,
+              "subtopics": [
+                "Classical Cell Theory",
+                "Do cells grow and reproduce forever?"
+              ]
+            },
+            {
+              "id": "cell-membrane",
+              "name": "Cell membrane",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "nucleus",
+              "name": "Nucleus",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "cell-organelles",
+              "name": "Cell organelles",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "plant-and-animal-cells",
+              "name": "Plant and animal cells",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-03-tissues-in-action",
+          "name": "Tissues in Action",
+          "number": 3,
+          "topics": [
+            {
+              "id": "t-3-0",
+              "name": "Introduction: hierarchy of organisation and division of labour",
+              "difficulty": null,
+              "subtopics": [
+                "From one cell to an organism"
+              ]
+            },
+            {
+              "id": "t-3-1",
+              "name": "Why are Plant and Animal Tissues Different?",
+              "difficulty": null,
+              "subtopics": [
+                "Differences due to lifestyle"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "Tissues for Growth in Plants",
+              "difficulty": null,
+              "subtopics": [
+                "Meristematic tissue",
+                "Apical meristem — How do plants grow in length?",
+                "Lateral meristem — How do plants grow in girth?",
+                "Intercalary meristem — How do plants grow after being cut?",
+                "Permanent tissues"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Animal Tissues",
+              "difficulty": null,
+              "subtopics": [
+                "Diversity of animal tissues",
+                "Epithelial tissues — Structure and functions",
+                "How are various parts connected in our body?",
+                "Can we control movement in our body?",
+                "How does the body sense, communicate and respond?"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "The Musculoskeletal System",
+              "difficulty": null,
+              "subtopics": [
+                "Components and role",
+                "The musculoskeletal system in action"
+              ]
+            },
+            {
+              "id": "t-3-5",
+              "name": "Types of Joints",
+              "difficulty": null,
+              "subtopics": [
+                "Ball and socket joint",
+                "Hinge joint",
+                "Pivot joint",
+                "Fixed joints"
+              ]
+            },
+            {
+              "id": "t-3-6",
+              "name": "Skeletal System",
+              "difficulty": null,
+              "subtopics": [
+                "Skull, vertebral column and rib cage"
+              ]
+            },
+            {
+              "id": "plant-tissues",
+              "name": "Plant tissues",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "animal-tissues",
+              "name": "Animal tissues",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "functions-of-tissues",
+              "name": "Functions of tissues",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-04-describing-motion-around-us",
+          "name": "Describing Motion Around Us",
+          "number": 4,
+          "topics": [
+            {
+              "id": "t-4-0",
+              "name": "Introduction: variety of motion in nature",
+              "difficulty": null,
+              "subtopics": [
+                "Idealised forms of motion"
+              ]
+            },
+            {
+              "id": "t-4-1",
+              "name": "Motion in a Straight Line",
+              "difficulty": null,
+              "subtopics": [
+                "Describing position",
+                "Distance travelled and displacement",
+                "Average speed and average velocity",
+                "Average acceleration"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "Graphical Representation of Motion",
+              "difficulty": null,
+              "subtopics": [
+                "Why graphs",
+                "Plotting graph",
+                "Position-time graphs",
+                "Velocity-time graphs"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "Kinematic Equations for Motion in a Straight Line with Constant Acceleration",
+              "difficulty": null,
+              "subtopics": [
+                "Derivation and use"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Motion in a Plane",
+              "difficulty": null,
+              "subtopics": [
+                "Motion in two dimensions",
+                "Uniform circular motion"
+              ]
+            },
+            {
+              "id": "speed-and-velocity",
+              "name": "Speed and velocity",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "acceleration",
+              "name": "Acceleration",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "distance-time-graphs",
+              "name": "Distance-time graphs",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-05-exploring-mixtures-and-their-separation",
+          "name": "Exploring Mixtures and their Separation",
+          "number": 5,
+          "topics": [
+            {
+              "id": "t-5-0",
+              "name": "Introduction: separation of mixtures in daily life",
+              "difficulty": null,
+              "subtopics": [
+                "Why separation matters"
+              ]
+            },
+            {
+              "id": "t-5-1",
+              "name": "How Can We Classify Mixtures?",
+              "difficulty": null,
+              "subtopics": [
+                "Homogeneous and heterogeneous mixtures"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Solutions",
+              "difficulty": null,
+              "subtopics": [
+                "Solute and solvent",
+                "Concentration of a solution",
+                "How do we express concentration?",
+                "Solubility of substances"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "Methods of Separation of Homogeneous Mixtures",
+              "difficulty": null,
+              "subtopics": [
+                "Crystallization",
+                "Distillation",
+                "Paper Chromatography"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "How Can We Separate the Components of Heterogeneous Mixtures?",
+              "difficulty": null,
+              "subtopics": [
+                "Separation of two immiscible liquids",
+                "Sublimation",
+                "Suspensions",
+                "Colloids"
+              ]
+            },
+            {
+              "id": "t-5-5",
+              "name": "Tyndall Effect",
+              "difficulty": null,
+              "subtopics": [
+                "Scattering of light by particles"
+              ]
+            },
+            {
+              "id": "solutions",
+              "name": "Solutions",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "mixtures",
+              "name": "Mixtures",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "separation-methods",
+              "name": "Separation methods",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-06-how-forces-affect-motion",
+          "name": "How Forces Affect Motion",
+          "number": 6,
+          "topics": [
+            {
+              "id": "t-6-0",
+              "name": "Introduction: what causes changes in motion?",
+              "difficulty": null,
+              "subtopics": [
+                "From describing motion to its cause"
+              ]
+            },
+            {
+              "id": "t-6-1",
+              "name": "The Concept of Force",
+              "difficulty": null,
+              "subtopics": [
+                "Effects and direction of force",
+                "Measuring the magnitude of a force"
+              ]
+            },
+            {
+              "id": "t-6-2",
+              "name": "Balanced and Unbalanced Forces",
+              "difficulty": null,
+              "subtopics": [
+                "Net force"
+              ]
+            },
+            {
+              "id": "t-6-3",
+              "name": "The Force of Friction: Often Overlooked but Always Present",
+              "difficulty": null,
+              "subtopics": [
+                "Friction opposes motion"
+              ]
+            },
+            {
+              "id": "t-6-4",
+              "name": "Newton's First Law of Motion",
+              "difficulty": null,
+              "subtopics": [
+                "Law of inertia"
+              ]
+            },
+            {
+              "id": "t-6-5",
+              "name": "Newton's Second Law of Motion",
+              "difficulty": null,
+              "subtopics": [
+                "Force, mass and acceleration"
+              ]
+            },
+            {
+              "id": "t-6-6",
+              "name": "Newton's Third Law of Motion",
+              "difficulty": null,
+              "subtopics": [
+                "Action and reaction"
+              ]
+            },
+            {
+              "id": "t-6-7",
+              "name": "Forces Acting on a System of Objects",
+              "difficulty": null,
+              "subtopics": [
+                "Treating connected objects as one system"
+              ]
+            },
+            {
+              "id": "newton-s-laws",
+              "name": "Newton's laws",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "inertia",
+              "name": "Inertia",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "momentum",
+              "name": "Momentum",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-07-work-energy-and-simple-machines",
+          "name": "Work, Energy, and Simple Machines",
+          "number": 7,
+          "topics": [
+            {
+              "id": "t-7-0",
+              "name": "Introduction: work, energy and power in daily life",
+              "difficulty": null,
+              "subtopics": [
+                "Why energy ideas help"
+              ]
+            },
+            {
+              "id": "t-7-1",
+              "name": "Work Done by a Constant Force",
+              "difficulty": null,
+              "subtopics": [
+                "Definition of work",
+                "When is work done equal to zero?",
+                "Positive and negative work done"
+              ]
+            },
+            {
+              "id": "t-7-2",
+              "name": "The Work-Energy Theorem",
+              "difficulty": null,
+              "subtopics": [
+                "Work changes energy"
+              ]
+            },
+            {
+              "id": "t-7-3",
+              "name": "Forms of Energy",
+              "difficulty": null,
+              "subtopics": [
+                "Energy in many forms"
+              ]
+            },
+            {
+              "id": "t-7-4",
+              "name": "Mechanical Energy",
+              "difficulty": null,
+              "subtopics": [
+                "Kinetic energy",
+                "Potential energy",
+                "Conservation of mechanical energy"
+              ]
+            },
+            {
+              "id": "t-7-5",
+              "name": "Power",
+              "difficulty": null,
+              "subtopics": [
+                "Rate of doing work"
+              ]
+            },
+            {
+              "id": "t-7-6",
+              "name": "Simple Machines",
+              "difficulty": null,
+              "subtopics": [
+                "Effort, load and mechanical advantage",
+                "Pulley",
+                "Inclined plane",
+                "Lever"
+              ]
+            },
+            {
+              "id": "work",
+              "name": "Work",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "kinetic-and-potential-energy",
+              "name": "Kinetic and potential energy",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "simple-machines",
+              "name": "Simple machines",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-08-journey-inside-the-atom",
+          "name": "Journey Inside the Atom",
+          "number": 8,
+          "topics": [
+            {
+              "id": "t-8-0",
+              "name": "Introduction: everything is made of atoms",
+              "difficulty": null,
+              "subtopics": [
+                "Levels from atoms to body and house"
+              ]
+            },
+            {
+              "id": "t-8-1",
+              "name": "Rediscovering the Roots of Atomic Theory",
+              "difficulty": null,
+              "subtopics": [
+                "Ancient ideas and Dalton"
+              ]
+            },
+            {
+              "id": "t-8-2",
+              "name": "A Short Historical Journey Through Atomic Models",
+              "difficulty": null,
+              "subtopics": [
+                "Discovery of the electron",
+                "Thomson's model of an atom",
+                "Testing Thomson's model: The gold foil experiment",
+                "Bohr's model of the atom"
+              ]
+            },
+            {
+              "id": "t-8-3",
+              "name": "What Components Contribute to the Mass of an Atom?",
+              "difficulty": null,
+              "subtopics": [
+                "The mass puzzle",
+                "Discovery of the Neutron"
+              ]
+            },
+            {
+              "id": "t-8-4",
+              "name": "Symbols of Elements",
+              "difficulty": null,
+              "subtopics": [
+                "From Dalton's pictures to IUPAC symbols"
+              ]
+            },
+            {
+              "id": "t-8-5",
+              "name": "Atomic Number",
+              "difficulty": null,
+              "subtopics": [
+                "Z = number of protons"
+              ]
+            },
+            {
+              "id": "t-8-6",
+              "name": "Mass Number",
+              "difficulty": null,
+              "subtopics": [
+                "A = protons + neutrons"
+              ]
+            },
+            {
+              "id": "t-8-7",
+              "name": "How Are Electrons Distributed in Different Energy Levels?",
+              "difficulty": null,
+              "subtopics": [
+                "Bohr-Bury rules",
+                "Building up atoms"
+              ]
+            },
+            {
+              "id": "t-8-8",
+              "name": "Combining Capacity of an Atom: Valency",
+              "difficulty": null,
+              "subtopics": [
+                "Valence electrons and valency"
+              ]
+            },
+            {
+              "id": "t-8-9",
+              "name": "A Deeper Look into Atomic Structure",
+              "difficulty": null,
+              "subtopics": [
+                "Isotopes",
+                "Isobars"
+              ]
+            },
+            {
+              "id": "electrons-protons-and-neutrons",
+              "name": "Electrons protons and neutrons",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "atomic-number",
+              "name": "Atomic number",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "isotopes",
+              "name": "Isotopes",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-09-atomic-foundations-of-matter",
+          "name": "Atomic Foundations of Matter",
+          "number": 9,
+          "topics": [
+            {
+              "id": "t-9-0",
+              "name": "Introduction: is mass conserved in changes?",
+              "difficulty": null,
+              "subtopics": [
+                "Mass in physical and chemical changes"
+              ]
+            },
+            {
+              "id": "t-9-1",
+              "name": "Law of Conservation of Mass",
+              "difficulty": null,
+              "subtopics": [
+                "Statement and verification"
+              ]
+            },
+            {
+              "id": "t-9-2",
+              "name": "Law of Constant Proportions",
+              "difficulty": null,
+              "subtopics": [
+                "Fixed ratio by mass"
+              ]
+            },
+            {
+              "id": "t-9-3",
+              "name": "Dalton's Atomic Theory",
+              "difficulty": null,
+              "subtopics": [
+                "Postulates"
+              ]
+            },
+            {
+              "id": "t-9-4",
+              "name": "How Atoms Combine?",
+              "difficulty": null,
+              "subtopics": [
+                "Molecules and chemical bonds",
+                "Bonding by sharing of electrons — Covalent Bond",
+                "Bonding by electron transfer — Ionic bond"
+              ]
+            },
+            {
+              "id": "t-9-5",
+              "name": "Writing Chemical Formulae",
+              "difficulty": null,
+              "subtopics": [
+                "Writing chemical formulae of covalent compounds",
+                "Writing chemical formulae of ionic compounds"
+              ]
+            },
+            {
+              "id": "t-9-6",
+              "name": "Properties of the Ionic and the Covalent Compounds",
+              "difficulty": null,
+              "subtopics": [
+                "Solubility, conductivity, melting points"
+              ]
+            },
+            {
+              "id": "t-9-7",
+              "name": "Molecular Mass of Covalent Compounds",
+              "difficulty": null,
+              "subtopics": [
+                "Adding atomic masses"
+              ]
+            },
+            {
+              "id": "t-9-8",
+              "name": "Formula Unit Mass of Ionic Compounds",
+              "difficulty": null,
+              "subtopics": [
+                "Formula unit"
+              ]
+            },
+            {
+              "id": "atoms-and-molecules",
+              "name": "Atoms and molecules",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "chemical-formulae",
+              "name": "Chemical formulae",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "atomic-mass",
+              "name": "Atomic mass",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-10-sound-waves-characteristics-and-applications",
+          "name": "Sound Waves: Characteristics and Applications",
+          "number": 10,
+          "topics": [
+            {
+              "id": "t-10-0",
+              "name": "Introduction: sound as everyday energy",
+              "difficulty": null,
+              "subtopics": [
+                "Sources of sound"
+              ]
+            },
+            {
+              "id": "t-10-1",
+              "name": "Production of Sound",
+              "difficulty": null,
+              "subtopics": [
+                "Sound from vibrations",
+                "Tuning fork"
+              ]
+            },
+            {
+              "id": "t-10-2",
+              "name": "Propagation of Sound",
+              "difficulty": null,
+              "subtopics": [
+                "Sound through solids, liquids and gases",
+                "Sound needs a medium to propagate"
+              ]
+            },
+            {
+              "id": "t-10-3",
+              "name": "Sound Waves",
+              "difficulty": null,
+              "subtopics": [
+                "Compressions, rarefactions and longitudinal waves"
+              ]
+            },
+            {
+              "id": "t-10-4",
+              "name": "Energy of Sound Waves",
+              "difficulty": null,
+              "subtopics": [
+                "Sound carries energy"
+              ]
+            },
+            {
+              "id": "t-10-5",
+              "name": "Graphical Representation of a Sound Wave",
+              "difficulty": null,
+              "subtopics": [
+                "Density vs distance graph"
+              ]
+            },
+            {
+              "id": "t-10-6",
+              "name": "Characteristics of a Sound Wave",
+              "difficulty": null,
+              "subtopics": [
+                "Wavelength, frequency and time period",
+                "Amplitude and intensity of the sound waves",
+                "Speed of Sound",
+                "Human perception of sound"
+              ]
+            },
+            {
+              "id": "t-10-7",
+              "name": "Reflection of Sound",
+              "difficulty": null,
+              "subtopics": [
+                "Laws of reflection for sound",
+                "Echo",
+                "Reverberation"
+              ]
+            },
+            {
+              "id": "t-10-8",
+              "name": "Ultrasonic and Infrasonic Waves, and their Applications",
+              "difficulty": null,
+              "subtopics": [
+                "Applications",
+                "Echolocation"
+              ]
+            },
+            {
+              "id": "frequency-and-pitch",
+              "name": "Frequency and pitch",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "amplitude-and-loudness",
+              "name": "Amplitude and loudness",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "echoes",
+              "name": "Echoes",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-11-reproduction-how-life-continues",
+          "name": "Reproduction: How Life Continues",
+          "number": 11,
+          "topics": [
+            {
+              "id": "t-11-0",
+              "name": "Introduction: why living beings reproduce",
+              "difficulty": null,
+              "subtopics": [
+                "Reproduction and continuity of life"
+              ]
+            },
+            {
+              "id": "t-11-1",
+              "name": "Asexual Reproduction",
+              "difficulty": null,
+              "subtopics": [
+                "Asexual reproduction and vegetative propagation",
+                "How is vegetative propagation in plants helpful in agriculture?",
+                "Budding",
+                "Spore formation",
+                "Mitosis and clones"
+              ]
+            },
+            {
+              "id": "t-11-2",
+              "name": "Sexual Reproduction",
+              "difficulty": null,
+              "subtopics": [
+                "Need for meiosis",
+                "How does meiosis help create variations in sexual reproduction?",
+                "Sexual reproduction in flowering plants",
+                "How does the process of pollination occur in flowers?",
+                "Pollination strategies and reproductive success",
+                "Fertilisation and seed formation",
+                "Plant breeding (Bridging Science and Society)"
+              ]
+            },
+            {
+              "id": "t-11-3",
+              "name": "Sexual Reproduction in Animals",
+              "difficulty": null,
+              "subtopics": [
+                "External and internal fertilisation"
+              ]
+            },
+            {
+              "id": "t-11-4",
+              "name": "Variations in Reproduction in Animals",
+              "difficulty": null,
+              "subtopics": [
+                "Reproductive strategies"
+              ]
+            },
+            {
+              "id": "t-11-5",
+              "name": "Reproduction in Human Beings",
+              "difficulty": null,
+              "subtopics": [
+                "Reproductive maturity",
+                "What are the parts of the male reproductive system?",
+                "What are the parts of the female reproductive system?",
+                "How are reproductive cells made?",
+                "What happens when a sperm meets an egg?",
+                "What happens when an egg is not fertilised?",
+                "Pregnancy and childbirth",
+                "Mother's health during pregnancy",
+                "What does it mean to be sexually mature?",
+                "How can unwanted pregnancies and infections be prevented?"
+              ]
+            },
+            {
+              "id": "sexual-reproduction",
+              "name": "Sexual reproduction",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "asexual-reproduction",
+              "name": "Asexual reproduction",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "plant-reproduction",
+              "name": "Plant reproduction",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-12-patterns-in-life-diversity-and-classification",
+          "name": "Patterns in Life: Diversity and Classification",
+          "number": 12,
+          "topics": [
+            {
+              "id": "t-12-0",
+              "name": "Introduction: biodiversity",
+              "difficulty": null,
+              "subtopics": [
+                "What biodiversity is and why it matters"
+              ]
+            },
+            {
+              "id": "t-12-1",
+              "name": "India as a Biodiversity Hotspot",
+              "difficulty": null,
+              "subtopics": [
+                "Endemic species and hotspots"
+              ]
+            },
+            {
+              "id": "t-12-2",
+              "name": "How has the Biodiversity Evolved?",
+              "difficulty": null,
+              "subtopics": [
+                "Diversity through gradual change"
+              ]
+            },
+            {
+              "id": "t-12-3",
+              "name": "How to Classify Organisms?",
+              "difficulty": null,
+              "subtopics": [
+                "Grouping by different criteria",
+                "Some criteria to classify living organisms"
+              ]
+            },
+            {
+              "id": "t-12-4",
+              "name": "The Need for Classification",
+              "difficulty": null,
+              "subtopics": [
+                "Why classify"
+              ]
+            },
+            {
+              "id": "t-12-5",
+              "name": "Biological Classification Systems Over Time",
+              "difficulty": null,
+              "subtopics": [
+                "From Aristotle to five kingdoms"
+              ]
+            },
+            {
+              "id": "t-12-6",
+              "name": "Five Kingdom Classification",
+              "difficulty": null,
+              "subtopics": [
+                "Basis of five kingdom classification",
+                "Kingdom Monera: unicellular prokaryotes",
+                "Kingdom Protista: unicellular eukaryotes",
+                "Kingdom Fungi: multicellular, heterotrophic eukaryotes with a cell wall",
+                "Kingdom Plantae: multicellular, autotrophic eukaryotes with a cell wall",
+                "Kingdom Animalia: multicellular, heterotrophic eukaryotes"
+              ]
+            },
+            {
+              "id": "t-12-7",
+              "name": "Adaptations as Outcomes of Structural Change",
+              "difficulty": null,
+              "subtopics": [
+                "Structural adaptations",
+                "The hierarchical nature of classification"
+              ]
+            },
+            {
+              "id": "t-12-8",
+              "name": "Scientific Naming: The Binomial System",
+              "difficulty": null,
+              "subtopics": [
+                "Binomial nomenclature"
+              ]
+            },
+            {
+              "id": "t-12-9",
+              "name": "Fossils as Evidence",
+              "difficulty": null,
+              "subtopics": [
+                "Fossils"
+              ]
+            },
+            {
+              "id": "t-12-10",
+              "name": "Biodiversity Under Threat",
+              "difficulty": null,
+              "subtopics": [
+                "Threats and conservation"
+              ]
+            },
+            {
+              "id": "classification",
+              "name": "Classification",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "five-kingdoms",
+              "name": "Five kingdoms",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "biodiversity",
+              "name": "Biodiversity",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-13-earth-as-a-system-energy-matter-and-life",
+          "name": "Earth as a System: Energy, Matter, and Life",
+          "number": 13,
+          "topics": [
+            {
+              "id": "t-13-0",
+              "name": "Introduction: the Earth as one system of spheres",
+              "difficulty": null,
+              "subtopics": [
+                "The five spheres and their interactions"
+              ]
+            },
+            {
+              "id": "t-13-1",
+              "name": "Uneven Heating of the Earth",
+              "difficulty": null,
+              "subtopics": [
+                "Solar radiation and insolation",
+                "Interaction of solar radiation on the Earth's surface",
+                "Latitude and Earth's shape",
+                "Role of the atmosphere"
+              ]
+            },
+            {
+              "id": "t-13-2",
+              "name": "Uneven Heating Causes Wind and Ocean Currents",
+              "difficulty": null,
+              "subtopics": [
+                "Wind from pressure differences",
+                "Local winds",
+                "Planetary winds",
+                "Ocean currents"
+              ]
+            },
+            {
+              "id": "t-13-3",
+              "name": "Biogeochemical Cycles",
+              "difficulty": null,
+              "subtopics": [
+                "What biogeochemical cycles are",
+                "Water cycle",
+                "Carbon cycle",
+                "Nitrogen cycle",
+                "Oxygen cycle"
+              ]
+            },
+            {
+              "id": "t-13-4",
+              "name": "Human Impact on Earth's Processes",
+              "difficulty": null,
+              "subtopics": [
+                "How human actions disrupt the cycles"
+              ]
+            },
+            {
+              "id": "water-cycle",
+              "name": "Water cycle",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "carbon-cycle",
+              "name": "Carbon cycle",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "energy-flow",
+              "name": "Energy flow",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "topics_complete": true
+}

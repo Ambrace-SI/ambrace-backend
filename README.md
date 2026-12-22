@@ -26,7 +26,7 @@ or a score: a separate evaluation agent writes feedback, and there is no score.
 
 ```
 app/
-  api/            HTTP routes (viva, me, groups, assignments)
+  api/            HTTP routes (viva, me, curriculum, groups, assignments)
   core/auth/      Cognito token verification and FastAPI auth dependencies
   core/           settings and SSM runtime configuration
   services/       viva lifecycle, Gemini Live token and prompt, profile, groups,
@@ -35,6 +35,8 @@ app/
   interfaces/     protocols the services depend on (LLM client, transcript store,
                   insight generator)
   domain/         curriculum and class-insight rules
+  curriculum/     the catalog (data/), its loader, scope resolution and the
+                  topics drawn for a whole-chapter viva
   db/             DynamoDB repositories (sessions, transcripts, profiles, groups,
                   assignments, insights)
 infra/
@@ -123,7 +125,7 @@ a profile cannot be read or written for anyone else.
 | Route | Purpose |
 |---|---|
 | `GET /api/v1/me` | Always `200`. Returns `user_id`, `onboarding_complete` and `profile` (`null` until onboarding is done). |
-| `PUT /api/v1/me` | Creates or replaces the profile and returns the same shape. |
+| `PUT /api/v1/me` | Creates or replaces the profile and returns the same shape. A student may send `subject_ids` (at most 12); leaving it out keeps the saved list. |
 | `DELETE /api/v1/me` | Deletes the account: `204`. A `503` means "retry". |
 
 Deleting an account (Google Play requires it) removes everything under
@@ -188,6 +190,35 @@ The profile is one item in the sessions table (`pk = USER#<id>`,
 `/api/v1/viva/start` request is unchanged: the web app passes the name and
 class from the profile.
 
+## Curriculum catalog and viva scope
+
+The catalog (classes 5 to 12, NCERT) is JSON under `app/curriculum/data`: one
+file per subject, shipped inside the Lambda zip and read into memory on first
+use. There is no table and no extra AWS resource. Rebuild it with
+`uv run python scripts/build_curriculum.py <source.json>`. IDs are permanent:
+`ids.lock` only grows, and a test fails when a locked ID stops resolving.
+
+| Route | What it does |
+|---|---|
+| `GET /api/v1/me` | For a student, also returns `curriculum`: the `catalog_version` and the subjects of their class. |
+| `GET /api/v1/curriculum/classes/{class}` | The `catalog_version` and the subjects of one class (id, name, streams). A student gets these with `GET /me`; this is for a teacher, whose classes belong to their groups. |
+| `GET /api/v1/curriculum/{version}/classes/{class}/subjects/{id}` | The chapters and topics of one subject. The address carries the catalog version, so the answer never changes and browsers keep it (`immutable`); any other version is a `404`. |
+
+A viva covers one chapter. Its scope is sent as IDs in `curriculum_scope`
+(`subject_id`, `chapter_id`, optional `topic_ids` and `custom_topics`). The
+server names everything from the catalog and refuses unknown or retired IDs
+with `422`. No topics means the whole chapter: the server then draws a few of
+the chapter's topics that fit the viva (3, 6 or 9 for 5, 10 or 15 minutes) and
+stores them on the session, so the examiner and the report read the same list.
+Topics are drawn only for a subject marked `topics_complete` in its file;
+until a subject's real NCERT topics are imported, its chapters are assessed
+whole. The real topics come from the syllabus research (one JSON file per
+chapter, kept outside this repo): `uv run python scripts/build_curriculum.py
+<source.json> <research-dir>` lays them over the subjects the research covers,
+retires the loose topics they replace, sets class 11 and 12 streams, and
+prints every research file it left out. The older `curriculum_selection` (one
+chapter, names from the client) is still accepted for released apps.
+
 ## Groups (teachers)
 
 A teacher (an "educator") creates groups. Students join a group with its six-character code
@@ -235,7 +266,7 @@ on the server from the assignment, so a student cannot change its scope.
 
 | Route | Who | Purpose |
 |---|---|---|
-| `POST /api/v1/groups/{id}/assignments` | owner | Set a viva: `curriculum_selection` (one chapter) and optional `due_on`. The class must match the group's class, if it has one. |
+| `POST /api/v1/groups/{id}/assignments` | owner | Set a viva: `curriculum_scope` (one chapter by ID; the group needs a class) or the older `curriculum_selection` (one chapter), and optional `due_on`. The class must match the group's class, if it has one. |
 | `GET /api/v1/groups/{id}/assignments` | owner | The group's vivas, newest first, with `completed_count` (current members who finished). |
 | `DELETE /api/v1/groups/{id}/assignments/{aid}` | owner | Remove a viva and every result recorded for it. |
 | `GET /api/v1/groups/assigned` | student | Vivas set in all my groups: not done first, soonest due first, with the `session_id` of my report once done. |

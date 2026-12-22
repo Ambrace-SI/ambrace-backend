@@ -1,0 +1,64 @@
+{
+  "subjects": [
+    {
+      "id": "english",
+      "name": "English",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "mathematics",
+      "name": "Mathematics",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "science",
+      "name": "Science",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "social-science",
+      "name": "Social Science",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "arts",
+      "name": "Arts",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "hindi",
+      "name": "Hindi",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "physical-education-and-well-being",
+      "name": "Physical Education and Well-being",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "sanskrit",
+      "name": "Sanskrit",
+      "streams": [],
+      "status": "unscoped"
+    },
+    {
+      "id": "urdu",
+      "name": "Urdu",
+      "streams": [],
+      "status": "unscoped"
+    },
+    {
+      "id": "vocational-education",
+      "name": "Vocational Education",
+      "streams": [],
+      "status": "ready"
+    }
+  ]
+}

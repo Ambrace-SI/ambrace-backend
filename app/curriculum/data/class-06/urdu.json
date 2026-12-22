@@ -1,0 +1,98 @@
+{
+  "id": "urdu",
+  "name": "Urdu",
+  "streams": [],
+  "status": "unscoped",
+  "books": [
+    {
+      "id": "main",
+      "name": "Urdu",
+      "chapters": [
+        {
+          "id": "ch-01-lesson",
+          "name": "دعا",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-lesson",
+          "name": "چڑیا کا گھونسلا",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-lesson",
+          "name": "فصلوں کے تہوار",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-lesson",
+          "name": "آب رواں",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-lesson",
+          "name": "ویر عبدالحمید",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-lesson",
+          "name": "آحسان کا بدلہ احسان",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-lesson",
+          "name": "محنت کی عظمت",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-lesson",
+          "name": "مَیری کوم",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-lesson",
+          "name": "ایک پودا اور گھاس",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-lesson",
+          "name": "پینسل کی کہانی",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-lesson",
+          "name": "سیر کو سوا سیر",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-lesson",
+          "name": "پیامِ عمل",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-lesson",
+          "name": "میزائل مین",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-lesson",
+          "name": "صحت اور صفائی",
+          "number": 14,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

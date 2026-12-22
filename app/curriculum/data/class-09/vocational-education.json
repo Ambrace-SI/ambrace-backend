@@ -1,0 +1,68 @@
+{
+  "id": "vocational-education",
+  "name": "Vocational Education",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Vocational Education",
+      "chapters": [
+        {
+          "id": "ch-01-introduction-to-agricultural-practices",
+          "name": "Introduction to Agricultural Practices",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-rooftop-gardening",
+          "name": "Rooftop Gardening",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-precision-farming",
+          "name": "Precision Farming",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-shaping-materials",
+          "name": "Shaping Materials",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-construction",
+          "name": "Construction",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-apparel",
+          "name": "Apparel",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-personal-and-lifestyle-services",
+          "name": "Personal and Lifestyle Services",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-healthcare",
+          "name": "Healthcare",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-tourism",
+          "name": "Tourism",
+          "number": 9,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

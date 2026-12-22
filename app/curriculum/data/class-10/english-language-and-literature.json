@@ -1,0 +1,999 @@
+{
+  "id": "english-language-and-literature",
+  "name": "English - Language and Literature",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "English - Language and Literature",
+      "chapters": [
+        {
+          "id": "ch-01-a-letter-to-god",
+          "name": "A Letter to God",
+          "number": 1,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Lencho's hope for rain",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "The hailstorm destroys the crop",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Lencho writes a letter to God",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "The postmaster's response",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Lencho's reaction and the irony",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-02-nelson-mandela-long-walk-to-freedom",
+          "name": "Nelson Mandela — Long Walk to Freedom",
+          "number": 2,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "The inauguration ceremony (10 May 1994)",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Mandela's inaugural speech",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Air show and the national anthems",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "History of apartheid and its unintended effect",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Courage, hate and love",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "Twin obligations",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "Mandela's changing idea of freedom",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-03-two-stories-about-flying",
+          "name": "Two Stories about Flying",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-from-the-diary-of-anne-frank",
+          "name": "From the Diary of Anne Frank",
+          "number": 4,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Why Anne keeps a diary (20 June 1942)",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Brief sketch of her life",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "School and the promotion meeting",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Mr Keesing and the chatterbox essays",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-05-glimpses-of-india",
+          "name": "Glimpses of India",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-mijbil-the-otter",
+          "name": "Mijbil the Otter",
+          "number": 6,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Wanting an otter",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Getting Mijbil",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Maxwell's otter",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Journey to London",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Life in London",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-07-madam-rides-the-bus",
+          "name": "Madam Rides the Bus",
+          "number": 7,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Valli's desire",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Careful planning and saving",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Boarding the bus and the conductor",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "The journey and the town",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Return and encounter with death",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-08-the-sermon-at-benares",
+          "name": "The Sermon at Benares",
+          "number": 8,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Siddhartha becomes the Buddha",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Kisa Gotami's grief",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "The handful of mustard seed",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "The sermon",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-09-the-proposal",
+          "name": "The Proposal",
+          "number": 9,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Lomov arrives; Chubukov's reaction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Lomov's nervousness and motives",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Quarrel over the Oxen Meadows",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Natalya learns of the proposal",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Quarrel over the dogs",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "The engagement",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-10-dust-of-snow",
+          "name": "Dust of Snow",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-fire-and-ice",
+          "name": "Fire and Ice",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-a-tiger-in-the-zoo",
+          "name": "A Tiger in the Zoo",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-how-to-tell-wild-animals",
+          "name": "How to Tell Wild Animals",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-the-ball-poem",
+          "name": "The Ball Poem",
+          "number": 14,
+          "topics": []
+        },
+        {
+          "id": "ch-15-amanda",
+          "name": "Amanda!",
+          "number": 15,
+          "topics": []
+        },
+        {
+          "id": "ch-16-the-trees",
+          "name": "The Trees",
+          "number": 16,
+          "topics": []
+        },
+        {
+          "id": "ch-17-fog",
+          "name": "Fog",
+          "number": 17,
+          "topics": []
+        },
+        {
+          "id": "ch-18-the-tale-of-custard-the-dragon",
+          "name": "The Tale of Custard the Dragon",
+          "number": 18,
+          "topics": []
+        },
+        {
+          "id": "ch-19-for-anne-gregory",
+          "name": "For Anne Gregory",
+          "number": 19,
+          "topics": []
+        },
+        {
+          "id": "ch-20-a-triumph-of-surgery",
+          "name": "A Triumph of Surgery",
+          "number": 20,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Tricki's illness",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Hospitalisation at the surgery",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Recovery and return",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-21-the-thief-s-story",
+          "name": "The Thief’s Story",
+          "number": 21,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Hari Singh meets Anil",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "The theft",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Change of heart and return",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-22-the-midnight-visitor",
+          "name": "The Midnight Visitor",
+          "number": 22,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Ausable and Fowler",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Max with a pistol",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Ausable's presence of mind",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-23-a-question-of-trust",
+          "name": "A Question of Trust",
+          "number": 23,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Horace Danby",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "The robbery at Shotover Grange",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "The lady in red",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Arrest and the irony",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-24-footprints-without-feet",
+          "name": "Footprints Without Feet",
+          "number": 24,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "The invisible footprints in London",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Night in the store and the theatrical shop",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "At the Iping inn",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Exposure and escape",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-25-the-making-of-a-scientist",
+          "name": "The Making of a Scientist",
+          "number": 25,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Childhood and his mother's role",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "The turning point: The Travels of Monarch X",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Science fair lessons and experiments",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "College research and achievements",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Qualities of a scientist",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-26-the-necklace",
+          "name": "The Necklace",
+          "number": 26,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Matilda's discontent",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "The invitation and the dress",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Borrowing the necklace",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "The ball and the loss",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Replacing the necklace and ten years of hardship",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "The ironic ending",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-27-bholi",
+          "name": "Bholi",
+          "number": 27,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Bholi's neglected childhood",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Sent to school",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "The teacher's encouragement",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "The marriage proposal",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Bholi's rejection",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-28-the-book-that-saved-the-earth",
+          "name": "The Book That Saved the Earth",
+          "number": 28,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Prologue: Era of the Book",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Think-Tank and the Martian probe",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Reading Mother Goose",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Evacuation and victory",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grammar",
+      "name": "Grammar",
+      "chapters": [
+        {
+          "id": "grammar-01-determiners",
+          "name": "Determiners",
+          "number": 29,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "What determiners are",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Articles",
+              "difficulty": null,
+              "subtopics": [
+                "Indefinite articles a/an",
+                "Definite article the"
+              ]
+            },
+            {
+              "id": "t-3",
+              "name": "Demonstratives",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Possessives",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Quantifiers",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "Numbers and distributives",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "Interrogatives",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "grammar-02-tenses",
+          "name": "Tenses",
+          "number": 30,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Present tense forms",
+              "difficulty": null,
+              "subtopics": [
+                "Simple present",
+                "Present continuous",
+                "Present perfect",
+                "Present perfect continuous"
+              ]
+            },
+            {
+              "id": "t-2",
+              "name": "Past tense forms",
+              "difficulty": null,
+              "subtopics": [
+                "Simple past",
+                "Past continuous",
+                "Past perfect",
+                "Past perfect continuous",
+                "Repeated past actions"
+              ]
+            },
+            {
+              "id": "t-3",
+              "name": "Future time",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Sequence of tenses and consistency",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "grammar-03-modals",
+          "name": "Modals",
+          "number": 31,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Features of modal verbs",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Ability",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Permission and requests",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Possibility and probability",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Obligation and necessity",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "Advice and duty",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "Willingness, promise, determination, habit",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8",
+              "name": "Modals with perfect infinitive",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9",
+              "name": "Semi-modals",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "grammar-04-subject-verb-concord",
+          "name": "Subject-Verb Concord",
+          "number": 32,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Basic rule",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Compound subjects",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Words between subject and verb",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Indefinite pronouns and distributives",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Collective nouns",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "Special nouns",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "Other cases",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "grammar-05-reported-speech",
+          "name": "Reported Speech",
+          "number": 33,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Direct and indirect speech",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "General changes",
+              "difficulty": null,
+              "subtopics": [
+                "Tense backshift",
+                "Pronoun changes",
+                "Time and place words"
+              ]
+            },
+            {
+              "id": "t-3",
+              "name": "Statements",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Questions",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Commands and requests",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "Reporting dialogues and passages",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "name": "Reading",
+      "chapters": [
+        {
+          "id": "reading-unseen-passages",
+          "name": "Reading Comprehension through Unseen Passages",
+          "number": 34,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Discursive passage (400-450 words)",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Case-based factual passage (200-250 words) with visual input",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Question types",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Strategies",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "writing",
+      "name": "Writing",
+      "chapters": [
+        {
+          "id": "writing-01-formal-letter",
+          "name": "Formal Letter (based on a given situation)",
+          "number": 35,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Types of formal letters",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Format",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Language and style",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Typical assessment criteria",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "writing-02-analytical-paragraph",
+          "name": "Analytical Paragraph (Map/Chart/Graph/Cues)",
+          "number": 36,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Inputs",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Structure",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Language of description",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Good practice",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "topics_complete": true
+}

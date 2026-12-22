@@ -1,0 +1,108 @@
+{
+  "id": "english-core",
+  "name": "English Core",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "English Core",
+      "chapters": [
+        {
+          "id": "ch-01-the-portrait-of-a-lady",
+          "name": "The Portrait of a Lady",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-a-photograph",
+          "name": "A Photograph",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-we-re-not-afraid-to-die-if-we-can-be-together",
+          "name": "We’re Not Afraid to Die… if We Can Be Together",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-discovering-tut-the-saga-continues",
+          "name": "Discovering Tut: The Saga Continues",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-the-laburnum-top",
+          "name": "The Laburnum Top",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-the-voice-of-the-rain",
+          "name": "The Voice of the Rain",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-childhood",
+          "name": "Childhood",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-the-adventure",
+          "name": "The Adventure",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-silk-road",
+          "name": "Silk Road",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-father-to-son",
+          "name": "Father to Son",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-the-summer-of-the-beautiful-white-horse",
+          "name": "The Summer of the Beautiful White Horse",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-the-address",
+          "name": "The Address",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-mother-s-day",
+          "name": "Mother’s Day",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-birth",
+          "name": "Birth",
+          "number": 14,
+          "topics": []
+        },
+        {
+          "id": "ch-15-the-tale-of-melon-city",
+          "name": "The Tale of Melon City",
+          "number": 15,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "id": "hindi-elective",
+  "name": "Hindi Elective",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Hindi Elective",
+      "chapters": [
+        {
+          "id": "ch-01-lesson-dfb8f87889a1",
+          "name": "ईदगाह",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-lesson-429cfd5a6e34",
+          "name": "दोपहर का भोजन",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-lesson-ea75ada45fda",
+          "name": "टार्च बेचनेवाले",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-lesson-1095019202e8",
+          "name": "गूँगे",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-lesson-7a348cb6609f",
+          "name": "ज्योतिबा फुले",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-lesson-e3bf4a804831",
+          "name": "खानाबदोश",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-lesson-f86f5260349f",
+          "name": "उसकी माँ",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-lesson-5af90e0cb8ee",
+          "name": "भारतवर्ष की उन्नति कैसे हो सकती है?",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-lesson-bca6f239b4fc",
+          "name": "अरे इन दोहुन राह न पाई",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-lesson-79a397dcdc0c",
+          "name": "बालम, आवो हमारे गेह रे",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-lesson-5d30a790a6b6",
+          "name": "खेलन में को काको गुसैयाँ",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-lesson-98fed1fb6579",
+          "name": "मुरली तऊ गुपालहिं भावति",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-lesson-998c189e2d4a",
+          "name": "हँसी की चोट",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-lesson-4773b0873a93",
+          "name": "सपना",
+          "number": 14,
+          "topics": []
+        },
+        {
+          "id": "ch-15-lesson-17d574abaa13",
+          "name": "दरबार",
+          "number": 15,
+          "topics": []
+        },
+        {
+          "id": "ch-16-lesson-3d965286daa0",
+          "name": "संध्या के बाद",
+          "number": 16,
+          "topics": []
+        },
+        {
+          "id": "ch-17-lesson-e7ddd18a46a3",
+          "name": "जाग तुझको दूर जाना",
+          "number": 17,
+          "topics": []
+        },
+        {
+          "id": "ch-18-lesson-408391acc8eb",
+          "name": "बादल को घिरते देखा है",
+          "number": 18,
+          "topics": []
+        },
+        {
+          "id": "ch-19-lesson-c9f039638c36",
+          "name": "हस्तक्षेप",
+          "number": 19,
+          "topics": []
+        },
+        {
+          "id": "ch-20-lesson-5baeafd7e137",
+          "name": "घर में वापसी",
+          "number": 20,
+          "topics": []
+        },
+        {
+          "id": "ch-21-lesson-dcb0539575fe",
+          "name": "हुसैन की कहानी अपनी ज़बानी",
+          "number": 21,
+          "topics": []
+        },
+        {
+          "id": "ch-22-lesson-884cd628823a",
+          "name": "आवारा मसीहा",
+          "number": 22,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "physical-education",
+  "name": "Physical Education",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Physical Education",
+      "chapters": [
+        {
+          "id": "ch-01-management-of-sporting-events",
+          "name": "Management of Sporting Events",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-children-and-women-in-sports",
+          "name": "Children and Women in Sports",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-yoga-as-preventive-measure-for-lifestyle-disease",
+          "name": "Yoga as Preventive Measure for Lifestyle Disease",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-physical-education-and-sports-for-cwsn",
+          "name": "Physical Education and Sports for CWSN",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-sports-and-nutrition",
+          "name": "Sports and Nutrition",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-test-and-measurement-in-sports",
+          "name": "Test and Measurement in Sports",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-physiology-and-injuries-in-sports",
+          "name": "Physiology and Injuries in Sports",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-biomechanics-and-sports",
+          "name": "Biomechanics and Sports",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-psychology-and-sports",
+          "name": "Psychology and Sports",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-training-in-sports",
+          "name": "Training in Sports",
+          "number": 10,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "id": "geography",
+  "name": "Geography",
+  "streams": [
+    "science",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Geography",
+      "chapters": [
+        {
+          "id": "ch-01-human-geography-nature-and-scope",
+          "name": "Human Geography: Nature and Scope",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-the-world-population-distribution-density-and-growth",
+          "name": "The World Population Distribution, Density and Growth",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-human-development",
+          "name": "Human Development",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-primary-activities",
+          "name": "Primary Activities",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-secondary-activities",
+          "name": "Secondary Activities",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-tertiary-activities",
+          "name": "Tertiary Activities",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-transport-and-communication",
+          "name": "Transport and Communication",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-international-trade",
+          "name": "International Trade",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-population-distribution-density-growth-and-composition",
+          "name": "Population Distribution, Density, Growth and Composition",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-human-settlements",
+          "name": "Human Settlements",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-land-resources-and-agriculture",
+          "name": "Land Resources and Agriculture",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-water-resources",
+          "name": "Water Resources",
+          "number": 12,
+          "topics": [
+            {
+              "id": "water-scarcity",
+              "name": "Water scarcity",
+              "difficulty": null
+            },
+            {
+              "id": "rainwater-harvesting",
+              "name": "Rainwater harvesting",
+              "difficulty": null
+            },
+            {
+              "id": "dams",
+              "name": "Dams",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-13-mineral-and-energy-resources",
+          "name": "Mineral and Energy Resources",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-planning-and-sustainable-development-in-indian-context",
+          "name": "Planning and Sustainable Development in Indian Context",
+          "number": 14,
+          "topics": []
+        },
+        {
+          "id": "ch-15-transport-and-communication-india",
+          "name": "Transport and Communication — India",
+          "number": 15,
+          "topics": []
+        },
+        {
+          "id": "ch-16-international-trade-india",
+          "name": "International Trade — India",
+          "number": 16,
+          "topics": []
+        },
+        {
+          "id": "ch-17-geographical-perspective-on-selected-issues-and-problems",
+          "name": "Geographical Perspective on Selected Issues and Problems",
+          "number": 17,
+          "topics": []
+        },
+        {
+          "id": "ch-18-data-its-source-and-compilation",
+          "name": "Data — Its Source and Compilation",
+          "number": 18,
+          "topics": []
+        },
+        {
+          "id": "ch-19-data-processing",
+          "name": "Data Processing",
+          "number": 19,
+          "topics": []
+        },
+        {
+          "id": "ch-20-graphical-representation-of-data",
+          "name": "Graphical Representation of Data",
+          "number": 20,
+          "topics": []
+        },
+        {
+          "id": "ch-21-spatial-information-technology",
+          "name": "Spatial Information Technology",
+          "number": 21,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "subjects": [
+    {
+      "id": "mathematics",
+      "name": "Mathematics",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "science",
+      "name": "Science",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "art-education",
+      "name": "Art Education",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "computational-thinking-and-ai",
+      "name": "Computational Thinking and AI",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "computer-applications",
+      "name": "Computer Applications",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "english",
+      "name": "English",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "hindi",
+      "name": "Hindi",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "home-science",
+      "name": "Home Science",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "interdisciplinary-area",
+      "name": "Interdisciplinary Area",
+      "streams": [],
+      "status": "unscoped"
+    },
+    {
+      "id": "painting",
+      "name": "Painting",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "physical-education-and-well-being",
+      "name": "Physical Education and Well-being",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "sanskrit",
+      "name": "Sanskrit",
+      "streams": [],
+      "status": "unscoped"
+    },
+    {
+      "id": "social-science",
+      "name": "Social Science",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "vocational-education",
+      "name": "Vocational Education",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "urdu",
+      "name": "Urdu",
+      "streams": [],
+      "status": "unscoped"
+    }
+  ]
+}

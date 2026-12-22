@@ -1,0 +1,884 @@
+{
+  "id": "science",
+  "name": "Science",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Science",
+      "chapters": [
+        {
+          "id": "ch-01-chemical-reactions-and-equations",
+          "name": "Chemical Reactions and Equations",
+          "number": 1,
+          "topics": [
+            {
+              "id": "t-1-0",
+              "name": "Introduction: Recognising a Chemical Reaction",
+              "difficulty": null,
+              "subtopics": [
+                "Observations that show a chemical reaction has taken place"
+              ]
+            },
+            {
+              "id": "t-1-1",
+              "name": "Chemical Equations",
+              "difficulty": null,
+              "subtopics": [
+                "Word equations",
+                "Writing a Chemical Equation",
+                "Balanced Chemical Equations"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "Types of Chemical Reactions",
+              "difficulty": null,
+              "subtopics": [
+                "Combination Reaction",
+                "Decomposition Reaction",
+                "Displacement Reaction",
+                "Double Displacement Reaction",
+                "Oxidation and Reduction"
+              ]
+            },
+            {
+              "id": "balancing-equations",
+              "name": "Balancing equations",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "types-of-reactions",
+              "name": "Types of reactions",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "oxidation-and-reduction",
+              "name": "Oxidation and reduction",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-02-acids-bases-and-salts",
+          "name": "Acids, Bases and Salts",
+          "number": 2,
+          "topics": [
+            {
+              "id": "t-2-0",
+              "name": "Introduction: Acid-Base Indicators",
+              "difficulty": null,
+              "subtopics": [
+                "Taste and indicator tests for acids and bases",
+                "Natural and synthetic indicators"
+              ]
+            },
+            {
+              "id": "t-2-1",
+              "name": "Understanding the Chemical Properties of Acids and Bases",
+              "difficulty": null,
+              "subtopics": [
+                "Acids and Bases in the Laboratory",
+                "How do Acids and Bases React with Metals?",
+                "How do Metal Carbonates and Metal Hydrogencarbonates React with Acids?",
+                "How do Acids and Bases React with each other?",
+                "Reaction of Metallic Oxides with Acids",
+                "Reaction of a Non-metallic Oxide with Base"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "What do All Acids and All Bases have in Common?",
+              "difficulty": null,
+              "subtopics": [
+                "Acids produce H+ ions in solution",
+                "What Happens to an Acid or a Base in a Water Solution?"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "How Strong are Acid or Base Solutions?",
+              "difficulty": null,
+              "subtopics": [
+                "pH scale and universal indicator",
+                "Importance of pH in Everyday Life"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "More about Salts",
+              "difficulty": null,
+              "subtopics": [
+                "Family of Salts",
+                "pH of Salts",
+                "Chemicals from Common Salt",
+                "Are the Crystals of Salts really Dry?"
+              ]
+            },
+            {
+              "id": "ph-scale",
+              "name": "pH scale",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "indicators",
+              "name": "Indicators",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "neutralisation",
+              "name": "Neutralisation",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-03-metals-and-non-metals",
+          "name": "Metals and Non-metals",
+          "number": 3,
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "Physical Properties",
+              "difficulty": null,
+              "subtopics": [
+                "Metals",
+                "Non-metals"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "Chemical Properties of Metals",
+              "difficulty": null,
+              "subtopics": [
+                "What happens when Metals are burnt in Air?",
+                "What happens when Metals react with Water?",
+                "What happens when Metals react with Acids?",
+                "How do Metals react with Solutions of other Metal Salts?",
+                "The Reactivity Series"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "How do Metals and Non-metals React?",
+              "difficulty": null,
+              "subtopics": [
+                "Formation of ionic compounds",
+                "Properties of Ionic Compounds"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "Occurrence of Metals",
+              "difficulty": null,
+              "subtopics": [
+                "Minerals and ores",
+                "Extraction of Metals",
+                "Enrichment of Ores",
+                "Extracting Metals Low in the Activity Series",
+                "Extracting Metals in the Middle of the Activity Series",
+                "Extracting Metals towards the Top of the Activity Series",
+                "Refining of Metals"
+              ]
+            },
+            {
+              "id": "t-3-5",
+              "name": "Corrosion",
+              "difficulty": null,
+              "subtopics": [
+                "What is corrosion",
+                "Prevention of Corrosion"
+              ]
+            },
+            {
+              "id": "reactivity-series",
+              "name": "Reactivity series",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "ionic-compounds",
+              "name": "Ionic compounds",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "corrosion",
+              "name": "Corrosion",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-04-carbon-and-its-compounds",
+          "name": "Carbon and its Compounds",
+          "number": 4,
+          "topics": [
+            {
+              "id": "t-4-0",
+              "name": "Introduction: Carbon in Everyday Life",
+              "difficulty": null,
+              "subtopics": [
+                "Importance and occurrence of carbon"
+              ]
+            },
+            {
+              "id": "t-4-1",
+              "name": "Bonding in Carbon – The Covalent Bond",
+              "difficulty": null,
+              "subtopics": [
+                "Covalent bonding",
+                "Allotropes of carbon"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "Versatile Nature of Carbon",
+              "difficulty": null,
+              "subtopics": [
+                "Why carbon forms so many compounds",
+                "Saturated and Unsaturated Carbon Compounds",
+                "Chains, Branches and Rings",
+                "Will you be my Friend?",
+                "Homologous Series",
+                "Nomenclature of Carbon Compounds"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "Chemical Properties of Carbon Compounds",
+              "difficulty": null,
+              "subtopics": [
+                "Combustion",
+                "Oxidation",
+                "Addition Reaction",
+                "Substitution Reaction"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Some Important Carbon Compounds – Ethanol and Ethanoic Acid",
+              "difficulty": null,
+              "subtopics": [
+                "Properties of Ethanol",
+                "Properties of Ethanoic Acid"
+              ]
+            },
+            {
+              "id": "t-4-5",
+              "name": "Soaps and Detergents",
+              "difficulty": null,
+              "subtopics": [
+                "Cleansing action and hard water"
+              ]
+            },
+            {
+              "id": "covalent-bonding",
+              "name": "Covalent bonding",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "functional-groups",
+              "name": "Functional groups",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "homologous-series",
+              "name": "Homologous series",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-05-life-processes",
+          "name": "Life Processes",
+          "number": 5,
+          "topics": [
+            {
+              "id": "t-5-1",
+              "name": "What are Life Processes?",
+              "difficulty": null,
+              "subtopics": [
+                "Defining a living being"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Nutrition",
+              "difficulty": null,
+              "subtopics": [
+                "Autotrophic Nutrition",
+                "Heterotrophic Nutrition",
+                "How do Organisms obtain their Nutrition?",
+                "Nutrition in Human Beings"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "Respiration",
+              "difficulty": null,
+              "subtopics": [
+                "Breakdown of glucose and exchange of gases"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "Transportation",
+              "difficulty": null,
+              "subtopics": [
+                "Transportation in Human Beings",
+                "Transportation in Plants"
+              ]
+            },
+            {
+              "id": "t-5-5",
+              "name": "Excretion",
+              "difficulty": null,
+              "subtopics": [
+                "Excretion in unicellular organisms",
+                "Excretion in Human Beings",
+                "Excretion in Plants"
+              ]
+            },
+            {
+              "id": "nutrition",
+              "name": "Nutrition",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "respiration",
+              "name": "Respiration",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "transport",
+              "name": "Transport",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "excretion",
+              "name": "Excretion",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-06-control-and-coordination",
+          "name": "Control and Coordination",
+          "number": 6,
+          "topics": [
+            {
+              "id": "t-6-1",
+              "name": "Animals – Nervous System",
+              "difficulty": null,
+              "subtopics": [
+                "Receptors and neurons",
+                "What happens in Reflex Actions?",
+                "Human Brain",
+                "How are these Tissues protected?",
+                "How does the Nervous Tissue cause Action?"
+              ]
+            },
+            {
+              "id": "t-6-2",
+              "name": "Coordination in Plants",
+              "difficulty": null,
+              "subtopics": [
+                "Types of plant movement",
+                "Immediate Response to Stimulus",
+                "Movement Due to Growth"
+              ]
+            },
+            {
+              "id": "t-6-3",
+              "name": "Hormones in Animals",
+              "difficulty": null,
+              "subtopics": [
+                "Chemical coordination by the endocrine system"
+              ]
+            },
+            {
+              "id": "nervous-system",
+              "name": "Nervous system",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "hormones",
+              "name": "Hormones",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "reflex-action",
+              "name": "Reflex action",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-07-how-do-organisms-reproduce",
+          "name": "How do Organisms Reproduce?",
+          "number": 7,
+          "topics": [
+            {
+              "id": "t-7-1",
+              "name": "Do Organisms Create Exact Copies of Themselves?",
+              "difficulty": null,
+              "subtopics": [
+                "DNA copying",
+                "The Importance of Variation"
+              ]
+            },
+            {
+              "id": "t-7-2",
+              "name": "Modes of Reproduction used by Single Organisms",
+              "difficulty": null,
+              "subtopics": [
+                "Fission",
+                "Fragmentation",
+                "Regeneration",
+                "Budding",
+                "Vegetative Propagation",
+                "Spore Formation"
+              ]
+            },
+            {
+              "id": "t-7-3",
+              "name": "Sexual Reproduction",
+              "difficulty": null,
+              "subtopics": [
+                "Why the Sexual Mode of Reproduction?",
+                "Sexual Reproduction in Flowering Plants",
+                "Reproduction in Human Beings",
+                "Male Reproductive System",
+                "Female Reproductive System",
+                "What happens when the Egg is not Fertilised?",
+                "Reproductive Health"
+              ]
+            },
+            {
+              "id": "asexual-reproduction",
+              "name": "Asexual reproduction",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "sexual-reproduction",
+              "name": "Sexual reproduction",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "reproductive-health",
+              "name": "Reproductive health",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-08-heredity",
+          "name": "Heredity",
+          "number": 8,
+          "topics": [
+            {
+              "id": "t-8-1",
+              "name": "Accumulation of Variation during Reproduction",
+              "difficulty": null,
+              "subtopics": [
+                "Variation over generations"
+              ]
+            },
+            {
+              "id": "t-8-2",
+              "name": "Heredity",
+              "difficulty": null,
+              "subtopics": [
+                "Inherited Traits",
+                "Rules for the Inheritance of Traits – Mendel's Contributions",
+                "How do these Traits get Expressed?",
+                "Sex Determination"
+              ]
+            },
+            {
+              "id": "mendel-s-experiments",
+              "name": "Mendel's experiments",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "inherited-traits",
+              "name": "Inherited traits",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "sex-determination",
+              "name": "Sex determination",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-09-light-reflection-and-refraction",
+          "name": "Light — Reflection and Refraction",
+          "number": 9,
+          "topics": [
+            {
+              "id": "t-9-1",
+              "name": "Reflection of Light",
+              "difficulty": null,
+              "subtopics": [
+                "Laws of reflection"
+              ]
+            },
+            {
+              "id": "t-9-2",
+              "name": "Spherical Mirrors",
+              "difficulty": null,
+              "subtopics": [
+                "Terms related to spherical mirrors",
+                "Image Formation by Spherical Mirrors",
+                "Representation of Images Formed by Spherical Mirrors Using Ray Diagrams",
+                "Sign Convention for Reflection by Spherical Mirrors",
+                "Mirror Formula and Magnification"
+              ]
+            },
+            {
+              "id": "t-9-3",
+              "name": "Refraction of Light",
+              "difficulty": null,
+              "subtopics": [
+                "Everyday examples of refraction",
+                "Refraction through a Rectangular Glass Slab",
+                "The Refractive Index",
+                "Refraction by Spherical Lenses",
+                "Image Formation by Lenses",
+                "Image Formation in Lenses Using Ray Diagrams",
+                "Sign Convention for Spherical Lenses",
+                "Lens Formula and Magnification",
+                "Power of a Lens"
+              ]
+            },
+            {
+              "id": "spherical-mirrors",
+              "name": "Spherical mirrors",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "lenses",
+              "name": "Lenses",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "refraction",
+              "name": "Refraction",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-10-the-human-eye-and-the-colourful-world",
+          "name": "The Human Eye and the Colourful World",
+          "number": 10,
+          "topics": [
+            {
+              "id": "t-10-1",
+              "name": "The Human Eye",
+              "difficulty": null,
+              "subtopics": [
+                "Structure and working of the eye",
+                "Power of Accommodation"
+              ]
+            },
+            {
+              "id": "t-10-2",
+              "name": "Defects of Vision and their Correction",
+              "difficulty": null,
+              "subtopics": [
+                "Myopia (near-sightedness)",
+                "Hypermetropia (far-sightedness)",
+                "Presbyopia"
+              ]
+            },
+            {
+              "id": "t-10-3",
+              "name": "Refraction of Light through a Prism",
+              "difficulty": null,
+              "subtopics": [
+                "Path of light through a glass prism"
+              ]
+            },
+            {
+              "id": "t-10-4",
+              "name": "Dispersion of White Light by a Glass Prism",
+              "difficulty": null,
+              "subtopics": [
+                "Spectrum and rainbow"
+              ]
+            },
+            {
+              "id": "t-10-5",
+              "name": "Atmospheric Refraction",
+              "difficulty": null,
+              "subtopics": [
+                "Effects of atmospheric refraction"
+              ]
+            },
+            {
+              "id": "t-10-6",
+              "name": "Scattering of Light",
+              "difficulty": null,
+              "subtopics": [
+                "Tyndall Effect",
+                "Why is the colour of the clear Sky Blue?"
+              ]
+            },
+            {
+              "id": "human-eye",
+              "name": "Human eye",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "defects-of-vision",
+              "name": "Defects of vision",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "dispersion",
+              "name": "Dispersion",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-11-electricity",
+          "name": "Electricity",
+          "number": 11,
+          "topics": [
+            {
+              "id": "t-11-1",
+              "name": "Electric Current and Circuit",
+              "difficulty": null,
+              "subtopics": [
+                "Electric current"
+              ]
+            },
+            {
+              "id": "t-11-2",
+              "name": "Electric Potential and Potential Difference",
+              "difficulty": null,
+              "subtopics": [
+                "Potential difference"
+              ]
+            },
+            {
+              "id": "t-11-3",
+              "name": "Circuit Diagram",
+              "difficulty": null,
+              "subtopics": [
+                "Symbols of circuit components"
+              ]
+            },
+            {
+              "id": "t-11-4",
+              "name": "Ohm's Law",
+              "difficulty": null,
+              "subtopics": [
+                "Ohm's law and resistance"
+              ]
+            },
+            {
+              "id": "t-11-5",
+              "name": "Factors on which the Resistance of a Conductor Depends",
+              "difficulty": null,
+              "subtopics": [
+                "Resistance and resistivity"
+              ]
+            },
+            {
+              "id": "t-11-6",
+              "name": "Resistance of a System of Resistors",
+              "difficulty": null,
+              "subtopics": [
+                "Resistors in Series",
+                "Resistors in Parallel"
+              ]
+            },
+            {
+              "id": "t-11-7",
+              "name": "Heating Effect of Electric Current",
+              "difficulty": null,
+              "subtopics": [
+                "Joule's law of heating",
+                "Practical Applications of Heating Effect of Electric Current"
+              ]
+            },
+            {
+              "id": "t-11-8",
+              "name": "Electric Power",
+              "difficulty": null,
+              "subtopics": [
+                "Power and energy"
+              ]
+            },
+            {
+              "id": "ohm-s-law",
+              "name": "Ohm s law",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "resistance",
+              "name": "Resistance",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "electric-power",
+              "name": "Electric power",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-12-magnetic-effects-of-electric-current",
+          "name": "Magnetic Effects of Electric Current",
+          "number": 12,
+          "topics": [
+            {
+              "id": "t-12-0",
+              "name": "Introduction: Oersted's Discovery",
+              "difficulty": null,
+              "subtopics": [
+                "Electric current produces a magnetic effect"
+              ]
+            },
+            {
+              "id": "t-12-1",
+              "name": "Magnetic Field and Field Lines",
+              "difficulty": null,
+              "subtopics": [
+                "Magnetic field and field lines"
+              ]
+            },
+            {
+              "id": "t-12-2",
+              "name": "Magnetic Field due to a Current-Carrying Conductor",
+              "difficulty": null,
+              "subtopics": [
+                "Magnetic Field due to a Current through a Straight Conductor",
+                "Right-Hand Thumb Rule",
+                "Magnetic Field due to a Current through a Circular Loop",
+                "Magnetic Field due to a Current in a Solenoid"
+              ]
+            },
+            {
+              "id": "t-12-3",
+              "name": "Force on a Current-Carrying Conductor in a Magnetic Field",
+              "difficulty": null,
+              "subtopics": [
+                "Force and Fleming's left-hand rule"
+              ]
+            },
+            {
+              "id": "t-12-4",
+              "name": "Domestic Electric Circuits",
+              "difficulty": null,
+              "subtopics": [
+                "Household wiring and safety"
+              ]
+            },
+            {
+              "id": "magnetic-field",
+              "name": "Magnetic field",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "electromagnets",
+              "name": "Electromagnets",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "electric-motor",
+              "name": "Electric motor",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        },
+        {
+          "id": "ch-13-our-environment",
+          "name": "Our Environment",
+          "number": 13,
+          "topics": [
+            {
+              "id": "t-13-1",
+              "name": "Eco-system — What are its Components?",
+              "difficulty": null,
+              "subtopics": [
+                "Components of an ecosystem",
+                "Food Chains and Webs"
+              ]
+            },
+            {
+              "id": "t-13-2",
+              "name": "How do our Activities affect the Environment?",
+              "difficulty": null,
+              "subtopics": [
+                "Ozone Layer and How it is Getting Depleted",
+                "Managing the Garbage we Produce"
+              ]
+            },
+            {
+              "id": "food-chains",
+              "name": "Food chains",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "ecosystems",
+              "name": "Ecosystems",
+              "difficulty": null,
+              "status": "retired"
+            },
+            {
+              "id": "waste-management",
+              "name": "Waste management",
+              "difficulty": null,
+              "status": "retired"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "topics_complete": true
+}

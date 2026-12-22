@@ -22,6 +22,7 @@ from typing import Literal, Protocol
 
 from app.db.models import VivaSession, utc_now
 from app.db.session_repository import SessionConflict, SessionRepository
+from app.domain.curriculum import CUSTOM_TOPIC_PREFIX
 from app.evaluation.contracts import EvaluationInput, Transcript, VivaReport
 from app.evaluation.ports import EvaluationFailed, VivaEvaluator
 from app.interfaces.transcript_store import TranscriptStore
@@ -61,8 +62,8 @@ def evaluation_input(session: VivaSession, transcript: Transcript) -> Evaluation
         board=session.board,
         subject=selection.subject_name if selection else None,
         chapter=chapter.name if chapter else None,
-        topics=[t.name for t in topics if not t.id.startswith("custom-topic-")],
-        custom_topics=[t.name for t in topics if t.id.startswith("custom-topic-")],
+        topics=[t.name for t in topics if not t.id.startswith(CUSTOM_TOPIC_PREFIX)],
+        custom_topics=[t.name for t in topics if t.id.startswith(CUSTOM_TOPIC_PREFIX)],
         student_name=session.student_name,
     )
 

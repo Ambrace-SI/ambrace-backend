@@ -1,0 +1,146 @@
+{
+  "id": "arts",
+  "name": "Arts",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Arts",
+      "chapters": [
+        {
+          "id": "ch-01-objects-and-still-life",
+          "name": "Objects and Still Life",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-changing-the-typical-picture",
+          "name": "Changing the Typical Picture",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-portraying-people",
+          "name": "Portraying People",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-paper-crafts",
+          "name": "Paper Crafts",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-seals-to-prints",
+          "name": "Seals to Prints",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-music-and-your-emotions",
+          "name": "Music and your Emotions",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-musical-instruments",
+          "name": "Musical Instruments",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-taal-or-talam-and-raga-or-ragam-in-indian-music",
+          "name": "Taal or Talam and Raga or Ragam in Indian Music",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-melodies-of-diversity",
+          "name": "Melodies of Diversity",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-songwriting",
+          "name": "Songwriting",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-music-and-society",
+          "name": "Music and Society",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-my-body-in-motion",
+          "name": "My Body in Motion",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-breaking-barriers-with-dance",
+          "name": "Breaking Barriers with Dance",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-harmony-in-motion",
+          "name": "Harmony in Motion",
+          "number": 14,
+          "topics": []
+        },
+        {
+          "id": "ch-15-dances-of-our-land",
+          "name": "Dances of Our Land",
+          "number": 15,
+          "topics": []
+        },
+        {
+          "id": "ch-16-emotions-unveiled",
+          "name": "Emotions Unveiled!",
+          "number": 16,
+          "topics": []
+        },
+        {
+          "id": "ch-17-let-s-design",
+          "name": "Let’s Design",
+          "number": 17,
+          "topics": []
+        },
+        {
+          "id": "ch-18-in-the-company-of-theatre",
+          "name": "In the Company of Theatre",
+          "number": 18,
+          "topics": []
+        },
+        {
+          "id": "ch-19-stories-of-shadows-and-strings-puppetry",
+          "name": "Stories of Shadows and Strings — Puppetry",
+          "number": 19,
+          "topics": []
+        },
+        {
+          "id": "ch-20-the-grand-finale",
+          "name": "The Grand Finale",
+          "number": 20,
+          "topics": []
+        },
+        {
+          "id": "ch-21-integration-of-all-art-forms",
+          "name": "Integration of All Art Forms",
+          "number": 21,
+          "topics": []
+        },
+        {
+          "id": "ch-22-assessment",
+          "name": "Assessment",
+          "number": 22,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

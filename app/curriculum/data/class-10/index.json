@@ -1,0 +1,70 @@
+{
+  "subjects": [
+    {
+      "id": "mathematics",
+      "name": "Mathematics",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "computer-applications",
+      "name": "Computer Applications",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "english-language-and-literature",
+      "name": "English - Language and Literature",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "english-communicative",
+      "name": "English Communicative",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "hindi-course-a",
+      "name": "Hindi Course-A",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "hindi-course-b",
+      "name": "Hindi Course-B",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "home-science",
+      "name": "Home Science",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "painting",
+      "name": "Painting",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "sanskrit",
+      "name": "Sanskrit",
+      "streams": [],
+      "status": "unscoped"
+    },
+    {
+      "id": "science",
+      "name": "Science",
+      "streams": [],
+      "status": "ready"
+    },
+    {
+      "id": "social-science",
+      "name": "Social Science",
+      "streams": [],
+      "status": "ready"
+    }
+  ]
+}

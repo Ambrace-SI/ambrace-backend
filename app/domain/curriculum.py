@@ -6,6 +6,9 @@ records; it must not be silently attributed to today's catalog revision.
 
 from pydantic import BaseModel, Field
 
+# The ID of a topic the student typed themselves: this prefix and a number.
+CUSTOM_TOPIC_PREFIX = "custom-topic-"
+
 
 class SelectedTopic(BaseModel):
     """The ID and name used for a catalog topic or a student-defined focus."""
@@ -31,3 +34,11 @@ class CurriculumSelection(BaseModel):
     subject_id: str
     subject_name: str
     chapters: list[SelectedChapter]
+
+
+def viva_title(selection: CurriculumSelection) -> str:
+    """A viva's history title: its chapter, and the topics it focused on."""
+    chapter = selection.chapters[0]
+    if not chapter.topics:
+        return chapter.name
+    return f"{chapter.name}: {', '.join(t.name for t in chapter.topics)}"

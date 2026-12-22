@@ -1,0 +1,101 @@
+{
+  "id": "home-science",
+  "name": "Home Science",
+  "streams": [
+    "science",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Home Science",
+      "chapters": [
+        {
+          "id": "ch-01-work-livelihood-and-career",
+          "name": "Work, Livelihood and Career",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-clinical-nutrition-and-dietetics",
+          "name": "Clinical Nutrition and Dietetics",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-public-nutrition-and-health",
+          "name": "Public Nutrition and Health",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-food-processing-and-technology",
+          "name": "Food Processing and Technology",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-food-quality-and-food-safety",
+          "name": "Food Quality and Food Safety",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-early-childhood-care-and-education",
+          "name": "Early Childhood Care and Education",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-management-of-support-services-institutions-and-programmes-for-children-youth-and-elderly",
+          "name": "Management of Support Services, Institutions and Programmes for Children, Youth and Elderly",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-design-for-fabric-and-apparel",
+          "name": "Design for Fabric and Apparel",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-fashion-design-and-merchandising",
+          "name": "Fashion Design and Merchandising",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-production-and-quality-control-in-the-garment-industry",
+          "name": "Production and Quality Control in the Garment Industry",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-care-and-maintenance-of-fabrics-in-institutions",
+          "name": "Care and Maintenance of Fabrics in Institutions",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-hospitality-management",
+          "name": "Hospitality Management",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-consumer-education-and-protection",
+          "name": "Consumer Education and Protection",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-06-communication-and-extension",
+          "name": "Communication and Extension",
+          "number": 14,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

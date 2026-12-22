@@ -1,0 +1,84 @@
+{
+  "id": "sanskrit-elective",
+  "name": "Sanskrit Elective",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "unscoped",
+  "books": [
+    {
+      "id": "main",
+      "name": "Sanskrit Elective",
+      "chapters": [
+        {
+          "id": "ch-01-lesson-1cd42d5a0b2e",
+          "name": "वेदामृतम्",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-lesson-fae093cd7e34",
+          "name": "परोपकाराय सतां विभूतयः",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-lesson-4ef1bfd2248a",
+          "name": "मनो हि महतां धनम्",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-lesson-eab9273ec2dd",
+          "name": "सौवर्णशकटिका",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-lesson-21436ff8e022",
+          "name": "आहारविचारः",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-lesson-81422de37323",
+          "name": "सन्मित्रलाभः",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-lesson-90ca1e10783e",
+          "name": "विज्ञाननौका",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-lesson-3de3075f61ff",
+          "name": "कल्याणविषयम्",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-lesson-bcb5b379ac74",
+          "name": "ईशः कुत्रास्ति",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-lesson-68072e0ff36a",
+          "name": "सत्वमाहो रजस्तमः",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-lesson-88eca5cbfe9e",
+          "name": "नवद्रव्याणि",
+          "number": 11,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "id": "mathematics",
+  "name": "Mathematics",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Mathematics",
+      "chapters": [
+        {
+          "id": "ch-01-a-square-and-a-cube",
+          "name": "A Square and A Cube",
+          "number": 1,
+          "topics": [
+            {
+              "id": "square-numbers",
+              "name": "Square numbers",
+              "difficulty": null
+            },
+            {
+              "id": "cube-numbers",
+              "name": "Cube numbers",
+              "difficulty": null
+            },
+            {
+              "id": "square-and-cube-roots",
+              "name": "Square and cube roots",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-02-power-play",
+          "name": "Power Play",
+          "number": 2,
+          "topics": [
+            {
+              "id": "exponents",
+              "name": "Exponents",
+              "difficulty": null
+            },
+            {
+              "id": "laws-of-exponents",
+              "name": "Laws of exponents",
+              "difficulty": null
+            },
+            {
+              "id": "scientific-notation",
+              "name": "Scientific notation",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-03-a-story-of-numbers",
+          "name": "A Story of Numbers",
+          "number": 3,
+          "topics": [
+            {
+              "id": "rational-numbers",
+              "name": "Rational numbers",
+              "difficulty": null
+            },
+            {
+              "id": "number-line",
+              "name": "Number line",
+              "difficulty": null
+            },
+            {
+              "id": "properties-of-numbers",
+              "name": "Properties of numbers",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-04-quadrilaterals",
+          "name": "Quadrilaterals",
+          "number": 4,
+          "topics": [
+            {
+              "id": "properties-of-quadrilaterals",
+              "name": "Properties of quadrilaterals",
+              "difficulty": null
+            },
+            {
+              "id": "parallelograms",
+              "name": "Parallelograms",
+              "difficulty": null
+            },
+            {
+              "id": "angle-sums",
+              "name": "Angle sums",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-05-number-play",
+          "name": "Number Play",
+          "number": 5,
+          "topics": [
+            {
+              "id": "number-patterns",
+              "name": "Number patterns",
+              "difficulty": null
+            },
+            {
+              "id": "factors-and-multiples",
+              "name": "Factors and multiples",
+              "difficulty": null
+            },
+            {
+              "id": "divisibility",
+              "name": "Divisibility",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-06-we-distribute-yet-things-multiply",
+          "name": "We Distribute, Yet Things Multiply",
+          "number": 6,
+          "topics": [
+            {
+              "id": "distributive-law",
+              "name": "Distributive law",
+              "difficulty": null
+            },
+            {
+              "id": "expanding-expressions",
+              "name": "Expanding expressions",
+              "difficulty": null
+            },
+            {
+              "id": "factorisation",
+              "name": "Factorisation",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-07-proportional-reasoning",
+          "name": "Proportional Reasoning",
+          "number": 7,
+          "topics": [
+            {
+              "id": "ratios",
+              "name": "Ratios",
+              "difficulty": null
+            },
+            {
+              "id": "direct-proportion",
+              "name": "Direct proportion",
+              "difficulty": null
+            },
+            {
+              "id": "unitary-method",
+              "name": "Unitary method",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-08-fractions-in-disguise",
+          "name": "Fractions in Disguise",
+          "number": 8,
+          "topics": [
+            {
+              "id": "percentages",
+              "name": "Percentages",
+              "difficulty": null
+            },
+            {
+              "id": "fractions-and-decimals",
+              "name": "Fractions and decimals",
+              "difficulty": null
+            },
+            {
+              "id": "percentage-change",
+              "name": "Percentage change",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-09-the-baudhayana-pythagoras-theorem",
+          "name": "The Baudhayana-Pythagoras Theorem",
+          "number": 9,
+          "topics": [
+            {
+              "id": "right-triangles",
+              "name": "Right triangles",
+              "difficulty": null
+            },
+            {
+              "id": "pythagoras-theorem",
+              "name": "Pythagoras theorem",
+              "difficulty": null
+            },
+            {
+              "id": "finding-missing-sides",
+              "name": "Finding missing sides",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-10-proportional-reasoning-2",
+          "name": "Proportional Reasoning-2",
+          "number": 10,
+          "topics": [
+            {
+              "id": "ratios",
+              "name": "Ratios",
+              "difficulty": null
+            },
+            {
+              "id": "inverse-proportion",
+              "name": "Inverse proportion",
+              "difficulty": null
+            },
+            {
+              "id": "comparing-quantities",
+              "name": "Comparing quantities",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-11-exploring-some-geometric-themes",
+          "name": "Exploring Some Geometric Themes",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-tales-by-dots-and-lines",
+          "name": "Tales by Dots and Lines",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-algebra-play",
+          "name": "Algebra Play",
+          "number": 13,
+          "topics": [
+            {
+              "id": "algebraic-identities",
+              "name": "Algebraic identities",
+              "difficulty": null
+            },
+            {
+              "id": "expansion",
+              "name": "Expansion",
+              "difficulty": null
+            },
+            {
+              "id": "factorisation",
+              "name": "Factorisation",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-14-area",
+          "name": "Area",
+          "number": 14,
+          "topics": [
+            {
+              "id": "area-of-triangles",
+              "name": "Area of triangles",
+              "difficulty": null
+            },
+            {
+              "id": "area-of-parallelograms",
+              "name": "Area of parallelograms",
+              "difficulty": null
+            },
+            {
+              "id": "composite-shapes",
+              "name": "Composite shapes",
+              "difficulty": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

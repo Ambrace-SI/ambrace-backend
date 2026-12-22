@@ -1,0 +1,56 @@
+{
+  "id": "home-science",
+  "name": "Home Science",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Home Science",
+      "chapters": [
+        {
+          "id": "ch-01-concept-and-scope-of-home-science",
+          "name": "Concept and Scope of Home Science",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-human-growth-and-development-i",
+          "name": "Human Growth and Development – I",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-family-and-values",
+          "name": "Family and Values",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-food-nutrition-and-health",
+          "name": "Food, Nutrition and Health",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-fibre-and-fabric",
+          "name": "Fibre and Fabric",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-resource-management",
+          "name": "Resource Management",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-measures-of-safety-and-management-of-emergencies",
+          "name": "Measures of Safety and Management of Emergencies",
+          "number": 7,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

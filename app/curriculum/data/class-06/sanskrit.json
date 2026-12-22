@@ -1,0 +1,110 @@
+{
+  "id": "sanskrit",
+  "name": "Sanskrit",
+  "streams": [],
+  "status": "unscoped",
+  "books": [
+    {
+      "id": "main",
+      "name": "Sanskrit",
+      "chapters": [
+        {
+          "id": "ch-01-lesson-24b4cb5a4983",
+          "name": "वयं वर्णमालां पठामः",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-lesson-14651ccc6915",
+          "name": "संयुक्त-व्यञ्जनानि",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-lesson-e59485985be6",
+          "name": "एषः कः? एषा का? एतत् किम्?",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-lesson-9bdb032be3d3",
+          "name": "अहं च त्वं च",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-lesson-9c42b6fc4b7c",
+          "name": "सङ्ख्यागणना ननु सरला",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-lesson-d19dd7020417",
+          "name": "अहं प्रातः उत्तिष्ठामि",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-lesson-d1eae5f90c03",
+          "name": "शूराः वयं धीराः वयम्",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-lesson-c9ae5dbb7f69",
+          "name": "सः एव महान् चित्रकारः",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-lesson-bb7f36b46549",
+          "name": "अतिथिदेवो भव",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-lesson-32f211cef767",
+          "name": "बुद्धिः सर्वार्थसाधिका",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-lesson-df2125b2b93c",
+          "name": "यः जानाति सः पण्डितः",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-lesson-60d43fa7ca16",
+          "name": "त्वम् आपणं गच्छ",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-lesson-026d74412308",
+          "name": "पृथिव्यां त्रीणि रत्नानि",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-lesson-38c26b056a03",
+          "name": "आलस्यं हि मनुष्याणां शरीरस्थः महान् रिपुः",
+          "number": 14,
+          "topics": []
+        },
+        {
+          "id": "ch-15-lesson-e1461edd86ac",
+          "name": "माधवस्य प्रियम् अङ्गम्",
+          "number": 15,
+          "topics": []
+        },
+        {
+          "id": "ch-16-lesson-7cbbc48103c8",
+          "name": "वृक्षाः सत्पुरुषाः इव",
+          "number": 16,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

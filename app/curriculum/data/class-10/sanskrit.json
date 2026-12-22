@@ -1,0 +1,74 @@
+{
+  "id": "sanskrit",
+  "name": "Sanskrit",
+  "streams": [],
+  "status": "unscoped",
+  "books": [
+    {
+      "id": "main",
+      "name": "Sanskrit",
+      "chapters": [
+        {
+          "id": "ch-01-lesson-efe65f966c7f",
+          "name": "शुचिपर्यावरणम्",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-lesson-e97b260a8c47",
+          "name": "बुद्धिर्बलवती सदा",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-lesson-08bd9362c7d7",
+          "name": "शिशुलालनम्",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-lesson-100623754b97",
+          "name": "जननी तुल्यवत्सला",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-lesson-bb1333640b52",
+          "name": "सुभाषितानि",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-lesson-8c235d4cf17b",
+          "name": "सौहार्दं प्रकृतेः शोभा",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-lesson-b64244beab1d",
+          "name": "विचित्रः साक्षी",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-lesson-6fb758c917c8",
+          "name": "सूक्तयः",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-lesson-4ce825014491",
+          "name": "भूकम्पविभीषिका",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-lesson-052256cfa6bc",
+          "name": "अन्योक्तयः",
+          "number": 10,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

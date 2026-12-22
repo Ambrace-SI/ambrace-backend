@@ -1,0 +1,140 @@
+{
+  "id": "urdu",
+  "name": "Urdu",
+  "streams": [],
+  "status": "unscoped",
+  "books": [
+    {
+      "id": "main",
+      "name": "Urdu",
+      "chapters": [
+        {
+          "id": "ch-01-lesson-d6be995558d3",
+          "name": "وادی گنگا میں ایک رات",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-lesson-7f9d4700d9c0",
+          "name": "سورج کی گواہی",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-lesson-e0fd6c49f254",
+          "name": "نمک کی کہانی",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-lesson-6ad1002ade6f",
+          "name": "اشفاق اللہ خان",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-lesson-8487c2915a1c",
+          "name": "کسانوں کا گیت",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-lesson-94e79f8384c6",
+          "name": "تین سوال",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-lesson-d532bef800df",
+          "name": "کازی رنگا نیشنل پارک",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-lesson-d55fc7fd5d49",
+          "name": "نام دیو مالی",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-lesson-6d047a056bd2",
+          "name": "رات اور ریل",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-lesson-b06de4e6bd0b",
+          "name": "حاضر جواب",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-lesson-1986885bdf56",
+          "name": "سیمانکشا",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-lesson-6d7aea449591",
+          "name": "ایورسٹ کی فتح",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-lesson-a8988c475ef2",
+          "name": "اے شریف انسانو!",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-lesson-4625ceb5bf51",
+          "name": "ہاکی کا جادوگر",
+          "number": 14,
+          "topics": []
+        },
+        {
+          "id": "ch-15-lesson-c40a699d6995",
+          "name": "مصنوعی ذہانت",
+          "number": 15,
+          "topics": []
+        },
+        {
+          "id": "ch-16-lesson-9d93ad3fa6b1",
+          "name": "پیغام رسانی",
+          "number": 16,
+          "topics": []
+        },
+        {
+          "id": "ch-17-lesson-6e2183347188",
+          "name": "مٹّی",
+          "number": 17,
+          "topics": []
+        },
+        {
+          "id": "ch-18-lesson-59f378e8aa8f",
+          "name": "زعفران",
+          "number": 18,
+          "topics": []
+        },
+        {
+          "id": "ch-19-lesson-9f6394e98741",
+          "name": "عزم و عمل",
+          "number": 19,
+          "topics": []
+        },
+        {
+          "id": "ch-20-lesson-391c76ba5656",
+          "name": "اسٹیفن ہاکنگ",
+          "number": 20,
+          "topics": []
+        },
+        {
+          "id": "ch-21-lesson-1f75666cae6b",
+          "name": "نیتی شتکم",
+          "number": 21,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

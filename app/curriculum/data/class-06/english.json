@@ -1,0 +1,110 @@
+{
+  "id": "english",
+  "name": "English",
+  "streams": [],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "English",
+      "chapters": [
+        {
+          "id": "ch-01-a-bottle-of-dew",
+          "name": "A Bottle of Dew",
+          "number": 1,
+          "topics": []
+        },
+        {
+          "id": "ch-02-the-raven-and-the-fox",
+          "name": "The Raven and the Fox",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-rama-to-the-rescue",
+          "name": "Rama to the Rescue",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-the-unlikely-best-friends",
+          "name": "The Unlikely Best Friends",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-a-friend-s-prayer",
+          "name": "A Friend's Prayer",
+          "number": 5,
+          "topics": []
+        },
+        {
+          "id": "ch-06-the-chair",
+          "name": "The Chair",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-neem-baba",
+          "name": "Neem Baba",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-08-what-a-bird-thought",
+          "name": "What a Bird Thought",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-spices-that-heal-us",
+          "name": "Spices that Heal Us",
+          "number": 9,
+          "topics": []
+        },
+        {
+          "id": "ch-10-change-of-heart",
+          "name": "Change of Heart",
+          "number": 10,
+          "topics": []
+        },
+        {
+          "id": "ch-11-the-winner",
+          "name": "The Winner",
+          "number": 11,
+          "topics": []
+        },
+        {
+          "id": "ch-12-yoga-a-way-of-life",
+          "name": "Yoga - A Way of Life",
+          "number": 12,
+          "topics": []
+        },
+        {
+          "id": "ch-13-hamara-bharat-incredible-india",
+          "name": "Hamara Bharat - Incredible India!",
+          "number": 13,
+          "topics": []
+        },
+        {
+          "id": "ch-14-the-kites",
+          "name": "The Kites",
+          "number": 14,
+          "topics": []
+        },
+        {
+          "id": "ch-15-ila-sachani-embroidering-dreams-with-her-feet",
+          "name": "Ila Sachani: Embroidering Dreams with her Feet",
+          "number": 15,
+          "topics": []
+        },
+        {
+          "id": "ch-16-national-war-memorial",
+          "name": "National War Memorial",
+          "number": 16,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}

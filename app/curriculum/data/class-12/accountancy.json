@@ -1,0 +1,146 @@
+{
+  "id": "accountancy",
+  "name": "Accountancy",
+  "streams": [
+    "commerce"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Accountancy",
+      "chapters": [
+        {
+          "id": "ch-01-accounting-for-partnership-basic-concepts",
+          "name": "Accounting for Partnership: Basic Concepts",
+          "number": 1,
+          "topics": [
+            {
+              "id": "profit-sharing",
+              "name": "Profit sharing",
+              "difficulty": null
+            },
+            {
+              "id": "capital-accounts",
+              "name": "Capital accounts",
+              "difficulty": null
+            },
+            {
+              "id": "interest-on-capital",
+              "name": "Interest on capital",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-02-reconstitution-of-a-partnership-firm-admission-of-a-partner",
+          "name": "Reconstitution of a Partnership Firm – Admission of a Partner",
+          "number": 2,
+          "topics": []
+        },
+        {
+          "id": "ch-03-reconstitution-of-a-partnership-firm-retirement-death-of-a-partner",
+          "name": "Reconstitution of a Partnership Firm – Retirement/Death of a Partner",
+          "number": 3,
+          "topics": []
+        },
+        {
+          "id": "ch-04-dissolution-of-partnership-firm",
+          "name": "Dissolution of Partnership Firm",
+          "number": 4,
+          "topics": []
+        },
+        {
+          "id": "ch-05-accounting-for-share-capital",
+          "name": "Accounting for Share Capital",
+          "number": 5,
+          "topics": [
+            {
+              "id": "issue-of-shares",
+              "name": "Issue of shares",
+              "difficulty": null
+            },
+            {
+              "id": "share-forfeiture",
+              "name": "Share forfeiture",
+              "difficulty": null
+            },
+            {
+              "id": "reissue-of-shares",
+              "name": "Reissue of shares",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-06-issue-and-redemption-of-debentures",
+          "name": "Issue and Redemption of Debentures",
+          "number": 6,
+          "topics": []
+        },
+        {
+          "id": "ch-07-financial-statements-of-a-company",
+          "name": "Financial Statements of a Company",
+          "number": 7,
+          "topics": []
+        },
+        {
+          "id": "ch-03-analysis-of-financial-statements",
+          "name": "Analysis of Financial Statements",
+          "number": 8,
+          "topics": []
+        },
+        {
+          "id": "ch-09-accounting-ratios",
+          "name": "Accounting Ratios",
+          "number": 9,
+          "topics": [
+            {
+              "id": "liquidity-ratios",
+              "name": "Liquidity ratios",
+              "difficulty": null
+            },
+            {
+              "id": "profitability-ratios",
+              "name": "Profitability ratios",
+              "difficulty": null
+            },
+            {
+              "id": "solvency-ratios",
+              "name": "Solvency ratios",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-04-cash-flow-statement",
+          "name": "Cash Flow Statement",
+          "number": 10,
+          "topics": [
+            {
+              "id": "operating-activities",
+              "name": "Operating activities",
+              "difficulty": null
+            },
+            {
+              "id": "investing-activities",
+              "name": "Investing activities",
+              "difficulty": null
+            },
+            {
+              "id": "financing-activities",
+              "name": "Financing activities",
+              "difficulty": null
+            }
+          ]
+        },
+        {
+          "id": "ch-11-computerised-accounting-system",
+          "name": "Computerised Accounting System",
+          "number": 11,
+          "topics": []
+        }
+      ]
+    }
+  ]
+}
