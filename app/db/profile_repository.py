@@ -54,6 +54,10 @@ class UserProfile(BaseModel):
     # The subjects a student studies, as catalog IDs for their class. Empty
     # means not chosen: the apps then offer every subject.
     subject_ids: list[str] = Field(default_factory=list)
+    # Which consent wording the person ticked, and when (server time). None on
+    # profiles saved before consent was asked for.
+    consent_version: str | None = None
+    consent_at: datetime.datetime | None = None
     # Set by the repository. Values supplied by a caller are ignored on save.
     created_at: datetime.datetime | None = None
     updated_at: datetime.datetime | None = None

@@ -174,6 +174,12 @@ Profile fields:
 - `phone_number`: required (a WhatsApp number), stored as E.164. A bare
   10-digit number is read as an Indian mobile. Profiles saved before it existed
   load with `null`, and the web app asks for it. Never logged or copied into groups.
+- `consent_version`: sent when the person ticks the consent box in onboarding: a
+  student that they are 18 or older or that a parent or guardian has agreed, a
+  teacher that they are 18 or older. Stored with the server's time
+  (`consent_at`). Later saves keep it; switching between student and teacher
+  clears it. `null` on older profiles, which the apps ask once. It is a
+  self-declaration: nobody's age or relationship is verified.
 - `account_type`: `student` (the default) or `teacher`. `parent` is refused with `422`: it is reserved for a future role with its own permissions. A profile already stored as `parent` still loads with a teacher's permissions (`is_educator`) and can switch to `teacher` at any time.
   - Switching between student and teacher returns `409`, with a message saying what to do first, while anything depends on the current side. A student must have left their groups first; a teacher must have deleted theirs.
   - Saving a profile also updates the copies of the name (and type) that groups keep for their lists.

@@ -1,7 +1,10 @@
 """The signed-in user's profile and whether they have finished onboarding."""
 
+import datetime
+
 from app.curriculum import catalog
 from app.db.group_repository import GroupRepository
+from app.db.models import utc_now
 from app.db.profile_repository import (
     AccountType,
     ProfileRepository,
@@ -40,6 +43,24 @@ def _curriculum(profile: UserProfile | None) -> CurriculumForMe | None:
             for subject in catalog.ready_subjects(profile.class_level)
         ],
     )
+
+
+def _consent(
+    existing: UserProfile | None, request: ProfileUpdateRequest
+) -> tuple[str | None, datetime.datetime | None]:
+    """The consent to store: which wording, and when it was first agreed to.
+
+    A save without one (any later edit) keeps the saved consent. Students and
+    teachers agree to different sentences, so switching sides clears it and
+    the app asks again.
+    """
+    if existing and existing.account_type == request.account_type:
+        saved = existing.consent_version, existing.consent_at
+    else:
+        saved = None, None
+    if request.consent_version in (None, saved[0]):
+        return saved
+    return request.consent_version, utc_now()
 
 
 class ProfileService:
@@ -110,10 +131,15 @@ class ProfileService:
         if subject_ids is None:
             same_class = existing and existing.class_level == request.class_level
             subject_ids = existing.subject_ids if existing and same_class else []
+        consent_version, consent_at = _consent(existing, request)
         profile = UserProfile(
-            **request.model_dump(exclude={"preferred_language", "subject_ids"}),
+            **request.model_dump(
+                exclude={"preferred_language", "subject_ids", "consent_version"}
+            ),
             preferred_language=language,
             subject_ids=subject_ids,
+            consent_version=consent_version,
+            consent_at=consent_at,
         )
         saved = await self.repository.save(user_id, profile)
         if existing is not None:

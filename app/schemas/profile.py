@@ -23,6 +23,10 @@ from app.domain.viva_language import VivaLanguage
 from app.schemas.text import reject_control_characters
 from app.schemas.viva import CurriculumId
 
+# The consent wordings the apps show, by month. When the wording changes in a
+# way people must agree to again, add a version here before the apps send it.
+ConsentVersion = Literal["2026-12"]
+
 _SEPARATORS = re.compile(r"[ ().-]")
 _INDIAN_MOBILE = re.compile(r"0?([6-9][0-9]{9})")
 _INTERNATIONAL = re.compile(r"\+[1-9][0-9]{7,14}")
@@ -78,6 +82,9 @@ class ProfileUpdateRequest(BaseModel):
     # A display filter, so only its shape is checked: the apps ignore IDs the
     # catalog lacks. Left out (or null) keeps the saved list, like the language.
     subject_ids: list[CurriculumId] | None = Field(default=None, max_length=12)
+    # Sent when the consent box is ticked: the wording that was on screen. The
+    # server records the time. Optional so that older apps keep working.
+    consent_version: ConsentVersion | None = None
 
     @field_validator("subject_ids", mode="after")
     @classmethod
@@ -126,7 +133,7 @@ class ProfileResponse(BaseModel):
     """The profile as the API publishes it.
 
     Deliberately separate from the stored model: a field added to storage later
-    (a role, a consent record) is not published until it is added here.
+    (a role, an internal note) is not published until it is added here.
     """
 
     model_config = ConfigDict(from_attributes=True)
@@ -141,6 +148,9 @@ class ProfileResponse(BaseModel):
     school_address: str | None
     preferred_language: VivaLanguage
     subject_ids: list[str]
+    # Both None until the person has ticked the consent box.
+    consent_version: str | None
+    consent_at: datetime.datetime | None
     created_at: datetime.datetime
     updated_at: datetime.datetime
 

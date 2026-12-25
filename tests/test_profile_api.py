@@ -89,6 +89,8 @@ def test_existing_profile_is_returned_and_onboarding_is_complete(repository):
             "account_type": "student",
             "preferred_language": "en",
             "subject_ids": [],
+            "consent_version": None,
+            "consent_at": None,
             "created_at": "2026-11-21T10:30:00Z",
             "updated_at": "2026-11-21T10:30:00Z",
         },
@@ -110,6 +112,8 @@ def test_saving_a_profile_uses_the_token_identity_and_completes_onboarding(repos
         "account_type": "student",
         "preferred_language": "en",
         "subject_ids": [],
+        "consent_version": None,
+        "consent_at": None,
     }
 
 
@@ -537,6 +541,61 @@ def test_a_profile_saved_before_languages_loads_as_english(repository):
     response = TestClient(app).get("/api/v1/me")
 
     assert response.json()["profile"]["preferred_language"] == "en"
+
+
+# ------------------------------------------------------- consent (AMBRACE-100)
+
+CONSENTED = {"consent_version": "2026-12", "consent_at": NOW}
+
+
+def test_ticking_the_consent_box_records_the_wording_and_the_server_time(repository):
+    repository.save.return_value = stored(**CONSENTED)
+    before = datetime.datetime.now(datetime.UTC)
+
+    response = TestClient(app).put(
+        "/api/v1/me", json={**VALID, "consent_version": "2026-12"}
+    )
+
+    saved = repository.save.await_args.args[1]
+    assert saved.consent_version == "2026-12"
+    assert before <= saved.consent_at <= datetime.datetime.now(datetime.UTC)
+    assert response.json()["profile"]["consent_version"] == "2026-12"
+    assert response.json()["profile"]["consent_at"] == "2026-11-21T10:30:00Z"
+
+
+@pytest.mark.parametrize("again", [{}, {"consent_version": "2026-12"}])
+def test_a_later_save_keeps_the_first_consent(repository, again):
+    repository.get.return_value = stored(**CONSENTED)
+    repository.save.return_value = stored(**CONSENTED)
+
+    TestClient(app).put("/api/v1/me", json={**VALID, **again})
+
+    saved = repository.save.await_args.args[1]
+    assert (saved.consent_version, saved.consent_at) == ("2026-12", NOW)
+
+
+def test_switching_sides_clears_the_consent_so_it_is_asked_again(repository):
+    repository.get.return_value = stored(**CONSENTED)
+    repository.save.return_value = stored()
+
+    response = TestClient(app).put(
+        "/api/v1/me",
+        json={"name": "Asha Rao", "phone_number": PHONE, "account_type": "teacher"},
+    )
+
+    assert response.status_code == 200
+    saved = repository.save.await_args.args[1]
+    assert (saved.consent_version, saved.consent_at) == (None, None)
+
+
+@pytest.mark.parametrize(
+    "body", [{"consent_version": "1999-01"}, {"consent_at": "2026-01-01T00:00:00Z"}]
+)
+def test_a_client_cannot_invent_a_wording_or_the_time(repository, body):
+    response = TestClient(app).put("/api/v1/me", json={**VALID, **body})
+
+    assert response.status_code == 422
+    repository.save.assert_not_awaited()
 
 
 # ---------------------------------------------------------------- my subjects
