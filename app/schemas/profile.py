@@ -129,6 +129,16 @@ class ProfileUpdateRequest(BaseModel):
         return value.strip() or None
 
 
+class ConsentRequest(BaseModel):
+    """The consent box ticked by someone who already has a profile."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    # Whose sentence was on screen: students and teachers agree to different ones.
+    account_type: Literal["student", "teacher"]
+    consent_version: ConsentVersion
+
+
 class ProfileResponse(BaseModel):
     """The profile as the API publishes it.
 

@@ -208,33 +208,3 @@ def test_a_profile_stored_before_phone_numbers_reads_with_none(client, repositor
     )
 
     assert asyncio.run(repository.get("owner")).phone_number is None
-
-
-def test_consent_is_read_back_as_it_was_saved(repository):
-    consent_at = datetime.datetime(2026, 12, 25, 10, 30, tzinfo=datetime.UTC)
-    consented = profile(consent_version="2026-12", consent_at=consent_at)
-
-    asyncio.run(repository.save("owner", consented))
-
-    saved = asyncio.run(repository.get("owner"))
-    assert (saved.consent_version, saved.consent_at) == ("2026-12", consent_at)
-
-
-def test_a_profile_stored_before_consent_reads_with_none(client, repository):
-    old = profile().model_dump_json(
-        exclude={"created_at", "updated_at", "consent_version", "consent_at"}
-    )
-    now = utc_now().isoformat()
-    client.put_item(
-        TableName=TABLE,
-        Item={
-            "pk": {"S": "USER#owner"},
-            "sk": {"S": "PROFILE"},
-            "data": {"S": old},
-            "created_at": {"S": now},
-            "updated_at": {"S": now},
-        },
-    )
-
-    saved = asyncio.run(repository.get("owner"))
-    assert (saved.consent_version, saved.consent_at) == (None, None)

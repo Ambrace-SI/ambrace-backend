@@ -126,6 +126,7 @@ a profile cannot be read or written for anyone else.
 |---|---|
 | `GET /api/v1/me` | Always `200`. Returns `user_id`, `onboarding_complete` and `profile` (`null` until onboarding is done). |
 | `PUT /api/v1/me` | Creates or replaces the profile and returns the same shape. A student may send `subject_ids` (at most 12); leaving it out keeps the saved list. |
+| `POST /api/v1/me/consent` | Records the consent box for an existing profile and changes nothing else. Send the `account_type` whose sentence was shown and `consent_version`; `409` if the account is no longer of that type. |
 | `DELETE /api/v1/me` | Deletes the account: `204`. A `503` means "retry". |
 
 Deleting an account (Google Play requires it) removes everything under
@@ -177,8 +178,10 @@ Profile fields:
 - `consent_version`: sent when the person ticks the consent box in onboarding: a
   student that they are 18 or older or that a parent or guardian has agreed, a
   teacher that they are 18 or older. Stored with the server's time
-  (`consent_at`). Later saves keep it; switching between student and teacher
-  clears it. `null` on older profiles, which the apps ask once. It is a
+  (`consent_at`) beside the profile, one per account type, so no profile save
+  can change it and the first time stands. After a switch between student and
+  teacher it is `null` until that side's sentence is agreed to. `null` on older
+  profiles, which the apps ask once, through `POST /me/consent`. It is a
   self-declaration: nobody's age or relationship is verified.
 - `account_type`: `student` (the default) or `teacher`. `parent` is refused with `422`: it is reserved for a future role with its own permissions. A profile already stored as `parent` still loads with a teacher's permissions (`is_educator`) and can switch to `teacher` at any time.
   - Switching between student and teacher returns `409`, with a message saying what to do first, while anything depends on the current side. A student must have left their groups first; a teacher must have deleted theirs.
