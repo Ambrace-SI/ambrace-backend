@@ -6,12 +6,17 @@ items, so the profile never appears there.
 
 import asyncio
 import datetime
+from collections.abc import Callable
 from typing import Any, Literal, TypeIs
 
 from botocore.exceptions import BotoCoreError, ClientError
 from pydantic import BaseModel, Field
 
-from app.db.account_fence import account_open_check, raise_if_account_closed
+from app.db.account_fence import (
+    account_open_check,
+    cancellation_reasons,
+    raise_if_account_closed,
+)
 from app.db.models import utc_now
 from app.db.session_repository import RepositoryUnavailable
 from app.domain.viva_language import DEFAULT_VIVA_LANGUAGE, VivaLanguage
@@ -77,6 +82,14 @@ def _consent_prefix(account_type: AccountType) -> str:
     return f"consent#{account_type}#"
 
 
+# A person's own saves rarely overlap, and never this many times in a row.
+_CHANGE_ATTEMPTS = 4
+
+
+class _Overtaken(RepositoryUnavailable):
+    """Another write to the profile got there first; nothing was written."""
+
+
 class ProfileRepository:
     """Read and replace the caller's own profile.
 
@@ -130,14 +143,14 @@ class ProfileRepository:
         profile: UserProfile,
         consent_version: str | None = None,
     ) -> UserProfile:
-        """Create or replace the profile in one atomic write.
+        """Create or replace the whole profile in one atomic write.
 
         With a consent version (onboarding), the consent is recorded in the
         same write. Without one, any recorded consent is left alone.
 
         The first save records when the profile was created; later saves keep
-        that time and only move updated_at. The latest save wins: a profile has
-        a single owner, so there is no concurrent editor to protect against.
+        that time and only move updated_at. The latest save wins, every detail
+        of it, so a detail that can change on its own goes through `change`.
 
         The write is refused once the account is deleted, so a save that was
         already running cannot bring the profile back.
@@ -161,6 +174,43 @@ class ProfileRepository:
                 },
             },
         )
+
+    async def change(
+        self, user_id: str, apply: Callable[[UserProfile], UserProfile]
+    ) -> UserProfile | None:
+        """Save `apply(stored profile)`; None if there is no profile.
+
+        Written only if the profile is still the one `apply` was given, and
+        otherwise done again from the newer one. So `apply` can run more than
+        once, and whatever it checks still holds when the write commits.
+        """
+        for _ in range(_CHANGE_ATTEMPTS):
+            response = await self._call(
+                "get_item", Key=self._key(user_id), ConsistentRead=True
+            )
+            if "Item" not in response:
+                return None
+            item = response["Item"]
+            changed = apply(self._decode(item))
+            try:
+                return await self._update(
+                    user_id,
+                    {
+                        "UpdateExpression": "SET #data = :data, updated_at = :now",
+                        "ConditionExpression": "#data = :read",
+                        "ExpressionAttributeNames": {"#data": "data"},
+                        "ExpressionAttributeValues": {
+                            ":data": {
+                                "S": changed.model_dump_json(exclude=_NOT_IN_DATA)
+                            },
+                            ":read": item["data"],
+                            ":now": {"S": utc_now().isoformat()},
+                        },
+                    },
+                )
+            except _Overtaken:
+                continue
+        raise RepositoryUnavailable("Profile storage is unavailable")
 
     async def record_consent(
         self, user_id: str, account_type: AccountType, consent_version: str
@@ -197,6 +247,9 @@ class ProfileRepository:
             )
         except ClientError as error:
             raise_if_account_closed(error, 1)
+            overtaken = {"ConditionalCheckFailed", "TransactionConflict"}
+            if overtaken.intersection(cancellation_reasons(error)):
+                raise _Overtaken("Profile storage is unavailable") from None
             raise RepositoryUnavailable("Profile storage is unavailable") from None
         except BotoCoreError:
             raise RepositoryUnavailable("Profile storage is unavailable") from None

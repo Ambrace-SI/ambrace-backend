@@ -5,6 +5,7 @@ import re
 from typing import Annotated, Literal, Self
 
 from pydantic import (
+    AfterValidator,
     BaseModel,
     ConfigDict,
     Field,
@@ -48,6 +49,18 @@ def to_e164(typed: str) -> str:
     raise ValueError("enter a valid mobile number")
 
 
+def _unique(subject_ids: list[str]) -> list[str]:
+    if len(set(subject_ids)) != len(subject_ids):
+        raise ValueError("subject_ids must be unique")
+    return subject_ids
+
+
+PhoneNumber = Annotated[str, Field(strict=True, max_length=32), AfterValidator(to_e164)]
+SubjectIds = Annotated[
+    list[CurriculumId], Field(max_length=12), AfterValidator(_unique)
+]
+
+
 class ProfileUpdateRequest(BaseModel):
     """Everything onboarding collects. Sending it again replaces the profile.
 
@@ -65,7 +78,7 @@ class ProfileUpdateRequest(BaseModel):
     name: Annotated[
         str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)
     ]
-    phone_number: Annotated[str, Field(strict=True, max_length=32)]
+    phone_number: PhoneNumber
     # Defaults to student so clients written before educators existed keep working.
     # Parent is not offered: it is reserved for a future role with its own
     # permissions. Stored parent profiles still load (see AccountType).
@@ -81,22 +94,10 @@ class ProfileUpdateRequest(BaseModel):
     preferred_language: VivaLanguage | None = None
     # A display filter, so only its shape is checked: the apps ignore IDs the
     # catalog lacks. Left out (or null) keeps the saved list, like the language.
-    subject_ids: list[CurriculumId] | None = Field(default=None, max_length=12)
+    subject_ids: SubjectIds | None = None
     # Sent when the consent box is ticked: the wording that was on screen. The
     # server records the time. Optional so that older apps keep working.
     consent_version: ConsentVersion | None = None
-
-    @field_validator("subject_ids", mode="after")
-    @classmethod
-    def unique_subjects(cls, value: list[str] | None) -> list[str] | None:
-        if value is not None and len(set(value)) != len(value):
-            raise ValueError("subject_ids must be unique")
-        return value
-
-    @field_validator("phone_number", mode="after")
-    @classmethod
-    def mobile_number(cls, value: str) -> str:
-        return to_e164(value)
 
     @field_validator("name", "school_name", mode="after")
     @classmethod
@@ -127,6 +128,31 @@ class ProfileUpdateRequest(BaseModel):
         if value is None:
             return None
         return value.strip() or None
+
+
+class ProfileChangeRequest(BaseModel):
+    """Only the details to change. Whatever is left out stays as it is stored.
+
+    The app's copy of a profile may be older than the stored one, so it sends
+    what the person just chose and nothing else. A detail belongs here when it
+    can change on its own; the class and the account type bring others with
+    them, so they are saved with the whole profile (ProfileUpdateRequest).
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    phone_number: PhoneNumber | None = None
+    preferred_language: VivaLanguage | None = None
+    subject_ids: SubjectIds | None = None
+
+    @model_validator(mode="after")
+    def changes_something(self) -> Self:
+        if not self.model_fields_set:
+            raise ValueError("send at least one detail to change")
+        # None of these can be removed, and null must not look like a change.
+        if any(getattr(self, name) is None for name in self.model_fields_set):
+            raise ValueError("a detail cannot be null: leave it out to keep it")
+        return self
 
 
 class ConsentRequest(BaseModel):

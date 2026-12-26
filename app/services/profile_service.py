@@ -12,14 +12,18 @@ from app.domain.viva_language import DEFAULT_VIVA_LANGUAGE
 from app.schemas.profile import (
     CurriculumForMe,
     MeResponse,
+    ProfileChangeRequest,
     ProfileResponse,
     ProfileUpdateRequest,
     SubjectOption,
 )
 
 
-class ConsentOutOfDate(Exception):
-    """The sentence agreed to is not the one for this account. The message is ours."""
+class ProfileOutOfDate(Exception):
+    """The app asked from a copy of the profile that no longer holds.
+
+    The message is ours. The app fetches the profile and asks again.
+    """
 
 
 class AccountTypeChangeBlocked(Exception):
@@ -102,7 +106,7 @@ class ProfileService:
         """Record the consent alone: the app's copy of the profile may be old."""
         existing = await self.repository.get(user_id)
         if existing is None or existing.account_type != account_type:
-            raise ConsentOutOfDate(
+            raise ProfileOutOfDate(
                 "Your account has changed. Please check it and try again."
             )
         return self._response(
@@ -111,6 +115,35 @@ class ProfileService:
                 user_id, account_type, consent_version
             ),
         )
+
+    async def change_profile(
+        self, user_id: str, request: ProfileChangeRequest
+    ) -> MeResponse:
+        """Change the details sent and nothing else.
+
+        Groups copy only the name, type and class, so there is nothing to
+        bring up to date in them.
+        """
+        changes = request.model_dump(exclude_unset=True)
+
+        def apply(stored: UserProfile) -> UserProfile:
+            # The same ID can exist in several classes, so a list picked for
+            # an earlier class is caught by what the current one lacks.
+            if request.subject_ids:
+                offered = _curriculum(stored)
+                known = {subject.id for subject in offered.subjects} if offered else ()
+                if not set(request.subject_ids) <= set(known):
+                    raise ProfileOutOfDate(
+                        "Your class has changed. Check your subjects and try again."
+                    )
+            return stored.model_copy(update=changes)
+
+        saved = await self.repository.change(user_id, apply)
+        if saved is None:
+            raise ProfileOutOfDate(
+                "Your account has changed. Please check it and try again."
+            )
+        return self._response(user_id, saved)
 
     async def save_profile(
         self, user_id: str, request: ProfileUpdateRequest

@@ -18,11 +18,16 @@ from app.api.deps import (
 from app.core.auth.cognito_admin import UserDirectoryUnavailable
 from app.db.account_fence import AccountClosed
 from app.db.session_repository import RepositoryUnavailable
-from app.schemas.profile import ConsentRequest, MeResponse, ProfileUpdateRequest
+from app.schemas.profile import (
+    ConsentRequest,
+    MeResponse,
+    ProfileChangeRequest,
+    ProfileUpdateRequest,
+)
 from app.services.account_service import AccountService
 from app.services.profile_service import (
     AccountTypeChangeBlocked,
-    ConsentOutOfDate,
+    ProfileOutOfDate,
     ProfileService,
 )
 
@@ -52,7 +57,7 @@ async def _run(operation: Awaitable[MeResponse], event: str) -> MeResponse:
     except AccountClosed:
         # Deleted while this request was running: its writes were refused.
         raise account_deleted_error() from None
-    except (AccountTypeChangeBlocked, ConsentOutOfDate) as blocked:
+    except (AccountTypeChangeBlocked, ProfileOutOfDate) as blocked:
         # The message is ours and says what to do; it contains no profile data.
         raise HTTPException(409, str(blocked)) from None
     except RepositoryUnavailable:
@@ -78,6 +83,16 @@ async def save_profile(
     """Create the profile at onboarding, or replace it when the user edits it."""
     return await _run(
         service.save_profile(current_user.user_id, request), "profile_save_failed"
+    )
+
+
+@router.patch("", response_model=MeResponse)
+async def change_profile(
+    request: ProfileChangeRequest, service: Service, current_user: CurrentUser
+):
+    """Change only the details sent, whatever copy of the profile the app holds."""
+    return await _run(
+        service.change_profile(current_user.user_id, request), "profile_change_failed"
     )
 
 
