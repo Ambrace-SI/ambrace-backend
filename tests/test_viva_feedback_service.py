@@ -14,11 +14,24 @@ from moto import mock_aws
 from app.api.deps import get_viva_feedback_service
 from app.core.auth import get_current_user
 from app.db.models import AssignmentRef, VivaSession, new_session_id, utc_now
-from app.db.session_repository import SessionConflict, SessionRepository
+from app.db.session_repository import (
+    RepositoryUnavailable,
+    SessionConflict,
+    SessionRepository,
+)
 from app.db.transcript_repository import TranscriptRepository
 from app.domain.curriculum import CurriculumSelection
+from app.domain.learning import (
+    ChapterLearning,
+    ChapterRef,
+    ConceptLearning,
+    LearningEvidence,
+    Observation,
+)
 from app.evaluation.contracts import (
+    ConceptFinding,
     EvaluationInput,
+    KnownConcept,
     StageCounts,
     Transcript,
     VivaReport,
@@ -55,19 +68,20 @@ REPORT = VivaReport(
 
 
 class FakeEvaluator:
-    """Returns REPORT, or runs `behaviour` first, and records what it was given."""
+    """Returns its report, running `behaviour` first, and records what it was given."""
 
     id = "fake-model:prompt-v4"
 
-    def __init__(self, behaviour=None):
+    def __init__(self, behaviour=None, report=None):
         self.behaviour = behaviour
+        self.report = report or REPORT
         self.inputs: list[EvaluationInput] = []
 
     async def evaluate(self, data: EvaluationInput) -> VivaReport:
         self.inputs.append(data)
         if self.behaviour is not None:
             await self.behaviour()
-        return REPORT
+        return self.report
 
 
 @pytest.fixture
@@ -108,8 +122,12 @@ def transcripts(repository) -> TranscriptRepository:
     return TranscriptRepository(repository.client, repository.table_name)
 
 
-def feedback_service(repository, evaluator, results=None) -> VivaFeedbackService:
-    return VivaFeedbackService(repository, transcripts(repository), evaluator, results)
+def feedback_service(
+    repository, evaluator, results=None, memory=None
+) -> VivaFeedbackService:
+    return VivaFeedbackService(
+        repository, transcripts(repository), evaluator, results, memory
+    )
 
 
 def saved(
@@ -406,3 +424,394 @@ def test_the_feedback_endpoint_maps_outcomes_to_http():
         assert client.post("/api/v1/viva/not-an-id/feedback").status_code == 422
     finally:
         app.dependency_overrides.clear()
+
+
+# --- Learner memory -----------------------------------------------------------
+
+REF = ChapterRef(
+    subject_id="science",
+    class_level=7,
+    chapter_id="ch-03-electricity-circuits-and-their-components",
+)
+T0 = datetime.datetime(2026, 1, 1, tzinfo=datetime.UTC)
+
+
+class FakeMemory:
+    """Holds records by chapter; methods can be made to fail or to hang."""
+
+    def __init__(self, records=None, *, enabled=True, fail_on=(), slow_on=()):
+        self.enabled = enabled
+        self.records = records or {}
+        self.fail_on = set(fail_on)
+        self.slow_on = set(slow_on)
+        self.recorded: list[LearningEvidence] = []
+
+    async def chapter(self, user_id, chapter):
+        if "chapter" in self.slow_on:
+            await asyncio.sleep(5)
+        if "chapter" in self.fail_on:
+            raise RepositoryUnavailable("Osmosis")
+        return self.records.get(chapter)
+
+    async def record(self, user_id, evidence):
+        assert user_id == "owner"
+        if "record" in self.slow_on:
+            await asyncio.sleep(5)
+        if "record" in self.fail_on:
+            raise RepositoryUnavailable("Osmosis")
+        self.recorded.append(evidence)
+
+
+def catalog_session(chapter_id=REF.chapter_id, **changes) -> VivaSession:
+    selection = CurriculumSelection(
+        class_level=REF.class_level,
+        subject_id=REF.subject_id,
+        subject_name="Sent by the client",
+        chapters=[{"id": chapter_id, "name": "Sent by the client"}],
+    )
+    return concluded(**({"curriculum_selection": selection} | changes))
+
+
+def keyed_report(*concepts, **changes) -> VivaReport:
+    """A report on (name, stage, key) concepts."""
+    findings = [
+        ConceptFinding(
+            concept=name,
+            stage=stage,
+            support="independent",
+            evidence="e",
+            turn_refs=["T2"],
+            concept_key=key,
+        )
+        for name, stage, key in concepts
+    ]
+    return REPORT.model_copy(
+        update={"concepts": findings, "progress": StageCounts.of(findings)} | changes
+    )
+
+
+NEW_CONCEPT = keyed_report(("Osmosis", "building", None))
+
+
+def record_with(key, stage, at, name="Osmosis") -> ChapterLearning:
+    observation = Observation(
+        source="viva", source_id="earlier", at=at, stage=stage, support="independent"
+    )
+    return ChapterLearning(
+        class_level=REF.class_level,
+        subject_id=REF.subject_id,
+        subject_name="Science",
+        chapter_id=REF.chapter_id,
+        chapter_name="Electricity",
+        updated_at=at,
+        concepts={key: ConceptLearning(key=key, name=name, history=[observation])},
+    )
+
+
+def generate(repository, session, evaluator, memory):
+    service = feedback_service(repository, evaluator, memory=memory)
+    return asyncio.run(service.generate(session.id, "owner"))
+
+
+def test_a_new_concept_is_given_a_key_and_remembered(repository):
+    memory = FakeMemory()
+    session = saved(repository, catalog_session())
+
+    result = generate(repository, session, FakeEvaluator(report=NEW_CONCEPT), memory)
+
+    assert result["feedback"].concepts[0].concept_key == "c-osmosis"
+    assert result["feedback"].previous_stages == {}
+    assert reload(repository, session).feedback == result["feedback"]
+    [evidence] = memory.recorded
+    assert [f.concept_key for f in evidence.findings] == ["c-osmosis"]
+    assert (evidence.source, evidence.source_id) == ("viva", session.id)
+    assert evidence.chapter == REF
+    # The catalog's names, not the client's.
+    assert evidence.subject_name == "Science"
+    assert evidence.chapter_name == "Electricity: Circuits and their Components"
+
+
+def test_the_report_shows_the_stage_the_concept_moved_from(repository):
+    memory = FakeMemory({REF: record_with("c-osmosis", "starting", T0)})
+    evaluator = FakeEvaluator(report=keyed_report(("Osmosis", "secure", "c-osmosis")))
+    session = saved(repository, catalog_session())
+
+    result = generate(repository, session, evaluator, memory)
+
+    assert result["feedback"].previous_stages == {"c-osmosis": "starting"}
+    assert evaluator.inputs[0].known_concepts == [
+        KnownConcept(key="c-osmosis", name="Osmosis")
+    ]
+
+
+def test_the_evaluator_is_told_names_never_stages(repository):
+    memory = FakeMemory({REF: record_with("c-osmosis", "starting", T0)})
+    evaluator = FakeEvaluator(report=NEW_CONCEPT)
+
+    generate(repository, saved(repository, catalog_session()), evaluator, memory)
+
+    told = evaluator.inputs[0].model_dump_json(include={"known_concepts"})
+    assert "Osmosis" in told
+    assert "starting" not in told
+
+
+@pytest.mark.parametrize("failing", ["chapter", "record"])
+def test_a_memory_failure_never_costs_the_student_their_report(repository, failing):
+    memory = FakeMemory(fail_on={failing})
+    session = saved(repository, catalog_session())
+
+    result = generate(repository, session, FakeEvaluator(report=NEW_CONCEPT), memory)
+
+    assert result["status"] == "ready"
+    stored = reload(repository, session)
+    assert stored.feedback == result["feedback"]
+    assert stored.feedback_lease_until is None
+
+
+def test_a_failure_to_apply_memory_never_costs_the_student_their_report(
+    repository, monkeypatch, caplog
+):
+    def fail(*args):
+        raise ValueError("Osmosis")
+
+    monkeypatch.setattr(viva_feedback_service, "resolve_keys", fail)
+    memory = FakeMemory()
+    session = saved(repository, catalog_session())
+    evaluator = FakeEvaluator(report=keyed_report(("Osmosis", "building", "c-made-up")))
+
+    result = generate(repository, session, evaluator, memory)
+
+    assert result["status"] == "ready"
+    assert result["feedback"].concepts[0].concept_key is None
+    assert memory.recorded == []
+    assert "event=learner_memory_apply_failed error_type=ValueError" in caplog.text
+    assert "Osmosis" not in caplog.text
+
+
+def test_asking_again_remembers_a_keyed_report_that_was_missed(repository):
+    memory = FakeMemory(fail_on={"record"})
+    evaluator = FakeEvaluator(report=NEW_CONCEPT)
+    session = saved(repository, catalog_session())
+    generate(repository, session, evaluator, memory)
+    assert memory.recorded == []
+
+    memory.fail_on.clear()
+    generate(repository, session, evaluator, memory)
+
+    assert len(memory.recorded) == 1
+    assert len(evaluator.inputs) == 1
+
+
+def test_asking_again_for_a_report_written_before_memory_records_nothing(repository):
+    memory = FakeMemory()
+    session = saved(repository, catalog_session(feedback=NEW_CONCEPT))
+
+    result = generate(repository, session, FakeEvaluator(), memory)
+
+    assert result["feedback"] == NEW_CONCEPT
+    assert memory.recorded == []
+
+
+def test_a_remembered_concept_that_was_not_tested_is_left_out_of_the_report(
+    repository,
+):
+    memory = FakeMemory({REF: record_with("c-osmosis", "starting", T0)})
+    report = keyed_report(
+        ("Osmosis", None, "c-osmosis"),
+        ("Diffusion", "secure", None),
+        ("Turgor", None, None),
+    )
+    session = saved(repository, catalog_session())
+
+    result = generate(repository, session, FakeEvaluator(report=report), memory)
+
+    kept = [(c.concept, c.concept_key) for c in result["feedback"].concepts]
+    assert kept == [("Diffusion", "c-diffusion"), ("Turgor", None)]
+    assert result["feedback"].progress == report.progress
+    assert result["feedback"].previous_stages == {}
+    assert [f.concept_key for f in memory.recorded[0].findings] == ["c-diffusion"]
+
+
+def test_an_invented_key_is_replaced(repository):
+    memory = FakeMemory({REF: record_with("c-diffusion", "secure", T0, "Diffusion")})
+    evaluator = FakeEvaluator(report=keyed_report(("Osmosis", "building", "c-made-up")))
+    session = saved(repository, catalog_session())
+
+    result = generate(repository, session, evaluator, memory)
+
+    assert result["feedback"].concepts[0].concept_key == "c-osmosis"
+
+
+def test_a_typed_topic_viva_is_not_remembered(repository, caplog):
+    memory = FakeMemory()
+    session = saved(repository, concluded())
+    evaluator = FakeEvaluator(report=keyed_report(("Osmosis", "building", "c-made-up")))
+
+    generate(repository, session, evaluator, memory)
+
+    assert memory.recorded == []
+    stored = reload(repository, session).feedback
+    assert stored.concepts[0].concept_key is None
+    assert stored.previous_stages is None
+    assert "learner_memory_record_failed" not in caplog.text
+
+
+def test_a_chapter_the_catalog_lacks_is_not_remembered(repository):
+    memory = FakeMemory()
+    session = saved(repository, catalog_session(chapter_id="motion"))
+    evaluator = FakeEvaluator(report=keyed_report(("Osmosis", "building", "c-made-up")))
+
+    generate(repository, session, evaluator, memory)
+
+    stored = reload(repository, session).feedback
+    assert stored.concepts[0].concept_key is None
+    assert stored.previous_stages is None
+    assert memory.recorded == []
+
+
+@pytest.mark.parametrize(
+    "memory",
+    [FakeMemory(enabled=False), FakeMemory(fail_on={"chapter"}), None],
+    ids=["switched off", "read failed", "no table"],
+)
+def test_a_key_the_model_wrote_is_cleared_when_memory_was_not_recalled(
+    repository, memory
+):
+    evaluator = FakeEvaluator(report=keyed_report(("Osmosis", "building", "c-made-up")))
+    session = saved(repository, catalog_session())
+
+    generate(repository, session, evaluator, memory)
+
+    stored = reload(repository, session).feedback
+    assert stored.concepts[0].concept_key is None
+    assert stored.previous_stages is None
+    assert evaluator.inputs[0].known_concepts == []
+    if memory is not None:
+        assert memory.recorded == []
+
+
+def test_a_writer_that_lost_its_lease_remembers_nothing_it_did_not_save(repository):
+    memory = FakeMemory()
+    session = saved(repository, catalog_session())
+
+    async def stall_then_lose_the_lease():
+        current = await repository.get_session_for_user("owner", session.id)
+        current.feedback_lease_until = utc_now() + datetime.timedelta(seconds=40)
+        await repository.update_session(current)
+
+    evaluator = FakeEvaluator(stall_then_lose_the_lease, NEW_CONCEPT)
+    result = generate(repository, session, evaluator, memory)
+
+    assert result == {"status": "pending", "feedback": None}
+    assert memory.recorded == []
+
+
+def test_without_a_memory_the_service_behaves_as_before(repository):
+    session = saved(repository, catalog_session())
+    evaluator = FakeEvaluator(report=NEW_CONCEPT)
+
+    result = generate(repository, session, evaluator, None)
+
+    assert result == {"status": "ready", "feedback": NEW_CONCEPT}
+    assert generate(repository, session, evaluator, None) == result
+    assert len(evaluator.inputs) == 1
+
+
+def test_a_report_with_too_little_evidence_is_not_remembered(repository):
+    memory = FakeMemory()
+    report = keyed_report(
+        ("Osmosis", "building", None), evidence_status="insufficient_evidence"
+    )
+
+    generate(
+        repository,
+        saved(repository, catalog_session()),
+        FakeEvaluator(report=report),
+        memory,
+    )
+
+    assert memory.recorded == []
+
+
+@pytest.mark.parametrize("ended", [True, False])
+def test_a_viva_with_no_end_time_is_dated_by_its_start(repository, ended):
+    memory = FakeMemory()
+    started_at = T0 + datetime.timedelta(days=1)
+    ended_at = started_at + datetime.timedelta(minutes=5) if ended else None
+    session = saved(
+        repository, catalog_session(started_at=started_at, ended_at=ended_at)
+    )
+
+    generate(repository, session, FakeEvaluator(report=NEW_CONCEPT), memory)
+
+    assert memory.recorded[0].at == (ended_at or started_at)
+
+
+@pytest.mark.parametrize(
+    ("failing", "event"),
+    [
+        ("record", "learner_memory_record_failed"),
+        ("chapter", "learner_memory_read_failed"),
+    ],
+)
+def test_throttled_memory_is_one_log_line_and_no_text(
+    repository, caplog, failing, event
+):
+    session = saved(repository, catalog_session())
+
+    generate(
+        repository,
+        session,
+        FakeEvaluator(report=NEW_CONCEPT),
+        FakeMemory(fail_on={failing}),
+    )
+
+    assert caplog.text.count("event=learner_memory") == 1
+    assert f"event={event} error_type=RepositoryUnavailable" in caplog.text
+    assert "Osmosis" not in caplog.text
+    assert "c-osmosis" not in caplog.text
+
+
+def test_a_set_viva_is_remembered_too(repository):
+    memory = FakeMemory()
+    assignment = AssignmentRef(group_id="g1", assignment_id="a1")
+    session = saved(repository, catalog_session(assignment=assignment))
+
+    generate(repository, session, FakeEvaluator(report=NEW_CONCEPT), memory)
+
+    assert len(memory.recorded) == 1
+
+
+def test_a_slow_memory_read_does_not_hold_up_the_report(
+    repository, monkeypatch, caplog
+):
+    monkeypatch.setattr(viva_feedback_service, "MEMORY_READ_TIMEOUT_SECONDS", 0.01)
+    memory = FakeMemory(slow_on={"chapter"})
+    session = saved(repository, catalog_session())
+
+    result = generate(repository, session, FakeEvaluator(report=NEW_CONCEPT), memory)
+
+    assert result == {"status": "ready", "feedback": NEW_CONCEPT}
+    assert caplog.text.count("event=learner_memory") == 1
+    assert "event=learner_memory_read_failed error_type=TimeoutError" in caplog.text
+
+
+def test_a_slow_memory_write_does_not_hold_up_the_report_and_is_retried(
+    repository, monkeypatch, caplog
+):
+    monkeypatch.setattr(viva_feedback_service, "MEMORY_WRITE_TIMEOUT_SECONDS", 0.01)
+    memory = FakeMemory(slow_on={"record"})
+    evaluator = FakeEvaluator(report=NEW_CONCEPT)
+    session = saved(repository, catalog_session())
+
+    result = generate(repository, session, evaluator, memory)
+
+    assert result["status"] == "ready"
+    assert memory.recorded == []
+    assert caplog.text.count("event=learner_memory") == 1
+    assert "event=learner_memory_record_failed error_type=TimeoutError" in caplog.text
+
+    memory.slow_on.clear()
+    monkeypatch.undo()
+    generate(repository, session, evaluator, memory)
+    assert len(memory.recorded) == 1

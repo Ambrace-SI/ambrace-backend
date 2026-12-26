@@ -97,6 +97,80 @@ run "prod_sessions" {
   }
 }
 
+run "dev_memory" {
+  command = plan
+
+  assert {
+    condition     = aws_dynamodb_table.memory.name == "ambrace-dev-memory"
+    error_message = "DEV must use its own memory table."
+  }
+  assert {
+    condition     = aws_lambda_function.backend.environment[0].variables.MEMORY_TABLE_NAME == "ambrace-dev-memory"
+    error_message = "DEV Lambda must receive the DEV memory table name."
+  }
+  assert {
+    condition     = aws_lambda_function.backend.environment[0].variables.LEARNER_MEMORY_ENABLED == "false"
+    error_message = "Learner memory must stay off unless it is switched on."
+  }
+  assert {
+    condition     = aws_dynamodb_table.memory.hash_key == "pk" && aws_dynamodb_table.memory.range_key == "sk"
+    error_message = "Memory table must use composite owner/chapter keys."
+  }
+  assert {
+    condition     = aws_dynamodb_table.memory.billing_mode == "PROVISIONED" && aws_dynamodb_table.memory.read_capacity == 5 && aws_dynamodb_table.memory.write_capacity == 5
+    error_message = "Memory table capacity must retain the deliberate 5/5 allocation."
+  }
+  assert {
+    condition     = length(aws_dynamodb_table.memory.global_secondary_index) == 0 && length(aws_dynamodb_table.memory.local_secondary_index) == 0
+    error_message = "Current access patterns need no indexes."
+  }
+  assert {
+    condition     = !aws_dynamodb_table.memory.deletion_protection_enabled
+    error_message = "Only PROD protects its tables from deletion."
+  }
+}
+
+run "prod_memory" {
+  command = plan
+
+  variables {
+    environment          = "prod"
+    aws_account_id       = "074259854866"
+    cors_allowed_origins = ["https://app.ambrace.in"]
+    web_app_url          = "https://app.ambrace.in"
+    custom_domain_name   = "api.ambrace.in"
+  }
+
+  assert {
+    condition     = aws_dynamodb_table.memory.name == "ambrace-prod-memory"
+    error_message = "PROD must use its own memory table."
+  }
+  assert {
+    condition     = aws_lambda_function.backend.environment[0].variables.MEMORY_TABLE_NAME == "ambrace-prod-memory"
+    error_message = "PROD Lambda must receive the PROD memory table name."
+  }
+  assert {
+    condition     = aws_lambda_function.backend.environment[0].variables.LEARNER_MEMORY_ENABLED == "false"
+    error_message = "Learner memory must stay off unless it is switched on."
+  }
+  assert {
+    condition     = aws_dynamodb_table.memory.hash_key == "pk" && aws_dynamodb_table.memory.range_key == "sk"
+    error_message = "Memory table must use composite owner/chapter keys."
+  }
+  assert {
+    condition     = aws_dynamodb_table.memory.billing_mode == "PROVISIONED" && aws_dynamodb_table.memory.read_capacity == 5 && aws_dynamodb_table.memory.write_capacity == 5
+    error_message = "Memory table capacity must retain the deliberate 5/5 allocation."
+  }
+  assert {
+    condition     = length(aws_dynamodb_table.memory.global_secondary_index) == 0 && length(aws_dynamodb_table.memory.local_secondary_index) == 0
+    error_message = "Current access patterns need no indexes."
+  }
+  assert {
+    condition     = aws_dynamodb_table.memory.deletion_protection_enabled
+    error_message = "PROD memory table must have deletion protection."
+  }
+}
+
 run "bootstrap_contract" {
   command = plan
 

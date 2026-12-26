@@ -35,6 +35,7 @@ from app.db.assignment_repository import AssignmentRepository
 from app.db.database import get_repository, init_db
 from app.db.group_repository import GroupRepository
 from app.db.insight_repository import InsightRepository
+from app.db.learning_repository import LearningRepository
 from app.db.profile_repository import ProfileRepository
 from app.db.transcript_repository import TranscriptRepository
 from app.evaluation import build_evaluator
@@ -52,6 +53,7 @@ from app.services.gemini_service import GeminiService
 from app.services.google_sign_in_service import GoogleSignInService
 from app.services.group_service import GroupService
 from app.services.insights.registry import build_generator
+from app.services.learner_memory_service import LearnerMemoryService
 from app.services.profile_service import ProfileService
 from app.services.viva_feedback_service import VivaFeedbackService
 from app.services.viva_service import VivaService
@@ -125,6 +127,23 @@ def get_llm_service() -> LLMClient:
 
 
 # ----------------------------------------------------------------------
+# Learner Memory Provider
+# ----------------------------------------------------------------------
+async def get_learner_memory() -> LearnerMemoryService | None:
+    """None when no memory table is configured: there is nothing to keep."""
+    if not settings.MEMORY_TABLE_NAME:
+        return None
+    await init_db()
+    sessions = get_repository()
+    return LearnerMemoryService(
+        LearningRepository(
+            sessions.client, settings.MEMORY_TABLE_NAME, sessions.table_name
+        ),
+        enabled=settings.LEARNER_MEMORY_ENABLED,
+    )
+
+
+# ----------------------------------------------------------------------
 # Viva Service Provider
 # ----------------------------------------------------------------------
 async def get_viva_service(
@@ -146,6 +165,7 @@ async def get_viva_service(
         # The board comes from the student's profile.
         profiles=ProfileRepository(sessions.client, sessions.table_name),
         transcripts=TranscriptRepository(sessions.client, sessions.table_name),
+        memory=await get_learner_memory(),
     )
 
 
@@ -177,7 +197,13 @@ async def get_viva_feedback_service(
         AssignmentRepository(sessions.client, sessions.table_name)
     )
     transcripts = TranscriptRepository(sessions.client, sessions.table_name)
-    return VivaFeedbackService(sessions, transcripts, evaluator, results)
+    return VivaFeedbackService(
+        sessions,
+        transcripts,
+        evaluator,
+        results,
+        memory=await get_learner_memory(),
+    )
 
 
 # ----------------------------------------------------------------------
@@ -215,6 +241,7 @@ async def get_account_service(current_user: TokenUser) -> AccountService:
         group_service=GroupService(groups, profiles),
         assignments=AssignmentRepository(sessions.client, sessions.table_name),
         directory=get_user_directory(),
+        memory=await get_learner_memory(),
     )
 
 

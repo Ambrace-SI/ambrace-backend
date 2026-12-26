@@ -1,6 +1,7 @@
 resource "aws_dynamodb_table" "sessions" {
-  # Fixed 5/5 capacity per environment keeps DEV + PROD at 10/10, within the
-  # provisioned free allowance if other account usage and eligibility permit.
+  # Two fixed 5/5 tables per environment (this one and memory) keep DEV + PROD at
+  # 20/20, within the 25/25 provisioned free allowance if other account usage and
+  # eligibility permit.
   # This is a low-traffic starting point for small items, not guaranteed throughput
   # for the application's size limits. Reassess before automatic transcript storage;
   # history queries consume capacity for full items, including stored transcripts.
@@ -43,6 +44,30 @@ resource "aws_dynamodb_table" "sessions" {
 
 }
 
+# Derived learner records: one item per student and chapter, built from viva
+# reports. Same capacity, protection and omitted features as the sessions table.
+resource "aws_dynamodb_table" "memory" {
+  name           = "${local.name_prefix}-memory"
+  billing_mode   = "PROVISIONED"
+  read_capacity  = 5
+  write_capacity = 5
+  hash_key       = "pk"
+  range_key      = "sk"
+  table_class    = "STANDARD"
+
+  deletion_protection_enabled = var.environment == "prod"
+
+  attribute {
+    name = "pk"
+    type = "S"
+  }
+
+  attribute {
+    name = "sk"
+    type = "S"
+  }
+}
+
 resource "aws_iam_role_policy" "lambda_sessions" {
   name   = "${local.name_prefix}-lambda-sessions"
   role   = aws_iam_role.lambda_runtime.id
@@ -68,6 +93,31 @@ data "aws_iam_policy_document" "lambda_sessions" {
     ]
     resources = [aws_dynamodb_table.sessions.arn]
   }
+}
+
+resource "aws_iam_role_policy" "lambda_memory" {
+  name   = "${local.name_prefix}-lambda-memory"
+  role   = aws_iam_role.lambda_runtime.id
+  policy = data.aws_iam_policy_document.lambda_memory.json
+}
+
+data "aws_iam_policy_document" "lambda_memory" {
+  statement {
+    sid = "MemoryForThisEnvironment"
+    actions = [
+      "dynamodb:GetItem",
+      "dynamodb:PutItem",
+      "dynamodb:Query",
+      "dynamodb:DeleteItem",
+      # Account deletion removes a user's records 25 at a time.
+      "dynamodb:BatchWriteItem",
+    ]
+    resources = [aws_dynamodb_table.memory.arn]
+  }
+}
+
+output "memory_table_name" {
+  value = aws_dynamodb_table.memory.name
 }
 
 output "sessions_table_name" {

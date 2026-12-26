@@ -77,6 +77,13 @@ class Transcript(BaseModel):
         return turns
 
 
+class KnownConcept(BaseModel):
+    """An idea the student met in an earlier viva: its stable key and name, no stage."""
+
+    key: str
+    name: str
+
+
 class EvaluationInput(BaseModel):
     """A finished viva: its transcript and the scope the examiner was given."""
 
@@ -92,6 +99,7 @@ class EvaluationInput(BaseModel):
     topics: list[str] = Field(default_factory=list)
     # Topics the student typed themself, which may fall outside the syllabus.
     custom_topics: list[str] = Field(default_factory=list)
+    known_concepts: list[KnownConcept] = Field(default_factory=list)
     # Used only to redact the name from the transcript; never sent to a model.
     student_name: str | None = None
 
@@ -137,6 +145,8 @@ class ConceptFinding(BaseModel):
     support: Support
     evidence: Annotated[Text, StringConstraints(max_length=600)]
     turn_refs: Annotated[list[TurnRef], keep_first(8)] = Field(default_factory=list)
+    # Set by the model only to a key it was offered; code checks and may replace it.
+    concept_key: str | None = None
 
 
 class EvidencedPoint(BaseModel):
@@ -219,3 +229,6 @@ class VivaReport(ReportDraft):
     # e.g. "google_genai:gemini-3.8-flash:prompt-v1", so reports from different
     # models and prompt versions can be told apart and compared.
     generator_id: str
+    # Written by code, never by the model: the stage each keyed concept showed
+    # before this viva.
+    previous_stages: dict[str, Stage] | None = None

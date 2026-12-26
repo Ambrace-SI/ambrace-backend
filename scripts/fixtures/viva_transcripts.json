@@ -265,5 +265,340 @@
         ]
       }
     }
+  },
+  {
+    "case": "known_concept_retested",
+    "input": {
+      "class_level": 9,
+      "subject": "Science",
+      "chapter": "The Fundamental Unit of Life",
+      "topics": [
+        "Osmosis"
+      ],
+      "topic": "The Fundamental Unit of Life: Osmosis",
+      "student_name": "Diya Test",
+      "transcript": {
+        "source": "synthetic",
+        "turns": [
+          {
+            "speaker": "examiner",
+            "text": "Hi Diya. What happens to raisins when you leave them in plain water overnight?"
+          },
+          {
+            "speaker": "student",
+            "text": "They swell up and become soft, because water goes inside them."
+          },
+          {
+            "speaker": "examiner",
+            "text": "Why does the water move into the raisin and not out of it?"
+          },
+          {
+            "speaker": "student",
+            "text": "There is more water outside than inside, so water moves through the skin to where there is less water. That is osmosis."
+          },
+          {
+            "speaker": "examiner",
+            "text": "What would happen if you put those swollen raisins into very salty water?"
+          },
+          {
+            "speaker": "student",
+            "text": "They would shrink again, because now there is less water outside, so water comes out of them."
+          },
+          {
+            "speaker": "examiner",
+            "text": "Well explained. Thank you Diya."
+          }
+        ]
+      },
+      "board": "CBSE",
+      "known_concepts": [
+        {
+          "key": "c-osmosis",
+          "name": "Osmosis"
+        },
+        {
+          "key": "c-cell-membrane",
+          "name": "Cell membrane"
+        }
+      ]
+    }
+  },
+  {
+    "case": "related_but_different_concept",
+    "input": {
+      "class_level": 7,
+      "subject": "Science",
+      "chapter": "Transportation in Animals and Plants",
+      "topics": [
+        "Transpiration"
+      ],
+      "topic": "Transportation in Animals and Plants: Transpiration",
+      "student_name": "Vivaan Test",
+      "transcript": {
+        "source": "synthetic",
+        "turns": [
+          {
+            "speaker": "examiner",
+            "text": "Hi Vivaan. If you tie a plastic bag over a leafy branch in the sun, what do you see after a while?"
+          },
+          {
+            "speaker": "student",
+            "text": "Small drops of water come inside the bag."
+          },
+          {
+            "speaker": "examiner",
+            "text": "Where do you think that water comes from?"
+          },
+          {
+            "speaker": "student",
+            "text": "It comes out of the leaves as vapour through the tiny holes called stomata, and then it becomes drops on the plastic."
+          },
+          {
+            "speaker": "examiner",
+            "text": "How does losing water from the leaves help the plant?"
+          },
+          {
+            "speaker": "student",
+            "text": "It pulls more water up from the roots, like sucking on a straw, and it also keeps the plant cool."
+          },
+          {
+            "speaker": "examiner",
+            "text": "Lovely. Thank you Vivaan."
+          }
+        ]
+      },
+      "board": "CBSE",
+      "known_concepts": [
+        {
+          "key": "c-photosynthesis",
+          "name": "Photosynthesis"
+        }
+      ]
+    }
+  },
+  {
+    "case": "hindi_viva_english_known_concept",
+    "input": {
+      "class_level": 7,
+      "subject": "Science",
+      "chapter": "Nutrition in Plants",
+      "topics": [
+        "Photosynthesis"
+      ],
+      "topic": "Nutrition in Plants: Photosynthesis",
+      "student_name": "Anaya Test",
+      "transcript": {
+        "source": "synthetic",
+        "turns": [
+          {
+            "speaker": "examiner",
+            "text": "नमस्ते अनाया। पौधे को खाना बनाने के लिए रोशनी क्यों चाहिए?"
+          },
+          {
+            "speaker": "student",
+            "text": "क्योंकि रोशनी से पौधे को ऊर्जा मिलती है, और उसी ऊर्जा से पत्तियाँ पानी और कार्बन डाइऑक्साइड से खाना बनाती हैं।"
+          },
+          {
+            "speaker": "examiner",
+            "text": "अगर पौधे को एक हफ़्ते तक अंधेरी अलमारी में रखें तो क्या होगा?"
+          },
+          {
+            "speaker": "student",
+            "text": "वह पीला और कमज़ोर हो जाएगा, क्योंकि बिना रोशनी के वह खाना नहीं बना पाएगा।"
+          },
+          {
+            "speaker": "examiner",
+            "text": "बहुत अच्छा। धन्यवाद अनाया।"
+          }
+        ]
+      },
+      "board": "CBSE",
+      "known_concepts": [
+        {
+          "key": "c-role-of-light-in-photosynthesis",
+          "name": "Role of light in photosynthesis"
+        }
+      ]
+    }
+  },
+  {
+    "case": "long_untested_known_list",
+    "input": {
+      "class_level": 5,
+      "subject": "Mathematics",
+      "chapter": "Parts and Wholes",
+      "topics": [
+        "Equivalent fractions"
+      ],
+      "topic": "Parts and Wholes: Equivalent fractions",
+      "student_name": "Meera Test",
+      "transcript": {
+        "source": "synthetic",
+        "turns": [
+          {
+            "speaker": "examiner",
+            "text": "Hello Meera! What does the fraction three quarters mean to you?"
+          },
+          {
+            "speaker": "student",
+            "text": "It means you cut something into four equal parts and take three of them."
+          },
+          {
+            "speaker": "examiner",
+            "text": "Is two quarters the same as one half? How do you know?"
+          },
+          {
+            "speaker": "student",
+            "text": "Yes. If I cut a roti into four and take two pieces, it is the same as cutting it into two and taking one. Both cover half the roti."
+          },
+          {
+            "speaker": "examiner",
+            "text": "Your friend says one third is bigger than one half because three is bigger than two. What would you tell them?"
+          },
+          {
+            "speaker": "student",
+            "text": "That's wrong. When you divide into three parts each part is smaller than when you divide into two, so one third is smaller than one half."
+          },
+          {
+            "speaker": "examiner",
+            "text": "Can you give me another fraction equal to two thirds?"
+          },
+          {
+            "speaker": "student",
+            "text": "Four sixths. I multiply the top and the bottom by two, so the pieces are smaller but there are more of them."
+          },
+          {
+            "speaker": "examiner",
+            "text": "Excellent. Thanks Meera, that was great."
+          }
+        ]
+      },
+      "board": "ICSE",
+      "custom_topics": [
+        "Fractions in cooking"
+      ],
+      "known_concepts": [
+        {
+          "key": "c-place-value",
+          "name": "Place value"
+        },
+        {
+          "key": "c-rounding-numbers",
+          "name": "Rounding numbers"
+        },
+        {
+          "key": "c-roman-numerals",
+          "name": "Roman numerals"
+        },
+        {
+          "key": "c-factors",
+          "name": "Factors"
+        },
+        {
+          "key": "c-multiples",
+          "name": "Multiples"
+        },
+        {
+          "key": "c-prime-numbers",
+          "name": "Prime numbers"
+        },
+        {
+          "key": "c-long-division",
+          "name": "Long division"
+        },
+        {
+          "key": "c-multiplication-of-large-numbers",
+          "name": "Multiplication of large numbers"
+        },
+        {
+          "key": "c-order-of-operations",
+          "name": "Order of operations"
+        },
+        {
+          "key": "c-estimation",
+          "name": "Estimation"
+        },
+        {
+          "key": "c-types-of-angles",
+          "name": "Types of angles"
+        },
+        {
+          "key": "c-measuring-angles",
+          "name": "Measuring angles"
+        },
+        {
+          "key": "c-perimeter-of-a-rectangle",
+          "name": "Perimeter of a rectangle"
+        },
+        {
+          "key": "c-area-of-a-square",
+          "name": "Area of a square"
+        },
+        {
+          "key": "c-lines-of-symmetry",
+          "name": "Lines of symmetry"
+        },
+        {
+          "key": "c-rotational-symmetry",
+          "name": "Rotational symmetry"
+        },
+        {
+          "key": "c-nets-of-a-cube",
+          "name": "Nets of a cube"
+        },
+        {
+          "key": "c-reading-a-map-scale",
+          "name": "Reading a map scale"
+        },
+        {
+          "key": "c-units-of-length",
+          "name": "Units of length"
+        },
+        {
+          "key": "c-units-of-weight",
+          "name": "Units of weight"
+        },
+        {
+          "key": "c-units-of-capacity",
+          "name": "Units of capacity"
+        },
+        {
+          "key": "c-reading-a-clock",
+          "name": "Reading a clock"
+        },
+        {
+          "key": "c-elapsed-time",
+          "name": "Elapsed time"
+        },
+        {
+          "key": "c-money-and-change",
+          "name": "Money and change"
+        },
+        {
+          "key": "c-bar-graphs",
+          "name": "Bar graphs"
+        },
+        {
+          "key": "c-pictographs",
+          "name": "Pictographs"
+        },
+        {
+          "key": "c-tally-marks",
+          "name": "Tally marks"
+        },
+        {
+          "key": "c-number-patterns",
+          "name": "Number patterns"
+        },
+        {
+          "key": "c-parallel-lines",
+          "name": "Parallel lines"
+        },
+        {
+          "key": "c-radius-and-diameter",
+          "name": "Radius and diameter"
+        }
+      ]
+    }
   }
 ]

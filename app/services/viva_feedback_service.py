@@ -18,13 +18,34 @@ only expire after its writer has stopped.
 import asyncio
 import datetime
 import logging
+from collections.abc import Sequence
 from typing import Literal, Protocol
 
+from app.curriculum.resolve import KnownChapter, known_chapter
 from app.db.models import VivaSession, utc_now
 from app.db.session_repository import SessionConflict, SessionRepository
 from app.domain.curriculum import CUSTOM_TOPIC_PREFIX
-from app.evaluation.contracts import EvaluationInput, Transcript, VivaReport
+from app.domain.learning import (
+    ChapterLearning,
+    EvidenceFinding,
+    LearningEvidence,
+    dropped_as_padding,
+    known_concepts,
+    previous_stages,
+    resolve_keys,
+)
+from app.evaluation.contracts import (
+    EvaluationInput,
+    KnownConcept,
+    Transcript,
+    VivaReport,
+)
 from app.evaluation.ports import EvaluationFailed, VivaEvaluator
+from app.interfaces.learner_memory import (
+    MEMORY_READ_TIMEOUT_SECONDS,
+    MEMORY_WRITE_TIMEOUT_SECONDS,
+    LearnerMemory,
+)
 from app.interfaces.transcript_store import TranscriptStore
 
 logger = logging.getLogger(__name__)
@@ -50,8 +71,13 @@ class FeedbackFailed(Exception):
     """This attempt failed; the lease is released, so asking again retries."""
 
 
-def evaluation_input(session: VivaSession, transcript: Transcript) -> EvaluationInput:
-    """What the agent may read: the transcript and the scope the student chose."""
+def evaluation_input(
+    session: VivaSession,
+    transcript: Transcript,
+    known: Sequence[KnownConcept] = (),
+) -> EvaluationInput:
+    """What the agent may read: the transcript, the scope the student chose, and
+    the names of concepts met in earlier vivas."""
     selection = session.curriculum_selection
     chapter = selection.chapters[0] if selection and selection.chapters else None
     topics = chapter.topics if chapter else []
@@ -64,7 +90,55 @@ def evaluation_input(session: VivaSession, transcript: Transcript) -> Evaluation
         chapter=chapter.name if chapter else None,
         topics=[t.name for t in topics if not t.id.startswith(CUSTOM_TOPIC_PREFIX)],
         custom_topics=[t.name for t in topics if t.id.startswith(CUSTOM_TOPIC_PREFIX)],
+        known_concepts=list(known),
         student_name=session.student_name,
+    )
+
+
+def _viva_time(session: VivaSession) -> datetime.datetime:
+    """Never the current time, so remembering a viva twice changes nothing."""
+    return session.ended_at or session.started_at
+
+
+def learning_evidence(
+    session: VivaSession, chapter: KnownChapter
+) -> LearningEvidence | None:
+    """What the saved report shows about the chapter, or None if nothing usable."""
+    report = session.feedback
+    if report is None or report.evidence_status != "assessed":
+        return None
+    findings = [
+        EvidenceFinding(
+            concept_key=finding.concept_key,
+            name=finding.concept,
+            stage=finding.stage,
+            support=finding.support,
+        )
+        for finding in report.concepts
+        if finding.concept_key is not None and finding.stage is not None
+    ]
+    if not findings:
+        return None
+    return LearningEvidence(
+        source="viva",
+        source_id=session.id,
+        at=_viva_time(session),
+        chapter=chapter.ref,
+        subject_name=chapter.subject_name,
+        chapter_name=chapter.chapter_name,
+        findings=findings,
+    )
+
+
+def _without_keys(report: VivaReport) -> VivaReport:
+    """The model fills `concept_key` on every call; only code may keep one."""
+    return report.model_copy(
+        update={
+            "concepts": [
+                finding.model_copy(update={"concept_key": None})
+                for finding in report.concepts
+            ]
+        }
     )
 
 
@@ -83,11 +157,13 @@ class VivaFeedbackService:
         transcripts: TranscriptStore,
         evaluator: VivaEvaluator,
         results: ResultRecorder | None = None,
+        memory: LearnerMemory | None = None,
     ) -> None:
         self.repository = repository
         self.transcripts = transcripts
         self.evaluator = evaluator
         self.results = results
+        self.memory = memory
 
     async def generate(self, session_id: str, user_id: str) -> dict:
         """Return the feedback, writing it first if nobody else is."""
@@ -95,8 +171,9 @@ class VivaFeedbackService:
         if session.status != "completed":
             raise FeedbackUnavailable
         if session.feedback is not None:
-            # A repeat call retries passing a result on that failed before.
+            # A repeat call retries whichever of these failed before.
             await self._pass_on_result(session)
+            await self._remember(session)
             return _response(session)
         now = utc_now()
         if session.feedback_lease_until and session.feedback_lease_until > now:
@@ -115,20 +192,30 @@ class VivaFeedbackService:
         if transcript is None:
             await self._save(session, lease, None)
             raise FeedbackUnavailable
-        feedback = await self._evaluate(session, transcript)
+        recalled = await self._recall(session)
+        known = [
+            KnownConcept(key=key, name=name)
+            for key, name in known_concepts(recalled[1] if recalled else None)
+        ]
+        feedback = await self._evaluate(session, transcript, known)
         if feedback is None:
             await self._save(session, lease, None)
             raise FeedbackFailed
+        feedback = self._with_memory(feedback, recalled, session)
         session = await self._save(session, lease, feedback)
         await self._pass_on_result(session)
+        await self._remember(session)
         return _response(session)
 
     async def _evaluate(
-        self, session: VivaSession, transcript: Transcript
+        self,
+        session: VivaSession,
+        transcript: Transcript,
+        known: Sequence[KnownConcept],
     ) -> VivaReport | None:
         try:
             return await asyncio.wait_for(
-                self.evaluator.evaluate(evaluation_input(session, transcript)),
+                self.evaluator.evaluate(evaluation_input(session, transcript, known)),
                 EVALUATION_DEADLINE_SECONDS,
             )
         except Exception as error:
@@ -196,5 +283,91 @@ class VivaFeedbackService:
         except Exception as error:
             logger.error(
                 "event=assignment_result_record_failed error_type=%s",
+                type(error).__name__,
+            )
+
+    async def _recall(
+        self, session: VivaSession
+    ) -> tuple[KnownChapter, ChapterLearning | None] | None:
+        """The chapter and what is remembered of it, or None when memory does not apply."""
+        if self.memory is None or not self.memory.enabled:
+            return None
+        try:
+            chapter = known_chapter(session.curriculum_selection)
+            if chapter is None:
+                return None
+            async with asyncio.timeout(MEMORY_READ_TIMEOUT_SECONDS):
+                record = await self.memory.chapter(session.user_id, chapter.ref)
+            return chapter, record
+        except Exception as error:
+            logger.error(
+                "event=learner_memory_read_failed error_type=%s",
+                type(error).__name__,
+            )
+            return None
+
+    def _with_memory(
+        self,
+        report: VivaReport,
+        recalled: tuple[KnownChapter, ChapterLearning | None] | None,
+        session: VivaSession,
+    ) -> VivaReport:
+        """The report with keys set by code and the stages its concepts moved from."""
+        if recalled is None:
+            return _without_keys(report)
+        _, record = recalled
+        try:
+            offered = {key for key, _ in known_concepts(record)}
+            # Only unstaged findings are dropped, so `progress` still agrees.
+            findings = [
+                f
+                for f in report.concepts
+                if not dropped_as_padding(f.concept_key, f.stage is not None, offered)
+            ]
+            keys = resolve_keys(
+                [(f.concept_key, f.concept, f.stage is not None) for f in findings],
+                offered,
+            )
+            return report.model_copy(
+                update={
+                    "concepts": [
+                        f.model_copy(update={"concept_key": key})
+                        for f, key in zip(findings, keys, strict=True)
+                    ],
+                    "previous_stages": previous_stages(
+                        record,
+                        [key for key in keys if key is not None],
+                        session.id,
+                        _viva_time(session),
+                    ),
+                }
+            )
+        except Exception as error:
+            logger.error(
+                "event=learner_memory_apply_failed error_type=%s",
+                type(error).__name__,
+            )
+            return _without_keys(report)
+
+    async def _remember(self, session: VivaSession) -> None:
+        """Record what the saved report shows; asking again retries a failure.
+
+        Built from the session as stored, so a writer that lost its lease
+        records the winner's report or nothing.
+        """
+        if self.memory is None or not self.memory.enabled:
+            return
+        try:
+            chapter = known_chapter(session.curriculum_selection)
+            if chapter is None:
+                return
+            evidence = learning_evidence(session, chapter)
+            if evidence is None:
+                return
+            async with asyncio.timeout(MEMORY_WRITE_TIMEOUT_SECONDS):
+                await self.memory.record(session.user_id, evidence)
+        except Exception as error:
+            logger.error(
+                "event=learner_memory_record_failed error_type=%s",
                 type(error).__name__,
             )

@@ -28,17 +28,23 @@ from app.api.deps import (
 from app.api.v1.me import limiter
 from app.core.auth import get_current_user
 from app.core.auth.cognito_admin import CognitoUserDirectory
+from app.core.config import settings
+from app.db.account_fence import AccountClosed
 from app.db.account_repository import AccountRepository
 from app.db.assignment_repository import AssignmentRepository, AssignmentResult
 from app.db.group_repository import GroupMember, GroupRepository
+from app.db.learning_repository import LearningRepository
 from app.db.profile_repository import ProfileRepository, UserProfile
-from app.db.session_repository import RepositoryUnavailable
+from app.db.session_repository import RepositoryUnavailable, SessionRepository
+from app.domain.learning import ChapterRef, EvidenceFinding, LearningEvidence
 from app.main import app
 from app.services.account_service import AccountService
 from app.services.group_service import GroupService
+from app.services.learner_memory_service import LearnerMemoryService
 from app.services.profile_service import ProfileService
 
 TABLE = "test-sessions"
+MEMORY_TABLE = "test-memory"
 REGION = "ap-south-1"
 NOW = datetime.datetime(2026, 12, 9, 9, 0, tzinfo=datetime.UTC)
 GROUP_A = "a" * 32
@@ -62,6 +68,14 @@ class World(SimpleNamespace):
     def keys(self) -> set[tuple[str, str]]:
         items = self.client.scan(TableName=TABLE)["Items"]
         return {(i["pk"]["S"], i["sk"]["S"]) for i in items}
+
+    def memory_keys(self, user_id: str) -> set[str]:
+        items = self.client.query(
+            TableName=MEMORY_TABLE,
+            KeyConditionExpression="pk = :pk",
+            ExpressionAttributeValues={":pk": {"S": f"USER#{user_id}"}},
+        )["Items"]
+        return {item["sk"]["S"] for item in items}
 
     def cognito_user_exists(self, username: str) -> bool:
         try:
@@ -167,18 +181,19 @@ def world():
     with mock_aws():
         client = boto3.client("dynamodb", region_name=REGION)
         _make_requests_atomic(client)
-        client.create_table(
-            TableName=TABLE,
-            KeySchema=[
-                {"AttributeName": "pk", "KeyType": "HASH"},
-                {"AttributeName": "sk", "KeyType": "RANGE"},
-            ],
-            AttributeDefinitions=[
-                {"AttributeName": "pk", "AttributeType": "S"},
-                {"AttributeName": "sk", "AttributeType": "S"},
-            ],
-            ProvisionedThroughput={"ReadCapacityUnits": 5, "WriteCapacityUnits": 5},
-        )
+        for table_name in (TABLE, MEMORY_TABLE):
+            client.create_table(
+                TableName=table_name,
+                KeySchema=[
+                    {"AttributeName": "pk", "KeyType": "HASH"},
+                    {"AttributeName": "sk", "KeyType": "RANGE"},
+                ],
+                AttributeDefinitions=[
+                    {"AttributeName": "pk", "AttributeType": "S"},
+                    {"AttributeName": "sk", "AttributeType": "S"},
+                ],
+                ProvisionedThroughput={"ReadCapacityUnits": 5, "WriteCapacityUnits": 5},
+            )
         cognito = boto3.client("cognito-idp", region_name=REGION)
         pool_id = cognito.create_user_pool(PoolName="test-users")["UserPool"]["Id"]
 
@@ -187,12 +202,16 @@ def world():
         assignments = AssignmentRepository(client, TABLE)
         accounts = AccountRepository(client, TABLE)
         directory = CognitoUserDirectory(cognito, pool_id)
+        memory = LearnerMemoryService(
+            LearningRepository(client, MEMORY_TABLE, TABLE), enabled=True
+        )
         service = AccountService(
             accounts=accounts,
             groups=groups,
             group_service=GroupService(groups, profiles),
             assignments=assignments,
             directory=directory,
+            memory=memory,
         )
         identity = SimpleNamespace(user_id="nobody", username="nobody")
         app.dependency_overrides[get_current_user] = lambda: identity
@@ -213,6 +232,7 @@ def world():
             groups=groups,
             assignments=assignments,
             directory=directory,
+            memory=memory,
             service=service,
             codes={},
         )
@@ -288,6 +308,116 @@ def test_results_kept_after_leaving_a_group_are_deleted_too(classroom):
 
     assert (f"GROUP#{GROUP_A}", "RESULT#v1#riya") not in world.keys()
     assert user_keys(world, "riya") == set()
+
+
+# ------------------------------------------------------------ learner memory
+
+
+def learned(session_id: str, chapter_id: str) -> LearningEvidence:
+    return LearningEvidence(
+        source="viva",
+        source_id=session_id,
+        at=NOW,
+        chapter=ChapterRef(subject_id="science", class_level=9, chapter_id=chapter_id),
+        subject_name="Science",
+        chapter_name=chapter_id,
+        findings=[
+            EvidenceFinding(
+                concept_key="c-osmosis",
+                name="Osmosis",
+                stage="building",
+                support="independent",
+            )
+        ],
+    )
+
+
+@pytest.fixture
+def remembered(classroom):
+    """Two chapters remembered about Riya and one about Aman."""
+    for user_id, session_id, chapter_id in (
+        ("riya", "s1", "ch-01"),
+        ("riya", "s2", "ch-02"),
+        ("aman", "s3", "ch-01"),
+    ):
+        run(classroom.memory.record(user_id, learned(session_id, chapter_id)))
+    assert len(classroom.memory_keys("riya")) == 2
+    return classroom
+
+
+def test_deleting_an_account_removes_its_learner_records(remembered, caplog):
+    world = remembered
+    with caplog.at_level(logging.INFO):
+        response = world.as_user("riya", "riya-username").delete("/api/v1/me")
+
+    assert response.status_code == 204
+    assert world.memory_keys("riya") == set()
+    assert world.memory_keys("aman") == {"LEARN#science#9#ch-01"}
+    assert "memory=2" in caplog.text
+
+
+def test_deleting_an_account_removes_them_with_memory_switched_off(remembered):
+    world = remembered
+    world.memory.enabled = False
+
+    response = world.as_user("riya", "riya-username").delete("/api/v1/me")
+
+    assert response.status_code == 204
+    assert world.memory_keys("riya") == set()
+
+
+def test_a_memory_write_after_account_deletion_is_refused(remembered):
+    world = remembered
+    assert (
+        world.as_user("riya", "riya-username").delete("/api/v1/me").status_code == 204
+    )
+    # Put the viva back, so that only the deleted account can refuse the write.
+    world.add_viva("riya", "s1")
+
+    with pytest.raises(AccountClosed):
+        run(world.memory.record("riya", learned("s1", "ch-01")))
+
+    assert world.memory_keys("riya") == set()
+
+
+def test_a_retry_after_the_memory_sweep_failed_finishes_the_job(
+    remembered, monkeypatch
+):
+    world = remembered
+    real = world.memory.forget_user
+
+    async def unavailable(user_id):
+        raise RepositoryUnavailable("Memory storage is unavailable")
+
+    api = world.as_user("riya", "riya-username")
+    monkeypatch.setattr(world.memory, "forget_user", unavailable)
+    assert api.delete("/api/v1/me").status_code == 503
+    assert world.cognito_user_exists("riya-username")
+
+    monkeypatch.setattr(world.memory, "forget_user", real)
+    assert api.delete("/api/v1/me").status_code == 204
+    assert world.memory_keys("riya") == set()
+    assert not world.cognito_user_exists("riya-username")
+
+
+def test_the_account_service_is_given_memory_even_when_it_is_switched_off(
+    world, monkeypatch
+):
+    async def ready() -> None:
+        pass
+
+    monkeypatch.setattr(settings, "MEMORY_TABLE_NAME", MEMORY_TABLE)
+    monkeypatch.setattr(settings, "LEARNER_MEMORY_ENABLED", False)
+    monkeypatch.setattr("app.api.deps.init_db", ready)
+    monkeypatch.setattr(
+        "app.api.deps.get_repository", lambda: SessionRepository(world.client, TABLE)
+    )
+    monkeypatch.setattr("app.api.deps.get_user_directory", lambda: world.directory)
+
+    service = run(get_account_service(world.identity))
+
+    assert isinstance(service.memory, LearnerMemoryService)
+    assert service.memory.repository.table_name == MEMORY_TABLE
 
 
 # ------------------------------------------------------------------ teachers
