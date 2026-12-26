@@ -32,6 +32,13 @@ def stored(**changes):
 def repository():
     """The real service over a fake repository, signed in as `owner`."""
     repository = SimpleNamespace(get=AsyncMock(return_value=None), save=AsyncMock())
+
+    async def change(user_id, apply, consent_version=None):
+        """As the real one does, so tests of a save need not care which was used."""
+        profile = apply(await repository.get(user_id))
+        return await repository.save(user_id, profile, consent_version)
+
+    repository.change = change
     # No groups unless a test says otherwise.
     repository.groups = SimpleNamespace(
         list_owned_group_ids=AsyncMock(return_value=[]),

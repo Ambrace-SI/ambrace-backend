@@ -6,12 +6,17 @@ items, so the profile never appears there.
 
 import asyncio
 import datetime
+from collections.abc import Callable
 from typing import Any, Literal, TypeIs
 
 from botocore.exceptions import BotoCoreError, ClientError
 from pydantic import BaseModel, Field
 
-from app.db.account_fence import account_open_check, raise_if_account_closed
+from app.db.account_fence import (
+    account_open_check,
+    cancellation_reasons,
+    raise_if_account_closed,
+)
 from app.db.models import utc_now
 from app.db.session_repository import RepositoryUnavailable
 from app.domain.viva_language import DEFAULT_VIVA_LANGUAGE, VivaLanguage
@@ -77,6 +82,14 @@ def _consent_prefix(account_type: AccountType) -> str:
     return f"consent#{account_type}#"
 
 
+# A person's own saves rarely overlap, and never this many times in a row.
+_CHANGE_ATTEMPTS = 4
+
+
+class _Overtaken(RepositoryUnavailable):
+    """Another write to the profile got there first; nothing was written."""
+
+
 class ProfileRepository:
     """Read and replace the caller's own profile.
 
@@ -124,23 +137,13 @@ class ProfileRepository:
             return None
         return self._decode(response["Item"])
 
-    async def save(
-        self,
-        user_id: str,
-        profile: UserProfile,
-        consent_version: str | None = None,
-    ) -> UserProfile:
-        """Create or replace the profile in one atomic write.
-
-        With a consent version (onboarding), the consent is recorded in the
-        same write. Without one, any recorded consent is left alone.
+    @staticmethod
+    def _write(profile: UserProfile, consent_version: str | None) -> dict[str, Any]:
+        """The update that stores the profile, and the consent if there is one.
 
         The first save records when the profile was created; later saves keep
-        that time and only move updated_at. The latest save wins: a profile has
-        a single owner, so there is no concurrent editor to protect against.
-
-        The write is refused once the account is deleted, so a save that was
-        already running cannot bring the profile back.
+        that time and only move updated_at. Without a consent version, any
+        recorded consent is left alone.
         """
         expression = (
             "SET #data = :data, updated_at = :now, "
@@ -150,17 +153,58 @@ class ProfileRepository:
         if consent_version is not None:
             expression += ", #consent = if_not_exists(#consent, :now)"
             names["#consent"] = _consent_prefix(profile.account_type) + consent_version
-        return await self._update(
-            user_id,
-            {
-                "UpdateExpression": expression,
-                "ExpressionAttributeNames": names,
-                "ExpressionAttributeValues": {
-                    ":data": {"S": profile.model_dump_json(exclude=_NOT_IN_DATA)},
-                    ":now": {"S": utc_now().isoformat()},
-                },
+        return {
+            "UpdateExpression": expression,
+            "ExpressionAttributeNames": names,
+            "ExpressionAttributeValues": {
+                ":data": {"S": profile.model_dump_json(exclude=_NOT_IN_DATA)},
+                ":now": {"S": utc_now().isoformat()},
             },
-        )
+        }
+
+    async def save(
+        self,
+        user_id: str,
+        profile: UserProfile,
+        consent_version: str | None = None,
+    ) -> UserProfile:
+        """Store the profile whatever is there: for the first one.
+
+        A profile that exists is changed through `change`, which cannot undo a
+        save it has not seen.
+
+        The write is refused once the account is deleted, so a save that was
+        already running cannot bring the profile back.
+        """
+        return await self._update(user_id, self._write(profile, consent_version))
+
+    async def change(
+        self,
+        user_id: str,
+        apply: Callable[[UserProfile], UserProfile],
+        consent_version: str | None = None,
+    ) -> UserProfile | None:
+        """Save `apply(stored profile)`; None if there is no profile.
+
+        Written only if the profile is still the one `apply` was given, and
+        otherwise done again from the newer one. So `apply` can run more than
+        once, and whatever it checks still holds when the write commits.
+        """
+        for _ in range(_CHANGE_ATTEMPTS):
+            response = await self._call(
+                "get_item", Key=self._key(user_id), ConsistentRead=True
+            )
+            if "Item" not in response:
+                return None
+            item = response["Item"]
+            update = self._write(apply(self._decode(item)), consent_version)
+            update["ConditionExpression"] = "#data = :read"
+            update["ExpressionAttributeValues"][":read"] = item["data"]
+            try:
+                return await self._update(user_id, update)
+            except _Overtaken:
+                continue
+        raise RepositoryUnavailable("Profile storage is unavailable")
 
     async def record_consent(
         self, user_id: str, account_type: AccountType, consent_version: str
@@ -197,6 +241,9 @@ class ProfileRepository:
             )
         except ClientError as error:
             raise_if_account_closed(error, 1)
+            overtaken = {"ConditionalCheckFailed", "TransactionConflict"}
+            if overtaken.intersection(cancellation_reasons(error)):
+                raise _Overtaken("Profile storage is unavailable") from None
             raise RepositoryUnavailable("Profile storage is unavailable") from None
         except BotoCoreError:
             raise RepositoryUnavailable("Profile storage is unavailable") from None
