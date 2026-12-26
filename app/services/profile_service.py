@@ -18,6 +18,10 @@ from app.schemas.profile import (
 )
 
 
+class ConsentOutOfDate(Exception):
+    """The sentence agreed to is not the one for this account. The message is ours."""
+
+
 class AccountTypeChangeBlocked(Exception):
     """Switching sides now would break a group: the message says what to do first.
 
@@ -92,6 +96,22 @@ class ProfileService:
                 membership.group_id, user_id, profile.name, profile.class_level
             )
 
+    async def accept_consent(
+        self, user_id: str, account_type: AccountType, consent_version: str
+    ) -> MeResponse:
+        """Record the consent alone: the app's copy of the profile may be old."""
+        existing = await self.repository.get(user_id)
+        if existing is None or existing.account_type != account_type:
+            raise ConsentOutOfDate(
+                "Your account has changed. Please check it and try again."
+            )
+        return self._response(
+            user_id,
+            await self.repository.record_consent(
+                user_id, account_type, consent_version
+            ),
+        )
+
     async def save_profile(
         self, user_id: str, request: ProfileUpdateRequest
     ) -> MeResponse:
@@ -111,11 +131,13 @@ class ProfileService:
             same_class = existing and existing.class_level == request.class_level
             subject_ids = existing.subject_ids if existing and same_class else []
         profile = UserProfile(
-            **request.model_dump(exclude={"preferred_language", "subject_ids"}),
+            **request.model_dump(
+                exclude={"preferred_language", "subject_ids", "consent_version"}
+            ),
             preferred_language=language,
             subject_ids=subject_ids,
         )
-        saved = await self.repository.save(user_id, profile)
+        saved = await self.repository.save(user_id, profile, request.consent_version)
         if existing is not None:
             await self._refresh_groups(user_id, saved)
         return self._response(user_id, saved)

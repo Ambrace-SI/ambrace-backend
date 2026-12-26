@@ -89,6 +89,8 @@ def test_existing_profile_is_returned_and_onboarding_is_complete(repository):
             "account_type": "student",
             "preferred_language": "en",
             "subject_ids": [],
+            "consent_version": None,
+            "consent_at": None,
             "created_at": "2026-11-21T10:30:00Z",
             "updated_at": "2026-11-21T10:30:00Z",
         },
@@ -103,13 +105,15 @@ def test_saving_a_profile_uses_the_token_identity_and_completes_onboarding(repos
     assert response.status_code == 200
     assert response.json()["onboarding_complete"] is True
     assert response.json()["profile"]["name"] == "Asha Rao"
-    user_id, saved = repository.save.await_args.args
+    user_id, saved, _ = repository.save.await_args.args
     assert user_id == "owner"
     assert saved.model_dump(exclude={"created_at", "updated_at"}) == {
         **VALID,
         "account_type": "student",
         "preferred_language": "en",
         "subject_ids": [],
+        "consent_version": None,
+        "consent_at": None,
     }
 
 
