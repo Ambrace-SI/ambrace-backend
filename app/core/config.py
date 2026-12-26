@@ -27,6 +27,11 @@ class Settings(BaseSettings):
     """
 
     DYNAMODB_TABLE_NAME: str = Field(..., min_length=3)
+    # Per-student learner records (see docs/student-memory-design.md). No table
+    # means no memory at all. The flag turns recording and recall on; forgetting
+    # and the account sweep depend only on the table.
+    MEMORY_TABLE_NAME: str | None = None
+    LEARNER_MEMORY_ENABLED: bool = False
     # Set only for DynamoDB Local. Real DEV/PROD use the regional AWS endpoint
     # and their own table names; a local process may target DEV with DEV IAM.
     DYNAMODB_ENDPOINT_URL: str | None = None
@@ -104,6 +109,7 @@ class Settings(BaseSettings):
         "COGNITO_MOBILE_APP_CLIENT_ID",
         "GOOGLE_OAUTH_WEB_CLIENT_ID",
         "GOOGLE_ANDROID_CLIENT_IDS",
+        "MEMORY_TABLE_NAME",
         mode="before",
     )
     @classmethod

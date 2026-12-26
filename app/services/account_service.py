@@ -8,8 +8,9 @@ Order (AMBRACE-109):
 3. Their copies in other people's groups: memberships, results, and the class
    insight built from those results.
 4. Everything under USER#<uid>, last, because steps 2 and 3 are found from it.
-5. Revoke their refresh tokens and delete the Cognito user.
-6. Sweep USER#<uid> once more, for a request that was already in flight.
+5. Everything under USER#<uid> in the memory table, which step 4 does not
+   reach because it is a second table (app/db/learning_repository.py).
+6. Revoke their refresh tokens and delete the Cognito user.
 
 Every step finds its work from what is still stored and treats "already gone"
 as done, so a second call, or one after a failure part-way, finishes the job.
@@ -22,6 +23,7 @@ from typing import Protocol
 from app.db.account_repository import AccountRepository
 from app.db.assignment_repository import AssignmentRepository
 from app.db.group_repository import GroupNotFound, GroupRepository, MemberNotFound
+from app.interfaces.learner_memory import LearnerMemory
 from app.services.group_service import GroupService
 
 logger = logging.getLogger(__name__)
@@ -39,12 +41,14 @@ class AccountService:
         group_service: GroupService,
         assignments: AssignmentRepository,
         directory: UserDirectory,
+        memory: LearnerMemory | None = None,
     ):
         self.accounts = accounts
         self.groups = groups
         self.group_service = group_service
         self.assignments = assignments
         self.directory = directory
+        self.memory = memory
 
     async def delete_account(self, user_id: str, username: str) -> None:
         await self.accounts.mark_deleted(user_id)
@@ -78,14 +82,21 @@ class AccountService:
         keys = await self.accounts.list_user_keys(user_id)
         await self.accounts.delete_items(keys)
 
+        # What is remembered about them is in a second table, so the sweep
+        # above does not cover it.
+        memory_items = 0
+        if self.memory is not None:
+            memory_items = await self.memory.forget_user(user_id)
+
         # Last, so a failure before it leaves the user able to sign in and
-        # retry. Nothing can be written for them after the sweep above: every
-        # write that creates their data is fenced on the DELETED# item
-        # (app/db/account_fence.py), so no second sweep is needed.
+        # retry. Nothing can be written for them after the sweeps above: every
+        # write that creates their data, in either table, is fenced on the
+        # DELETED# item (app/db/account_fence.py), so neither is repeated.
         await self.directory.sign_out_and_delete(username)
         logger.info(
-            "event=account_deleted items=%d groups=%d results=%d",
+            "event=account_deleted items=%d groups=%d results=%d memory=%d",
             len(keys),
             len(owned),
             len(completions),
+            memory_items,
         )

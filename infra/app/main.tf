@@ -156,6 +156,8 @@ resource "aws_lambda_function" "backend" {
       # everything here is a non-secret identifier or setting.
       AMBRACE_SSM_PARAMETER_PREFIX  = local.ssm_parameter_prefix
       DYNAMODB_TABLE_NAME           = aws_dynamodb_table.sessions.name
+      MEMORY_TABLE_NAME             = aws_dynamodb_table.memory.name
+      LEARNER_MEMORY_ENABLED        = tostring(var.learner_memory_enabled)
       GEMINI_LIVE_MODEL             = var.gemini_live_model
       VIVA_SESSION_DURATION_MINUTES = tostring(var.viva_session_duration_minutes)
       CLASS_INSIGHT_PROVIDER        = var.class_insight_provider
@@ -182,6 +184,7 @@ resource "aws_lambda_function" "backend" {
     aws_iam_role_policy.lambda_logging,
     aws_iam_role_policy.lambda_ssm_read,
     aws_iam_role_policy.lambda_sessions,
+    aws_iam_role_policy.lambda_memory,
     aws_iam_role_policy.lambda_cognito_delete_user,
     aws_iam_role_policy.lambda_cognito_google_sign_in,
     # The app reads these parameters at import time and fails closed without them.

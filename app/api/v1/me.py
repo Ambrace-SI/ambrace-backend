@@ -1,5 +1,6 @@
-"""The signed-in user's own profile. Profile text is never logged."""
+"""The signed-in user's own profile and learning. Neither is ever logged."""
 
+import datetime
 import logging
 from collections.abc import Awaitable
 from typing import Annotated
@@ -13,17 +14,21 @@ from app.api.deps import (
     TokenUser,
     account_deleted_error,
     get_account_service,
+    get_learner_memory,
     get_profile_service,
 )
 from app.core.auth.cognito_admin import UserDirectoryUnavailable
 from app.db.account_fence import AccountClosed
 from app.db.session_repository import RepositoryUnavailable
+from app.interfaces.learner_memory import LearnerMemory
+from app.schemas.learning import LearningResponse, chapter_progress
 from app.schemas.profile import (
     ConsentRequest,
     MeResponse,
     ProfileChangeRequest,
     ProfileUpdateRequest,
 )
+from app.schemas.viva import CurriculumId
 from app.services.account_service import AccountService
 from app.services.profile_service import (
     AccountTypeChangeBlocked,
@@ -44,9 +49,10 @@ limiter = Limiter(key_func=get_remote_address)
 _RETRY_DELETE = "Your account could not be deleted just now. Please retry."
 Service = Annotated[ProfileService, Depends(get_profile_service)]
 Accounts = Annotated[AccountService, Depends(get_account_service)]
+Memory = Annotated[LearnerMemory | None, Depends(get_learner_memory)]
 
 
-async def _run(operation: Awaitable[MeResponse], event: str) -> MeResponse:
+async def _run[T](operation: Awaitable[T], event: str) -> T:
     """Translate failures without exposing storage details or profile data.
 
     Only an event name and the error type are logged: an error message could
@@ -107,6 +113,25 @@ async def accept_consent(
         ),
         "consent_save_failed",
     )
+
+
+@router.get("/learning", response_model=LearningResponse)
+async def get_my_learning(
+    current_user: CurrentUser,
+    memory: Memory,
+    subject_id: CurriculumId | None = None,
+):
+    """What the signed-in user has shown so far, chapter by chapter. Their own records only."""
+    if memory is None:
+        return LearningResponse(chapters=[])
+    records = await _run(
+        memory.overview(current_user.user_id, subject_id), "learning_read_failed"
+    )
+    chapters = [chapter_progress(record) for record in records]
+    # A record whose sources were all deleted has no date; it goes last.
+    oldest = datetime.datetime.min.replace(tzinfo=datetime.UTC)
+    chapters.sort(key=lambda c: c.last_viva_at or oldest, reverse=True)
+    return LearningResponse(chapters=chapters)
 
 
 @router.delete("", status_code=204)

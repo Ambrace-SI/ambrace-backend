@@ -83,6 +83,12 @@ variable "viva_session_duration_minutes" {
   }
 }
 
+variable "learner_memory_enabled" {
+  type        = bool
+  description = "Record what each student showed per chapter and use it in later vivas and reports. Off until the environment is ready for it."
+  default     = false
+}
+
 # ------------------------------------------------------------------------------
 # Lambda
 # ------------------------------------------------------------------------------

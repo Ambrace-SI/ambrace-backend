@@ -75,7 +75,17 @@ class AssignmentResultRecorder:
                 student_id=session.user_id,
                 student_name=session.student_name,
                 session_id=session.id,
-                feedback=session.feedback,
+                # Educators never see where the student was before this viva. A
+                # key goes too: it can reveal an earlier viva and its language.
+                feedback=session.feedback.model_copy(
+                    update={
+                        "previous_stages": None,
+                        "concepts": [
+                            finding.model_copy(update={"concept_key": None})
+                            for finding in session.feedback.concepts
+                        ],
+                    }
+                ),
                 completed_at=session.ended_at or utc_now(),
             ),
         )

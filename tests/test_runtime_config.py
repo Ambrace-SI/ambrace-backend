@@ -205,3 +205,26 @@ def test_ssm_overrides_stale_environment_without_logging_values(monkeypatch, cap
     assert settings.ANTHROPIC_API_KEY == "anthropic-secret"
     assert "google-secret" not in caplog.text
     assert "anthropic-secret" not in caplog.text
+
+
+def test_learner_memory_is_off_and_tableless_by_default():
+    settings = Settings(_env_file=None, DYNAMODB_TABLE_NAME="t-sessions")
+    assert settings.MEMORY_TABLE_NAME is None
+    assert settings.LEARNER_MEMORY_ENABLED is False
+
+
+def test_the_lambda_environment_turns_learner_memory_on():
+    settings = Settings(
+        _env_file=None,
+        DYNAMODB_TABLE_NAME="t-sessions",
+        MEMORY_TABLE_NAME="t-memory",
+        LEARNER_MEMORY_ENABLED="true",
+    )
+    assert settings.LEARNER_MEMORY_ENABLED is True
+
+
+@pytest.mark.parametrize("raw", ["", "  "])
+def test_a_blank_memory_table_name_is_unset(monkeypatch, raw):
+    monkeypatch.setenv("MEMORY_TABLE_NAME", raw)
+    settings = Settings(_env_file=None, DYNAMODB_TABLE_NAME="t-sessions")
+    assert settings.MEMORY_TABLE_NAME is None

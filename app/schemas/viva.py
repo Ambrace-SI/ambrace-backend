@@ -170,6 +170,9 @@ class VivaStartRequest(BaseModel):
     # Set by the server from the student's profile; any value a client sends
     # is replaced before the examiner sees it.
     board: str | None = Field(default=None, exclude=True)
+    # Set by the server from learner memory; any value a client sends is
+    # replaced before the examiner sees it.
+    prior_learning: dict[str, object] | None = Field(default=None, exclude=True)
 
     @model_validator(mode="after")
     def validate_selection_class(self):

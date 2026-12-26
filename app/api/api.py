@@ -51,6 +51,7 @@ api_router.include_router(
 # The signed-in user's own profile:
 #   GET /v1/me
 #   PUT /v1/me
+#   GET /v1/me/learning
 api_router.include_router(
     me.router,
     prefix="/v1/me",

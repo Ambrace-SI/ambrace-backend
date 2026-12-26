@@ -26,7 +26,7 @@ import json
 from app.evaluation.contracts import EvaluationInput
 from app.evaluation.grounding import NumberedTurn
 
-PROMPT_VERSION = "v6"
+PROMPT_VERSION = "v7"
 
 _DATA_RULES = """\
 <data_rules>
@@ -125,6 +125,13 @@ practice of what they already showed.
 - concepts: one finding per concept explored, named as the idea itself (not \
 as a mistake), with its stage, its support, and evidence saying what the \
 student said or did.
+  known_concepts in the session, when present, lists ideas this student met in \
+earlier vivas. Use it only to name a concept this session really tested. When a \
+concept you report is the same idea as a listed one, return its concept_key and \
+keep the listed name, whatever language the session used, so their work on that \
+idea stays together; otherwise leave concept_key empty. Never add a listed \
+concept that the transcript does not show being tested: the list is not \
+evidence about this session.
 - strengths: up to four things the student did, each naming the idea they \
 explained or the way they reasoned: used an example, explained why, corrected \
 themselves, kept going after a hint.
@@ -188,6 +195,7 @@ def _context(data: EvaluationInput) -> dict[str, object]:
         "chapter": data.chapter,
         "selected_topics": data.topics,
         "custom_topics": data.custom_topics,
+        "known_concepts": [c.model_dump() for c in data.known_concepts],
     }
     context.update({key: value for key, value in optional.items() if value})
     return context

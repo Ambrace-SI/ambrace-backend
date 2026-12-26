@@ -17,7 +17,7 @@ or a score: a separate evaluation agent writes feedback, and there is no score.
 |---|---|
 | Runtime | AWS Lambda, Python 3.13, arm64, zip package |
 | HTTP | API Gateway HTTP API → Lambda Web Adapter → uvicorn |
-| Data | DynamoDB, one table per environment (`ambrace-<env>-sessions`) |
+| Data | DynamoDB, two tables per environment: `ambrace-<env>-sessions` and `ambrace-<env>-memory` (learner records) |
 | Secrets | SSM Parameter Store SecureString under `/ambrace/<env>/` |
 | Auth | Amazon Cognito access tokens, verified in the app |
 | Region | `ap-south-1` (Mumbai), one AWS account per environment |
@@ -30,21 +30,22 @@ app/
   core/auth/      Cognito token verification and FastAPI auth dependencies
   core/           settings and SSM runtime configuration
   services/       viva lifecycle, Gemini Live token and prompt, profile, groups,
-                  set vivas, class summary, feedback, class insight (insights/)
+                  set vivas, class summary, feedback, learner memory, class insight
+                  (insights/)
   evaluation/     the feedback agent: one structured model call, then citation checks in code
   interfaces/     protocols the services depend on (LLM client, transcript store,
-                  insight generator)
-  domain/         curriculum and class-insight rules
+                  insight generator, learner memory)
+  domain/         curriculum, class-insight and learner-record rules
   curriculum/     the catalog (data/), its loader, scope resolution and the
                   topics drawn for a whole-chapter viva
   db/             DynamoDB repositories (sessions, transcripts, profiles, groups,
-                  assignments, insights)
+                  assignments, insights, learner records)
 infra/
   bootstrap/      applied once per account by an admin (state, GitHub OIDC, deploy role)
   app/            everything else, applied only by GitHub Actions
 scripts/          Lambda packaging, class insight evaluation
 tests/            pytest suite (no AWS access needed)
-docs/             Gemini Live contract, QA notes, domains and DNS
+docs/             Gemini Live contract, QA notes, domains and DNS, student memory design
 ```
 
 ## Authentication status
@@ -128,11 +129,13 @@ a profile cannot be read or written for anyone else.
 | `PUT /api/v1/me` | Creates or replaces the profile and returns the same shape. A student may send `subject_ids` (at most 12); leaving it out keeps the saved list. |
 | `PATCH /api/v1/me` | Changes only the details sent, one or more of `phone_number`, `preferred_language` and `subject_ids`, and returns the same shape. An app's copy of the profile may be old, so use this, not `PUT`, for a detail that changes on its own. `409` if there is no profile, or if the student is no longer in `expected_class_level`: fetch the profile and ask again. That field is required with `subject_ids` and names the class whose subjects were on screen. |
 | `POST /api/v1/me/consent` | Records the consent box for an existing profile and changes nothing else. Send the `account_type` whose sentence was shown and `consent_version`; `409` if the account is no longer of that type. |
+| `GET /api/v1/me/learning` | What the user has shown so far, chapter by chapter (see "Student memory"). Optional `?subject_id=`. Their own records only, with no account-type check. |
 | `DELETE /api/v1/me` | Deletes the account: `204`. A `503` means "retry". |
 
 Deleting an account (Google Play requires it) removes everything under
 `USER#<uid>`, the user's member entries, results and the class insights built
-from them in other people's groups, and every group a teacher owns. After that
+from them in other people's groups, every group a teacher owns, and everything
+under `USER#<uid>` in the memory table. After that
 it signs the user out of Cognito and deletes the Cognito user (`AdminDeleteUser`,
 so it works for Google users too). Data goes first, and each step treats
 "already gone" as done, so a second call, or one after a failure part-way,
@@ -145,8 +148,9 @@ condition DynamoDB checks when the write commits, never by timing
 (`app/db/account_fence.py`):
 
 - Every write that creates something for the user (starting or concluding a
-  viva, saving the profile, joining or creating a group, finishing a set viva)
-  is a transaction that also checks the `DELETED#` item is absent.
+  viva, saving the profile, joining or creating a group, finishing a set viva,
+  writing a learner record) is a transaction that also checks the `DELETED#`
+  item is absent.
 - Group-side writes (setting a viva, recording a result, saving a class
   insight) check that the group still exists.
 - The class insight is derived from several students' reports. Each set viva
@@ -351,6 +355,44 @@ The transcript is its own write-once item, `USER#<id>/TRANSCRIPT#<session>`,
 behind the `TranscriptStore` interface so it can move to S3 later. Educators
 never see it.
 
+### Student memory
+
+The design is in [docs/student-memory-design.md](docs/student-memory-design.md).
+Each student has one learner record per chapter in the memory table,
+`USER#<id>/LEARN#<subject>#<class>#<chapter>`. It is built by code from saved
+reports; no extra model call is made.
+
+- **Remembered:** for each concept, its name, and the stage and support shown in
+  the last five vivas that tested it, with their dates and session ids; the
+  chapter's names; and which vivas fed the record. At most 40 concepts.
+- **Not remembered:** transcripts, quotes, feedback text, misconceptions or
+  goals. Nothing is recorded for a viva on a typed topic or on a chapter the
+  server catalog does not know, for a report with too little evidence, or for a
+  concept with no stage. Reports written while memory was off, or whose memory
+  read failed, are not added later.
+- **Report:** evaluation is given the keys and names of the chapter's remembered
+  concepts, never their stages. A report may carry `previous_stages`
+  (`{concept_key: stage}`), written by code: where the student was on each
+  concept before this viva. The group owner's copy of a set viva result has it,
+  and every finding's `concept_key`, cleared.
+- **Examiner:** a self-started viva's token includes a short `prior_learning`
+  block for the chapter. A set viva gets none. Set vivas are still recorded.
+- **Failure:** viva start and report writing carry on without memory if it is
+  slow (1 s to read, 3 s to record) or fails; only an event name and error type
+  are logged. A record that was not written is retried only if
+  `POST /viva/{id}/feedback` is called again for that viva, which the apps do
+  only while they do not yet have the report.
+- **Deleting a viva** removes what it taught the record. One known limit: if a
+  report is recorded while its viva is being deleted and the clean-up pass after
+  the delete fails or never runs, that viva's stages stay until the account is
+  deleted.
+- **Rolling back:** once the memory table holds items, back the feature out only
+  with `learner_memory_enabled = false`. Do not deploy a build older than this
+  release, and do not clear `MEMORY_TABLE_NAME`, without first emptying the
+  memory table (it is derived data). An older build, or a build with no table
+  set, does not run the forget paths, so memory would outlive a deleted viva or
+  account.
+
 ## Local development
 
 Requires [uv](https://docs.astral.sh/uv/). uv installs Python 3.13 and the exact
@@ -466,6 +508,8 @@ The one-time account setup is in [infra/bootstrap/README.md](infra/bootstrap/REA
 | Variable | Set by | Purpose |
 |---|---|---|
 | `DYNAMODB_TABLE_NAME` | Terraform | sessions table |
+| `MEMORY_TABLE_NAME` | Terraform | memory table; unset means no memory at all |
+| `LEARNER_MEMORY_ENABLED` | Terraform (`learner_memory_enabled`, default `false`) | one flag for recording, the report's stage change, examiner recall and the progress route; deletion works either way. Before setting it to `true` in prod, both gates must pass: the live-model check of concept matching, and the dev check that the examiner never mentions an earlier session. With it off, the release still changes two prompts for every viva (evaluator prompt v7 with the optional `concept_key`, and the examiner's "Earlier vivas" paragraph and bullet), so run the examiner QA pass ([docs/assessment-v1-qa.md](docs/assessment-v1-qa.md)) before the first deploy |
 | `AMBRACE_SSM_PARAMETER_PREFIX` | Terraform | where to read secrets; unset locally |
 | `GOOGLE_API_KEY` | SSM (`google_api_key`) | Gemini API key |
 | `ANTHROPIC_API_KEY` | SSM (`anthropic_api_key`) | Claude API key, needed when `EVALUATION_MODEL` is `anthropic:…` |
@@ -484,3 +528,7 @@ The one-time account setup is in [infra/bootstrap/README.md](infra/bootstrap/REA
 Candidate audio never reaches this service. Transcripts, prompts and profile
 details (name, school, address, phone number) are never logged; logs carry event names and
 safe metadata only.
+
+Student memory is deleted with the viva it came from (see the known limit under
+"Student memory") and with the account. Both happen even while
+`LEARNER_MEMORY_ENABLED` is off.

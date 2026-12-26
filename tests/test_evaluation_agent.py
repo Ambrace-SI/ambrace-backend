@@ -17,6 +17,7 @@ from app.evaluation.contracts import (
     Assessment,
     EvaluationInput,
     Exchange,
+    KnownConcept,
     NextStep,
     ReportDraft,
     Transcript,
@@ -374,6 +375,27 @@ def test_the_session_scope_reaches_the_model():
     assert '"custom_topics": ["Hydroponics"]' in prompt
 
 
+def test_known_concepts_reach_the_model_as_session_data():
+    model = ScriptedModel(ANSWER)
+    known = [KnownConcept(key="c-osmosis", name="Osmosis")]
+    evaluate(model, make_input().model_copy(update={"known_concepts": known}))
+
+    _, _, prompt = model.calls[0]
+    assert '"known_concepts": [{"key": "c-osmosis", "name": "Osmosis"}]' in prompt
+
+
+def test_without_known_concepts_the_prompt_does_not_mention_them():
+    model = ScriptedModel(ANSWER)
+    evaluate(model)
+    assert "known_concepts" not in model.calls[0][2]
+
+
+def test_a_returned_concept_key_survives_grounding():
+    keyed = [REPORT["concepts"][0] | {"concept_key": "c-osmosis"}]
+    report = evaluate(ScriptedModel(answer(concepts=keyed)))
+    assert report.concepts[0].concept_key == "c-osmosis"
+
+
 def test_no_board_or_textbook_is_hardcoded():
     assert "NCERT" not in SYSTEM and "CBSE" not in SYSTEM
 
@@ -563,6 +585,17 @@ def test_langchain_adapter_returns_the_schema_instance():
     assert [m.type for m in chat.messages] == ["system", "human"]
 
 
+def keys(node):
+    """Every key anywhere in a JSON schema."""
+    if isinstance(node, dict):
+        for key, value in node.items():
+            yield key
+            yield from keys(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from keys(value)
+
+
 def test_the_model_is_sent_a_schema_without_size_limits():
     """Gemini rejects nested item and length limits as "too many states"; we validate them."""
     sent = {}
@@ -574,15 +607,6 @@ def test_the_model_is_sent_a_schema_without_size_limits():
     model = LangChainStructuredModel(StubChat(capture), model_id="stub")  # type: ignore[arg-type]
     asyncio.run(model.generate(Assessment, system="s", prompt="p"))
 
-    def keys(node):
-        if isinstance(node, dict):
-            for key, value in node.items():
-                yield key
-                yield from keys(value)
-        elif isinstance(node, list):
-            for value in node:
-                yield from keys(value)
-
     sent_keys = set(keys(sent["schema"]))
     assert not {"maxItems", "minItems", "maxLength", "minLength", "pattern"} & sent_keys
     assert {"question_pattern", "description", "enum"} <= sent_keys
@@ -591,6 +615,35 @@ def test_the_model_is_sent_a_schema_without_size_limits():
     assert {"student_quote", "next_goal", "turn_refs"} <= sent_keys
     # Evidence first, then the report, in the schema the model fills.
     assert list(sent["schema"]["properties"]) == ["evidence", "report"]
+
+
+def test_the_model_is_never_offered_previous_stages():
+    """Earlier stages are written by code, so the model cannot be anchored by them."""
+    sent = {}
+
+    def capture(schema):
+        sent["schema"] = schema
+        return ANSWER
+
+    model = LangChainStructuredModel(StubChat(capture), model_id="stub")  # type: ignore[arg-type]
+    asyncio.run(model.generate(Assessment, system="s", prompt="p"))
+
+    sent_keys = set(keys(sent["schema"]))
+    assert "previous_stages" not in sent_keys
+    assert "concept_key" in sent_keys
+
+
+def test_a_report_written_before_memory_still_reads():
+    stored = REPORT | {
+        "schema_version": 1,
+        "evidence_status": "assessed",
+        "progress": {"starting": 0, "building": 1, "secure": 1, "extending": 0},
+        "generator_id": "google_genai:gemini-3.8-flash:prompt-v6",
+    }
+    report = VivaReport.model_validate(stored)
+
+    assert report.previous_stages is None
+    assert [c.concept_key for c in report.concepts] == [None, None]
 
 
 def test_the_provider_options_reach_with_structured_output():
