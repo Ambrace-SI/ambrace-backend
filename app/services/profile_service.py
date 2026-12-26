@@ -124,18 +124,18 @@ class ProfileService:
         Groups copy only the name, type and class, so there is nothing to
         bring up to date in them.
         """
-        changes = request.model_dump(exclude_unset=True)
+        changes = request.model_dump(
+            exclude_unset=True, exclude={"expected_class_level"}
+        )
 
         def apply(stored: UserProfile) -> UserProfile:
-            # The same ID can exist in several classes, so a list picked for
-            # an earlier class is caught by what the current one lacks.
-            if request.subject_ids:
-                offered = _curriculum(stored)
-                known = {subject.id for subject in offered.subjects} if offered else ()
-                if not set(request.subject_ids) <= set(known):
-                    raise ProfileOutOfDate(
-                        "Your class has changed. Check your subjects and try again."
-                    )
+            if (
+                request.subject_ids is not None
+                and stored.class_level != request.expected_class_level
+            ):
+                raise ProfileOutOfDate(
+                    "Your class has changed. Check your subjects and try again."
+                )
             return stored.model_copy(update=changes)
 
         saved = await self.repository.change(user_id, apply)
@@ -148,11 +148,41 @@ class ProfileService:
     async def save_profile(
         self, user_id: str, request: ProfileUpdateRequest
     ) -> MeResponse:
+        """Create the profile, or replace it with everything the request holds.
+
+        What the request leaves out is taken from the stored profile, and the
+        write happens only if that is still the stored one (see `change`).
+        """
         existing = await self.repository.get(user_id)
-        if existing is not None and existing.account_type != request.account_type:
-            await self._check_switch(
-                user_id, existing.account_type, request.account_type
+        if existing is None:
+            saved = await self.repository.save(
+                user_id, self._profile(request, None), request.consent_version
             )
+            return self._response(user_id, saved)
+
+        checked = existing.account_type
+        if checked != request.account_type:
+            await self._check_switch(user_id, checked, request.account_type)
+
+        def apply(stored: UserProfile) -> UserProfile:
+            # Switched on another device since the check above.
+            if stored.account_type not in (checked, request.account_type):
+                raise ProfileOutOfDate(
+                    "Your account has changed. Please check it and try again."
+                )
+            return self._profile(request, stored)
+
+        changed = await self.repository.change(user_id, apply, request.consent_version)
+        if changed is None:
+            # Deleted a moment ago. The save is refused, which says so.
+            changed = await self.repository.save(user_id, self._profile(request, None))
+        await self._refresh_groups(user_id, changed)
+        return self._response(user_id, changed)
+
+    @staticmethod
+    def _profile(
+        request: ProfileUpdateRequest, existing: UserProfile | None
+    ) -> UserProfile:
         # A save that leaves the language out keeps the saved one.
         language = request.preferred_language or (
             existing.preferred_language if existing else DEFAULT_VIVA_LANGUAGE
@@ -163,14 +193,10 @@ class ProfileService:
         if subject_ids is None:
             same_class = existing and existing.class_level == request.class_level
             subject_ids = existing.subject_ids if existing and same_class else []
-        profile = UserProfile(
+        return UserProfile(
             **request.model_dump(
                 exclude={"preferred_language", "subject_ids", "consent_version"}
             ),
             preferred_language=language,
             subject_ids=subject_ids,
         )
-        saved = await self.repository.save(user_id, profile, request.consent_version)
-        if existing is not None:
-            await self._refresh_groups(user_id, saved)
-        return self._response(user_id, saved)

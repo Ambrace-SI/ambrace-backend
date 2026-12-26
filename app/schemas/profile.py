@@ -144,11 +144,19 @@ class ProfileChangeRequest(BaseModel):
     phone_number: PhoneNumber | None = None
     preferred_language: VivaLanguage | None = None
     subject_ids: SubjectIds | None = None
+    # The class whose subjects were on screen. Not a change: the subjects are
+    # refused if the student's class is another one by now. Classes share
+    # subject IDs (11 and 12 share all of them), so the list cannot tell.
+    expected_class_level: int | None = Field(
+        default=None, ge=MIN_CLASS_LEVEL, le=MAX_CLASS_LEVEL, strict=True
+    )
 
     @model_validator(mode="after")
     def changes_something(self) -> Self:
         if not self.model_fields_set:
             raise ValueError("send at least one detail to change")
+        if (self.subject_ids is None) != (self.expected_class_level is None):
+            raise ValueError("subject_ids and expected_class_level go together")
         # None of these can be removed, and null must not look like a change.
         if any(getattr(self, name) is None for name in self.model_fields_set):
             raise ValueError("a detail cannot be null: leave it out to keep it")

@@ -135,13 +135,14 @@ def test_accepting_changes_nothing_but_the_consent(api):
 def test_a_profile_save_that_overlaps_the_acceptance_keeps_it(api, service):
     """The edit read the profile before the consent, and is written after it."""
     save(api, STUDENT)
-    write = service.repository.save
+    write = service.repository._update
 
     async def accept_then_write(*args, **kwargs):
+        service.repository._update = write
         await service.accept_consent("owner", "student", "2026-12")
         return await write(*args, **kwargs)
 
-    service.repository.save = accept_then_write
+    service.repository._update = accept_then_write
     edit = ProfileUpdateRequest(**{**STUDENT, "name": "Asha R"})
     saved = asyncio.run(service.save_profile("owner", edit)).profile
 

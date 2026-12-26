@@ -137,23 +137,13 @@ class ProfileRepository:
             return None
         return self._decode(response["Item"])
 
-    async def save(
-        self,
-        user_id: str,
-        profile: UserProfile,
-        consent_version: str | None = None,
-    ) -> UserProfile:
-        """Create or replace the whole profile in one atomic write.
-
-        With a consent version (onboarding), the consent is recorded in the
-        same write. Without one, any recorded consent is left alone.
+    @staticmethod
+    def _write(profile: UserProfile, consent_version: str | None) -> dict[str, Any]:
+        """The update that stores the profile, and the consent if there is one.
 
         The first save records when the profile was created; later saves keep
-        that time and only move updated_at. The latest save wins, every detail
-        of it, so a detail that can change on its own goes through `change`.
-
-        The write is refused once the account is deleted, so a save that was
-        already running cannot bring the profile back.
+        that time and only move updated_at. Without a consent version, any
+        recorded consent is left alone.
         """
         expression = (
             "SET #data = :data, updated_at = :now, "
@@ -163,20 +153,36 @@ class ProfileRepository:
         if consent_version is not None:
             expression += ", #consent = if_not_exists(#consent, :now)"
             names["#consent"] = _consent_prefix(profile.account_type) + consent_version
-        return await self._update(
-            user_id,
-            {
-                "UpdateExpression": expression,
-                "ExpressionAttributeNames": names,
-                "ExpressionAttributeValues": {
-                    ":data": {"S": profile.model_dump_json(exclude=_NOT_IN_DATA)},
-                    ":now": {"S": utc_now().isoformat()},
-                },
+        return {
+            "UpdateExpression": expression,
+            "ExpressionAttributeNames": names,
+            "ExpressionAttributeValues": {
+                ":data": {"S": profile.model_dump_json(exclude=_NOT_IN_DATA)},
+                ":now": {"S": utc_now().isoformat()},
             },
-        )
+        }
+
+    async def save(
+        self,
+        user_id: str,
+        profile: UserProfile,
+        consent_version: str | None = None,
+    ) -> UserProfile:
+        """Store the profile whatever is there: for the first one.
+
+        A profile that exists is changed through `change`, which cannot undo a
+        save it has not seen.
+
+        The write is refused once the account is deleted, so a save that was
+        already running cannot bring the profile back.
+        """
+        return await self._update(user_id, self._write(profile, consent_version))
 
     async def change(
-        self, user_id: str, apply: Callable[[UserProfile], UserProfile]
+        self,
+        user_id: str,
+        apply: Callable[[UserProfile], UserProfile],
+        consent_version: str | None = None,
     ) -> UserProfile | None:
         """Save `apply(stored profile)`; None if there is no profile.
 
@@ -191,23 +197,11 @@ class ProfileRepository:
             if "Item" not in response:
                 return None
             item = response["Item"]
-            changed = apply(self._decode(item))
+            update = self._write(apply(self._decode(item)), consent_version)
+            update["ConditionExpression"] = "#data = :read"
+            update["ExpressionAttributeValues"][":read"] = item["data"]
             try:
-                return await self._update(
-                    user_id,
-                    {
-                        "UpdateExpression": "SET #data = :data, updated_at = :now",
-                        "ConditionExpression": "#data = :read",
-                        "ExpressionAttributeNames": {"#data": "data"},
-                        "ExpressionAttributeValues": {
-                            ":data": {
-                                "S": changed.model_dump_json(exclude=_NOT_IN_DATA)
-                            },
-                            ":read": item["data"],
-                            ":now": {"S": utc_now().isoformat()},
-                        },
-                    },
-                )
+                return await self._update(user_id, update)
             except _Overtaken:
                 continue
         raise RepositoryUnavailable("Profile storage is unavailable")
