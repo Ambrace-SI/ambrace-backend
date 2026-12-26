@@ -132,6 +132,27 @@ def test_sources_keep_the_newest_thirty():
     assert [s.source_id for s in record.sources] == [f"s{n}" for n in range(1, 31)]
 
 
+def test_a_record_remembers_that_sources_were_trimmed():
+    record = None
+    for n in range(31):
+        if record is not None:
+            assert record.sources_trimmed is False
+        record = merge_evidence(
+            record, evidence(f"s{n}", T0 + n * DAY, **{"c-osmosis": "building"}), T0
+        )
+    assert record is not None
+    assert record.sources_trimmed is True
+
+    kept = forget_source(record, "viva", "s30")
+    assert kept is not None
+    assert kept.sources_trimmed is True
+    assert len(kept.sources) == 29
+
+    for full, n in ((record, 30), (kept, 29)):
+        again = evidence(f"s{n}", T0 + n * DAY, **{"c-osmosis": "building"})
+        assert merge_evidence(full, again, T0) == full
+
+
 def test_a_long_name_is_cut_to_the_limit():
     long = evidence("s1", T0, **{"c-osmosis": "building"})
     long.findings[0].name = "x" * 300

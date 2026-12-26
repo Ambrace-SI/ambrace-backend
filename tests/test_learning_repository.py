@@ -128,7 +128,7 @@ def test_a_saved_record_reads_back_with_its_revision(world):
     put_session(world, "u1", "s1")
     record = new_record()
     run(world.memory.save("u1", record, session_id="s1"))
-    assert record.revision == 1
+    assert record.revision != 0
     assert stored(world) == record
     assert "c-osmosis" in record.concepts
 
@@ -173,7 +173,8 @@ def test_a_stale_writer_gets_a_conflict(world):
     run(world.memory.save("u1", first, session_id="s1"))
     with pytest.raises(LearningConflict):
         run(world.memory.save("u1", second, session_id="s1"))
-    assert stored(world).revision == 2
+    assert stored(world).revision == first.revision
+    assert first.revision not in (0, second.revision)
 
 
 def test_a_second_first_write_gets_a_conflict(world):
@@ -184,11 +185,12 @@ def test_a_second_first_write_gets_a_conflict(world):
 
 def test_a_save_without_a_session_checks_only_the_account(world):
     record = saved(world)
-    assert stored(world).revision == 1
+    before = stored(world).revision
+    assert before != 0
     tombstone(world, "u1")
     with pytest.raises(AccountClosed):
         run(world.memory.save("u1", record, session_id=None))
-    assert stored(world).revision == 1
+    assert stored(world).revision == before
 
 
 def test_an_unreadable_record_reads_as_empty_and_can_be_replaced(world, caplog):
@@ -213,7 +215,7 @@ def test_an_unreadable_record_reads_as_empty_and_can_be_replaced(world, caplog):
     )
     run(world.memory.save("u1", merged, session_id="s1"))
     replaced = stored(world)
-    assert replaced.revision == 4
+    assert replaced.revision not in (0, 3)
     assert (replaced.subject_name, replaced.chapter_name) == (
         "Science",
         "Life Processes",
@@ -267,7 +269,7 @@ def test_listing_returns_one_subject_or_all(world):
     science = run(world.memory.list_for_user("u1", "science"))
     assert {r.chapter_id for r in everything} == {c.chapter_id for c in CHAPTERS}
     assert {r.chapter_id for r in science} == {c.chapter_id for c in CHAPTERS[:2]}
-    assert all(r.revision == 1 for r in everything)
+    assert all(r.revision != 0 for r in everything)
 
 
 def test_listing_reads_every_page(world, monkeypatch):
@@ -289,7 +291,8 @@ def test_deleting_a_record_needs_the_current_revision(world):
     run(world.memory.save("u1", latest, session_id=None))
     with pytest.raises(LearningConflict):
         run(world.memory.delete("u1", stale))
-    assert stored(world).revision == 2
+    assert stored(world).revision == latest.revision
+    assert latest.revision not in (0, stale.revision)
     run(world.memory.delete("u1", latest))
     assert stored(world) is None
 

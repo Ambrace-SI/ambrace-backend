@@ -9,6 +9,7 @@ is remembered for a deleted account or from a deleted viva
 
 import asyncio
 import logging
+import secrets
 from typing import Any
 
 from botocore.exceptions import BotoCoreError, ClientError
@@ -157,12 +158,15 @@ class LearningRepository:
         `session_id` is the viva the new evidence came from; None when the
         write adds no evidence, as when a viva is forgotten.
         """
+        # Random, not a counter: a record deleted and created again must not
+        # match a writer still holding the old one. Never 0, which means unsaved.
+        new_revision = secrets.randbits(63) + 1
         put: dict[str, Any] = {
             "TableName": self.table_name,
             "Item": {
                 **_record_key(user_id, record),
                 "data": {"S": record.model_dump_json()},
-                "revision": {"N": str(record.revision + 1)},
+                "revision": {"N": str(new_revision)},
             },
         }
         if record.revision == 0:
@@ -187,7 +191,7 @@ class LearningRepository:
                 }
             )
         await self._write(items)
-        record.revision += 1
+        record.revision = new_revision
 
     async def delete(self, user_id: str, record: ChapterLearning) -> None:
         """Delete the record if it is unchanged since it was read."""

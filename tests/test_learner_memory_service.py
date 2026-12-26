@@ -131,19 +131,75 @@ class Conflicting(LearningRepository):
         await super().delete(user_id, record)
 
 
+class Interleaved(LearningRepository):
+    """Runs `between` once, after this writer's read and before its save."""
+
+    def __init__(self, world, between) -> None:
+        super().__init__(world.client, "test-memory", "test-sessions")
+        self.between = between
+
+    async def get(self, user_id, chapter, *, consistent):
+        record = await super().get(user_id, chapter, consistent=consistent)
+        if self.between is not None:
+            between, self.between = self.between, None
+            await between()
+        return record
+
+
+def record_s2_while_s1_is_deleted(world) -> LearnerMemoryService:
+    """Viva s2's writer holds a copy with s1 in it while s1 goes and s3 arrives."""
+    service = recorded(world, "s1")
+    put_session(world, "u1", "s2")
+    put_session(world, "u1", "s3")
+
+    async def between():
+        await service.forget("u1", "viva", "s1", REF)
+        world.client.delete_item(
+            TableName="test-sessions",
+            Key={"pk": {"S": "USER#u1"}, "sk": {"S": "SESSION#s1"}},
+        )
+        # The record was deleted with s1, so this creates it again.
+        await service.record("u1", evidence("s3"))
+
+    writer = LearnerMemoryService(Interleaved(world, between), enabled=True)
+    run(writer.record("u1", evidence("s2")))
+    return service
+
+
+def assert_only_s2_and_s3_are_stored(world) -> None:
+    record = stored(world)
+    history = record.concepts["c-osmosis"].history
+    assert [o.source_id for o in history] == ["s2", "s3"]
+    assert [s.source_id for s in record.sources] == ["s2", "s3"]
+
+
+def test_a_stale_writer_cannot_bring_back_a_deleted_viva(world):
+    record_s2_while_s1_is_deleted(world)
+    assert_only_s2_and_s3_are_stored(world)
+
+
+def test_a_stale_writer_before_the_second_forget_does_not_lose_another_viva(world):
+    service = record_s2_while_s1_is_deleted(world)
+    # A viva deletion forgets again once the session is gone.
+    run(service.forget("u1", "viva", "s1", REF))
+    assert_only_s2_and_s3_are_stored(world)
+
+
 def test_recording_twice_writes_once(world):
     put_session(world, "u1", "s1")
     service = LearnerMemoryService(world.memory, enabled=True)
     run(service.record("u1", EVIDENCE))
+    first = stored(world).revision
     run(service.record("u1", EVIDENCE))
-    assert stored(world).revision == 1
+    assert stored(world).revision == first
 
 
 def test_a_changed_report_replaces_what_its_viva_said(world):
     service = recorded(world, "s1")
+    first = stored(world).revision
     run(service.record("u1", evidence("s1", "secure")))
     record = stored(world)
-    assert record.revision == 2
+    assert record.revision != first
     assert [o.stage for o in record.concepts["c-osmosis"].history] == ["secure"]
 
 
@@ -275,8 +331,9 @@ def test_forgetting_what_was_never_recorded_is_quiet(world):
     assert stored(world) is None
 
     recorded(world, "s1")
+    before = stored(world).revision
     run(service.forget("u1", "viva", "other", REF))
-    assert stored(world).revision == 1
+    assert stored(world).revision == before
 
 
 def test_no_memory_table_means_no_memory(monkeypatch):

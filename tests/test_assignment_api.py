@@ -590,7 +590,9 @@ def remembered(world):
 
 def keyed_report() -> VivaReport:
     report = make_report()
-    finding = report.concepts[0].model_copy(update={"concept_key": "c-osmosis"})
+    finding = report.concepts[0].model_copy(
+        update={"concept": "Osmosis", "concept_key": "c-osmosis"}
+    )
     return report.model_copy(update={"concepts": [finding]})
 
 
@@ -598,9 +600,9 @@ def concept_keys(feedback) -> list[str | None]:
     return [finding["concept_key"] for finding in feedback["concepts"]]
 
 
-def owners_copy(world, group_id, assignment_id):
+def owners_copy(world, group_id, assignment_id, student="riya"):
     response = world.api("teacher").get(
-        f"/api/v1/groups/{group_id}/assignments/{assignment_id}/results/riya"
+        f"/api/v1/groups/{group_id}/assignments/{assignment_id}/results/{student}"
     )
     assert response.status_code == 200, response.text
     return response.json()["feedback"]
@@ -648,6 +650,43 @@ def test_the_student_keeps_the_stage_change_in_their_own_report(
     assert again["feedback"]["previous_stages"] == EARLIER_STAGES
     assert concept_keys(again["feedback"]) == ["c-osmosis"]
     assert owners_copy(world, group, aid)["previous_stages"] is None
+
+
+def test_the_teachers_copy_does_not_depend_on_the_students_own_vivas(
+    world, group, remembered
+):
+    """Riya has a history on this chapter and Aman has none."""
+    record = world.memory.chapter.return_value
+    world.memory.chapter.side_effect = lambda user_id, chapter: (
+        record if user_id == "riya" else None
+    )
+
+    async def reuse_a_listed_name(data):
+        """What the prompt asks for when a listed concept is the same idea."""
+        report = world.evaluator.report
+        if not data.known_concepts:
+            return report
+        listed = data.known_concepts[0]
+        first = report.concepts[0].model_copy(
+            update={"concept": listed.name, "concept_key": listed.key}
+        )
+        return report.model_copy(update={"concepts": [first, *report.concepts[1:]]})
+
+    world.evaluator.evaluate = reuse_a_listed_name
+    speed = make_report().concepts[0].model_copy(update={"concept": "Speed"})
+    # Not tested, and keyed like a concept only Riya's record holds.
+    untested = speed.model_copy(
+        update={"concept": "Velocity", "stage": None, "concept_key": "c-osmosis"}
+    )
+    report = make_report().model_copy(update={"concepts": [speed, untested]})
+    aid = set_viva(world, group, curriculum_selection=CATALOG_CHAPTER)["assignment_id"]
+
+    finish(world, "riya", group, aid, report)
+    finish(world, "aman", group, aid, report)
+
+    copy = owners_copy(world, group, aid)
+    assert [f["concept"] for f in copy["concepts"]] == ["Speed", "Velocity"]
+    assert copy == owners_copy(world, group, aid, "aman")
 
 
 def test_a_student_who_left_after_finishing_stays_in_the_results(world, group):

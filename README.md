@@ -370,8 +370,10 @@ reports; no extra model call is made.
   server catalog does not know, for a report with too little evidence, or for a
   concept with no stage. Reports written while memory was off, or whose memory
   read failed, are not added later.
-- **Report:** evaluation is given the keys and names of the chapter's remembered
-  concepts, never their stages. A report may carry `previous_stages`
+- **Report:** for a self-started viva, evaluation is given the keys and names of
+  the chapter's remembered concepts, never their stages. A set viva is evaluated
+  without them, because its report is copied to the group owner, and code matches
+  its concepts to the record by name. A report may carry `previous_stages`
   (`{concept_key: stage}`), written by code: where the student was on each
   concept before this viva. The group owner's copy of a set viva result has it,
   and every finding's `concept_key`, cleared.

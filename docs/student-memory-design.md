@@ -141,7 +141,10 @@ would have got the sweep for free.
   second catalog, if one ever ships, gets its own prefix.
 
 Each item has `data` (one JSON string) and `revision` (a number for optimistic
-locking), the same convention as the sessions table.
+locking), the same attributes as the sessions table. Here `revision` is a random
+token set by each write, not a counter. A record is deleted when its last viva
+is forgotten and may be created again; a counter would restart, and a writer
+still holding the deleted record could match it and bring the deleted viva back.
 
 ### The chapter record
 
@@ -151,6 +154,7 @@ ChapterLearning
   class_level, subject_id, subject_name, chapter_id, chapter_name
   updated_at
   sources: [SourceRef]              # newest 30
+  sources_trimmed: bool             # true once a source was dropped at the cap
   concepts: {key: ConceptLearning}  # at most 40
 
 ConceptLearning
@@ -199,10 +203,13 @@ write.
 
 This is what makes memory work across vivas, since concepts are free text.
 
-- Before a report is written, the feedback service reads the chapter record
-  and passes the evaluator `known_concepts`: `{key, name}` for each concept
-  already in the record. Names only, never stages. Catalog topics are not
-  offered as keys: a topic is a syllabus heading, a concept is a specific idea.
+- Before a report is written, the feedback service reads the chapter record.
+  For a self-started viva it passes the evaluator `known_concepts`:
+  `{key, name}` for each concept already in the record. Names only, never
+  stages. Catalog topics are not offered as keys: a topic is a syllabus
+  heading, a concept is a specific idea.
+- A set viva's evaluator is offered no known concepts, because its report is
+  copied to whoever set it. Its concepts are matched in code by name (section 7).
 - `ConceptFinding` gains an optional `concept_key`. The evaluator prompt says:
   the list is only for naming a concept this session really tested; when a
   concept you report is the same as a listed one, return its key and keep the
@@ -282,7 +289,9 @@ Layers, following the existing ones:
   histories, never by trusting `sources`; drops concepts left with no history;
   removes the `sources` entry; deletes the item when nothing remains.
 - `sources` exists for the viva count only. At 30 or more vivas the screen shows
-  "30+": the record keeps the newest 30 sources and cannot tell 30 from more.
+  "30+": the record keeps the newest 30 sources, so 30 is shown as a floor.
+- Once a source is dropped at that cap, `sources_trimmed` stays true, so the
+  count is still reported as a floor after a deletion takes it below 30.
 - Write with the revision condition; on a conflict, re-read and merge again,
   at most three attempts. A DynamoDB `TransactionConflict` (two writers at the
   same instant) is retried the same way as a stale revision.
@@ -337,7 +346,8 @@ are not remembered.
 `VivaFeedbackService` gets a learner-memory dependency beside `results`. The
 order inside `generate`, when memory applies:
 
-1. Read the chapter record (it supplies `known_concepts`).
+1. Read the chapter record (it supplies `known_concepts`, for a self-started
+   viva only).
 2. Evaluate.
 3. Resolve concept keys and set `previous_stages` in code (below).
 4. `_save` the report.
@@ -367,6 +377,14 @@ A viva whose record never succeeds is missing from memory; the report itself is
 intact.
 
 Set vivas are recorded too. They are the student's own learning.
+
+A set viva is evaluated without memory. The evaluator keeps the name of a listed
+concept, so a listed private name, and the language of the viva it came from,
+would reach the teacher's copy. The record is still read: code mints each key
+from the finding's own name, and when that key is already in the record the
+student's own report still shows the earlier stage. The accepted cost: a set
+viva that words a concept differently, or in another language, adds a separate
+concept to the student's progress.
 
 ### Read 1: the report shows change
 
@@ -669,3 +687,15 @@ The final review of the whole branch then changed:
   memory table before running an older build or clearing `MEMORY_TABLE_NAME`.
 - Section 12 states that one flag turns on everything behind two gates, and
   that two prompt changes ship even with the flag off.
+
+An external review of the pull request then found three faults, each reproduced
+and fixed:
+
+- A writer holding a stale copy could bring back a deleted viva, because the
+  revision restarted at 1 when a record was deleted and created again. The
+  revision is now a random token set by each write.
+- A set viva's evaluator was offered the student's private concept names, which
+  could reach the teacher's copy. Set vivas are now evaluated without memory and
+  matched in code by name.
+- After more than 30 vivas, a deletion made the count look exact when it was too
+  low. The record now remembers that sources were dropped at the cap.

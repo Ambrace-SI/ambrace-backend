@@ -34,7 +34,7 @@ class ChapterProgress(BaseModel):
     chapter_id: str
     chapter_name: str
     viva_count: int
-    # True when the record holds as many sources as it can keep.
+    # True when `viva_count` is a floor: the record reached the most it can list.
     viva_count_is_capped: bool
     last_viva_at: datetime.datetime | None
     # Most recently seen first.
@@ -72,7 +72,8 @@ def chapter_progress(record: ChapterLearning) -> ChapterProgress:
         chapter_id=record.chapter_id,
         chapter_name=record.chapter_name,
         viva_count=len(record.sources),
-        viva_count_is_capped=len(record.sources) >= MAX_SOURCES,
+        viva_count_is_capped=record.sources_trimmed
+        or len(record.sources) >= MAX_SOURCES,
         last_viva_at=max((s.at for s in record.sources), default=None),
         concepts=[_concept_progress(c) for c in concepts],
     )

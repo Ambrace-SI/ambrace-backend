@@ -782,6 +782,31 @@ def test_a_set_viva_is_remembered_too(repository):
     assert len(memory.recorded) == 1
 
 
+@pytest.mark.parametrize(
+    ("name", "returned_key", "key", "previous"),
+    [
+        ("Osmosis", None, "c-osmosis", {"c-osmosis": "starting"}),
+        # Nothing was offered, so a key the model returns means nothing.
+        ("Diffusion", "c-osmosis", "c-diffusion", {}),
+    ],
+)
+def test_a_set_viva_is_evaluated_without_memory_and_matched_by_name(
+    repository, name, returned_key, key, previous
+):
+    memory = FakeMemory({REF: record_with("c-osmosis", "starting", T0)})
+    evaluator = FakeEvaluator(report=keyed_report((name, "secure", returned_key)))
+    assignment = AssignmentRef(group_id="g1", assignment_id="a1")
+    session = saved(repository, catalog_session(assignment=assignment))
+
+    result = generate(repository, session, evaluator, memory)
+
+    assert evaluator.inputs[0].known_concepts == []
+    assert [c.concept_key for c in result["feedback"].concepts] == [key]
+    assert result["feedback"].previous_stages == previous
+    [evidence] = memory.recorded
+    assert [f.concept_key for f in evidence.findings] == [key]
+
+
 def test_a_slow_memory_read_does_not_hold_up_the_report(
     repository, monkeypatch, caplog
 ):

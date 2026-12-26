@@ -193,15 +193,20 @@ class VivaFeedbackService:
             await self._save(session, lease, None)
             raise FeedbackUnavailable
         recalled = await self._recall(session)
-        known = [
-            KnownConcept(key=key, name=name)
-            for key, name in known_concepts(recalled[1] if recalled else None)
-        ]
+        known: list[KnownConcept] = []
+        # A set viva's report is copied to whoever set it, and the evaluator
+        # reuses the names it is offered, so it is offered none from memory.
+        if recalled is not None and session.assignment is None:
+            known = [
+                KnownConcept(key=key, name=name)
+                for key, name in known_concepts(recalled[1])
+            ]
         feedback = await self._evaluate(session, transcript, known)
         if feedback is None:
             await self._save(session, lease, None)
             raise FeedbackFailed
-        feedback = self._with_memory(feedback, recalled, session)
+        offered = {concept.key for concept in known}
+        feedback = self._with_memory(feedback, recalled, offered, session)
         session = await self._save(session, lease, feedback)
         await self._pass_on_result(session)
         await self._remember(session)
@@ -310,6 +315,7 @@ class VivaFeedbackService:
         self,
         report: VivaReport,
         recalled: tuple[KnownChapter, ChapterLearning | None] | None,
+        offered: set[str],
         session: VivaSession,
     ) -> VivaReport:
         """The report with keys set by code and the stages its concepts moved from."""
@@ -317,7 +323,6 @@ class VivaFeedbackService:
             return _without_keys(report)
         _, record = recalled
         try:
-            offered = {key for key, _ in known_concepts(record)}
             # Only unstaged findings are dropped, so `progress` still agrees.
             findings = [
                 f

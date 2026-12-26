@@ -11,9 +11,14 @@ from app.db.session_repository import RepositoryUnavailable
 from app.domain.learning import (
     MAX_SOURCES,
     ChapterLearning,
+    ChapterRef,
     ConceptLearning,
+    EvidenceFinding,
+    LearningEvidence,
     Observation,
     SourceRef,
+    forget_source,
+    merge_evidence,
 )
 from app.main import app
 
@@ -166,6 +171,37 @@ def test_thirty_sources_are_reported_as_capped(overview):
     [chapter] = TestClient(app).get(URL).json()["chapters"]
 
     assert chapter["viva_count"] == MAX_SOURCES
+    assert chapter["viva_count_is_capped"] is True
+
+
+def test_a_count_stays_capped_after_a_deletion_below_the_cap(overview):
+    sources = [
+        SourceRef(source="viva", source_id=f"s{n}", at=EARLIER)
+        for n in range(MAX_SOURCES)
+    ]
+    newest = LearningEvidence(
+        source="viva",
+        source_id="newest",
+        at=NOW,
+        chapter=ChapterRef(subject_id="science", class_level=9, chapter_id="cells"),
+        subject_name="Science",
+        chapter_name="Cells",
+        findings=[
+            EvidenceFinding(
+                concept_key="c-osmosis",
+                name="Osmosis",
+                stage="secure",
+                support="independent",
+            )
+        ],
+    )
+    # 31 vivas, then the newest is deleted: 30 remain but only 29 are listed.
+    trimmed = merge_evidence(record(sources=sources), newest, NOW)
+    overview.return_value = [forget_source(trimmed, "viva", "newest")]
+
+    [chapter] = TestClient(app).get(URL).json()["chapters"]
+
+    assert chapter["viva_count"] == MAX_SOURCES - 1
     assert chapter["viva_count_is_capped"] is True
 
 

@@ -60,8 +60,11 @@ class ChapterLearning(BaseModel):
     chapter_name: str
     updated_at: datetime.datetime
     sources: list[SourceRef] = Field(default_factory=list)
+    # Sources were dropped at the cap, so their count is a floor from then on.
+    sources_trimmed: bool = False
     concepts: dict[str, ConceptLearning] = Field(default_factory=dict)
-    # Storage only, like VivaSession.revision.
+    # Storage only: a random token set by each write, 0 before the first. Not a
+    # counter, so a record deleted and created again never matches a stale reader.
     revision: int = Field(default=0, exclude=True)
 
 
@@ -160,16 +163,20 @@ def merge_evidence(
         # The key breaks ties, so recording the same evidence again drops the same one.
         del concepts[min(concepts, key=lambda key: (current(concepts[key]).at, key))]
 
-    sources = [
-        *_other_sources(record.sources, source, source_id),
-        SourceRef(source=source, source_id=source_id, at=evidence.at),
-    ]
+    sources = sorted(
+        [
+            *_other_sources(record.sources, source, source_id),
+            SourceRef(source=source, source_id=source_id, at=evidence.at),
+        ],
+        key=_order,
+    )
     return record.model_copy(
         update={
             "subject_name": evidence.subject_name,
             "chapter_name": evidence.chapter_name,
             "updated_at": now,
-            "sources": sorted(sources, key=_order)[-MAX_SOURCES:],
+            "sources": sources[-MAX_SOURCES:],
+            "sources_trimmed": record.sources_trimmed or len(sources) > MAX_SOURCES,
             "concepts": concepts,
         }
     )
