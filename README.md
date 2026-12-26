@@ -126,6 +126,7 @@ a profile cannot be read or written for anyone else.
 |---|---|
 | `GET /api/v1/me` | Always `200`. Returns `user_id`, `onboarding_complete` and `profile` (`null` until onboarding is done). |
 | `PUT /api/v1/me` | Creates or replaces the profile and returns the same shape. A student may send `subject_ids` (at most 12); leaving it out keeps the saved list. |
+| `PATCH /api/v1/me` | Changes only the details sent, one or more of `phone_number`, `preferred_language` and `subject_ids`, and returns the same shape. An app's copy of the profile may be old, so use this, not `PUT`, for a detail that changes on its own. `409` if there is no profile, or if the student is no longer in `expected_class_level`: fetch the profile and ask again. That field is required with `subject_ids` and names the class whose subjects were on screen. |
 | `POST /api/v1/me/consent` | Records the consent box for an existing profile and changes nothing else. Send the `account_type` whose sentence was shown and `consent_version`; `409` if the account is no longer of that type. |
 | `DELETE /api/v1/me` | Deletes the account: `204`. A `503` means "retry". |
 
