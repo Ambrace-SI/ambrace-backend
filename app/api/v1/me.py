@@ -18,9 +18,13 @@ from app.api.deps import (
 from app.core.auth.cognito_admin import UserDirectoryUnavailable
 from app.db.account_fence import AccountClosed
 from app.db.session_repository import RepositoryUnavailable
-from app.schemas.profile import MeResponse, ProfileUpdateRequest
+from app.schemas.profile import ConsentRequest, MeResponse, ProfileUpdateRequest
 from app.services.account_service import AccountService
-from app.services.profile_service import AccountTypeChangeBlocked, ProfileService
+from app.services.profile_service import (
+    AccountTypeChangeBlocked,
+    ConsentOutOfDate,
+    ProfileService,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -48,7 +52,7 @@ async def _run(operation: Awaitable[MeResponse], event: str) -> MeResponse:
     except AccountClosed:
         # Deleted while this request was running: its writes were refused.
         raise account_deleted_error() from None
-    except AccountTypeChangeBlocked as blocked:
+    except (AccountTypeChangeBlocked, ConsentOutOfDate) as blocked:
         # The message is ours and says what to do; it contains no profile data.
         raise HTTPException(409, str(blocked)) from None
     except RepositoryUnavailable:
@@ -74,6 +78,19 @@ async def save_profile(
     """Create the profile at onboarding, or replace it when the user edits it."""
     return await _run(
         service.save_profile(current_user.user_id, request), "profile_save_failed"
+    )
+
+
+@router.post("/consent", response_model=MeResponse)
+async def accept_consent(
+    request: ConsentRequest, service: Service, current_user: CurrentUser
+):
+    """Record the consent box ticked by an existing account, and nothing else."""
+    return await _run(
+        service.accept_consent(
+            current_user.user_id, request.account_type, request.consent_version
+        ),
+        "consent_save_failed",
     )
 
 

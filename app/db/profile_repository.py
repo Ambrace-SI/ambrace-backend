@@ -54,9 +54,27 @@ class UserProfile(BaseModel):
     # The subjects a student studies, as catalog IDs for their class. Empty
     # means not chosen: the apps then offer every subject.
     subject_ids: list[str] = Field(default_factory=list)
-    # Set by the repository. Values supplied by a caller are ignored on save.
+    # Which consent wording this account type agreed to, and when (server time).
+    # None until then. Set by the repository, like the times below: consent is
+    # stored beside the profile, so that saving a profile cannot change it.
+    consent_version: str | None = None
+    consent_at: datetime.datetime | None = None
+    # Values supplied by a caller are ignored on save.
     created_at: datetime.datetime | None = None
     updated_at: datetime.datetime | None = None
+
+
+# Kept outside the profile's own data (see UserProfile.consent_at).
+_NOT_IN_DATA = {"consent_version", "consent_at", "created_at", "updated_at"}
+
+
+def _consent_prefix(account_type: AccountType) -> str:
+    """Consent is one attribute per account type and wording, holding its time.
+
+    Students and teachers agree to different sentences. An attribute is only
+    ever added (if_not_exists), so the first time stands whatever overlaps.
+    """
+    return f"consent#{account_type}#"
 
 
 class ProfileRepository:
@@ -79,6 +97,14 @@ class ProfileRepository:
         profile = UserProfile.model_validate_json(item["data"]["S"])
         profile.created_at = datetime.datetime.fromisoformat(item["created_at"]["S"])
         profile.updated_at = datetime.datetime.fromisoformat(item["updated_at"]["S"])
+        prefix = _consent_prefix(profile.account_type)
+        agreed = [name for name in item if name.startswith(prefix)]
+        profile.consent_version = profile.consent_at = None
+        if agreed:
+            # Versions are months (2026-12), so the last one is the newest.
+            latest = max(agreed)
+            profile.consent_version = latest.removeprefix(prefix)
+            profile.consent_at = datetime.datetime.fromisoformat(item[latest]["S"])
         return profile
 
     async def _call(self, operation: str, **kwargs: Any) -> dict[str, Any]:
@@ -98,8 +124,16 @@ class ProfileRepository:
             return None
         return self._decode(response["Item"])
 
-    async def save(self, user_id: str, profile: UserProfile) -> UserProfile:
+    async def save(
+        self,
+        user_id: str,
+        profile: UserProfile,
+        consent_version: str | None = None,
+    ) -> UserProfile:
         """Create or replace the profile in one atomic write.
+
+        With a consent version (onboarding), the consent is recorded in the
+        same write. Without one, any recorded consent is left alone.
 
         The first save records when the profile was created; later saves keep
         that time and only move updated_at. The latest save wins: a profile has
@@ -108,25 +142,51 @@ class ProfileRepository:
         The write is refused once the account is deleted, so a save that was
         already running cannot bring the profile back.
         """
-        now = utc_now().isoformat()
+        expression = (
+            "SET #data = :data, updated_at = :now, "
+            "created_at = if_not_exists(created_at, :now)"
+        )
+        names = {"#data": "data"}
+        if consent_version is not None:
+            expression += ", #consent = if_not_exists(#consent, :now)"
+            names["#consent"] = _consent_prefix(profile.account_type) + consent_version
+        return await self._update(
+            user_id,
+            {
+                "UpdateExpression": expression,
+                "ExpressionAttributeNames": names,
+                "ExpressionAttributeValues": {
+                    ":data": {"S": profile.model_dump_json(exclude=_NOT_IN_DATA)},
+                    ":now": {"S": utc_now().isoformat()},
+                },
+            },
+        )
+
+    async def record_consent(
+        self, user_id: str, account_type: AccountType, consent_version: str
+    ) -> UserProfile:
+        """Record the consent and nothing else. The first time it was given stands."""
+        return await self._update(
+            user_id,
+            {
+                "UpdateExpression": "SET #consent = if_not_exists(#consent, :now)",
+                # Never create an item that has consent but no profile.
+                "ConditionExpression": "attribute_exists(pk)",
+                "ExpressionAttributeNames": {
+                    "#consent": _consent_prefix(account_type) + consent_version
+                },
+                "ExpressionAttributeValues": {":now": {"S": utc_now().isoformat()}},
+            },
+        )
+
+    async def _update(self, user_id: str, update: dict[str, Any]) -> UserProfile:
+        """Update the profile item, unless the account is deleted, and read it back."""
         items = [
             {
                 "Update": {
                     "TableName": self.table_name,
                     "Key": self._key(user_id),
-                    "UpdateExpression": (
-                        "SET #data = :data, updated_at = :now, "
-                        "created_at = if_not_exists(created_at, :now)"
-                    ),
-                    "ExpressionAttributeNames": {"#data": "data"},
-                    "ExpressionAttributeValues": {
-                        ":data": {
-                            "S": profile.model_dump_json(
-                                exclude={"created_at", "updated_at"}
-                            )
-                        },
-                        ":now": {"S": now},
-                    },
+                    **update,
                 }
             },
             account_open_check(self.table_name, user_id),
