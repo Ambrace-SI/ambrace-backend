@@ -207,13 +207,13 @@ Inputs the design implies that are most likely to bite; each has a test in the t
 - Test: `tests/prepare-feedback.test.ts`
 
 **Interfaces:**
-- Produces: `FIRST_WAIT_MS = 10_000`, `PENDING_WAIT_MS = 5_000`, `MAX_WAIT_MS = 150_000`, `BUSY_WAIT_MS = 10_000`. `prepareFeedback` waits `FIRST_WAIT_MS` after the first `pending`, then `PENDING_WAIT_MS`; on a 429 it waits `BUSY_WAIT_MS` and asks again; it stops as `failed` once `MAX_WAIT_MS` of waiting has passed. 409 stays `unavailable`; any other error stays `failed`.
-- `MAX_REQUESTS` is removed. The loop runs until the summed sleeps (pending and 429 alike) reach `MAX_WAIT_MS`. `attempts` stays the number of requests made. Replace the existing tests that import `MAX_REQUESTS` or expect 2 000 ms waits.
+- Produces: `FIRST_WAIT_MS = 10_000`, `PENDING_WAIT_MS = 5_000`, `MAX_WAIT_MS = 150_000`, `BUSY_WAIT_MS = 10_000`. `prepareFeedback` waits `FIRST_WAIT_MS` after the first `pending`, then `PENDING_WAIT_MS`; on a 429 it waits `BUSY_WAIT_MS` and asks again; it stops as `failed` once `MAX_WAIT_MS` has passed on the clock, answers included. 409 stays `unavailable`; any other error stays `failed`.
+- `MAX_REQUESTS` is removed. The loop runs until a deadline `MAX_WAIT_MS` after it started (pending and 429 alike), read from an injected `now`; the last sleep is cut short and one last request is made. `attempts` stays the number of requests made. Replace the existing tests that import `MAX_REQUESTS` or expect 2 000 ms waits.
 - The 429 retry covers the app's own rate limit only. A throttle at API Gateway reaches the browser as a network error (no CORS headers) and stays `failed`. Accepted.
 
 - [ ] **Step 1: Write failing tests** with the injected `request` and `sleep`: a 429 forever ends `failed` after 150 000 of sleeps; `pending` then `ready` sleeps 10 000 once; three `pending` sleep 10 000, 5 000, 5 000; a 429 then `ready` is `ready`, not `failed`; `pending` forever ends `failed` after 150 000 of sleeps; 503 is `failed` at once; 409 is `unavailable`.
 - [ ] **Step 2: Run, expect FAIL. Implement. Run, expect PASS.**
-- [ ] **Step 3:** Waiting copy: say the feedback is being written and can take about a minute. Keep the label "Rewinding your viva" (a test asserts it). Run `npm run lint`, `npm test`; `tests/frozen-engine.test.ts` must pass unchanged.
+- [ ] **Step 3:** Waiting copy: "We're preparing your feedback. This usually takes about a minute. You can leave and check back in Your vivas." It must not promise a report is being written. Keep the label "Rewinding your viva" (a test asserts it). Run `npm run lint`, `npm test`; `tests/frozen-engine.test.ts` must pass unchanged.
 
 ### Task 10: Android client (`ambrace-mobile`, own branch and PR)
 
