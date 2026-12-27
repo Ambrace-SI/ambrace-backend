@@ -16,19 +16,74 @@
           "number": 1,
           "topics": [
             {
+              "id": "t-1-1",
+              "name": "Flower – A Fascinating Organ of Angiosperms",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-2",
+              "name": "Pre-fertilisation: Structures and Events",
+              "difficulty": null,
+              "subtopics": [
+                "Stamen, Microsporangium and Pollen Grain",
+                "Structure of microsporangium",
+                "Microsporogenesis",
+                "Pollen grain",
+                "The Pistil, Megasporangium (ovule) and Embryo sac",
+                "The Megasporangium (Ovule)",
+                "Megasporogenesis",
+                "Female gametophyte",
+                "Pollination",
+                "Kinds of Pollination",
+                "Agents of Pollination",
+                "Outbreeding Devices",
+                "Pollen-pistil Interaction",
+                "Artificial hybridisation"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "Double Fertilisation",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-4",
+              "name": "Post-fertilisation: Structures and Events",
+              "difficulty": null,
+              "subtopics": [
+                "Endosperm",
+                "Embryo",
+                "Seed",
+                "False fruits",
+                "Parthenocarpic fruits",
+                "Dispersal of seeds"
+              ]
+            },
+            {
+              "id": "t-1-5",
+              "name": "Apomixis and Polyembryony",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
               "id": "pollination",
               "name": "Pollination",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "double-fertilisation",
               "name": "Double fertilisation",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "seed-formation",
               "name": "Seed formation",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -38,24 +93,101 @@
           "number": 2,
           "topics": [
             {
+              "id": "t-2-1",
+              "name": "The Male Reproductive System",
+              "difficulty": null,
+              "subtopics": [
+                "Testes",
+                "Seminiferous tubules",
+                "Male sex accessory ducts",
+                "Male accessory glands"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "The Female Reproductive System",
+              "difficulty": null,
+              "subtopics": [
+                "Ovaries",
+                "Oviducts (fallopian tubes)",
+                "Uterus",
+                "Mammary glands"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "Gametogenesis",
+              "difficulty": null,
+              "subtopics": [
+                "Spermatogenesis",
+                "Structure of a sperm",
+                "Oogenesis"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Menstrual Cycle",
+              "difficulty": null,
+              "subtopics": [
+                "Menstrual phase",
+                "Follicular phase",
+                "Ovulatory phase",
+                "Luteal phase"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "Fertilisation and Implantation",
+              "difficulty": null,
+              "subtopics": [
+                "Fertilisation",
+                "Cleavage",
+                "Blastocyst",
+                "Implantation"
+              ]
+            },
+            {
+              "id": "t-2-6",
+              "name": "Pregnancy and Embryonic Development",
+              "difficulty": null,
+              "subtopics": [
+                "Placenta",
+                "Embryonic development"
+              ]
+            },
+            {
+              "id": "t-2-7",
+              "name": "Parturition and Lactation",
+              "difficulty": null,
+              "subtopics": [
+                "Parturition",
+                "Lactation",
+                "Colostrum"
+              ]
+            },
+            {
               "id": "reproductive-systems",
               "name": "Reproductive Systems",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "gametogenesis",
               "name": "Gametogenesis",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "fertilisation",
               "name": "Fertilisation",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "pregnancy",
               "name": "Pregnancy",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -65,19 +197,69 @@
           "number": 3,
           "topics": [
             {
+              "id": "t-3-1",
+              "name": "Reproductive Health – Problems and Strategies",
+              "difficulty": null,
+              "subtopics": [
+                "Reproductive and Child Health Care (RCH) programmes",
+                "Sex education",
+                "Amniocentesis"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "Population Stabilisation and Birth Control",
+              "difficulty": null,
+              "subtopics": [
+                "Natural methods",
+                "Barrier methods",
+                "Intra uterine devices",
+                "Oral contraceptives",
+                "Injectables and implants",
+                "Surgical methods"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Medical Termination of Pregnancy (MTP)",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-4",
+              "name": "Sexually Transmitted Infections (STIs)",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-5",
+              "name": "Infertility",
+              "difficulty": null,
+              "subtopics": [
+                "Assisted reproductive technologies (ART)",
+                "In vitro fertilisation",
+                "Zygote intra fallopian transfer (ZIFT)",
+                "Gamete intra fallopian transfer (GIFT)",
+                "Artificial insemination"
+              ]
+            },
+            {
               "id": "contraception",
               "name": "Contraception",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "sexually-transmitted-infections",
               "name": "Sexually transmitted infections",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "infertility",
               "name": "Infertility",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -87,19 +269,98 @@
           "number": 4,
           "topics": [
             {
+              "id": "t-4-1",
+              "name": "Mendel's Laws of Inheritance",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-2",
+              "name": "Inheritance of One Gene",
+              "difficulty": null,
+              "subtopics": [
+                "Test cross",
+                "Law of Dominance",
+                "Law of Segregation",
+                "Incomplete Dominance",
+                "Co-dominance",
+                "Multiple alleles",
+                "Inheritance of ABO blood groups"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "Inheritance of Two Genes",
+              "difficulty": null,
+              "subtopics": [
+                "Law of Independent Assortment",
+                "Chromosomal Theory of Inheritance",
+                "Linkage and Recombination"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Polygenic Inheritance",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-5",
+              "name": "Pleiotropy",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-6",
+              "name": "Sex Determination",
+              "difficulty": null,
+              "subtopics": [
+                "Sex determination in birds",
+                "Sex Determination in Humans",
+                "Sex Determination in Honey Bee"
+              ]
+            },
+            {
+              "id": "t-4-7",
+              "name": "Mutation",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-8",
+              "name": "Genetic Disorders",
+              "difficulty": null,
+              "subtopics": [
+                "Pedigree Analysis",
+                "Mendelian Disorders",
+                "Colour Blindness",
+                "Haemophilia",
+                "Sickle-cell anaemia",
+                "Phenylketonuria",
+                "Thalassemia",
+                "Chromosomal Disorders",
+                "Down's Syndrome",
+                "Klinefelter's Syndrome",
+                "Turner's Syndrome"
+              ]
+            },
+            {
               "id": "mendel-s-laws",
               "name": "Mendel's laws",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "genetic-crosses",
               "name": "Genetic crosses",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "chromosomal-disorders",
               "name": "Chromosomal disorders",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -109,19 +370,114 @@
           "number": 5,
           "topics": [
             {
+              "id": "t-5-1",
+              "name": "The DNA",
+              "difficulty": null,
+              "subtopics": [
+                "Structure of Polynucleotide Chain",
+                "Central dogma",
+                "Packaging of DNA Helix"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "The Search for Genetic Material",
+              "difficulty": null,
+              "subtopics": [
+                "Transforming Principle",
+                "Biochemical Characterisation of Transforming Principle",
+                "The Genetic Material is DNA",
+                "Properties of Genetic Material (DNA versus RNA)"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "RNA World",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-4",
+              "name": "Replication",
+              "difficulty": null,
+              "subtopics": [
+                "The Experimental Proof",
+                "The Machinery and the Enzymes"
+              ]
+            },
+            {
+              "id": "t-5-5",
+              "name": "Transcription",
+              "difficulty": null,
+              "subtopics": [
+                "Transcription Unit",
+                "Transcription Unit and the Gene",
+                "Types of RNA and the process of Transcription"
+              ]
+            },
+            {
+              "id": "t-5-6",
+              "name": "Genetic Code",
+              "difficulty": null,
+              "subtopics": [
+                "Mutations and Genetic Code",
+                "tRNA – the Adapter Molecule"
+              ]
+            },
+            {
+              "id": "t-5-7",
+              "name": "Translation",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-8",
+              "name": "Regulation of Gene Expression",
+              "difficulty": null,
+              "subtopics": [
+                "The Lac operon"
+              ]
+            },
+            {
+              "id": "t-5-9",
+              "name": "Human Genome Project",
+              "difficulty": null,
+              "subtopics": [
+                "Goals of HGP",
+                "Methodologies",
+                "Salient Features of Human Genome",
+                "Applications and Future Challenges"
+              ]
+            },
+            {
+              "id": "t-5-c1",
+              "name": "Rice Genome Project",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-10",
+              "name": "DNA Fingerprinting",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
               "id": "dna-structure",
               "name": "DNA structure",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "dna-replication",
               "name": "DNA replication",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "transcription-and-translation",
               "name": "Transcription and translation",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -131,19 +487,112 @@
           "number": 6,
           "topics": [
             {
+              "id": "t-6-1",
+              "name": "Origin of Life",
+              "difficulty": null,
+              "subtopics": [
+                "Big Bang theory",
+                "Theory of spontaneous generation",
+                "Chemical evolution",
+                "Miller's experiment"
+              ]
+            },
+            {
+              "id": "t-6-2",
+              "name": "Evolution of Life Forms – A Theory",
+              "difficulty": null,
+              "subtopics": [
+                "Theory of special creation",
+                "Natural selection",
+                "Common ancestors"
+              ]
+            },
+            {
+              "id": "t-6-3",
+              "name": "What are the Evidences for Evolution?",
+              "difficulty": null,
+              "subtopics": [
+                "Paleontological evidence",
+                "Embryological support for evolution",
+                "Comparative anatomy and morphology",
+                "Homologous organs and divergent evolution",
+                "Analogous organs and convergent evolution",
+                "Natural selection in moths after industrialisation"
+              ]
+            },
+            {
+              "id": "t-6-4",
+              "name": "What is Adaptive Radiation?",
+              "difficulty": null,
+              "subtopics": [
+                "Darwin's Finches",
+                "Australian marsupials"
+              ]
+            },
+            {
+              "id": "t-6-5",
+              "name": "Biological Evolution",
+              "difficulty": null,
+              "subtopics": [
+                "Branching descent and natural selection"
+              ]
+            },
+            {
+              "id": "t-6-6",
+              "name": "Mechanism of Evolution",
+              "difficulty": null,
+              "subtopics": [
+                "Mutation",
+                "Saltation"
+              ]
+            },
+            {
+              "id": "t-6-7",
+              "name": "Hardy-Weinberg Principle",
+              "difficulty": null,
+              "subtopics": [
+                "Gene flow",
+                "Genetic drift",
+                "Genetic recombination",
+                "Founder effect",
+                "Stabilising, directional and disruptive selection"
+              ]
+            },
+            {
+              "id": "t-6-8",
+              "name": "A Brief Account of Evolution",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-9",
+              "name": "Origin and Evolution of Man",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-c1",
+              "name": "Modern Synthetic Theory of Evolution",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
               "id": "natural-selection",
               "name": "Natural selection",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "evidence-of-evolution",
               "name": "Evidence of evolution",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "hardy-weinberg-principle",
               "name": "Hardy-Weinberg principle",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -153,19 +602,85 @@
           "number": 7,
           "topics": [
             {
+              "id": "t-7-1",
+              "name": "Common Diseases in Humans",
+              "difficulty": null,
+              "subtopics": [
+                "Typhoid",
+                "Pneumonia",
+                "Common cold",
+                "Malaria",
+                "Amoebiasis",
+                "Ascariasis",
+                "Filariasis",
+                "Ringworms",
+                "Dengue and chikungunya"
+              ]
+            },
+            {
+              "id": "t-7-2",
+              "name": "Immunity",
+              "difficulty": null,
+              "subtopics": [
+                "Innate Immunity",
+                "Acquired Immunity",
+                "Active and Passive Immunity",
+                "Vaccination and Immunisation",
+                "Allergies",
+                "Auto Immunity",
+                "Immune System in the Body",
+                "Lymphoid organs"
+              ]
+            },
+            {
+              "id": "t-7-3",
+              "name": "AIDS",
+              "difficulty": null,
+              "subtopics": [
+                "Prevention of AIDS"
+              ]
+            },
+            {
+              "id": "t-7-4",
+              "name": "Cancer",
+              "difficulty": null,
+              "subtopics": [
+                "Causes of cancer",
+                "Cancer detection and diagnosis",
+                "Treatment of cancer"
+              ]
+            },
+            {
+              "id": "t-7-5",
+              "name": "Drugs and Alcohol Abuse",
+              "difficulty": null,
+              "subtopics": [
+                "Opioids",
+                "Cannabinoids",
+                "Coca alkaloids",
+                "Adolescence and Drug/Alcohol Abuse",
+                "Addiction and Dependence",
+                "Effects of Drug/Alcohol Abuse",
+                "Prevention and Control"
+              ]
+            },
+            {
               "id": "immunity",
               "name": "Immunity",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "infectious-diseases",
               "name": "Infectious diseases",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "vaccination",
               "name": "Vaccination",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -175,19 +690,85 @@
           "number": 8,
           "topics": [
             {
+              "id": "t-8-1",
+              "name": "Microbes in Household Products",
+              "difficulty": null,
+              "subtopics": [
+                "Curd",
+                "Dough",
+                "Toddy",
+                "Cheese"
+              ]
+            },
+            {
+              "id": "t-8-2",
+              "name": "Microbes in Industrial Products",
+              "difficulty": null,
+              "subtopics": [
+                "Fermented Beverages",
+                "Antibiotics",
+                "Chemicals, Enzymes and other Bioactive Molecules"
+              ]
+            },
+            {
+              "id": "t-8-3",
+              "name": "Microbes in Sewage Treatment",
+              "difficulty": null,
+              "subtopics": [
+                "Primary treatment",
+                "Secondary treatment or Biological treatment"
+              ]
+            },
+            {
+              "id": "t-8-4",
+              "name": "Microbes in Production of Biogas",
+              "difficulty": null,
+              "subtopics": [
+                "Methanogens",
+                "Biogas plant"
+              ]
+            },
+            {
+              "id": "t-8-5",
+              "name": "Microbes as Biocontrol Agents",
+              "difficulty": null,
+              "subtopics": [
+                "Biological control of pests and diseases"
+              ]
+            },
+            {
+              "id": "t-8-6",
+              "name": "Microbes as Biofertilisers",
+              "difficulty": null,
+              "subtopics": [
+                "Bacteria",
+                "Fungi",
+                "Cyanobacteria"
+              ]
+            },
+            {
+              "id": "t-8-c1",
+              "name": "Judicious Use of Antibiotics",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
               "id": "fermentation",
               "name": "Fermentation",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "antibiotics",
               "name": "Antibiotics",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "sewage-treatment",
               "name": "Sewage treatment",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -197,19 +778,59 @@
           "number": 9,
           "topics": [
             {
+              "id": "t-9-1",
+              "name": "Principles of Biotechnology",
+              "difficulty": null,
+              "subtopics": [
+                "Genetic engineering",
+                "Bioprocess engineering"
+              ]
+            },
+            {
+              "id": "t-9-2",
+              "name": "Tools of Recombinant DNA Technology",
+              "difficulty": null,
+              "subtopics": [
+                "Restriction Enzymes",
+                "Separation and isolation of DNA fragments",
+                "Cloning Vectors",
+                "Origin of replication (ori)",
+                "Selectable marker",
+                "Cloning sites",
+                "Vectors for cloning genes in plants and animals",
+                "Competent Host (For Transformation with Recombinant DNA)"
+              ]
+            },
+            {
+              "id": "t-9-3",
+              "name": "Processes of Recombinant DNA Technology",
+              "difficulty": null,
+              "subtopics": [
+                "Isolation of the Genetic Material (DNA)",
+                "Cutting of DNA at Specific Locations",
+                "Amplification of Gene of Interest using PCR",
+                "Insertion of Recombinant DNA into the Host Cell/Organism",
+                "Obtaining the Foreign Gene Product",
+                "Downstream Processing"
+              ]
+            },
+            {
               "id": "recombinant-dna",
               "name": "Recombinant DNA",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "pcr",
               "name": "PCR",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "cloning-vectors",
               "name": "Cloning vectors",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -219,19 +840,81 @@
           "number": 10,
           "topics": [
             {
+              "id": "t-10-1",
+              "name": "Biotechnological Applications in Agriculture",
+              "difficulty": null,
+              "subtopics": [
+                "Bt Cotton",
+                "Pest Resistant Plants"
+              ]
+            },
+            {
+              "id": "t-10-2",
+              "name": "Biotechnological Applications in Medicine",
+              "difficulty": null,
+              "subtopics": [
+                "Genetically Engineered Insulin",
+                "Gene Therapy",
+                "Molecular Diagnosis"
+              ]
+            },
+            {
+              "id": "t-10-3",
+              "name": "Transgenic Animals",
+              "difficulty": null,
+              "subtopics": [
+                "Normal physiology and development",
+                "Study of disease",
+                "Biological products",
+                "Vaccine safety",
+                "Chemical safety testing"
+              ]
+            },
+            {
+              "id": "t-10-4",
+              "name": "Ethical Issues",
+              "difficulty": null,
+              "subtopics": [
+                "GEAC (Genetic Engineering Approval Committee)",
+                "Biopiracy",
+                "Patents"
+              ]
+            },
+            {
+              "id": "t-10-c1",
+              "name": "Stem Cell Technology",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-10-c2",
+              "name": "Vaccine Production",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-10-c3",
+              "name": "Biosafety Issues",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
               "id": "genetically-modified-crops",
               "name": "Genetically modified crops",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "gene-therapy",
               "name": "Gene therapy",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "biopharmaceuticals",
               "name": "Biopharmaceuticals",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -241,19 +924,44 @@
           "number": 11,
           "topics": [
             {
+              "id": "t-11-1",
+              "name": "Populations",
+              "difficulty": null,
+              "subtopics": [
+                "Population Attributes",
+                "Birth rate and death rate",
+                "Sex ratio",
+                "Age distribution and age pyramids",
+                "Population Growth",
+                "Growth Models",
+                "Exponential growth",
+                "Logistic growth",
+                "Life History Variation",
+                "Population Interactions",
+                "Predation",
+                "Competition",
+                "Parasitism",
+                "Commensalism",
+                "Mutualism"
+              ]
+            },
+            {
               "id": "population-growth",
               "name": "Population growth",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "species-interactions",
               "name": "Species interactions",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "adaptations",
               "name": "Adaptations",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -263,19 +971,75 @@
           "number": 12,
           "topics": [
             {
+              "id": "t-12-1",
+              "name": "Ecosystem – Structure and Function",
+              "difficulty": null,
+              "subtopics": [
+                "Species composition",
+                "Stratification",
+                "Pond ecosystem"
+              ]
+            },
+            {
+              "id": "t-12-2",
+              "name": "Productivity",
+              "difficulty": null,
+              "subtopics": [
+                "Gross primary productivity",
+                "Net primary productivity",
+                "Secondary productivity"
+              ]
+            },
+            {
+              "id": "t-12-3",
+              "name": "Decomposition",
+              "difficulty": null,
+              "subtopics": [
+                "Fragmentation",
+                "Leaching",
+                "Catabolism",
+                "Humification",
+                "Mineralisation"
+              ]
+            },
+            {
+              "id": "t-12-4",
+              "name": "Energy Flow",
+              "difficulty": null,
+              "subtopics": [
+                "Grazing food chain",
+                "Detritus food chain",
+                "Trophic level",
+                "10 per cent law"
+              ]
+            },
+            {
+              "id": "t-12-5",
+              "name": "Ecological Pyramids",
+              "difficulty": null,
+              "subtopics": [
+                "Pyramid of number",
+                "Pyramid of biomass",
+                "Pyramid of energy"
+              ]
+            },
+            {
               "id": "food-webs",
               "name": "Food webs",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "energy-flow",
               "name": "Energy flow",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "ecological-pyramids",
               "name": "Ecological pyramids",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -285,23 +1049,74 @@
           "number": 13,
           "topics": [
             {
+              "id": "t-13-1",
+              "name": "Biodiversity",
+              "difficulty": null,
+              "subtopics": [
+                "Genetic diversity",
+                "Species diversity",
+                "Ecological diversity",
+                "How Many Species are there on Earth and How Many in India?",
+                "Patterns of Biodiversity",
+                "Latitudinal gradients",
+                "Species-Area relationships",
+                "The importance of Species Diversity to the Ecosystem",
+                "Loss of Biodiversity",
+                "Causes of biodiversity losses",
+                "Habitat loss and fragmentation",
+                "Over-exploitation",
+                "Alien species invasions",
+                "Co-extinctions"
+              ]
+            },
+            {
+              "id": "t-13-2",
+              "name": "Biodiversity Conservation",
+              "difficulty": null,
+              "subtopics": [
+                "Why Should We Conserve Biodiversity?",
+                "How do we conserve Biodiversity?",
+                "In situ conservation",
+                "Biodiversity hotspots",
+                "Biosphere reserves, national parks and sanctuaries",
+                "Sacred groves",
+                "Ex situ conservation"
+              ]
+            },
+            {
+              "id": "t-13-c1",
+              "name": "Red Data Book",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-13-c2",
+              "name": "Ramsar Sites",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
               "id": "types-of-biodiversity",
               "name": "Types of biodiversity",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "threats-to-biodiversity",
               "name": "Threats to biodiversity",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "conservation",
               "name": "Conservation",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "topics_complete": true
 }

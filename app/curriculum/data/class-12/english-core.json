@@ -16,117 +16,1330 @@
           "id": "ch-01-the-last-lesson",
           "name": "The Last Lesson",
           "number": 1,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Alphonse Daudet and the Franco-Prussian War background",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Franz's reluctance and the scene on the way to school",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "The unusual quiet and solemnity in the classroom",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "The order from Berlin: M. Hamel's announcement of the last French lesson",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Franz's change of feelings",
+              "difficulty": null,
+              "subtopics": [
+                "Towards his books and French",
+                "Towards M. Hamel"
+              ]
+            },
+            {
+              "id": "t-6",
+              "name": "M. Hamel on putting off learning and sharing the blame",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "The French language as the key to the prison: linguistic pride and freedom",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8",
+              "name": "The last lessons and the villagers' presence",
+              "difficulty": null,
+              "subtopics": [
+                "Writing lesson: France, Alsace",
+                "Old Hauser and his primer"
+              ]
+            },
+            {
+              "id": "t-9",
+              "name": "M. Hamel's farewell: 'Vive La France!'",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-02-lost-spring",
           "name": "Lost Spring",
           "number": 2,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Anees Jung and the book Lost Spring, Stories of Stolen Childhood",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "'Sometimes I find a Rupee in the garbage'",
+              "difficulty": null,
+              "subtopics": [
+                "Saheb-e-Alam: the irony of his name",
+                "Barefoot children: tradition or poverty",
+                "Seemapuri and the ragpickers from Bangladesh",
+                "What garbage means to children and to elders",
+                "Saheb at the tea stall: no longer his own master"
+              ]
+            },
+            {
+              "id": "t-3",
+              "name": "'I want to drive a car'",
+              "difficulty": null,
+              "subtopics": [
+                "Mukesh's dream of being a motor mechanic",
+                "Firozabad and its bangle-making families",
+                "Mukesh's home and the belief in karam",
+                "Working conditions and loss of eyesight",
+                "The vicious circle of sahukars, middlemen and the law"
+              ]
+            },
+            {
+              "id": "t-4",
+              "name": "Themes: child labour, poverty, caste and stolen childhood",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Contrast between Saheb and Mukesh",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-03-deep-water",
           "name": "Deep Water",
           "number": 3,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "William O. Douglas and Of Men and Mountains",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Early fear of water",
+              "difficulty": null,
+              "subtopics": [
+                "The treacherous Yakima River and his mother's warnings",
+                "The waves at the California beach"
+              ]
+            },
+            {
+              "id": "t-3",
+              "name": "The misadventure at the Y.M.C.A. pool",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Struggle under water: plan, terror and oblivion",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "After-effects: the haunting fear and what it cost him",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "The instructor builds a swimmer piece by piece",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "Testing himself: the pool, Lake Wentworth and Warm Lake",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8",
+              "name": "Conquering fear: 'All we have to fear is fear itself'",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-04-the-rattrap",
           "name": "The Rattrap",
           "number": 4,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Selma Lagerlöf and the fairy-tale manner of the story",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "The peddler and his idea of the world as a rattrap",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "The crofter's hospitality and the theft of thirty kronor",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Lost in the forest: the peddler caught by the bait",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "At the Ramsjö Ironworks: mistaken for Nils Olof",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "Edla Willmansson persuades him to come home",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "Christmas Eve at the manor house",
+              "difficulty": null,
+              "subtopics": [
+                "The ironmaster discovers his mistake",
+                "Edla intercedes for the stranger"
+              ]
+            },
+            {
+              "id": "t-8",
+              "name": "The Christmas gift and the letter signed Captain von Stahle",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9",
+              "name": "Themes: essential goodness, kindness and loneliness; the rattrap metaphor",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-05-indigo",
           "name": "Indigo",
           "number": 5,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Louis Fischer and The Life of Mahatma Gandhi",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Rajkumar Shukla brings Gandhi to Champaran",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Gandhi at Patna and Muzzafarpur: advice to the lawyers",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "The indigo sharecropping system and synthetic indigo",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Gandhi's defiance and the court at Motihari",
+              "difficulty": null,
+              "subtopics": [
+                "The notice to quit and the summons",
+                "'Conflict of duties' and the voice of conscience",
+                "The lawyers agree to follow him to jail",
+                "Civil disobedience triumphs: the case is dropped"
+              ]
+            },
+            {
+              "id": "t-6",
+              "name": "The commission of inquiry and the 25 per cent refund",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "Work on education, health and cleanliness in the villages",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8",
+              "name": "Champaran as a turning point and the lesson in self-reliance",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-06-poets-and-pancakes",
           "name": "Poets and Pancakes",
           "number": 6,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Asokamitran and Gemini Studios",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "The make-up department",
+              "difficulty": null,
+              "subtopics": [
+                "Pancake and 'fiery misery'",
+                "National integration in the department",
+                "Hierarchy of the make-up men"
+              ]
+            },
+            {
+              "id": "t-3",
+              "name": "The 'office boy' and his frustration",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Kothamangalam Subbu: the No. 2 at Gemini Studios",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "The legal adviser and the Story Department",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "Poets, khadi and the attitude to Communism",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "The visit of the Moral Re-Armament army",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8",
+              "name": "The English visitor: Stephen Spender and the mystery solved",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9",
+              "name": "Humour and satire in the author's style",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-07-the-interview",
           "name": "The Interview",
           "number": 7,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Christopher Silvester and The Penguin Book of Interviews",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Part I: views on the interview",
+              "difficulty": null,
+              "subtopics": [
+                "The interview as a source of truth and an art",
+                "The interview as an intrusion: Naipaul, Lewis Carroll, Kipling, Wells and Bellow",
+                "The interviewer's power and influence"
+              ]
+            },
+            {
+              "id": "t-3",
+              "name": "Part II: Umberto Eco interviewed by Mukund Padmanabhan",
+              "difficulty": null,
+              "subtopics": [
+                "Using empty spaces: interstices",
+                "Narrative style of his scholarly writing",
+                "'A professor who writes novels on Sundays'",
+                "The success of The Name of the Rose"
+              ]
+            },
+            {
+              "id": "t-4",
+              "name": "Umberto Eco's personality and range of work",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-08-going-places",
           "name": "Going Places",
           "number": 8,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "A. R. Barton and the theme of adolescent fantasising",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Sophie's dreams and Jansie's practical view",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Sophie's family and home",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Sophie and her brother Geoff",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "The story of meeting Danny Casey",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "The family's response: disbelief and doubt",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "Watching United and the secret reaching Jansie",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8",
+              "name": "The wait by the canal: hope, doubt and sadness",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9",
+              "name": "Themes: hero worship, fantasy and reality",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-09-my-mother-at-sixty-six",
           "name": "My Mother at Sixty-Six",
           "number": 9,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Kamala Das: about the poet",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "The drive to Cochin and the mother's ashen face",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Contrast: sprinting trees and merry children",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "At the airport: 'pale as a late winter's moon'",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "The familiar ache and childhood's fear",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "The parting words and smile",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "Poetic devices and the single-sentence form",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-10-keeping-quiet",
           "name": "Keeping Quiet",
           "number": 10,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Pablo Neruda: about the poet",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Counting to twelve and keeping still",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "An exotic moment of togetherness",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Fishermen, salt gatherer and those who prepare wars",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Stillness is not total inactivity",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "The sadness of never understanding ourselves",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "The Earth as teacher: life under apparent stillness",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8",
+              "name": "Poetic devices and symbols",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-11-a-thing-of-beauty",
           "name": "A Thing of Beauty",
           "number": 11,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "John Keats and Endymion",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "'A thing of beauty is a joy forever'",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "The flowery band that binds us to the earth",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Causes of gloom and suffering",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Things of beauty in nature",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "Grandeur of the mighty dead and lovely tales",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "The endless fountain of immortal drink",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8",
+              "name": "Poetic devices and rhyme scheme",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-12-a-roadside-stand",
           "name": "A Roadside Stand",
           "number": 12,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Robert Frost: about the poet",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "The roadside stand and its plea for city money",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "The polished traffic: indifference and complaints",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "False promises and 'greedy good-doers'",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "The childish longing in vain",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "The cars that stop for other reasons",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "The poet's pain and change of mind",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8",
+              "name": "Poetic devices, tone and rhyme",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-13-aunt-jennifer-s-tigers",
           "name": "Aunt Jennifer’s Tigers",
           "number": 13,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Adrienne Rich: about the poet",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "The tigers on the screen: bright, fearless, chivalric",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Aunt Jennifer's fingers and the weight of Uncle's wedding band",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "After her death: ringed with ordeals, tigers still prancing",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Contrast between Aunt Jennifer and her tigers",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "Theme: the constraints of married life",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "Symbols and poetic devices",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-14-the-third-level",
           "name": "The Third Level",
           "number": 14,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Charley's claim and the psychiatrist's explanation",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Stamp collecting as a refuge from reality",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Finding the third level at Grand Central Station",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "The world of 1894 on the third level",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Trying to buy tickets to Galesburg",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "The search and Sam's disappearance",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "The first-day cover and Sam's letter",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8",
+              "name": "Themes: escape from modern life; fantasy and reality",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-15-the-tiger-king",
           "name": "The Tiger King",
           "number": 15,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "The Maharaja of Pratibandapuram and his titles",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "The astrologers' prediction and the talking infant",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "The vow to kill a hundred tigers",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "The ban on tiger hunting and the British officer",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Marriage for the sake of tigers",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "The hundredth tiger and the dewan's trick",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "The wooden tiger and the Maharaja's death",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8",
+              "name": "Satire, dramatic irony and the theme of cruelty to animals",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-16-journey-to-the-end-of-the-earth",
           "name": "Journey to the End of the Earth",
           "number": 16,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "The voyage on the Akademik Shokalskiy to Antarctica",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Part of history",
+              "difficulty": null,
+              "subtopics": [
+                "Gondwana and the separation of landmasses",
+                "Formation of the Himalayas and the Drake Passage",
+                "Scale, silence and light in Antarctica"
+              ]
+            },
+            {
+              "id": "t-3",
+              "name": "Human impact",
+              "difficulty": null,
+              "subtopics": [
+                "Population, fossil fuels and climate change",
+                "Carbon records in ice-cores",
+                "Students on Ice and Geoff Green",
+                "Phytoplankton and the ozone layer"
+              ]
+            },
+            {
+              "id": "t-4",
+              "name": "Walk on the ocean",
+              "difficulty": null,
+              "subtopics": [
+                "Walking on the ice near Tadpole Island",
+                "Everything does indeed connect"
+              ]
+            },
+            {
+              "id": "t-5",
+              "name": "Message: small changes and the future of the planet",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-17-the-enemy",
           "name": "The Enemy",
           "number": 17,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Dr Sadao Hoki, Hana and their background",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "The wounded American washed ashore",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Dilemma: doctor's duty or loyalty to the country",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "The operation and Hana's help",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "The servants' resistance and departure",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "The old General and the plan of the assassins",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "Sadao helps the prisoner escape",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8",
+              "name": "The General's forgotten promise and Sadao's reflection",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9",
+              "name": "Themes: humanity above war and prejudice",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-18-on-the-face-of-it",
           "name": "On the Face of It",
           "number": 18,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "The meeting in Mr Lamb's garden",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Derry: burned face, bitterness and withdrawal",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Mr Lamb: tin leg, open gate and love of life",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Mr Lamb's view of difference, beauty and people",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "The man who locked himself in a room",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "Derry and his mother (Scene Two)",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "Derry's return and Mr Lamb's fall (Scene Three)",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8",
+              "name": "Themes: disability, alienation, loneliness and friendship",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-19-memories-of-childhood",
           "name": "Memories of Childhood",
           "number": 19,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Zitkala-Sa and Bama: about the authors",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "The Cutting of My Long Hair",
+              "difficulty": null,
+              "subtopics": [
+                "First day at the school: bells, noise and strange clothes",
+                "Eating by formula",
+                "Judewin's warning and the meaning of short hair",
+                "Hiding, resistance and the cutting of the hair",
+                "Loss of spirit and dignity"
+              ]
+            },
+            {
+              "id": "t-3",
+              "name": "We Too are Human Beings",
+              "difficulty": null,
+              "subtopics": [
+                "The long walk home from school",
+                "The elder carrying the packet by its string",
+                "Annan explains untouchability",
+                "Bama's anger at the injustice",
+                "Annan's advice: study and make progress"
+              ]
+            },
+            {
+              "id": "t-4",
+              "name": "Common theme: discrimination and resistance from childhood",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "name": "Reading",
+      "chapters": [
+        {
+          "id": "reading-01-unseen-passage",
+          "name": "Unseen Passage (Factual, Descriptive or Literary)",
+          "number": 20,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Factual passage",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Descriptive passage",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Literary passage",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Skills assessed",
+              "difficulty": null,
+              "subtopics": [
+                "Comprehension",
+                "Interpretation",
+                "Analysis",
+                "Inference",
+                "Vocabulary through inference"
+              ]
+            },
+            {
+              "id": "t-5",
+              "name": "Question types: Multiple Choice, Objective Type and Short Answer Type Questions",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "reading-02-case-based-passage",
+          "name": "Unseen Case-Based Factual Passage",
+          "number": 21,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Verbal/visual inputs",
+              "difficulty": null,
+              "subtopics": [
+                "Statistical data",
+                "Charts"
+              ]
+            },
+            {
+              "id": "t-2",
+              "name": "Skills assessed",
+              "difficulty": null,
+              "subtopics": [
+                "Comprehension",
+                "Interpretation",
+                "Analysis",
+                "Inference",
+                "Evaluation"
+              ]
+            },
+            {
+              "id": "t-3",
+              "name": "Question types: Multiple Choice, Objective Type and Short Answer Type Questions",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "writing",
+      "name": "Writing",
+      "chapters": [
+        {
+          "id": "writing-01-notice",
+          "name": "Notice",
+          "number": 22,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Purpose of a notice",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Format",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Content",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Accuracy of spelling and grammar",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Length: up to 50 words",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "writing-02-invitation-and-reply",
+          "name": "Formal/Informal Invitation and Reply",
+          "number": 23,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Formal invitation",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Informal invitation",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Reply to an invitation: acceptance and refusal",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Format",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Content",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "Accuracy of spelling and grammar",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "Length: up to 50 words",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "writing-03-letters",
+          "name": "Letters based on Verbal/Visual Input",
+          "number": 24,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Application for a job with bio data or resume",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Letters to the editor",
+              "difficulty": null,
+              "subtopics": [
+                "Giving suggestions or opinion on issues of public interest"
+              ]
+            },
+            {
+              "id": "t-3",
+              "name": "Format",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Organisation of ideas",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Content",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "Accuracy of spelling and grammar",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "Length: 120-150 words",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "writing-04-article-report-writing",
+          "name": "Article/Report Writing",
+          "number": 25,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Article writing",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Report writing",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Descriptive and analytical style",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Format",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Organisation of ideas",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "Content",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "Accuracy of spelling and grammar",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8",
+              "name": "Length: 120-150 words",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "topics_complete": true
 }

@@ -14,93 +14,1036 @@
           "id": "ch-01-the-end-of-bipolarity",
           "name": "The End of Bipolarity",
           "number": 1,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1-0",
+              "name": "Introduction: The fall of the Berlin Wall",
+              "difficulty": null,
+              "subtopics": [
+                "End of the ‘second world’",
+                "Post-communist regimes"
+              ]
+            },
+            {
+              "id": "t-1-1",
+              "name": "What was the Soviet System?",
+              "difficulty": null,
+              "subtopics": [
+                "Socialist state and planned economy",
+                "The second world and the Warsaw Pact",
+                "Bureaucratic and authoritarian system under one-party rule"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "Gorbachev and the Disintegration",
+              "difficulty": null,
+              "subtopics": [
+                "Gorbachev’s reforms",
+                "The coup of 1991",
+                "Formation of the Commonwealth of Independent States (CIS)"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "Why did the Soviet Union Disintegrate?",
+              "difficulty": null,
+              "subtopics": [
+                "Economic stagnation",
+                "Effects of Gorbachev’s reforms",
+                "Rise of nationalism"
+              ]
+            },
+            {
+              "id": "t-1-4",
+              "name": "Consequences of Disintegration",
+              "difficulty": null,
+              "subtopics": [
+                "End of Cold War confrontations",
+                "Change in power relations in world politics",
+                "Emergence of new countries"
+              ]
+            },
+            {
+              "id": "t-1-5",
+              "name": "Shock Therapy in Post-Communist Regimes",
+              "difficulty": null,
+              "subtopics": [
+                "Shift to a capitalist economy",
+                "Free trade and foreign investment"
+              ]
+            },
+            {
+              "id": "t-1-6",
+              "name": "Consequences of Shock Therapy",
+              "difficulty": null,
+              "subtopics": [
+                "Collapse of industry and the ruble",
+                "End of the old system of social welfare",
+                "Weak democratic institutions",
+                "Revival of the economies"
+              ]
+            },
+            {
+              "id": "t-1-7",
+              "name": "Tensions and Conflicts",
+              "difficulty": null,
+              "subtopics": [
+                "Russia: Chechnya and Dagestan",
+                "Central Asia",
+                "Balkan states: break-up of Yugoslavia"
+              ]
+            },
+            {
+              "id": "t-1-8",
+              "name": "India and Post-Communist Countries",
+              "difficulty": null,
+              "subtopics": [
+                "Multipolar world order",
+                "Bilateral agreements between India and Russia",
+                "India and the USSR"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-02-contemporary-centres-of-power",
           "name": "Contemporary Centres of Power",
           "number": 2,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-2-0",
+              "name": "Introduction: Alternative centres of power",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-1",
+              "name": "European Union",
+              "difficulty": null,
+              "subtopics": [
+                "Marshall Plan and the OEEC",
+                "Formation of the European Union in 1992",
+                "Economic, political and military influence",
+                "Limits on its foreign policy"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "Association of South East Asian Nations (ASEAN)",
+              "difficulty": null,
+              "subtopics": [
+                "Bangkok Declaration and the ASEAN Way",
+                "The ASEAN Community",
+                "ASEAN Regional Forum",
+                "India and ASEAN"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "The Rise of the Chinese Economy",
+              "difficulty": null,
+              "subtopics": [
+                "From the Soviet model to economic reforms",
+                "The open door policy",
+                "Special Economic Zones",
+                "Uneven benefits of the reforms"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "India – China Relations",
+              "difficulty": null,
+              "subtopics": [
+                "The conflict of 1962",
+                "Improvement in relations and trade",
+                "Recent tensions"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "Japan",
+              "difficulty": null,
+              "subtopics": [
+                "High-technology economy",
+                "Membership of the OECD and the G-7",
+                "Article 9 of the Constitution and military expenditure"
+              ]
+            },
+            {
+              "id": "t-2-6",
+              "name": "South Korea",
+              "difficulty": null,
+              "subtopics": [
+                "Division of the Korean peninsula",
+                "“Miracle on the Han River”",
+                "Factors behind its high human development"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-03-contemporary-south-asia",
           "name": "Contemporary South Asia",
           "number": 3,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-3-0",
+              "name": "Introduction: Conflict and cooperation in South Asia",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-1",
+              "name": "What is South Asia?",
+              "difficulty": null,
+              "subtopics": [
+                "Countries of the region",
+                "Mixed record of democracy"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "The Military and Democracy in Pakistan",
+              "difficulty": null,
+              "subtopics": [
+                "Periods of military rule",
+                "Factors behind the failure to build a stable democracy"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Democracy in Bangladesh",
+              "difficulty": null,
+              "subtopics": [
+                "Struggle for independence from Pakistan",
+                "Military rule and the return of democracy"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "Monarchy and Democracy in Nepal",
+              "difficulty": null,
+              "subtopics": [
+                "The Maoist movement",
+                "The movement of 2006 and the end of monarchy"
+              ]
+            },
+            {
+              "id": "t-3-5",
+              "name": "Ethnic Conflict and Democracy in Sri Lanka",
+              "difficulty": null,
+              "subtopics": [
+                "Sinhala nationalism and the LTTE",
+                "The Indian Peace Keeping Force"
+              ]
+            },
+            {
+              "id": "t-3-6",
+              "name": "India-Pakistan Conflicts",
+              "difficulty": null,
+              "subtopics": [
+                "The Kashmir dispute",
+                "Strategic and nuclear issues",
+                "Sharing of river waters"
+              ]
+            },
+            {
+              "id": "t-3-7",
+              "name": "India and its Other Neighbours",
+              "difficulty": null,
+              "subtopics": [
+                "India and Bangladesh",
+                "India and Nepal",
+                "India and Sri Lanka",
+                "India, Bhutan and the Maldives"
+              ]
+            },
+            {
+              "id": "t-3-8",
+              "name": "Peace and Cooperation",
+              "difficulty": null,
+              "subtopics": [
+                "SAARC and SAFTA",
+                "Peace efforts between India and Pakistan",
+                "Role of China and the United States"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-04-international-organizations",
           "name": "International Organizations",
           "number": 4,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-4-0",
+              "name": "Introduction: The UN in a changing world",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-1",
+              "name": "Why International Organisations?",
+              "difficulty": null,
+              "subtopics": [
+                "Need for international organisations"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "Evolution of the UN",
+              "difficulty": null,
+              "subtopics": [
+                "The League of Nations",
+                "Founding of the UN in 1945",
+                "Structures and agencies of the UN"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "Reform of the UN after the Cold War",
+              "difficulty": null,
+              "subtopics": [
+                "Two basic kinds of reforms",
+                "Lack of consensus on the nature of reform"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Reform of Structures and Processes",
+              "difficulty": null,
+              "subtopics": [
+                "Criteria for new members of the Security Council",
+                "Permanent and non-permanent members",
+                "The veto power"
+              ]
+            },
+            {
+              "id": "t-4-5",
+              "name": "Jurisdiction of the UN",
+              "difficulty": null,
+              "subtopics": [
+                "Peacebuilding Commission",
+                "Human Rights Council",
+                "Democracy Fund",
+                "Millennium Development Goals"
+              ]
+            },
+            {
+              "id": "t-4-6",
+              "name": "India and the UN Reforms",
+              "difficulty": null,
+              "subtopics": [
+                "India’s case for permanent membership of the Security Council"
+              ]
+            },
+            {
+              "id": "t-4-7",
+              "name": "The UN in a Unipolar World",
+              "difficulty": null,
+              "subtopics": [
+                "The UN and US power"
+              ]
+            },
+            {
+              "id": "t-4-c1",
+              "name": "Principal Organs of UN",
+              "difficulty": null,
+              "subtopics": [
+                "General Assembly",
+                "Security Council",
+                "Secretariat and the Secretary-General",
+                "Economic and Social Council",
+                "International Court of Justice"
+              ]
+            },
+            {
+              "id": "t-4-c2",
+              "name": "Key Agencies: IMF, World Bank, WTO, ILO, IAEA",
+              "difficulty": null,
+              "subtopics": [
+                "IMF",
+                "World Bank",
+                "WTO",
+                "ILO",
+                "IAEA"
+              ]
+            },
+            {
+              "id": "t-4-c3",
+              "name": "NGO: Amnesty International, Human Rights Watch",
+              "difficulty": null,
+              "subtopics": [
+                "Amnesty International",
+                "Human Rights Watch"
+              ]
+            },
+            {
+              "id": "t-4-c4",
+              "name": "Implications and Future of International Organisations",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-05-security-in-the-contemporary-world",
           "name": "Security in the Contemporary World",
           "number": 5,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-5-0",
+              "name": "Introduction: Traditional and non-traditional security",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-1",
+              "name": "What is Security?",
+              "difficulty": null,
+              "subtopics": [
+                "Threats to core values"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Traditional Notions: External",
+              "difficulty": null,
+              "subtopics": [
+                "Deterrence and defence",
+                "Balance of power",
+                "Alliance building"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "Traditional Notions: Internal",
+              "difficulty": null,
+              "subtopics": [
+                "Security during the Cold War",
+                "Threats faced by newly-independent countries"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "Traditional Security and Cooperation",
+              "difficulty": null,
+              "subtopics": [
+                "Limits on war",
+                "Disarmament",
+                "Arms control",
+                "Confidence building"
+              ]
+            },
+            {
+              "id": "t-5-5",
+              "name": "Non-Traditional Notions",
+              "difficulty": null,
+              "subtopics": [
+                "Human security",
+                "Global security"
+              ]
+            },
+            {
+              "id": "t-5-6",
+              "name": "New Sources of Threats",
+              "difficulty": null,
+              "subtopics": [
+                "Terrorism",
+                "Human rights",
+                "Global poverty",
+                "Migration",
+                "Health epidemics"
+              ]
+            },
+            {
+              "id": "t-5-7",
+              "name": "Cooperative Security",
+              "difficulty": null,
+              "subtopics": [
+                "Role of international organisations and NGOs",
+                "Use of force with international approval"
+              ]
+            },
+            {
+              "id": "t-5-8",
+              "name": "India’s Security Strategy",
+              "difficulty": null,
+              "subtopics": [
+                "Strengthening military capabilities",
+                "Strengthening international norms and institutions",
+                "Meeting internal security challenges",
+                "Developing its economy"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-06-environment-and-natural-resources",
           "name": "Environment and Natural Resources",
           "number": 6,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-6-0",
+              "name": "Introduction: Environment and resources in world politics",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-1",
+              "name": "Environmental Concerns in Global Politics",
+              "difficulty": null,
+              "subtopics": [
+                "Limits to Growth and the UNEP",
+                "Earth Summit, 1992",
+                "Agenda 21"
+              ]
+            },
+            {
+              "id": "t-6-2",
+              "name": "The Protection of Global Commons",
+              "difficulty": null,
+              "subtopics": [
+                "Antarctica",
+                "The ozone hole",
+                "Outer space"
+              ]
+            },
+            {
+              "id": "t-6-3",
+              "name": "Common but Differentiated Responsibilities",
+              "difficulty": null,
+              "subtopics": [
+                "Rio Declaration",
+                "UNFCCC and the Kyoto Protocol"
+              ]
+            },
+            {
+              "id": "t-6-4",
+              "name": "Common Property Resources",
+              "difficulty": null,
+              "subtopics": [
+                "Rights and duties of the group",
+                "Sacred groves in India"
+              ]
+            },
+            {
+              "id": "t-6-5",
+              "name": "India’s Stand on Environmental Issues",
+              "difficulty": null,
+              "subtopics": [
+                "India and the Kyoto Protocol",
+                "Efforts on energy and the environment"
+              ]
+            },
+            {
+              "id": "t-6-6",
+              "name": "Environmental Movements: One or Many?",
+              "difficulty": null,
+              "subtopics": [
+                "Forest movements",
+                "Movements against the mineral industry",
+                "Movements against mega-dams"
+              ]
+            },
+            {
+              "id": "t-6-7",
+              "name": "Resource Geopolitics",
+              "difficulty": null,
+              "subtopics": [
+                "Oil",
+                "Water"
+              ]
+            },
+            {
+              "id": "t-6-8",
+              "name": "The Indigenous Peoples and Their Rights",
+              "difficulty": null,
+              "subtopics": [
+                "Who are indigenous people",
+                "Demand for land and rights"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-07-globalisation",
           "name": "Globalisation",
           "number": 7,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-7-0",
+              "name": "Introduction: Globalisation",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-1",
+              "name": "The Concept of Globalisation",
+              "difficulty": null,
+              "subtopics": [
+                "Flows of ideas, capital, commodities and people",
+                "Worldwide interconnectedness",
+                "Political, economic and cultural dimensions"
+              ]
+            },
+            {
+              "id": "t-7-2",
+              "name": "Causes of Globalisation",
+              "difficulty": null,
+              "subtopics": [
+                "Role of technology",
+                "Recognition of interconnections"
+              ]
+            },
+            {
+              "id": "t-7-3",
+              "name": "Political Consequences",
+              "difficulty": null,
+              "subtopics": [
+                "Erosion of state capacity",
+                "Continuing primacy of the state",
+                "New technologies and state capacity"
+              ]
+            },
+            {
+              "id": "t-7-4",
+              "name": "Economic Consequences",
+              "difficulty": null,
+              "subtopics": [
+                "Greater trade and flow of capital",
+                "Movement of people",
+                "Social safety nets",
+                "Arguments for and against economic globalisation"
+              ]
+            },
+            {
+              "id": "t-7-5",
+              "name": "Cultural Consequences",
+              "difficulty": null,
+              "subtopics": [
+                "Cultural homogenisation",
+                "Cultural heterogenisation"
+              ]
+            },
+            {
+              "id": "t-7-6",
+              "name": "India and Globalisation",
+              "difficulty": null,
+              "subtopics": [
+                "Colonial trade and protectionism",
+                "Economic reforms of 1991"
+              ]
+            },
+            {
+              "id": "t-7-7",
+              "name": "Resistance to Globalisation",
+              "difficulty": null,
+              "subtopics": [
+                "Criticism from the left and the right",
+                "Seattle protests of 1999",
+                "World Social Forum"
+              ]
+            },
+            {
+              "id": "t-7-8",
+              "name": "India and Resistance to Globalisation",
+              "difficulty": null,
+              "subtopics": [
+                "Left protests and the Indian Social Forum",
+                "Trade unions and farmers",
+                "Resistance from the political right"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-08-challenges-of-nation-building",
           "name": "Challenges of Nation Building",
           "number": 8,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "Challenges for the New Nation-State",
+              "difficulty": null,
+              "subtopics": [
+                "Three challenges"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "Partition: Displacement and Rehabilitation",
+              "difficulty": null,
+              "subtopics": [
+                "Process of partition",
+                "Consequences of partition"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "Mahatma Gandhi’s Sacrifice",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-4",
+              "name": "Integration of Princely States",
+              "difficulty": null,
+              "subtopics": [
+                "The problem",
+                "Government’s approach",
+                "Hyderabad",
+                "Manipur"
+              ]
+            },
+            {
+              "id": "t-1-5",
+              "name": "Reorganisation of States",
+              "difficulty": null,
+              "subtopics": [
+                "Creation of new states"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-09-era-of-one-party-dominance",
           "name": "Era of One-Party Dominance",
           "number": 9,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-2-1",
+              "name": "Challenge of Building Democracy",
+              "difficulty": null,
+              "subtopics": [
+                "Election Commission and the first general election",
+                "Universal adult franchise",
+                "Changing methods of voting"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "Congress Dominance in the First Three General Elections",
+              "difficulty": null,
+              "subtopics": [
+                "Communist victory in Kerala"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "Nature of Congress Dominance",
+              "difficulty": null,
+              "subtopics": [
+                "Congress as social and ideological coalition",
+                "Tolerance and management of factions"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Emergence of Opposition Parties",
+              "difficulty": null,
+              "subtopics": [
+                "Socialist Party",
+                "Communist Party of India",
+                "Bharatiya Jana Sangh"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-10-politics-of-planned-development",
           "name": "Politics of Planned Development",
           "number": 10,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-3-0",
+              "name": "Introduction: The case of the POSCO steel plant in Orissa",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-1",
+              "name": "Political Contestation",
+              "difficulty": null,
+              "subtopics": [
+                "Ideas of development",
+                "Planning",
+                "Planning Commission",
+                "Niti Aayog"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "The Early Initiatives",
+              "difficulty": null,
+              "subtopics": [
+                "The First Five Year Plan",
+                "Rapid Industrialisation"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-11-india-s-external-relations",
           "name": "India’s External Relations",
           "number": 11,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-4-1",
+              "name": "International Context",
+              "difficulty": null,
+              "subtopics": [
+                "The Constitutional principles"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "The Policy of Non-Alignment",
+              "difficulty": null,
+              "subtopics": [
+                "Nehru’s role",
+                "Distance from two camps",
+                "Afro-Asian unity"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "Peace and Conflict with China",
+              "difficulty": null,
+              "subtopics": [
+                "Tibet",
+                "The Chinese invasion, 1962",
+                "Sino-Indian relations since 1962"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Wars and Peace with Pakistan",
+              "difficulty": null,
+              "subtopics": [
+                "Bangladesh war, 1971",
+                "Kargil Confrontation"
+              ]
+            },
+            {
+              "id": "t-4-5",
+              "name": "India’s Nuclear Policy",
+              "difficulty": null,
+              "subtopics": [
+                "India’s Nuclear Programme",
+                "Shifting alliances in world politics"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-12-challenges-to-and-restoration-of-the-congress-system",
           "name": "Challenges to and Restoration of the Congress System",
           "number": 12,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-5-1",
+              "name": "Challenge of Political Succession",
+              "difficulty": null,
+              "subtopics": [
+                "From Nehru to Shastri",
+                "From Shastri to Indira Gandhi"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Fourth General Elections, 1967",
+              "difficulty": null,
+              "subtopics": [
+                "Context of the elections",
+                "Non-Congressism",
+                "Electoral verdict",
+                "Coalitions",
+                "Defection"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "Split in the Congress",
+              "difficulty": null,
+              "subtopics": [
+                "Indira vs. the ‘Syndicate’",
+                "Presidential election, 1969",
+                "Abolition of Privy Purse"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "The 1971 Election and Restoration of Congress",
+              "difficulty": null,
+              "subtopics": [
+                "The contest",
+                "The outcome and after",
+                "Restoration?"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-13-the-crisis-of-democratic-order",
           "name": "The Crisis of Democratic Order",
           "number": 13,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-6-1",
+              "name": "Background to Emergency",
+              "difficulty": null,
+              "subtopics": [
+                "Economic context",
+                "Gujarat and Bihar movements",
+                "Railway Strike of 1974",
+                "Conflict with Judiciary"
+              ]
+            },
+            {
+              "id": "t-6-2",
+              "name": "Declaration of Emergency",
+              "difficulty": null,
+              "subtopics": [
+                "Crisis and response",
+                "Consequences"
+              ]
+            },
+            {
+              "id": "t-6-3",
+              "name": "Lessons of the Emergency",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-4",
+              "name": "Politics after Emergency",
+              "difficulty": null,
+              "subtopics": [
+                "Lok Sabha Elections, 1977",
+                "Janata Government",
+                "Legacy"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-14-regional-aspirations",
           "name": "Regional Aspirations",
           "number": 14,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-7-1",
+              "name": "Region and the Nation",
+              "difficulty": null,
+              "subtopics": [
+                "Indian approach",
+                "Areas of tension",
+                "Dravidian movement"
+              ]
+            },
+            {
+              "id": "t-7-2",
+              "name": "Jammu and Kashmir",
+              "difficulty": null,
+              "subtopics": [
+                "Roots of the Problem",
+                "External and internal disputes",
+                "Politics since 1948",
+                "Insurgency and After",
+                "2002 and Beyond"
+              ]
+            },
+            {
+              "id": "t-7-3",
+              "name": "Punjab",
+              "difficulty": null,
+              "subtopics": [
+                "Political context",
+                "Cycle of violence",
+                "Road to peace"
+              ]
+            },
+            {
+              "id": "t-7-4",
+              "name": "The North-East",
+              "difficulty": null,
+              "subtopics": [
+                "Demands for autonomy",
+                "Secessionist movements",
+                "Movements against outsiders"
+              ]
+            },
+            {
+              "id": "t-7-5",
+              "name": "Accommodation and National Integration",
+              "difficulty": null,
+              "subtopics": [
+                "Lessons from regional aspirations",
+                "Sikkim’s merger",
+                "Goa’s liberation"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-15-recent-developments-in-indian-politics",
           "name": "Recent Developments in Indian Politics",
           "number": 15,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-8-1",
+              "name": "Context of the 1990s",
+              "difficulty": null,
+              "subtopics": [
+                "Defeat of the Congress in 1989",
+                "The ‘Mandal issue’",
+                "New economic reforms",
+                "The Ram Janmabhoomi dispute",
+                "Assassination of Rajiv Gandhi"
+              ]
+            },
+            {
+              "id": "t-8-2",
+              "name": "Era of Coalitions",
+              "difficulty": null,
+              "subtopics": [
+                "Decline of Congress",
+                "Alliance politics"
+              ]
+            },
+            {
+              "id": "t-8-3",
+              "name": "Political Rise of Other Backward Classes",
+              "difficulty": null,
+              "subtopics": [
+                "‘Mandal’ implemented",
+                "Political fallouts"
+              ]
+            },
+            {
+              "id": "t-8-4",
+              "name": "Communalism, Secularism, Democracy",
+              "difficulty": null,
+              "subtopics": [
+                "Ayodhya Issue",
+                "From Legal Proceedings to Amicable Acceptance"
+              ]
+            },
+            {
+              "id": "t-8-5",
+              "name": "Emergence of a New Consensus",
+              "difficulty": null,
+              "subtopics": [
+                "Lok Sabha Elections (2004-2019)",
+                "Growing consensus"
+              ]
+            }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "topics_complete": true
 }

@@ -18,19 +18,48 @@
           "number": 1,
           "topics": [
             {
+              "id": "t-1-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-2",
+              "name": "Types of Relations",
+              "difficulty": null,
+              "subtopics": [
+                "Empty relation and universal relation",
+                "Reflexive, symmetric and transitive relations",
+                "Equivalence relation"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "Types of Functions",
+              "difficulty": null,
+              "subtopics": [
+                "One-one (injective) functions",
+                "Onto (surjective) functions",
+                "One-one and onto (bijective) functions"
+              ]
+            },
+            {
               "id": "types-of-relations",
               "name": "Types of relations",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "types-of-functions",
               "name": "Types of functions",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "composition-of-functions",
               "name": "Composition of functions",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -40,14 +69,35 @@
           "number": 2,
           "topics": [
             {
+              "id": "t-2-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Restricting domains so that inverses of trigonometric functions exist"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "Basic Concepts",
+              "difficulty": null,
+              "subtopics": [
+                "Domain and range of inverse trigonometric functions",
+                "Principal value branch",
+                "Graphs of inverse trigonometric functions",
+                "Principal value of an inverse trigonometric function"
+              ]
+            },
+            {
               "id": "basic-concepts",
               "name": "Basic Concepts",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "properties-of-inverse-trigonometric-functions",
               "name": "Properties of Inverse Trigonometric Functions",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -57,19 +107,96 @@
           "number": 3,
           "topics": [
             {
+              "id": "t-3-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-2",
+              "name": "Matrix",
+              "difficulty": null,
+              "subtopics": [
+                "Rows, columns and elements of a matrix",
+                "Order of a matrix"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Types of Matrices",
+              "difficulty": null,
+              "subtopics": [
+                "Column matrix",
+                "Row matrix",
+                "Square matrix",
+                "Diagonal matrix",
+                "Scalar matrix",
+                "Identity matrix",
+                "Zero matrix",
+                "Equality of matrices"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "Operations on Matrices",
+              "difficulty": null,
+              "subtopics": [
+                "Addition of matrices",
+                "Multiplication of a matrix by a scalar",
+                "Negative of a matrix",
+                "Difference of matrices",
+                "Properties of matrix addition",
+                "Properties of scalar multiplication of a matrix",
+                "Multiplication of matrices",
+                "Non-commutativity of multiplication of matrices",
+                "Zero matrix as the product of two non zero matrices",
+                "Properties of multiplication of matrices"
+              ]
+            },
+            {
+              "id": "t-3-5",
+              "name": "Transpose of a Matrix",
+              "difficulty": null,
+              "subtopics": [
+                "Properties of transpose of the matrices"
+              ]
+            },
+            {
+              "id": "t-3-6",
+              "name": "Symmetric and Skew Symmetric Matrices",
+              "difficulty": null,
+              "subtopics": [
+                "Symmetric matrix",
+                "Skew symmetric matrix",
+                "Square matrix as the sum of a symmetric and a skew symmetric matrix"
+              ]
+            },
+            {
+              "id": "t-3-7",
+              "name": "Invertible Matrices",
+              "difficulty": null,
+              "subtopics": [
+                "Uniqueness of inverse",
+                "Inverse of the product of two invertible matrices"
+              ]
+            },
+            {
               "id": "types-of-matrices",
               "name": "Types of matrices",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "matrix-operations",
               "name": "Matrix operations",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "inverse-of-a-matrix",
               "name": "Inverse of a matrix",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -79,19 +206,76 @@
           "number": 4,
           "topics": [
             {
+              "id": "t-4-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-2",
+              "name": "Determinant",
+              "difficulty": null,
+              "subtopics": [
+                "Determinant of a matrix of order one",
+                "Determinant of a matrix of order two",
+                "Determinant of a matrix of order 3 × 3"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "Area of a Triangle",
+              "difficulty": null,
+              "subtopics": [
+                "Area of a triangle in the form of a determinant",
+                "Collinear points"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Minors and Cofactors",
+              "difficulty": null,
+              "subtopics": [
+                "Minor of an element",
+                "Cofactor of an element"
+              ]
+            },
+            {
+              "id": "t-4-5",
+              "name": "Adjoint and Inverse of a Matrix",
+              "difficulty": null,
+              "subtopics": [
+                "Adjoint of a matrix",
+                "Singular and non-singular matrices",
+                "Inverse of a matrix using its adjoint"
+              ]
+            },
+            {
+              "id": "t-4-6",
+              "name": "Applications of Determinants and Matrices",
+              "difficulty": null,
+              "subtopics": [
+                "Consistent system",
+                "Inconsistent system",
+                "Solution of system of linear equations using inverse of a matrix"
+              ]
+            },
+            {
               "id": "properties-of-determinants",
               "name": "Properties of determinants",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "minors-and-cofactors",
               "name": "Minors and cofactors",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "solving-linear-equations",
               "name": "Solving linear equations",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -101,24 +285,85 @@
           "number": 5,
           "topics": [
             {
+              "id": "t-5-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-2",
+              "name": "Continuity",
+              "difficulty": null,
+              "subtopics": [
+                "Continuity at a point",
+                "Continuous function",
+                "Algebra of continuous functions"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "Differentiability",
+              "difficulty": null,
+              "subtopics": [
+                "Differentiability and continuity",
+                "Derivatives of composite functions",
+                "Chain rule",
+                "Derivatives of implicit functions",
+                "Derivatives of inverse trigonometric functions"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "Exponential and Logarithmic Functions",
+              "difficulty": null,
+              "subtopics": [
+                "Exponential function",
+                "Logarithmic function",
+                "Properties of log functions",
+                "Derivatives of exponential and logarithmic functions"
+              ]
+            },
+            {
+              "id": "t-5-5",
+              "name": "Logarithmic Differentiation",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-6",
+              "name": "Derivatives of Functions in Parametric Forms",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-7",
+              "name": "Second Order Derivative",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
               "id": "continuity",
               "name": "Continuity",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "differentiability",
               "name": "Differentiability",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "exponential-and-logarithmic-functions",
               "name": "Exponential and Logarithmic Functions",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "logarithmic-differentiation",
               "name": "Logarithmic Differentiation",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -128,19 +373,59 @@
           "number": 6,
           "topics": [
             {
+              "id": "t-6-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-2",
+              "name": "Rate of Change of Quantities",
+              "difficulty": null,
+              "subtopics": [
+                "Rate of change of one quantity with respect to another",
+                "Rate of change using the Chain Rule"
+              ]
+            },
+            {
+              "id": "t-6-3",
+              "name": "Increasing and Decreasing Functions",
+              "difficulty": null,
+              "subtopics": [
+                "Functions increasing or decreasing on an interval",
+                "First derivative test for increasing and decreasing functions"
+              ]
+            },
+            {
+              "id": "t-6-4",
+              "name": "Maxima and Minima",
+              "difficulty": null,
+              "subtopics": [
+                "Maximum and minimum values of a function",
+                "Local maxima and local minima",
+                "Critical point",
+                "First Derivative Test",
+                "Second Derivative Test",
+                "Maximum and Minimum Values of a Function in a Closed Interval"
+              ]
+            },
+            {
               "id": "rate-of-change-of-quantities",
               "name": "Rate of Change of Quantities",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "increasing-and-decreasing-functions",
               "name": "Increasing and Decreasing Functions",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "maxima-and-minima",
               "name": "Maxima and Minima",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -150,19 +435,107 @@
           "number": 7,
           "topics": [
             {
+              "id": "t-7-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Indefinite and definite integrals"
+              ]
+            },
+            {
+              "id": "t-7-2",
+              "name": "Integration as an Inverse Process of Differentiation",
+              "difficulty": null,
+              "subtopics": [
+                "Anti derivatives and the constant of integration",
+                "Some properties of indefinite integral"
+              ]
+            },
+            {
+              "id": "t-7-3",
+              "name": "Methods of Integration",
+              "difficulty": null,
+              "subtopics": [
+                "Integration by substitution",
+                "Integration using trigonometric identities"
+              ]
+            },
+            {
+              "id": "t-7-4",
+              "name": "Integrals of Some Particular Functions",
+              "difficulty": null,
+              "subtopics": [
+                "Integrals of 1/(x² − a²), 1/(a² − x²) and 1/(x² + a²)",
+                "Integrals of 1/√(x² − a²), 1/√(a² − x²) and 1/√(x² + a²)",
+                "Integrals of 1/(ax² + bx + c) and 1/√(ax² + bx + c)",
+                "Integrals of (px + q)/(ax² + bx + c) and (px + q)/√(ax² + bx + c)"
+              ]
+            },
+            {
+              "id": "t-7-5",
+              "name": "Integration by Partial Fractions",
+              "difficulty": null,
+              "subtopics": [
+                "Proper and improper rational functions",
+                "Partial fraction decomposition"
+              ]
+            },
+            {
+              "id": "t-7-6",
+              "name": "Integration by Parts",
+              "difficulty": null,
+              "subtopics": [
+                "Integral of the type ∫ eˣ [f(x) + f′(x)] dx",
+                "Integrals of some more types"
+              ]
+            },
+            {
+              "id": "t-7-7",
+              "name": "Definite Integral",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-8",
+              "name": "Fundamental Theorem of Calculus",
+              "difficulty": null,
+              "subtopics": [
+                "Area function",
+                "First fundamental theorem of integral calculus",
+                "Second fundamental theorem of integral calculus"
+              ]
+            },
+            {
+              "id": "t-7-9",
+              "name": "Evaluation of Definite Integrals by Substitution",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-10",
+              "name": "Some Properties of Definite Integrals",
+              "difficulty": null,
+              "subtopics": [
+                "Integrals of even and odd functions"
+              ]
+            },
+            {
               "id": "indefinite-integrals",
               "name": "Indefinite integrals",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "definite-integrals",
               "name": "Definite integrals",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "methods-of-integration",
               "name": "Methods of integration",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -172,14 +545,33 @@
           "number": 8,
           "topics": [
             {
+              "id": "t-8-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-2",
+              "name": "Area under Simple Curves",
+              "difficulty": null,
+              "subtopics": [
+                "Area bounded by a curve and the x-axis using vertical strips",
+                "Area bounded by a curve and the y-axis using horizontal strips",
+                "Area enclosed by a circle",
+                "Area enclosed by an ellipse"
+              ]
+            },
+            {
               "id": "introduction",
               "name": "Introduction",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "area-under-simple-curves",
               "name": "Area under Simple Curves",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -189,19 +581,57 @@
           "number": 9,
           "topics": [
             {
+              "id": "t-9-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9-2",
+              "name": "Basic Concepts",
+              "difficulty": null,
+              "subtopics": [
+                "Differential equation",
+                "Order of a differential equation",
+                "Degree of a differential equation"
+              ]
+            },
+            {
+              "id": "t-9-3",
+              "name": "General and Particular Solutions of a Differential Equation",
+              "difficulty": null,
+              "subtopics": [
+                "General solution",
+                "Particular solution"
+              ]
+            },
+            {
+              "id": "t-9-4",
+              "name": "Methods of Solving First Order, First Degree Differential Equations",
+              "difficulty": null,
+              "subtopics": [
+                "Differential equations with variables separable",
+                "Homogeneous differential equations",
+                "Linear differential equations"
+              ]
+            },
+            {
               "id": "order-and-degree",
               "name": "Order and degree",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "separation-of-variables",
               "name": "Separation of variables",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "linear-differential-equations",
               "name": "Linear differential equations",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -211,24 +641,90 @@
           "number": 10,
           "topics": [
             {
+              "id": "t-10-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Scalars and vectors"
+              ]
+            },
+            {
+              "id": "t-10-2",
+              "name": "Some Basic Concepts",
+              "difficulty": null,
+              "subtopics": [
+                "Magnitude and direction of a vector",
+                "Position Vector",
+                "Direction Cosines",
+                "Direction ratios of a vector"
+              ]
+            },
+            {
+              "id": "t-10-3",
+              "name": "Types of Vectors",
+              "difficulty": null,
+              "subtopics": [
+                "Zero Vector",
+                "Unit Vector",
+                "Coinitial Vectors",
+                "Collinear Vectors",
+                "Equal Vectors",
+                "Negative of a Vector"
+              ]
+            },
+            {
+              "id": "t-10-4",
+              "name": "Addition of Vectors",
+              "difficulty": null,
+              "subtopics": [
+                "Triangle law of vector addition",
+                "Parallelogram law of vector addition",
+                "Properties of vector addition"
+              ]
+            },
+            {
+              "id": "t-10-5",
+              "name": "Multiplication of a Vector by a Scalar",
+              "difficulty": null,
+              "subtopics": [
+                "Components of a vector",
+                "Vector joining two points",
+                "Section formula"
+              ]
+            },
+            {
+              "id": "t-10-6",
+              "name": "Product of Two Vectors",
+              "difficulty": null,
+              "subtopics": [
+                "Scalar (or dot) product of two vectors",
+                "Projection of a vector on a line",
+                "Vector (or cross) product of two vectors"
+              ]
+            },
+            {
               "id": "introduction",
               "name": "Introduction",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "some-basic-concepts",
               "name": "Some Basic Concepts",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "types-of-vectors",
               "name": "Types of Vectors",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "addition-of-vectors",
               "name": "Addition of Vectors",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -238,24 +734,69 @@
           "number": 11,
           "topics": [
             {
+              "id": "t-11-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-11-2",
+              "name": "Direction Cosines and Direction Ratios of a Line",
+              "difficulty": null,
+              "subtopics": [
+                "Direction cosines of a line",
+                "Direction ratios of a line",
+                "Direction cosines of a line passing through two points"
+              ]
+            },
+            {
+              "id": "t-11-3",
+              "name": "Equation of a Line in Space",
+              "difficulty": null,
+              "subtopics": [
+                "Equation of a line through a given point and parallel to given vector",
+                "Derivation of cartesian form from vector form"
+              ]
+            },
+            {
+              "id": "t-11-4",
+              "name": "Angle between Two Lines",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-11-5",
+              "name": "Shortest Distance between Two Lines",
+              "difficulty": null,
+              "subtopics": [
+                "Skew lines",
+                "Distance between two skew lines",
+                "Distance between parallel lines"
+              ]
+            },
+            {
               "id": "introduction",
               "name": "Introduction",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "direction-cosines-and-direction-ratios-of-a-line",
               "name": "Direction Cosines and Direction Ratios of a Line",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "equation-of-a-line-in-space",
               "name": "Equation of a Line in Space",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "angle-between-two-lines",
               "name": "Angle between Two Lines",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -265,19 +806,47 @@
           "number": 12,
           "topics": [
             {
+              "id": "t-12-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Optimisation problems"
+              ]
+            },
+            {
+              "id": "t-12-2",
+              "name": "Linear Programming Problem and its Mathematical Formulation",
+              "difficulty": null,
+              "subtopics": [
+                "Mathematical formulation of the problem",
+                "Objective function",
+                "Constraints",
+                "Optimisation problem",
+                "Graphical method of solving linear programming problems",
+                "Feasible region",
+                "Feasible solutions",
+                "Optimal (feasible) solution",
+                "Corner Point Method",
+                "Bounded and unbounded feasible regions"
+              ]
+            },
+            {
               "id": "constraints",
               "name": "Constraints",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "feasible-region",
               "name": "Feasible region",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "optimisation",
               "name": "Optimisation",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -287,23 +856,68 @@
           "number": 13,
           "topics": [
             {
+              "id": "t-13-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-13-2",
+              "name": "Conditional Probability",
+              "difficulty": null,
+              "subtopics": [
+                "Properties of conditional probability"
+              ]
+            },
+            {
+              "id": "t-13-3",
+              "name": "Multiplication Theorem on Probability",
+              "difficulty": null,
+              "subtopics": [
+                "Multiplication rule of probability",
+                "Multiplication rule of probability for more than two events"
+              ]
+            },
+            {
+              "id": "t-13-4",
+              "name": "Independent Events",
+              "difficulty": null,
+              "subtopics": [
+                "Independent and dependent events",
+                "Independent and mutually exclusive events"
+              ]
+            },
+            {
+              "id": "t-13-5",
+              "name": "Bayes' Theorem",
+              "difficulty": null,
+              "subtopics": [
+                "Partition of a sample space",
+                "Theorem of total probability"
+              ]
+            },
+            {
               "id": "sample-space",
               "name": "Sample space",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "events",
               "name": "Events",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "calculating-probability",
               "name": "Calculating probability",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "topics_complete": true
 }

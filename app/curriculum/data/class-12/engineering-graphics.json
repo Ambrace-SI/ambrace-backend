@@ -14,15 +14,210 @@
           "id": "ch-01-isometric-projection-of-solids",
           "name": "Isometric Projection of Solids",
           "number": 1,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Axonometric Projection"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "Isometric Projection",
+              "difficulty": null,
+              "subtopics": [
+                "Isometric Scale",
+                "Positioning of Solid",
+                "Helping Figure",
+                "Steps to Draw the Isometric Projection"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "Drawing of Isometric Projection",
+              "difficulty": null,
+              "subtopics": [
+                "Prisms",
+                "Pyramids",
+                "Cylinder and Cone",
+                "Spheres and Hemispheres"
+              ]
+            },
+            {
+              "id": "t-1-4",
+              "name": "Combination of Two Solids",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-02-machine-drawing",
           "name": "Machine Drawing",
           "number": 2,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-2-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Temporary fasteners",
+                "Permanent fasteners"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "Screw Thread",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-3",
+              "name": "Terms Used in Threads / Screw Threads",
+              "difficulty": null,
+              "subtopics": [
+                "External Thread",
+                "Internal Thread",
+                "Screw Pair",
+                "Parallel and Taper Thread",
+                "Right Hand and Left Hand Threads",
+                "Pitch",
+                "Lead",
+                "Single Start and Multi Start Threads",
+                "Crest",
+                "Root",
+                "Flank",
+                "Thread Angle",
+                "Major Diameter or Outside Diameter",
+                "Minor Diameter or Root Diameter or Core Diameter",
+                "Nominal Diameter",
+                "Form / Profile of Screw Thread"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Standard Profile / Form of Screw Threads",
+              "difficulty": null,
+              "subtopics": [
+                "Triangular or 'V' Thread",
+                "Profile of B.S.W. Thread",
+                "Metric Thread",
+                "Square Thread",
+                "Knuckle Thread"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "Conventional Representation of Threads",
+              "difficulty": null,
+              "subtopics": [
+                "Conventional Representation of External Threads",
+                "Conventional Representation of Internal Threads"
+              ]
+            },
+            {
+              "id": "t-2-6",
+              "name": "Bolts",
+              "difficulty": null,
+              "subtopics": [
+                "Hexagonal Headed Bolt",
+                "Square Headed Bolt"
+              ]
+            },
+            {
+              "id": "t-2-7",
+              "name": "Nuts",
+              "difficulty": null,
+              "subtopics": [
+                "Hexagonal Nut",
+                "Square Nut"
+              ]
+            },
+            {
+              "id": "t-2-8",
+              "name": "Washer",
+              "difficulty": null,
+              "subtopics": [
+                "Plain Washer"
+              ]
+            },
+            {
+              "id": "t-2-9",
+              "name": "Combination of Bolt, Nut and Washer for Assembling Two Parts Together",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-10",
+              "name": "Studs",
+              "difficulty": null,
+              "subtopics": [
+                "Plain stud",
+                "Square-neck stud",
+                "Collar stud"
+              ]
+            },
+            {
+              "id": "t-2-11",
+              "name": "Machine Screws",
+              "difficulty": null,
+              "subtopics": [
+                "Round-head screw",
+                "Cheese head screw",
+                "90° flat counter sunk-head screw",
+                "Hexagonal socket head screw",
+                "Grub-screw"
+              ]
+            },
+            {
+              "id": "t-2-12",
+              "name": "Rivets and Riveted Joints",
+              "difficulty": null,
+              "subtopics": [
+                "Types of Rivets",
+                "Snap head",
+                "Pan head",
+                "Flat head",
+                "60° countersunk flat head"
+              ]
+            },
+            {
+              "id": "t-3",
+              "name": "Bearings",
+              "difficulty": null,
+              "subtopics": [
+                "Journal Bearings",
+                "Open Bearing",
+                "Bush Bearing"
+              ]
+            },
+            {
+              "id": "t-4",
+              "name": "Rod Joints",
+              "difficulty": null,
+              "subtopics": [
+                "Cotter",
+                "Cotter Joint",
+                "Sleeve and Cotter Joint",
+                "Gib and Cotter Joint"
+              ]
+            },
+            {
+              "id": "t-5",
+              "name": "Tie-Rod and Pipe Joints",
+              "difficulty": null,
+              "subtopics": [
+                "Tie-Rod Joint/Turnbuckle",
+                "Pipe-Joints",
+                "Flange Pipe Joint"
+              ]
+            }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "topics_complete": true
 }

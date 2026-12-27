@@ -1,0 +1,202 @@
+{
+  "id": "hindustani-music-melodic-instruments",
+  "name": "Hindustani Music (Melodic Instruments)",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Hindustani Music (Melodic Instruments)",
+      "chapters": [
+        {
+          "id": "ch-01-musical-terms-and-techniques",
+          "name": "Musical Terms and Techniques",
+          "number": 1,
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "Brief study of musical terms",
+              "difficulty": null,
+              "subtopics": [
+                "Gram",
+                "Murchhana",
+                "Alankar",
+                "Alap",
+                "Tana"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "Brief study of playing techniques",
+              "difficulty": null,
+              "subtopics": [
+                "Gamak",
+                "Meend",
+                "Kan",
+                "Krintan",
+                "Zamzama",
+                "Ghaseet",
+                "Sut"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-02-time-theory-of-ragas",
+          "name": "Time Theory of Ragas",
+          "number": 2,
+          "topics": [
+            {
+              "id": "t-2-1",
+              "name": "Historical development of Time Theory of Ragas",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-03-music-texts-and-great-musicians",
+          "name": "Music Texts and Great Musicians",
+          "number": 3,
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "Sangeet Ratnakar",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-2",
+              "name": "Sangeet Parijat",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-3",
+              "name": "Life sketch and Contribution of musicians",
+              "difficulty": null,
+              "subtopics": [
+                "Inayat Khan",
+                "Mushtaq Ali Khan",
+                "Alauddin Khan"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-04-talas-and-tuning-of-the-instrument",
+          "name": "Talas and Tuning of the Instrument",
+          "number": 4,
+          "topics": [
+            {
+              "id": "t-4-1",
+              "name": "Description of Prescribed Talas along with Tala Notation",
+              "difficulty": null,
+              "subtopics": [
+                "Jhaptala",
+                "Rupak",
+                "Thah, Dugun, Tigun and Chaugun"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "Tuning of the Instrument opted for",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-05-study-of-ragas-and-notation",
+          "name": "Study of Ragas and Notation",
+          "number": 5,
+          "topics": [
+            {
+              "id": "t-5-1",
+              "name": "Critical study of Prescribed Ragas",
+              "difficulty": null,
+              "subtopics": [
+                "Bhairav",
+                "Bageshri",
+                "Malkauns"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Recognizing Ragas from phrases of Swaras and elaborating them",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-3",
+              "name": "Writing in Notation the Compositions of Prescribed Ragas",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-06-practical",
+          "name": "Practical",
+          "number": 6,
+          "topics": [
+            {
+              "id": "t-6-1",
+              "name": "Razakhani Gat in prescribed Ragas",
+              "difficulty": null,
+              "subtopics": [
+                "Bhairav",
+                "Bageshri",
+                "Malkauns",
+                "Simple elaborations, Todas and Jhala"
+              ]
+            },
+            {
+              "id": "t-6-2",
+              "name": "Masitkhani Gat in prescribed Ragas with simple elaborations and a few Todas",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-3",
+              "name": "Alaap, Jor, Jhala in any one of the prescribed ragas",
+              "difficulty": null,
+              "subtopics": [
+                "Ability to produce meend of minimum two swaras"
+              ]
+            },
+            {
+              "id": "t-6-4",
+              "name": "One composition in Ektala or in Jhaptala",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-5",
+              "name": "Reciting the Thekas of Jhaptal and Rupak with Dugun",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-6",
+              "name": "Ability to recognize the swaras of the prescribed Ragas",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-7",
+              "name": "Tuning of instrument opted for",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "topics_complete": true
+}

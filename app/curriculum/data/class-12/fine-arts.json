@@ -16,37 +16,596 @@
           "id": "ch-01-the-rajasthani-school-of-miniature-painting",
           "name": "The Rajasthani School of Miniature Painting",
           "number": 1,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-2-c1",
+              "name": "A Brief Introduction to Indian Miniature Schools",
+              "difficulty": null,
+              "subtopics": [
+                "Western Indian School of Painting",
+                "Pala School of Painting",
+                "Rajasthani and Pahari schools",
+                "Mughal and Deccan schools",
+                "Central India"
+              ]
+            },
+            {
+              "id": "t-2-0",
+              "name": "Introduction: The Rajasthani Schools of Painting",
+              "difficulty": null,
+              "subtopics": [
+                "The term 'Rajput Paintings' and Anand Coomaraswamy",
+                "Waslis, pigments and brushes",
+                "Painting as teamwork"
+              ]
+            },
+            {
+              "id": "t-2-1",
+              "name": "Themes of Paintings – An Overview",
+              "difficulty": null,
+              "subtopics": [
+                "Gita Govinda",
+                "Rasamanjari",
+                "Rasikapriya and Kavipriya",
+                "Bihari Satsai",
+                "Ragamala paintings"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "Malwa School of Painting",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-3",
+              "name": "Mewar School of Painting",
+              "difficulty": null,
+              "subtopics": [
+                "Sahibdin and Manohar",
+                "Nathdwara and the pichhwais"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Bundi School of Painting",
+              "difficulty": null,
+              "subtopics": [
+                "Bundi Ragamala",
+                "Baramasa"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "Kota School of Painting",
+              "difficulty": null,
+              "subtopics": [
+                "Hunting scenes"
+              ]
+            },
+            {
+              "id": "t-2-6",
+              "name": "Bikaner School of Painting",
+              "difficulty": null,
+              "subtopics": [
+                "Ustad Ali Raza and Ruknuddin",
+                "The studios called Mandi"
+              ]
+            },
+            {
+              "id": "t-2-7",
+              "name": "Kishangarh School of Painting",
+              "difficulty": null,
+              "subtopics": [
+                "Distinct facial type",
+                "Sawant Singh and Nihal Chand"
+              ]
+            },
+            {
+              "id": "t-2-8",
+              "name": "Jodhpur School of Painting",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-9",
+              "name": "Jaipur School of Painting",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-11",
+              "name": "Maru Ragini",
+              "difficulty": null,
+              "subtopics": [
+                "Painter: Sahibdin",
+                "Sub-school: Mewar"
+              ]
+            },
+            {
+              "id": "t-2-13",
+              "name": "Chaugan Players",
+              "difficulty": null,
+              "subtopics": [
+                "Painter: Dana",
+                "Sub-school: Jodhpur"
+              ]
+            },
+            {
+              "id": "t-2-14",
+              "name": "Krishna Swinging and Radha in Sad Mood",
+              "difficulty": null,
+              "subtopics": [
+                "Painter: Nuruddin",
+                "Sub-school: Bikaner"
+              ]
+            },
+            {
+              "id": "t-2-15",
+              "name": "Bani Thani",
+              "difficulty": null,
+              "subtopics": [
+                "Painter: Nihal Chand",
+                "Sub-school: Kishangarh"
+              ]
+            },
+            {
+              "id": "t-2-16",
+              "name": "Rama Meets Members of His Family at Chitrakut",
+              "difficulty": null,
+              "subtopics": [
+                "Painter: Guman",
+                "Sub-school: Jaipur"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-02-pahari-school-of-miniature-painting",
           "name": "Pahari School of Miniature Painting",
           "number": 2,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-5-0",
+              "name": "Introduction: The Pahari Schools of Painting",
+              "difficulty": null,
+              "subtopics": [
+                "Centres of Pahari painting",
+                "B. N. Goswamy and family as the basis of style"
+              ]
+            },
+            {
+              "id": "t-5-1",
+              "name": "Basohli School",
+              "difficulty": null,
+              "subtopics": [
+                "Kirpal Pal and Devida",
+                "Use of beetle wings and primary colours",
+                "Rasamanjari",
+                "Shangri Ramayana"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Guler School",
+              "difficulty": null,
+              "subtopics": [
+                "Pandit Seu, Manak and Nainsukh",
+                "Nainsukh and Balwant Singh of Jasrota"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "Kangra School",
+              "difficulty": null,
+              "subtopics": [
+                "Raja Sansar Chand",
+                "Characteristic features of the Kangra style",
+                "Bhagvata Purana paintings",
+                "Ashta Nayikas",
+                "Baramasa paintings"
+              ]
+            },
+            {
+              "id": "t-5-c1",
+              "name": "Krishna with Gopis",
+              "difficulty": null,
+              "subtopics": [
+                "Painter: Manku",
+                "Sub-school: Basohli"
+              ]
+            },
+            {
+              "id": "t-5-6",
+              "name": "Nanda, Yashoda and Krishna",
+              "difficulty": null,
+              "subtopics": [
+                "Painter: Nainsukh",
+                "Sub-school: Kangra",
+                "Journey to Vrindavan"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-03-the-mughal-school-of-miniature-painting",
           "name": "The Mughal School of Miniature Painting",
           "number": 3,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-3-0",
+              "name": "Introduction: The Mughal School of Miniature Painting",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-1",
+              "name": "Influences on Mughal Painting",
+              "difficulty": null,
+              "subtopics": [
+                "Indigenous, Persian and European influences",
+                "The Mughal atelier"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "Early Mughal Painting",
+              "difficulty": null,
+              "subtopics": [
+                "Babur and Baburnama",
+                "Humayun and Nigaar Khana",
+                "Akbar, Hamza Nama and Razm Nama",
+                "Jahangir, naturalism and the Muraqqas",
+                "Shah Jahan and Padshahnama",
+                "Dara Shikoh and Aurangzeb"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Later Mughal Painting",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-4",
+              "name": "Process of Mughal Painting",
+              "difficulty": null,
+              "subtopics": [
+                "Tarh, chiharanama and rangamizi"
+              ]
+            },
+            {
+              "id": "t-3-5",
+              "name": "Colours and Technique of Mughal Painting",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-7",
+              "name": "Krishna Lifts Mount Govardhan",
+              "difficulty": null,
+              "subtopics": [
+                "Painter: Miskin",
+                "Harivamsa Purana"
+              ]
+            },
+            {
+              "id": "t-3-8",
+              "name": "Falcon on a Bird Rest",
+              "difficulty": null,
+              "subtopics": [
+                "Painter: Ustad Mansur"
+              ]
+            },
+            {
+              "id": "t-3-c1",
+              "name": "Kabir and Raidas",
+              "difficulty": null,
+              "subtopics": [
+                "Painter: Ustad Faquirullah Khan"
+              ]
+            },
+            {
+              "id": "t-3-10",
+              "name": "The Marriage Procession of Dara Shikoh",
+              "difficulty": null,
+              "subtopics": [
+                "Painter: Haji Madni"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-04-deccan-schools-of-miniature-painting",
           "name": "Deccan Schools of Miniature Painting",
           "number": 4,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-4-0",
+              "name": "Introduction: The Deccani Schools of Painting",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-1",
+              "name": "Ahmadnagar School of Painting",
+              "difficulty": null,
+              "subtopics": [
+                "Miniatures of the reign of Hussain Nizam Shah I",
+                "Ragamala paintings",
+                "Male and female costume"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "Bijapur School of Painting",
+              "difficulty": null,
+              "subtopics": [
+                "Nujum al-Ulum",
+                "The Throne of Prosperity",
+                "Yogini"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "Golconda School of Painting",
+              "difficulty": null,
+              "subtopics": [
+                "Diwan of Hafiz miniatures",
+                "Portrait of Muhammad Qutb Shah"
+              ]
+            },
+            {
+              "id": "t-4-8",
+              "name": "Hazrat Nizamuddin Auliya and Amir Khusrau",
+              "difficulty": null,
+              "subtopics": [
+                "Sub-school: Hyderabad"
+              ]
+            },
+            {
+              "id": "t-4-9",
+              "name": "Chand Bibi Playing Polo",
+              "difficulty": null,
+              "subtopics": [
+                "Sub-school: Golconda",
+                "Chaugan"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-05-the-bengal-school-of-painting",
           "name": "The Bengal School of Painting",
           "number": 5,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-6-c1",
+              "name": "National Flag of India",
+              "difficulty": null,
+              "subtopics": [
+                "Symbolic significance of its forms and the colours"
+              ]
+            },
+            {
+              "id": "t-6-c2",
+              "name": "Contribution of Indian artists in the struggle for National Freedom Movement",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-1",
+              "name": "Company Painting",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-2",
+              "name": "Raja Ravi Varma",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-3",
+              "name": "The Bengal School",
+              "difficulty": null,
+              "subtopics": [
+                "Abanindranath Tagore and E. B. Havell",
+                "Shantiniketan — Early modernism"
+              ]
+            },
+            {
+              "id": "t-6-4",
+              "name": "Pan-Asianism and Modernism",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-5",
+              "name": "Different Concepts of Modernism: Western and Indian",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-8",
+              "name": "Radhika",
+              "difficulty": null,
+              "subtopics": [
+                "Painter: Abdul Rehman Chughtai"
+              ]
+            },
+            {
+              "id": "t-6-12",
+              "name": "Journey's End",
+              "difficulty": null,
+              "subtopics": [
+                "Painter: Abanindranath Tagore",
+                "Wash technique"
+              ]
+            },
+            {
+              "id": "t-6-c3",
+              "name": "Shiv and Sati",
+              "difficulty": null,
+              "subtopics": [
+                "Painter: Nandlal Bose"
+              ]
+            },
+            {
+              "id": "t-6-c4",
+              "name": "Meghdoot",
+              "difficulty": null,
+              "subtopics": [
+                "Painter: Ram Gopal Vijaivargiya"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-06-the-modern-trends-in-indian-art",
           "name": "The Modern Trends in Indian Art",
           "number": 6,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-7-1",
+              "name": "Introduction to Modernism in India",
+              "difficulty": null,
+              "subtopics": [
+                "Gaganendranath and Rabindranath Tagore",
+                "Benode Behari Mukherjee and Ramkinker Baij",
+                "Jamini Roy",
+                "Amrita Sher-Gil"
+              ]
+            },
+            {
+              "id": "t-7-2",
+              "name": "Modern Ideologies and Political Art in India",
+              "difficulty": null,
+              "subtopics": [
+                "The Calcutta Group",
+                "Chittoprasad and Somnath Hore"
+              ]
+            },
+            {
+              "id": "t-7-3",
+              "name": "The Progressive Artists' Group of Bombay and the Multifaceted Indian Art",
+              "difficulty": null,
+              "subtopics": [
+                "F. N. Souza and M. F. Husain"
+              ]
+            },
+            {
+              "id": "t-7-4",
+              "name": "Abstraction – A New Trend",
+              "difficulty": null,
+              "subtopics": [
+                "S. H. Raza",
+                "Neo-Tantric art"
+              ]
+            },
+            {
+              "id": "t-7-5",
+              "name": "Tracing the Modern Indian Art",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-10",
+              "name": "Rama Vanquishing the Pride of the Ocean",
+              "difficulty": null,
+              "subtopics": [
+                "Painter: Raja Ravi Varma"
+              ]
+            },
+            {
+              "id": "t-6-11",
+              "name": "Woman with Child",
+              "difficulty": null,
+              "subtopics": [
+                "Painter: Jamini Roy"
+              ]
+            },
+            {
+              "id": "t-7-9",
+              "name": "Mother Teresa",
+              "difficulty": null,
+              "subtopics": [
+                "Painter: M. F. Husain"
+              ]
+            },
+            {
+              "id": "t-7-10",
+              "name": "Haldi Grinder",
+              "difficulty": null,
+              "subtopics": [
+                "Painter: Amrita Sher-Gil"
+              ]
+            },
+            {
+              "id": "t-7-13",
+              "name": "Children",
+              "difficulty": null,
+              "subtopics": [
+                "Printmaker: Somnath Hore"
+              ]
+            },
+            {
+              "id": "t-7-14",
+              "name": "Devi",
+              "difficulty": null,
+              "subtopics": [
+                "Printmaker: Jyoti Bhatt"
+              ]
+            },
+            {
+              "id": "t-7-15",
+              "name": "Of Walls",
+              "difficulty": null,
+              "subtopics": [
+                "Printmaker: Anupam Sud"
+              ]
+            },
+            {
+              "id": "t-7-16",
+              "name": "Rural South Indian Man–Woman",
+              "difficulty": null,
+              "subtopics": [
+                "Printmaker: Laxma Goud"
+              ]
+            },
+            {
+              "id": "t-7-17",
+              "name": "Triumph of Labour",
+              "difficulty": null,
+              "subtopics": [
+                "Sculptor: Debi Prasad Roy Chowdhury"
+              ]
+            },
+            {
+              "id": "t-7-18",
+              "name": "Santhal Family",
+              "difficulty": null,
+              "subtopics": [
+                "Sculptor: Ramkinker Baij"
+              ]
+            },
+            {
+              "id": "t-7-19",
+              "name": "Cries Un-heard",
+              "difficulty": null,
+              "subtopics": [
+                "Sculptor: Amarnath Sehgal"
+              ]
+            },
+            {
+              "id": "t-7-20",
+              "name": "Ganesha",
+              "difficulty": null,
+              "subtopics": [
+                "Sculptor: P. V. Janakiram"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-07-painting",
@@ -54,9 +613,41 @@
           "number": 7,
           "topics": [
             {
+              "id": "t-7-1",
+              "name": "Nature and Object Study",
+              "difficulty": null,
+              "subtopics": [
+                "Two or three objects and two draperies",
+                "Exercises in pencil with light and shade",
+                "Full colour from a fixed point of view"
+              ]
+            },
+            {
+              "id": "t-7-2",
+              "name": "Painting Composition",
+              "difficulty": null,
+              "subtopics": [
+                "Imaginative painting based on subjects from Life and Nature",
+                "Water and poster colours with colour values"
+              ]
+            },
+            {
+              "id": "t-7-3",
+              "name": "Portfolio Assessment",
+              "difficulty": null,
+              "subtopics": [
+                "6 best paintings of two years from sketch to finished product",
+                "6 selected nature and object study exercises",
+                "2 selected works of painting-composition",
+                "1 selected work based on any Indian Folk Art",
+                "Individual work of student's own style"
+              ]
+            },
+            {
               "id": "practical",
               "name": "Practical",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -66,9 +657,58 @@
           "number": 8,
           "topics": [
             {
+              "id": "t-8-1",
+              "name": "Serigraphy",
+              "difficulty": null,
+              "subtopics": [
+                "The history of stencils and silkscreen",
+                "Methods and materials",
+                "The use and maintenance of the squeeze",
+                "Sealing, registration for colour, work and preparation for printing",
+                "Solvents for cleaning, use and characteristics of printing inks",
+                "Finishing and mounting of the print"
+              ]
+            },
+            {
+              "id": "t-8-2",
+              "name": "Lithography",
+              "difficulty": null,
+              "subtopics": [
+                "Short history and the methods and material used in producing lithographic prints",
+                "The use and characteristics of the Litho stone/Zinc plates",
+                "The use of lithographic chalks and ink (Tusche)",
+                "Preparing for printing and use of various chemicals inking and taking proofs",
+                "Papers used in lithography and getting the final print",
+                "Finishing and mounting of the print"
+              ]
+            },
+            {
+              "id": "t-8-3",
+              "name": "Etching and Engraving (Intaglio Process)",
+              "difficulty": null,
+              "subtopics": [
+                "Introduction to intaglio technique with a short history, methods and materials, Etching process",
+                "Preparing the plate and laying the ground (resist) and Inking",
+                "Characteristics of different types of grounds",
+                "Characteristics and use of various acids",
+                "Colour etching, use of stencils and marks"
+              ]
+            },
+            {
+              "id": "t-8-4",
+              "name": "Portfolio Assessment",
+              "difficulty": null,
+              "subtopics": [
+                "Record of the entire year's performance from sketch to finished product",
+                "Four selected prints based on Linocut/Woodcut/paper-card based prints",
+                "One print in the student's own style"
+              ]
+            },
+            {
               "id": "practical",
               "name": "Practical",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -78,9 +718,54 @@
           "number": 9,
           "topics": [
             {
+              "id": "t-9-1",
+              "name": "Modeling in Relief (Clay and plaster of Paris)",
+              "difficulty": null,
+              "subtopics": [
+                "High Relief",
+                "Low Relief"
+              ]
+            },
+            {
+              "id": "t-9-2",
+              "name": "Modeling in Round (clay and plaster of Paris)",
+              "difficulty": null,
+              "subtopics": [
+                "Modelling of simplified human figures, birds, animals and plants",
+                "Clay composition in hollow for baking"
+              ]
+            },
+            {
+              "id": "t-9-3",
+              "name": "Geometrical shapes and their composition in relief",
+              "difficulty": null,
+              "subtopics": [
+                "Cube, cone, cylinder",
+                "Design study of textures"
+              ]
+            },
+            {
+              "id": "t-9-4",
+              "name": "Use of plaster of Paris",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9-5",
+              "name": "Portfolio Assessment",
+              "difficulty": null,
+              "subtopics": [
+                "Record of the entire year's performance from sketch to finished product",
+                "Six works of sculpture",
+                "One selected work of sculpture based on any Indian Folk Art",
+                "One work in the student's own style"
+              ]
+            },
+            {
               "id": "practical",
               "name": "Practical",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -90,13 +775,47 @@
           "number": 10,
           "topics": [
             {
+              "id": "t-10-1",
+              "name": "Illustration",
+              "difficulty": null,
+              "subtopics": [
+                "Study of techniques of illustration on given subjects and simple situations",
+                "Drawing from life and outdoor sketching",
+                "Different media suitable for printing"
+              ]
+            },
+            {
+              "id": "t-10-2",
+              "name": "Poster",
+              "difficulty": null,
+              "subtopics": [
+                "Layout and Lettering",
+                "Specified data and slogan on a given subject",
+                "Two or three colours"
+              ]
+            },
+            {
+              "id": "t-10-3",
+              "name": "Portfolio Assessment",
+              "difficulty": null,
+              "subtopics": [
+                "Record of the year's performance from sketch to finished product",
+                "Selected drawings including minimum of four illustrations",
+                "Two selected posters in chosen subject",
+                "One selected work based on Indian Folk Art",
+                "One selected work in your own style"
+              ]
+            },
+            {
               "id": "practical",
               "name": "Practical",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "topics_complete": true
 }

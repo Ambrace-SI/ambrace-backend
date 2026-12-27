@@ -16,19 +16,82 @@
           "number": 1,
           "topics": [
             {
+              "id": "t-1-1",
+              "name": "Nature of Partnership",
+              "difficulty": null,
+              "subtopics": [
+                "Two or More Persons",
+                "Agreement",
+                "Business",
+                "Mutual Agency",
+                "Sharing of Profit",
+                "Liability of Partners"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "Partnership Deed",
+              "difficulty": null,
+              "subtopics": [
+                "Contents of the Partnership Deed",
+                "Provisions of Partnership Act Relevant for Accounting"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "Special Aspects of Partnership Accounts",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-4",
+              "name": "Maintenance of Capital Accounts of Partners",
+              "difficulty": null,
+              "subtopics": [
+                "Fixed Capital Method",
+                "Fluctuating Capital Method",
+                "Distinction between Fixed and Fluctuating Capital Accounts"
+              ]
+            },
+            {
+              "id": "t-1-5",
+              "name": "Distribution of Profit among Partners",
+              "difficulty": null,
+              "subtopics": [
+                "Profit and Loss Appropriation Account",
+                "Interest on Capital",
+                "Interest on Drawings"
+              ]
+            },
+            {
+              "id": "t-1-6",
+              "name": "Guarantee of Profit to a Partner",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-7",
+              "name": "Past Adjustments",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
               "id": "profit-sharing",
               "name": "Profit sharing",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "capital-accounts",
               "name": "Capital accounts",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "interest-on-capital",
               "name": "Interest on capital",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -36,19 +99,203 @@
           "id": "ch-02-reconstitution-of-a-partnership-firm-admission-of-a-partner",
           "name": "Reconstitution of a Partnership Firm – Admission of a Partner",
           "number": 2,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-2-1",
+              "name": "Modes of Reconstitution of a Partnership Firm",
+              "difficulty": null,
+              "subtopics": [
+                "Admission of a new partner",
+                "Change in the profit sharing ratio among the existing partners",
+                "Retirement of an existing partner",
+                "Death of a partner"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "Admission of a New Partner",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-3",
+              "name": "New Profit Sharing Ratio",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-4",
+              "name": "Sacrificing Ratio",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-5",
+              "name": "Goodwill",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning of Goodwill",
+                "Factors Affecting the Value of Goodwill",
+                "Need for Valuation of Goodwill",
+                "Methods of Valuation of Goodwill",
+                "Average Profits Method",
+                "Super Profits Method",
+                "Capitalisation Method",
+                "Treatment of Goodwill",
+                "When the new partner brings goodwill in cash",
+                "When goodwill already exists in books",
+                "When the new partner does not bring goodwill in cash, partly or fully",
+                "Applicability of Accounting Standard 26: Intangible Assets",
+                "Hidden Goodwill"
+              ]
+            },
+            {
+              "id": "t-2-6",
+              "name": "Adjustment for Accumulated Profits and Losses",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-7",
+              "name": "Revaluation of Assets and Reassessment of Liabilities",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-8",
+              "name": "Adjustment of Capitals",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-9",
+              "name": "Change in Profit Sharing Ratio among the Existing Partners",
+              "difficulty": null,
+              "subtopics": [
+                "Sacrificing Ratio and Gaining Ratio",
+                "Treatment of Goodwill",
+                "Revaluation of Assets and Reassessment of Liabilities",
+                "Reserves and Accumulated Profits and Losses"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-03-reconstitution-of-a-partnership-firm-retirement-death-of-a-partner",
           "name": "Reconstitution of a Partnership Firm – Retirement/Death of a Partner",
           "number": 3,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "Ascertaining the Amount Due to Retiring/Deceased Partner",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-2",
+              "name": "New Profit Sharing Ratio",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-3",
+              "name": "Gaining Ratio",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-4",
+              "name": "Treatment of Goodwill",
+              "difficulty": null,
+              "subtopics": [
+                "When goodwill does not appear in the books",
+                "Hidden Goodwill"
+              ]
+            },
+            {
+              "id": "t-3-5",
+              "name": "Adjustment for Revaluation of Assets and Liabilities",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-6",
+              "name": "Adjustment of Accumulated Profits and Losses",
+              "difficulty": null,
+              "subtopics": [
+                "When Partner Retires in the Middle of the Year"
+              ]
+            },
+            {
+              "id": "t-3-7",
+              "name": "Disposal of Amount Due to Retiring Partner",
+              "difficulty": null,
+              "subtopics": [
+                "Retiring Partner's Loan Account"
+              ]
+            },
+            {
+              "id": "t-3-8",
+              "name": "Adjustment of Partners' Capitals",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-9",
+              "name": "Death of a Partner",
+              "difficulty": null,
+              "subtopics": [
+                "Calculation of deceased partner's share of profit",
+                "Profit and Loss Suspense Account",
+                "Executor's Account"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-04-dissolution-of-partnership-firm",
           "name": "Dissolution of Partnership Firm",
           "number": 4,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-4-1",
+              "name": "Dissolution of Partnership",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-2",
+              "name": "Dissolution of a Firm",
+              "difficulty": null,
+              "subtopics": [
+                "Dissolution by Agreement",
+                "Compulsory Dissolution",
+                "On the happening of certain contingencies",
+                "Dissolution by Notice",
+                "Dissolution by Court",
+                "Distinction between Dissolution of Partnership and Dissolution of Firm"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "Settlement of Accounts",
+              "difficulty": null,
+              "subtopics": [
+                "Treatment of Losses",
+                "Application of Assets",
+                "Private Debts and Firm's Debts"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Accounting Treatment",
+              "difficulty": null,
+              "subtopics": [
+                "Realisation Account",
+                "Journal Entries"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-05-accounting-for-share-capital",
@@ -56,19 +303,123 @@
           "number": 5,
           "topics": [
             {
+              "id": "t-1-1",
+              "name": "Features of a Company",
+              "difficulty": null,
+              "subtopics": [
+                "Body Corporate",
+                "Separate Legal Entity",
+                "Limited Liability",
+                "Perpetual Succession",
+                "Common Seal",
+                "Transferability of Shares",
+                "May Sue or be Sued"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "Kinds of Companies",
+              "difficulty": null,
+              "subtopics": [
+                "Companies Limited by Shares",
+                "Companies Limited by Guarantee",
+                "Unlimited Companies",
+                "Public Company",
+                "Private Company",
+                "One Person Company (OPC)"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "Share Capital of a Company",
+              "difficulty": null,
+              "subtopics": [
+                "Categories of Share Capital",
+                "Authorised Capital",
+                "Issued Capital",
+                "Subscribed Capital",
+                "Called up Capital",
+                "Paid up Capital",
+                "Uncalled Capital",
+                "Reserve Capital"
+              ]
+            },
+            {
+              "id": "t-1-4",
+              "name": "Nature and Classes of Shares",
+              "difficulty": null,
+              "subtopics": [
+                "Preference Shares",
+                "Equity Shares"
+              ]
+            },
+            {
+              "id": "t-1-5",
+              "name": "Issue of Shares",
+              "difficulty": null,
+              "subtopics": [
+                "Issue of Prospectus",
+                "Receipt of Applications",
+                "Allotment of Shares"
+              ]
+            },
+            {
+              "id": "t-1-6",
+              "name": "Accounting Treatment",
+              "difficulty": null,
+              "subtopics": [
+                "On application",
+                "On allotment",
+                "On Calls",
+                "Calls in Arrears",
+                "Calls in Advance",
+                "Over Subscription",
+                "Under Subscription",
+                "Issue of Shares at a Premium",
+                "Issue of Shares for Consideration other than Cash",
+                "Private Placement of Shares",
+                "Employees Stock Option Plan (ESOP)"
+              ]
+            },
+            {
+              "id": "t-1-7",
+              "name": "Forfeiture of Shares",
+              "difficulty": null,
+              "subtopics": [
+                "Forfeiture of Shares issued at Par",
+                "Forfeiture of Shares issued at a Premium",
+                "Reissue of Forfeited Shares"
+              ]
+            },
+            {
+              "id": "t-1-c1",
+              "name": "Sweat Equity",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-c2",
+              "name": "Disclosure of share capital in the Balance Sheet of a company",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
               "id": "issue-of-shares",
               "name": "Issue of shares",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "share-forfeiture",
               "name": "Share forfeiture",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "reissue-of-shares",
               "name": "Reissue of shares",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -76,19 +427,251 @@
           "id": "ch-06-issue-and-redemption-of-debentures",
           "name": "Issue and Redemption of Debentures",
           "number": 6,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-2-1",
+              "name": "Meaning of Debentures",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-2",
+              "name": "Distinction between Shares and Debentures",
+              "difficulty": null,
+              "subtopics": [
+                "Ownership",
+                "Return",
+                "Repayment",
+                "Voting Rights",
+                "Security",
+                "Convertibility"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "Types of Debentures",
+              "difficulty": null,
+              "subtopics": [
+                "From the Point of view of Security",
+                "From the Point of view of Tenure",
+                "From the Point of view of Convertibility",
+                "From Coupon Rate Point of view",
+                "From the view Point of Registration"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Issue of Debentures",
+              "difficulty": null,
+              "subtopics": [
+                "Issue of Debentures for Cash",
+                "Issue of Debentures at a Discount",
+                "Debentures issued at Premium"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "Over Subscription",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-6",
+              "name": "Issue of Debentures for Consideration other than Cash",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-7",
+              "name": "Issue of Debentures as a Collateral Security",
+              "difficulty": null,
+              "subtopics": [
+                "First Method",
+                "Second Method"
+              ]
+            },
+            {
+              "id": "t-2-8",
+              "name": "Terms of Issue of Debentures",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-9",
+              "name": "Interest on Debentures",
+              "difficulty": null,
+              "subtopics": [
+                "Accounting Treatment"
+              ]
+            },
+            {
+              "id": "t-2-10",
+              "name": "Writing off Discount/Loss on Issue of Debentures",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-11",
+              "name": "Redemption of Debentures",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-07-financial-statements-of-a-company",
           "name": "Financial Statements of a Company",
           "number": 7,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "Meaning of Financial Statements",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-2",
+              "name": "Nature of Financial Statements",
+              "difficulty": null,
+              "subtopics": [
+                "Recorded Facts",
+                "Accounting Conventions",
+                "Postulates",
+                "Personal Judgements"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Objectives of Financial Statements",
+              "difficulty": null,
+              "subtopics": [
+                "To provide information about economic resources and obligations of a business",
+                "To provide information about the earning capacity of the business",
+                "To provide information about cash flows",
+                "To judge effectiveness of management",
+                "Information about activities of business affecting the society",
+                "Disclosing accounting policies"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "Types of Financial Statements",
+              "difficulty": null,
+              "subtopics": [
+                "Important Features of Presentation",
+                "Shareholders Fund",
+                "Share Capital",
+                "Reserve and Surplus",
+                "Money Received against share warrants",
+                "Current and Non-current Classification",
+                "Share application money pending allotment",
+                "Borrowings",
+                "Deferred tax assets/liabilities",
+                "Trade payables",
+                "Proposed Dividend",
+                "Provisions",
+                "Fixed assets",
+                "Investments",
+                "Inventories",
+                "Trade receivables",
+                "Cash and cash equivalent",
+                "Form and content of Statement of Profit and Loss",
+                "Revenue from operations",
+                "Other income",
+                "Expenses"
+              ]
+            },
+            {
+              "id": "t-3-5",
+              "name": "Uses and Importance of Financial Statements",
+              "difficulty": null,
+              "subtopics": [
+                "Report on stewardship function",
+                "Basis for fiscal policies",
+                "Basis for granting of credit",
+                "Basis for prospective investors",
+                "Guide to the value of the investment already made",
+                "Aids trade associations in helping their members",
+                "Helps stock exchanges"
+              ]
+            },
+            {
+              "id": "t-3-6",
+              "name": "Limitations of Financial Statements",
+              "difficulty": null,
+              "subtopics": [
+                "Do not reflect current situation",
+                "Assets may not realise",
+                "Bias",
+                "Aggregate information",
+                "Vital information missing",
+                "No qualitative information",
+                "They are only interim reports"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-03-analysis-of-financial-statements",
           "name": "Analysis of Financial Statements",
           "number": 8,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-4-1",
+              "name": "Meaning of Analysis of Financial Statements",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-2",
+              "name": "Significance of Analysis of Financial Statements",
+              "difficulty": null,
+              "subtopics": [
+                "Finance manager",
+                "Top management",
+                "Trade payables",
+                "Lenders",
+                "Investors",
+                "Labour unions",
+                "Others"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "Objectives of Analysis of Financial Statements",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-4",
+              "name": "Tools of Analysis of Financial Statements",
+              "difficulty": null,
+              "subtopics": [
+                "Comparative Statements",
+                "Common Size Statements",
+                "Ratio Analysis",
+                "Cash Flow Analysis"
+              ]
+            },
+            {
+              "id": "t-4-5",
+              "name": "Comparative Statements",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-6",
+              "name": "Common Size Statement",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-7",
+              "name": "Limitations of Financial Analysis",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-09-accounting-ratios",
@@ -96,19 +679,124 @@
           "number": 9,
           "topics": [
             {
+              "id": "t-5-1",
+              "name": "Meaning of Accounting Ratios",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-2",
+              "name": "Objectives of Ratio Analysis",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-3",
+              "name": "Advantages of Ratio Analysis",
+              "difficulty": null,
+              "subtopics": [
+                "Helps to understand efficacy of decisions",
+                "Simplify complex figures and establish relationships",
+                "Helpful in comparative analysis",
+                "Identification of problem areas",
+                "Enables SWOT analysis",
+                "Various comparisons"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "Limitations of Ratio Analysis",
+              "difficulty": null,
+              "subtopics": [
+                "Limitations of Accounting Data",
+                "Ignores Price-level Changes",
+                "Ignore Qualitative or Non-monetary Aspects",
+                "Variations in Accounting Practices",
+                "Forecasting",
+                "Means and not the End",
+                "Lack of ability to resolve problems",
+                "Lack of standardised definitions",
+                "Lack of universally accepted standard levels",
+                "Ratios based on unrelated figures"
+              ]
+            },
+            {
+              "id": "t-5-5",
+              "name": "Types of Ratios",
+              "difficulty": null,
+              "subtopics": [
+                "Statement of Profit and Loss Ratios",
+                "Balance Sheet Ratios",
+                "Composite Ratios",
+                "Liquidity Ratios",
+                "Solvency Ratios",
+                "Activity (or Turnover) Ratios",
+                "Profitability Ratios"
+              ]
+            },
+            {
+              "id": "t-5-6",
+              "name": "Liquidity Ratios",
+              "difficulty": null,
+              "subtopics": [
+                "Current Ratio",
+                "Quick or Liquid Ratio"
+              ]
+            },
+            {
+              "id": "t-5-7",
+              "name": "Solvency Ratios",
+              "difficulty": null,
+              "subtopics": [
+                "Debt-Equity Ratio",
+                "Debt to Capital Employed Ratio",
+                "Proprietary Ratio",
+                "Total Assets to Debt Ratio",
+                "Interest Coverage Ratio"
+              ]
+            },
+            {
+              "id": "t-5-8",
+              "name": "Activity (or Turnover) Ratio",
+              "difficulty": null,
+              "subtopics": [
+                "Inventory Turnover Ratio",
+                "Trade Receivables Turnover Ratio",
+                "Trade Payable Turnover Ratio",
+                "Net Assets or Capital Employed Turnover Ratio",
+                "Fixed Assets Turnover Ratio",
+                "Working Capital Turnover Ratio"
+              ]
+            },
+            {
+              "id": "t-5-9",
+              "name": "Profitability Ratios",
+              "difficulty": null,
+              "subtopics": [
+                "Gross Profit Ratio",
+                "Operating Ratio",
+                "Operating Profit Ratio",
+                "Net Profit Ratio",
+                "Return on Capital Employed or Investment"
+              ]
+            },
+            {
               "id": "liquidity-ratios",
               "name": "Liquidity ratios",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "profitability-ratios",
               "name": "Profitability ratios",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "solvency-ratios",
               "name": "Solvency ratios",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -118,19 +806,81 @@
           "number": 10,
           "topics": [
             {
+              "id": "t-6-1",
+              "name": "Objectives of Cash Flow Statement",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-2",
+              "name": "Benefits of Cash Flow Statement",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-3",
+              "name": "Cash and Cash Equivalents",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-4",
+              "name": "Cash Flows",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-5",
+              "name": "Classification of Activities for the Preparation of Cash Flow Statement",
+              "difficulty": null,
+              "subtopics": [
+                "Cash from Operating Activities",
+                "Cash from Investing Activities",
+                "Cash from Financing Activities",
+                "Treatment of Some Peculiar Items",
+                "Interest and Dividend",
+                "Taxes on Income and Gains",
+                "Non-cash Transactions"
+              ]
+            },
+            {
+              "id": "t-6-6",
+              "name": "Ascertaining Cash Flow from Operating Activities",
+              "difficulty": null,
+              "subtopics": [
+                "Proposed Dividend",
+                "Indirect Method"
+              ]
+            },
+            {
+              "id": "t-6-7",
+              "name": "Ascertainment of Cash Flow from Investing and Financing Activities",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-8",
+              "name": "Preparation of Cash Flow Statement",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
               "id": "operating-activities",
               "name": "Operating activities",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "investing-activities",
               "name": "Investing activities",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "financing-activities",
               "name": "Financing activities",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -138,9 +888,267 @@
           "id": "ch-11-computerised-accounting-system",
           "name": "Computerised Accounting System",
           "number": 11,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Procedure",
+                "Data",
+                "People",
+                "Hardware",
+                "Software"
+              ]
+            },
+            {
+              "id": "t-1-1",
+              "name": "Computerised Accounting System",
+              "difficulty": null,
+              "subtopics": [
+                "Basic flow of Accounting Transaction",
+                "Data and Information"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "Components of CAS",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-3",
+              "name": "Salient Features of CAS",
+              "difficulty": null,
+              "subtopics": [
+                "Simple and Integrated",
+                "Transparency and Control",
+                "Accuracy and Speed",
+                "Scalability",
+                "Reliability"
+              ]
+            },
+            {
+              "id": "t-1-4",
+              "name": "Grouping of Accounts",
+              "difficulty": null,
+              "subtopics": [
+                "Codification of Accounts",
+                "Method of Codification",
+                "Sequential Codes",
+                "Block Codes",
+                "Mnemonic Codes",
+                "Methodology to Develop Coding Structure and Coding"
+              ]
+            },
+            {
+              "id": "t-1-5",
+              "name": "Using Software of CAS",
+              "difficulty": null,
+              "subtopics": [
+                "Security Features of CAS Software",
+                "Password Security",
+                "Data Audit",
+                "Data Vault"
+              ]
+            },
+            {
+              "id": "t-1-6",
+              "name": "Advantages of CAS",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-7",
+              "name": "Limitations of CAS",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-8",
+              "name": "Accounting Information System (AIS)",
+              "difficulty": null,
+              "subtopics": [
+                "Cash and Bank Sub-system",
+                "Sales and Accounts Receivable Sub-system",
+                "Inventory Sub-system",
+                "Purchase and Accounts Payable Sub-system",
+                "Payroll Accounting Sub-system",
+                "Fixed Assets Accounting Sub-system",
+                "Expense Accounting Sub-system",
+                "Tax Accounting Sub-system",
+                "Final Accounts Sub-system",
+                "Costing Sub-system",
+                "Budget Sub-system",
+                "Management Information System"
+              ]
+            },
+            {
+              "id": "t-2-1",
+              "name": "Basic Concepts of Spreadsheet",
+              "difficulty": null,
+              "subtopics": [
+                "Cell Reference",
+                "Labels",
+                "Formulas",
+                "Functions",
+                "Naming Cells and Ranges",
+                "IF Function",
+                "Date and Time Function",
+                "Mathematical Function",
+                "Text Manipulation Function",
+                "Logical Function",
+                "Lookup and References Function",
+                "Financial Functions"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "Data Entry, Text Management and Cell Formatting",
+              "difficulty": null,
+              "subtopics": [
+                "Data Entry",
+                "The Data Fill Options",
+                "Import/Copy Data from Other Sources",
+                "Data Validation",
+                "Data Validation Form"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "Data Formatting",
+              "difficulty": null,
+              "subtopics": [
+                "Formatting Tools",
+                "Conditional Formatting"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Output Reports",
+              "difficulty": null,
+              "subtopics": [
+                "Defining the Print Area"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "Preparation of Reports Using Pivot Table",
+              "difficulty": null,
+              "subtopics": [
+                "One-Variable Data Table",
+                "Two-Variable Data Table",
+                "Pivot Tables",
+                "Advantages of Pivot Table"
+              ]
+            },
+            {
+              "id": "t-2-6",
+              "name": "Common Errors (Messages) in Spreadsheet",
+              "difficulty": null,
+              "subtopics": [
+                "Mark Common Formula Errors"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "Asset Accounting",
+              "difficulty": null,
+              "subtopics": [
+                "Computerised Asset Accounting",
+                "Straight Line Method (SLM)",
+                "Written Down Value (WDV) Method",
+                "Schedule Forming Part of the Balance Sheet"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Loan Repayment Schedule",
+              "difficulty": null,
+              "subtopics": [
+                "Loan",
+                "Calculating Interest and Repayments of Loan"
+              ]
+            },
+            {
+              "id": "t-4-1",
+              "name": "Graphs and Charts",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-2",
+              "name": "Basic Steps for Graphs/Charts/Diagrams Using Excel",
+              "difficulty": null,
+              "subtopics": [
+                "Elements of a Chart/Graph",
+                "Formatting of Chart",
+                "Change the Chart Type",
+                "Resizing of Chart/Graph",
+                "2D - 3D Charts/Graphs"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "Advantages in Using Graph/Chart",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-c1",
+              "name": "Software Packages: Generic; Specific; Tailored",
+              "difficulty": null,
+              "subtopics": [
+                "Generic",
+                "Specific",
+                "Tailored"
+              ]
+            },
+            {
+              "id": "t-4-c2",
+              "name": "Application in generating accounting information",
+              "difficulty": null,
+              "subtopics": [
+                "Bank reconciliation statement",
+                "Ratio analysis"
+              ]
+            },
+            {
+              "id": "t-4-c3",
+              "name": "Steps in installation of CAS, codification and Hierarchy of account heads, creation of accounts",
+              "difficulty": null,
+              "subtopics": [
+                "Steps in installation of CAS",
+                "Codification and Hierarchy of account heads",
+                "Creation of accounts"
+              ]
+            },
+            {
+              "id": "t-4-c4",
+              "name": "Data: Entry, validation and verification",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-c5",
+              "name": "Adjusting entries, preparation of balance sheet, profit and loss account with closing entries and opening entries",
+              "difficulty": null,
+              "subtopics": [
+                "Adjusting entries",
+                "Preparation of balance sheet",
+                "Profit and loss account with closing entries and opening entries"
+              ]
+            },
+            {
+              "id": "t-4-c6",
+              "name": "Need and security features of the system",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "topics_complete": true
 }

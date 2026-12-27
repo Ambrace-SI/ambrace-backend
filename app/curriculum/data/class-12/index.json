@@ -301,6 +301,66 @@
         "humanities"
       ],
       "status": "unscoped"
+    },
+    {
+      "id": "hindustani-music-vocal",
+      "name": "Hindustani Music (Vocal)",
+      "streams": [
+        "science",
+        "commerce",
+        "humanities"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "hindustani-music-melodic-instruments",
+      "name": "Hindustani Music (Melodic Instruments)",
+      "streams": [
+        "science",
+        "commerce",
+        "humanities"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "hindustani-music-percussion-instruments",
+      "name": "Hindustani Music (Percussion Instruments)",
+      "streams": [
+        "science",
+        "commerce",
+        "humanities"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "carnatic-music-vocal",
+      "name": "Carnatic Music (Vocal)",
+      "streams": [
+        "science",
+        "commerce",
+        "humanities"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "carnatic-music-melodic-instruments",
+      "name": "Carnatic Music (Melodic Instruments)",
+      "streams": [
+        "science",
+        "commerce",
+        "humanities"
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "carnatic-music-percussion-instruments",
+      "name": "Carnatic Music (Percussion Instruments)",
+      "streams": [
+        "science",
+        "commerce",
+        "humanities"
+      ],
+      "status": "ready"
     }
   ]
 }

@@ -16,45 +16,559 @@
           "id": "ch-01-variations-in-psychological-attributes",
           "name": "Variations in Psychological Attributes",
           "number": 1,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-1",
+              "name": "Individual Differences in Human Functioning",
+              "difficulty": null,
+              "subtopics": [
+                "Situationism"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "Assessment of Psychological Attributes",
+              "difficulty": null,
+              "subtopics": [
+                "Some Domains of Psychological Attributes",
+                "Intelligence",
+                "Aptitude",
+                "Interest",
+                "Personality",
+                "Values",
+                "Assessment Methods",
+                "Psychological Test",
+                "Interview",
+                "Case Study",
+                "Observation",
+                "Self-Report"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "Intelligence",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-4",
+              "name": "Theories of Intelligence",
+              "difficulty": null,
+              "subtopics": [
+                "One factor theory of intelligence",
+                "Two-factor theory of intelligence",
+                "Theory of primary mental abilities",
+                "Hierarchical model of intelligence",
+                "Structure-of-intellect model",
+                "Theory of Multiple Intelligences",
+                "Triarchic Theory of Intelligence",
+                "Componential Intelligence",
+                "Experiential Intelligence",
+                "Contextual Intelligence",
+                "Planning, Attention-arousal, and Simultaneous-successive (PASS) Model of Intelligence",
+                "Arousal/Attention",
+                "Simultaneous and Successive Processing",
+                "Planning"
+              ]
+            },
+            {
+              "id": "t-1-5",
+              "name": "Individual Differences in Intelligence",
+              "difficulty": null,
+              "subtopics": [
+                "Intelligence: Interplay of Nature and Nurture",
+                "Assessment of Intelligence",
+                "Mental Age and Intelligence Quotient (IQ)",
+                "Variations of Intelligence",
+                "Intellectual Deficiency",
+                "Intellectual Giftedness",
+                "Types of Intelligence Tests",
+                "Individual or Group Tests",
+                "Verbal, Non-Verbal, or Performance Tests",
+                "Culture-Fair or Culture-Biased Tests",
+                "Intelligence Testing in India"
+              ]
+            },
+            {
+              "id": "t-1-6",
+              "name": "Culture and Intelligence",
+              "difficulty": null,
+              "subtopics": [
+                "Intelligence in the Indian Tradition"
+              ]
+            },
+            {
+              "id": "t-1-7",
+              "name": "Emotional Intelligence",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-8",
+              "name": "Special Abilities",
+              "difficulty": null,
+              "subtopics": [
+                "Aptitude: Nature and Measurement"
+              ]
+            },
+            {
+              "id": "t-1-9",
+              "name": "Creativity",
+              "difficulty": null,
+              "subtopics": [
+                "Creativity and Intelligence"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-02-self-and-personality",
           "name": "Self and Personality",
           "number": 2,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-2-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-1",
+              "name": "Self and Personality",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-2",
+              "name": "Concept of Self",
+              "difficulty": null,
+              "subtopics": [
+                "Self as Subject and Self as Object",
+                "Kinds of Self"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "Cognitive and Behavioural Aspects of Self",
+              "difficulty": null,
+              "subtopics": [
+                "Self-concept",
+                "Self-esteem",
+                "Self-efficacy",
+                "Self-regulation"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Culture and Self",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-5",
+              "name": "Concept of Personality",
+              "difficulty": null,
+              "subtopics": [
+                "Personality-related Terms"
+              ]
+            },
+            {
+              "id": "t-2-6",
+              "name": "Major Approaches to the Study of Personality",
+              "difficulty": null,
+              "subtopics": [
+                "Type Approaches",
+                "Trait Approaches",
+                "Allport’s Trait Theory",
+                "Cattell: Personality Factors",
+                "Eysenck’s Theory",
+                "Five-Factor Model of Personality",
+                "Psychodynamic Approach",
+                "Levels of Consciousness",
+                "Structure of Personality",
+                "Ego Defence Mechanisms",
+                "Stages of Personality Development",
+                "Post-Freudian Approaches",
+                "Carl Jung: Aims and Aspirations",
+                "Karen Horney: Optimism",
+                "Alfred Adler: Lifestyle and Social Interest",
+                "Erich Fromm: The Human Concerns",
+                "Erik Erikson: Search for Identity",
+                "Behavioural Approach",
+                "Cultural Approach",
+                "Humanistic Approach"
+              ]
+            },
+            {
+              "id": "t-2-7",
+              "name": "Assessment of Personality",
+              "difficulty": null,
+              "subtopics": [
+                "Self-report Measures",
+                "The Minnesota Multiphasic Personality Inventory (MMPI)",
+                "Eysenck Personality Questionnaire (EPQ)",
+                "Sixteen Personality Factor Questionnaire (16 PF)",
+                "Projective Techniques",
+                "The Rorschach Inkblot Test",
+                "The Thematic Apperception Test (TAT)",
+                "Sentence Completion Test",
+                "Draw-a-Person Test",
+                "Rosenzweig’s Picture-Frustration Study (P-F Study)",
+                "Behavioural Analysis",
+                "Interview",
+                "Observation",
+                "Behavioural Ratings",
+                "Nomination",
+                "Situational Tests"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-03-meeting-life-challenges",
           "name": "Meeting Life Challenges",
           "number": 3,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-3-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-1",
+              "name": "Nature, Types and Sources of Stress",
+              "difficulty": null,
+              "subtopics": [
+                "Nature of Stress",
+                "Signs and Symptoms of Stress",
+                "Types of Stress",
+                "Physical and Environmental Stress",
+                "Psychological Stress",
+                "Social Stress",
+                "Sources of Stress",
+                "Life Events",
+                "Hassles",
+                "Traumatic Events"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "Effects of Stress on Psychological Functioning and Health",
+              "difficulty": null,
+              "subtopics": [
+                "Emotional Effects",
+                "Physiological Effects",
+                "Cognitive Effects",
+                "Behavioural Effects",
+                "Stress and Health",
+                "General Adaptation Syndrome",
+                "Stress and the Immune System",
+                "Lifestyle"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Coping with Stress",
+              "difficulty": null,
+              "subtopics": [
+                "Task-oriented Strategy",
+                "Emotion-oriented Strategy",
+                "Avoidance-oriented Strategy",
+                "Stress Management Techniques",
+                "Relaxation Techniques",
+                "Meditation Procedures",
+                "Biofeedback",
+                "Creative Visualisation",
+                "Cognitive Behavioural Techniques",
+                "Exercise as a stress management technique"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "Promoting Positive Health and Well-being",
+              "difficulty": null,
+              "subtopics": [
+                "Stress Resistant Personality",
+                "Life Skills",
+                "Assertiveness",
+                "Time Management",
+                "Rational Thinking",
+                "Improving Relationships",
+                "Self-care",
+                "Overcoming Unhelpful Habits",
+                "Positive Health",
+                "Resilience and Health",
+                "Diet",
+                "Exercise and positive health",
+                "Positive Attitude",
+                "Positive Thinking",
+                "Social Support"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-04-psychological-disorders",
           "name": "Psychological Disorders",
           "number": 4,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-4-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-1",
+              "name": "Concepts of Abnormality and Psychological Disorders",
+              "difficulty": null,
+              "subtopics": [
+                "Historical Background"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "Classification of Psychological Disorders",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-3",
+              "name": "Factors Underlying Abnormal Behaviour",
+              "difficulty": null,
+              "subtopics": [
+                "Biological factors",
+                "Genetic factors",
+                "Psychological models",
+                "Psychodynamic model",
+                "Behavioural model",
+                "Cognitive model",
+                "Humanistic-existential model",
+                "Socio-cultural model",
+                "Diathesis-stress model"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Major Psychological Disorders",
+              "difficulty": null,
+              "subtopics": [
+                "Anxiety Disorders",
+                "Obsessive-Compulsive and Related Disorders",
+                "Trauma- and Stressor-Related Disorders",
+                "Somatic Symptom and Related Disorders",
+                "Dissociative Disorders",
+                "Depressive Disorders",
+                "Bipolar and Related Disorders",
+                "Schizophrenia Spectrum and Other Psychotic Disorders",
+                "Neurodevelopmental Disorders",
+                "Disruptive, Impulse-Control and Conduct Disorders",
+                "Feeding and Eating Disorders",
+                "Substance-Related and Addictive Disorders",
+                "Alcohol",
+                "Heroin",
+                "Cocaine"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-05-therapeutic-approaches",
           "name": "Therapeutic Approaches",
           "number": 5,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-5-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-1",
+              "name": "Nature and Process of Psychotherapy",
+              "difficulty": null,
+              "subtopics": [
+                "Therapeutic Relationship"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Type of Therapies",
+              "difficulty": null,
+              "subtopics": [
+                "Steps in the Formulation of a Client's Problem",
+                "Behaviour Therapy",
+                "Method of Treatment",
+                "Behavioural Techniques",
+                "Aversive conditioning",
+                "Token economy",
+                "Systematic desensitisation",
+                "Modelling",
+                "Relaxation Procedures",
+                "Cognitive Therapy",
+                "Rational Emotive Therapy",
+                "Cognitive Behaviour Therapy",
+                "Humanistic-existential Therapy",
+                "Existential Therapy",
+                "Client-centred Therapy",
+                "Gestalt Therapy",
+                "Factors Contributing to Healing in Psychotherapy",
+                "Ethics in Psychotherapy",
+                "Alternative Therapies"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "Rehabilitation of the Mentally Ill",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-06-attitude-and-social-cognition",
           "name": "Attitude and Social Cognition",
           "number": 6,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-6-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-1",
+              "name": "Explaining Social Behaviour",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-2",
+              "name": "Nature and Components of Attitudes",
+              "difficulty": null,
+              "subtopics": [
+                "A-B-C components",
+                "Valence",
+                "Extremeness",
+                "Simplicity or Complexity (multiplexity)",
+                "Centrality"
+              ]
+            },
+            {
+              "id": "t-6-3",
+              "name": "Attitude Formation and Change",
+              "difficulty": null,
+              "subtopics": [
+                "Attitude Formation",
+                "Process of Attitude Formation",
+                "Learning attitudes by association",
+                "Learning attitudes by being rewarded or punished",
+                "Learning attitudes through modelling (observing others)",
+                "Learning attitudes through group or cultural norms",
+                "Learning through exposure to information",
+                "Factors that Influence Attitude Formation",
+                "Family and School Environment",
+                "Reference Groups",
+                "Personal Experiences",
+                "Media-related Influences",
+                "Attitude Change",
+                "Process of Attitude Change",
+                "Balance",
+                "Cognitive dissonance",
+                "Two-step concept",
+                "Factors that Influence Attitude Change",
+                "Characteristics of the existing attitude",
+                "Source characteristics",
+                "Message characteristics",
+                "Target characteristics",
+                "Attitude-Behaviour Relationship"
+              ]
+            },
+            {
+              "id": "t-6-4",
+              "name": "Prejudice and Discrimination",
+              "difficulty": null,
+              "subtopics": [
+                "Learning",
+                "A strong social identity and ingroup bias",
+                "Scapegoating",
+                "Kernel of truth concept",
+                "Self-fulfilling prophecy"
+              ]
+            },
+            {
+              "id": "t-6-5",
+              "name": "Strategies for Handling Prejudice",
+              "difficulty": null,
+              "subtopics": [
+                "Education and information dissemination",
+                "Increasing intergroup contact",
+                "Highlighting individual identity rather than group identity"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-07-social-influence-and-group-processes",
           "name": "Social influence and group processes",
           "number": 7,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-7-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-1",
+              "name": "Nature and Formation of Groups",
+              "difficulty": null,
+              "subtopics": [
+                "What is a Group?",
+                "Why Do People Join Groups?",
+                "Group Formation",
+                "Proximity",
+                "Similarity",
+                "Common motives and goals",
+                "Stages of Group Formation",
+                "Group structure",
+                "Roles",
+                "Norms",
+                "Status",
+                "Cohesiveness",
+                "Groupthink"
+              ]
+            },
+            {
+              "id": "t-7-2",
+              "name": "Type of Groups",
+              "difficulty": null,
+              "subtopics": [
+                "Primary and Secondary Groups",
+                "Formal and Informal Groups",
+                "Ingroup and Outgroup"
+              ]
+            },
+            {
+              "id": "t-7-3",
+              "name": "Influence of Group on Individual Behaviour",
+              "difficulty": null,
+              "subtopics": [
+                "Social Loafing",
+                "Group Polarisation"
+              ]
+            }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "topics_complete": true
 }

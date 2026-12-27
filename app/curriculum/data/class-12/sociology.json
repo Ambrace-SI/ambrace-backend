@@ -14,63 +14,568 @@
           "id": "ch-01-introducing-indian-society",
           "name": "Introducing Indian Society",
           "number": 1,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1-0",
+              "name": "Introduction: Looking at Indian society sociologically",
+              "difficulty": null,
+              "subtopics": [
+                "Common sense and sociology",
+                "Self-reflexivity and the social map",
+                "Personal troubles and social issues"
+              ]
+            },
+            {
+              "id": "t-1-c1",
+              "name": "Colonialism, Nationalism, Class and Community",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-02-the-demographic-structure-of-the-indian-society",
           "name": "The Demographic Structure of the Indian Society",
           "number": 2,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-2-0",
+              "name": "Introduction: Demography and its importance",
+              "difficulty": null,
+              "subtopics": [
+                "Demography as the systematic study of population",
+                "Uses of demographic data",
+                "Formal demography and population studies"
+              ]
+            },
+            {
+              "id": "t-2-1",
+              "name": "Some Theories and Concepts in Demography",
+              "difficulty": null,
+              "subtopics": [
+                "The Malthusian Theory of Population Growth",
+                "The Theory of Demographic Transition",
+                "Common Concepts and Indicators"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "Size and Growth of India’s Population",
+              "difficulty": null,
+              "subtopics": [
+                "Growth rate since 1901",
+                "Decline in the death rate",
+                "Birth rate and regional variations"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "Age Structure of the Indian Population",
+              "difficulty": null,
+              "subtopics": [
+                "Young population and changing age groups",
+                "Regional variations",
+                "Demographic dividend"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "The Declining Sex-Ratio in India",
+              "difficulty": null,
+              "subtopics": [
+                "Fall in the child sex ratio",
+                "Reasons for the decline",
+                "Regional pattern"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "Literacy",
+              "difficulty": null,
+              "subtopics": [
+                "Variation across gender, regions and social groups"
+              ]
+            },
+            {
+              "id": "t-2-6",
+              "name": "Rural-Urban Differences",
+              "difficulty": null,
+              "subtopics": [
+                "Share of rural and urban population",
+                "Rural-to-urban migration",
+                "Growth of towns and cities"
+              ]
+            },
+            {
+              "id": "t-2-7",
+              "name": "Population Policy in India",
+              "difficulty": null,
+              "subtopics": [
+                "National Family Planning Programme",
+                "National Health Policy 2017"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-03-social-institutions-continuity-and-change",
           "name": "Social Institutions: Continuity and Change",
           "number": 3,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "Caste and the Caste System",
+              "difficulty": null,
+              "subtopics": [
+                "Caste in the Past",
+                "Colonialism and Caste",
+                "Caste in the Present"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "Tribal Communities",
+              "difficulty": null,
+              "subtopics": [
+                "Classifications of Tribal Societies",
+                "Permanent Traits",
+                "Acquired Traits",
+                "Tribe – The Career of a Concept",
+                "National Development versus Tribal Development",
+                "Tribal Identity Today"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Family and Kinship",
+              "difficulty": null,
+              "subtopics": [
+                "Nuclear and Extended Family",
+                "The Diverse Forms of the Family"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-04-patterns-of-social-inequality-and-exclusion",
           "name": "Patterns of Social Inequality and Exclusion",
           "number": 4,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-5-0",
+              "name": "Introduction: The everydayness of inequality",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-1",
+              "name": "What Is Social about Social Inequality and Exclusion?",
+              "difficulty": null,
+              "subtopics": [
+                "Social Inequality",
+                "Social Exclusion"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Caste and Tribe – Systems Justifying and Perpetuating Inequality",
+              "difficulty": null,
+              "subtopics": [
+                "The Caste System as a Discriminatory System",
+                "Untouchability",
+                "State and Non-State Initiatives Addressing Caste and Tribe Discrimination",
+                "The Other Backward Classes",
+                "Adivasi Struggles"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "Struggle for Women’s Equality and Rights",
+              "difficulty": null,
+              "subtopics": [
+                "Social reform movements and the women’s question",
+                "Women’s issues after Independence"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "The Struggles of the Disabled",
+              "difficulty": null,
+              "subtopics": [
+                "Public perception of disability",
+                "Disability as a social issue"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-05-the-challenges-of-cultural-diversity",
           "name": "The Challenges of Cultural Diversity",
           "number": 5,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-6-0",
+              "name": "Introduction: Cultural diversity as a challenge",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-1",
+              "name": "The Importance of Community Identity",
+              "difficulty": null,
+              "subtopics": [
+                "Communities, Nations and Nation-States",
+                "Cultural Diversity and India as a Nation-State"
+              ]
+            },
+            {
+              "id": "t-6-2",
+              "name": "Regionalism in the Indian Context",
+              "difficulty": null,
+              "subtopics": [
+                "Linguistic States",
+                "Federal structure"
+              ]
+            },
+            {
+              "id": "t-6-3",
+              "name": "Religion-Related Issues and Identities",
+              "difficulty": null,
+              "subtopics": [
+                "Minority Rights and Nation Building",
+                "Communalism, Secularism and the Nation-State",
+                "Communalism",
+                "Secularism"
+              ]
+            },
+            {
+              "id": "t-6-4",
+              "name": "State and Civil Society",
+              "difficulty": null,
+              "subtopics": [
+                "Authoritarian and democratic states",
+                "Meaning of civil society",
+                "Right to Information Act"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-06-structural-change",
           "name": "Structural Change",
           "number": 6,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1-0",
+              "name": "Introduction: Colonialism and modern India",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-1",
+              "name": "Understanding Colonialism",
+              "difficulty": null,
+              "subtopics": [
+                "British colonialism and capitalism",
+                "Movement of people",
+                "Nation states and nationalism"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "Urbanisation and Industrialisation",
+              "difficulty": null,
+              "subtopics": [
+                "The Colonial Experience",
+                "The Tea Plantations",
+                "Industrialisation in Independent India",
+                "Urbanisation in Independent India"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-07-cultural-change",
           "name": "Cultural Change",
           "number": 7,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-2-0",
+              "name": "Introduction: Colonial rule and cultural change",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-1",
+              "name": "Social Reform Movements in the 19th and Early 20th Century",
+              "difficulty": null,
+              "subtopics": [
+                "Modern framework of change: communication, organisations and ideas",
+                "Debates on sati, widow remarriage and education"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "Different Kinds of Social Change",
+              "difficulty": null,
+              "subtopics": [
+                "Mix of the traditional and the modern"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "Different Kinds of Social Change: Sanskritisation, Westernisation, Modernisation and Secularisation",
+              "difficulty": null,
+              "subtopics": [
+                "Sanskritisation",
+                "Westernisation",
+                "Modernisation and Secularisation"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-08-change-and-development-in-rural-society",
           "name": "Change and Development in Rural Society",
           "number": 8,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-4-0",
+              "name": "Introduction: Rural society and agriculture",
+              "difficulty": null,
+              "subtopics": [
+                "Agriculture and culture",
+                "Diversity of rural occupations"
+              ]
+            },
+            {
+              "id": "t-4-1",
+              "name": "Agrarian Structure: Caste and Class in Rural India",
+              "difficulty": null,
+              "subtopics": [
+                "Distribution of landholding",
+                "Dominant castes"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "The Impact of Land Reforms",
+              "difficulty": null,
+              "subtopics": [
+                "The Colonial Period",
+                "Independent India"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "The Green Revolution and its Social Consequences",
+              "difficulty": null,
+              "subtopics": [
+                "First phase of the Green Revolution",
+                "Second phase in dry and semi-arid regions",
+                "Regional inequalities"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Transformations in Rural Society after Independence",
+              "difficulty": null,
+              "subtopics": [
+                "Changes in labour relations",
+                "New dominant groups"
+              ]
+            },
+            {
+              "id": "t-4-5",
+              "name": "Circulation of Labour",
+              "difficulty": null,
+              "subtopics": [
+                "Migrant agricultural labour",
+                "Effects on rural society"
+              ]
+            },
+            {
+              "id": "t-4-6",
+              "name": "Globalisation, Liberalisation, and Rural Society",
+              "difficulty": null,
+              "subtopics": [
+                "Contract farming",
+                "Entry of multinational companies",
+                "Farmers’ suicides"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-09-change-and-development-in-industrial-society",
           "name": "Change and Development in Industrial Society",
           "number": 9,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-5-0",
+              "name": "Introduction: Work and social relations",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-1",
+              "name": "Images of Industrial Society",
+              "difficulty": null,
+              "subtopics": [
+                "Alienation",
+                "Convergence thesis",
+                "Inequality in industrial society"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Industrialisation in India",
+              "difficulty": null,
+              "subtopics": [
+                "The Specificity of Indian Industrialisation",
+                "Globalisation, Liberalisation and Changes in Indian Industry"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "How People Find Jobs",
+              "difficulty": null,
+              "subtopics": [
+                "Jobbers and contractors",
+                "Contract and casual labour"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "How is Work Carried Out?",
+              "difficulty": null,
+              "subtopics": [
+                "Extending working hours and increasing output",
+                "Mechanisation and outsourcing",
+                "Work in the services sector"
+              ]
+            },
+            {
+              "id": "t-5-5",
+              "name": "Working Conditions",
+              "difficulty": null,
+              "subtopics": [
+                "Conditions in underground mines",
+                "Migrant workers"
+              ]
+            },
+            {
+              "id": "t-5-6",
+              "name": "Home-Based Work",
+              "difficulty": null,
+              "subtopics": [
+                "The bidi industry"
+              ]
+            },
+            {
+              "id": "t-5-7",
+              "name": "Strikes and Unions",
+              "difficulty": null,
+              "subtopics": [
+                "Strikes and lockouts",
+                "Bombay Textile strike of 1982"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-10-social-movements",
           "name": "Social Movements",
           "number": 10,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-8-0",
+              "name": "Introduction: Rights won by social movements",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-1",
+              "name": "Features of a Social Movement",
+              "difficulty": null,
+              "subtopics": [
+                "Sustained collective action",
+                "Counter movements",
+                "Distinguishing Social Change and Social Movements"
+              ]
+            },
+            {
+              "id": "t-8-2",
+              "name": "Sociology and Social Movements",
+              "difficulty": null,
+              "subtopics": [
+                "Why the Study of Social Movements is Important for Sociology"
+              ]
+            },
+            {
+              "id": "t-8-3",
+              "name": "Types of Social Movements",
+              "difficulty": null,
+              "subtopics": [
+                "Reformist, Redemptive, Revolutionary",
+                "Distinguishing the New Social Movement from the Old Social Movements"
+              ]
+            },
+            {
+              "id": "t-8-4",
+              "name": "Ecological Movements",
+              "difficulty": null,
+              "subtopics": [
+                "The Chipko Movement"
+              ]
+            },
+            {
+              "id": "t-8-5",
+              "name": "Class Based Movements",
+              "difficulty": null,
+              "subtopics": [
+                "Peasant Movements",
+                "Workers’ Movements"
+              ]
+            },
+            {
+              "id": "t-8-6",
+              "name": "Caste Based Movements",
+              "difficulty": null,
+              "subtopics": [
+                "The Dalit Movement",
+                "Backward Class Castes Movements"
+              ]
+            },
+            {
+              "id": "t-8-c1",
+              "name": "Trends in Upper Caste Responses",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-7",
+              "name": "The Tribal Movements",
+              "difficulty": null,
+              "subtopics": [
+                "Jharkhand",
+                "The North East"
+              ]
+            },
+            {
+              "id": "t-8-8",
+              "name": "The Women’s Movement",
+              "difficulty": null,
+              "subtopics": [
+                "The 19th Century Social Reform Movements and Early Women’s Organisations",
+                "Agrarian Struggles and Revolts",
+                "Post 1947"
+              ]
+            }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "topics_complete": true
 }

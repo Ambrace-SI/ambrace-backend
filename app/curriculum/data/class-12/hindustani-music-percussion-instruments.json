@@ -1,0 +1,192 @@
+{
+  "id": "hindustani-music-percussion-instruments",
+  "name": "Hindustani Music (Percussion Instruments)",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Hindustani Music (Percussion Instruments)",
+      "chapters": [
+        {
+          "id": "ch-01-uthan-and-comparison-of-talas",
+          "name": "Uthan and Comparison of Talas",
+          "number": 1,
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "Short notes on Uthan",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-2",
+              "name": "Comparative study of Talas",
+              "difficulty": null,
+              "subtopics": [
+                "Chautala-Ektala",
+                "Jhaptala-Sultala"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-02-layakari-and-gharanas",
+          "name": "Layakari and Gharanas",
+          "number": 2,
+          "topics": [
+            {
+              "id": "t-2-1",
+              "name": "Layakari and its varieties",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-2",
+              "name": "Brief description of Gharanas of Tabla or Pakhawaj",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-03-history-of-tabla",
+          "name": "History of Tabla",
+          "number": 3,
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "History of Tabla",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-04-biographies-of-great-musicians",
+          "name": "Biographies of Great Musicians",
+          "number": 4,
+          "topics": [
+            {
+              "id": "t-4-1",
+              "name": "Biographies of tabla players",
+              "difficulty": null,
+              "subtopics": [
+                "Pandit Kishan Maharaj",
+                "Ustad Zakir Hussain"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "Salient features of style and biography",
+              "difficulty": null,
+              "subtopics": [
+                "Raja Chatrapati Singh",
+                "Guru Purushotam Das"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-05-notation-and-recognition-of-talas",
+          "name": "Notation and Recognition of Talas",
+          "number": 5,
+          "topics": [
+            {
+              "id": "t-5-1",
+              "name": "Writing notation of the prescribed Talas and compositions",
+              "difficulty": null,
+              "subtopics": [
+                "Teentala or Adi tala",
+                "Rupak or Tevra"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Recognition of Talas from given portion of the Thekas and compositions",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-06-practical",
+          "name": "Practical",
+          "number": 6,
+          "topics": [
+            {
+              "id": "t-6-1",
+              "name": "Theka of Rupak on Tabla or Pakhawaj with simple elaborations",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-2",
+              "name": "Compositions in prescribed Talas",
+              "difficulty": null,
+              "subtopics": [
+                "Three Kaydas",
+                "One Rela",
+                "One Sadharan Tukra or Paran",
+                "One Chakradar Tukra or Paran",
+                "One Farmaishi Chakradar"
+              ]
+            },
+            {
+              "id": "t-6-3",
+              "name": "Compositions in Rupak or Tevra Tala",
+              "difficulty": null,
+              "subtopics": [
+                "One Advance Kayada/Rela with Two Paltas and Tihai",
+                "One simple Tukra",
+                "One Sadharan Chakradar Tukra or Paran",
+                "Two Damdar Tihais and One Paran"
+              ]
+            },
+            {
+              "id": "t-6-4",
+              "name": "Recitation of the prescribed Talas and composition with Thah, Dugun and Chaugun Laya",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-5",
+              "name": "A few simple laggis in Dadra on Pakhawaj",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-6",
+              "name": "Knowledge of tuning of instrument opted for",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-7",
+              "name": "Solo performance of any one Tala of choice",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-8",
+              "name": "Accompaniment with Folk songs",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-9",
+              "name": "Accompaniment with classical music – vocal",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "topics_complete": true
+}
