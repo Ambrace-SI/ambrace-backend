@@ -8,7 +8,7 @@
 # Same artifact, same role and same application settings as the API, entered
 # through a plain Python handler: no web adapter. No queue and no new table.
 #
-# Cost: Lambda free tier; one run per report.
+# Cost: one run per report, expected to stay in the Lambda free tier.
 
 locals {
   report_worker_function = "${local.name_prefix}-report-worker"

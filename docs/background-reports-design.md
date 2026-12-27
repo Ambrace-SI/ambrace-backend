@@ -63,8 +63,10 @@ Anti-goals
 **A. A second Lambda function that the API starts (chosen).** The API takes the
 lease, starts a worker function without waiting for it, and answers "pending".
 The worker is the same zip with a plain Python handler, the way
-`google_sign_in` is built today. It has no web address, so only our own role
-can start it. Cost: one more function and log group, two new permissions.
+`google_sign_in` is built today. It has no web address, so nothing on the
+internet can reach it; who may start it is decided by IAM, and only the runtime
+role is given that permission. Cost: one more function and log group, two new
+permissions.
 
 **B. The API function starts itself.** No second function, but the Lambda Web
 Adapter would turn the event into an HTTP request to a path that the public
@@ -89,14 +91,19 @@ leaves long vivas two seconds from failing. Rejected.
    (409 if not, as today), writes a short **queued lease** (20 seconds) on the
    session, starts the worker with `{user_id, session_id, lease}`, and answers
    `{"status": "pending"}`.
-4. The worker starts. It reads the session and continues only if there is no
-   report and the lease is exactly the one it was given. It replaces it with a
-   **run lease** (130 seconds) with a conditional write. This is the claim: a
-   duplicate or late start carries the old lease, finds a different one, and
-   stops without raising.
+4. The worker starts. It stops at once if the account's deletion has begun:
+   the request checked the account, but the worker runs later. It then reads
+   the session and continues only if there is no report and the lease is
+   exactly the one it was given. It replaces it with a **run lease**
+   (130 seconds) with a conditional write. This is the claim: a duplicate or
+   late start carries the old lease, finds a different one, and stops without
+   raising. A write conflict alone is not that (a rename changes the revision
+   too), so the worker reads again and retries the claim, three times at most.
 5. The worker does what the request does today: read the transcript, recall
    memory, call the model, check against the transcript, save the report, pass
-   a set viva's result on, update memory.
+   a set viva's result on, update memory. Just before the model call it checks
+   the account once more, so a transcript is never sent to the model after
+   deletion has begun. If that check cannot be made, the model is not called.
 6. The browser keeps calling `POST /viva/{id}/feedback` until it answers
    `"ready"`.
 
@@ -132,15 +139,23 @@ starts a fresh run. Three details:
 | The worker cannot be started | The lease is released and the call answers 503. |
 | The start is lost or delayed | The queued lease runs out after 20 seconds and the next poll starts it again. |
 | The model fails or the report cannot be grounded | The worker sets `feedback_failed_at`, releases the lease, logs counts only. The next poll answers 503. |
+| Anything else fails after the claim (a storage error, say) | The worker sets `feedback_failed_at` and releases the lease, as for a model failure. If storage is still down, the run lease running out is the fallback. |
 | The worker crashes or times out | The run lease runs out and the next poll starts a new run. |
+| The session is renamed while the worker claims it | The worker reads again and retries the claim. |
+| Account deletion begins before or during the run | The worker stops before the model call and releases the lease with no failure mark. If deletion begins while the model call is in flight, the call is not aborted, and every write after it refuses a closed account. |
 | The same start is delivered twice | The second finds a changed lease and stops. |
 | The viva is deleted while the report is being written | The save finds no session; the worker stops and writes nothing to memory. |
 | The worker finds no transcript | It releases the lease and does not set `feedback_failed_at`. The next poll answers 409, as today. |
 | `REPORT_WORKER_FUNCTION` is missing on Lambda | 503. Never run in-process there: Lambda freezes the function once the response is sent. |
 
-Lambda retries twice (after one and two minutes) when the worker times out,
-crashes or fails to start. It can also deliver a start twice, or up to six
-hours late. The claim in step 4 makes every such delivery stop at once.
+What Lambda itself retries is narrow. A run that times out or crashes is
+retried twice, after one and two minutes. A start that Lambda could not run
+because of throttling or a fault of its own can be redelivered for up to six
+hours, and any start can arrive twice. The claim in step 4 makes every such
+delivery stop at once. The worker catches its own errors and returns normally,
+so Lambda does not retry those: for a failed run, the retry is the student's
+next request. A student who has left gets the report when they next open it,
+not before. That is a best-effort guarantee, and it is the one we chose.
 
 ### 5.4 Time budget
 
@@ -154,7 +169,11 @@ hours late. The claim in step 4 makes every such delivery stop at once.
 | Client waits | 50 s | 150 s |
 
 The slowest measured Sonnet report was 35 seconds, so one attempt has room and
-a second attempt still fits.
+a second attempt still fits. The second attempt is for a provider error or a
+timeout only: a report that fails the transcript check is not evaluated again
+in the same run. The 105 second deadline leaves 15 seconds of the worker's 120
+for storage reads and writes; that margin has not been tested under
+throttling.
 
 ### 5.5 What changes
 
@@ -229,15 +248,18 @@ Notes for the builder:
 - The start message carries two ids and a timestamp. Never the transcript.
 - Logs stay as they are: event names, counts and error types only.
 - AWS: one more Lambda and log group. A 35 second run at 512 MB is about
-  18 GB-seconds, well inside the free tier at our volume. No queue, no new
-  table.
+  18 GB-seconds. The free tier is 400,000 GB-seconds a month, shared with the
+  API function, so this is expected to stay inside it at our volume; it is
+  not guaranteed. Polling also adds API requests and log lines. No queue, no
+  new table.
 - Model: about $0.04 to $0.08 a report on Sonnet 5.6 (measured), against
   roughly $0.002 to $0.004 on Haiku 5.5 (from the price ratio, not measured).
 - Spend has no cap per viva or per day, as today, and each report now costs
   about 20 times more. A signed-in account can start a viva 5 times a minute
   and post any transcript; a run that always fails costs two attempts on every
-  "Try again". Backstop: a monthly spend limit on the Anthropic key, set in
-  the Anthropic console.
+  "Try again". Backstop: a monthly spend limit, which Anthropic sets on a
+  workspace, not on a key. Use one workspace and key for prod and another for
+  dev, each with its own limit, set in the Anthropic console.
 
 ## 6. Rollout
 
@@ -259,8 +281,10 @@ works with either model.
 ## 7. Calls I made, for you to check
 
 - A second function, not a queue (section 4).
-- The worker uses the API function's role. A separate role would be tighter
-  and is about thirty more lines of Terraform.
+- The worker uses the API function's role, so it also holds that role's
+  Cognito administration and Google-linking permissions, which writing a
+  report never needs. A separate role is tighter and is about thirty more
+  lines of Terraform. To be done before prod.
 - Effort stays `low` for Sonnet. That is the only setting measured.
 - Failed runs are not retried by the server, unless a second page is still
   polling. The student presses "Try again".
@@ -275,6 +299,17 @@ works with either model.
   seconds. If the quota is low, a class finishing together could slow the API.
   Check `aws lambda get-account-settings` in both accounts; a quota increase
   is free.
+- The sessions table has 5 read units. The burst allowance holds at most 300
+  seconds of unused capacity (about 1,500 reads) and is shared with every
+  other read. 40 students on today's clients (a poll every 2 seconds, two
+  reads each) would use it up in about 43 seconds; on the new clients the
+  draw is 16 reads a second. A load test of one class, and of two classes back
+  to back, is a gate for prod.
+- The measurements in section 2 cannot be reproduced from this repository: the
+  five held-out cases and the scoring scripts are not committed, and
+  `scripts/eval_reports.py` overwrites repeated runs. 90 runs with no fault
+  does not show a fault rate of zero, and steadier stages are not the same as
+  correct ones.
 - Whether Sonnet's written feedback reads better to a student has not been
   judged. Step 3 of the rollout is where you read it.
 - Sonnet rates "said it wrongly, then corrected themself" as secure; I would

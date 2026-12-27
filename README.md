@@ -17,7 +17,7 @@ or a score: a separate evaluation agent writes feedback, and there is no score.
 |---|---|
 | Runtime | AWS Lambda, Python 3.13, arm64, zip package |
 | HTTP | API Gateway HTTP API → Lambda Web Adapter → uvicorn |
-| Report writing | a second function, `ambrace-<env>-report-worker`: same zip, plain Python handler, no web address, 120 s; the API starts it |
+| Report writing | a second function, `ambrace-<env>-report-worker`: same zip, plain Python handler, no web address, 120 s; only the runtime role may invoke it, and the API starts it |
 | Data | DynamoDB, two tables per environment: `ambrace-<env>-sessions` and `ambrace-<env>-memory` (learner records) |
 | Secrets | SSM Parameter Store SecureString under `/ambrace/<env>/` |
 | Auth | Amazon Cognito access tokens, verified in the app |
@@ -362,9 +362,13 @@ seconds (design: [docs/background-reports-design.md](docs/background-reports-des
    asynchronous invoke, never the transcript) and answers `pending`.
 2. **Worker.** `app/report_worker.py` claims the lease, replacing it with a
    130-second run lease, so a start delivered twice or late stops without a
-   model call. It evaluates the transcript (50 seconds per model attempt, 105
-   for the whole evaluation), saves the report, passes a set viva's result on
-   and updates memory. If the evaluation fails it leaves a failure mark.
+   model call; a claim that only lost a write to a rename is retried. It
+   evaluates the transcript (50 seconds per model attempt, 105 for the whole
+   evaluation), saves the report, passes a set viva's result on and updates
+   memory. If the evaluation or anything else after the claim fails, it leaves
+   a failure mark and releases the lease. It checks that the account is still
+   open before the claim and again just before the model call, so a transcript
+   is not sent to the model once account deletion has begun.
 3. **Poll.** The client asks the same route again until it answers `ready`. A
    failure mark less than 150 seconds old is answered once with `503`. A start
    that was lost or a run that died is started again by the next call after its
@@ -533,8 +537,9 @@ report answers `503`.
    so on an environment that already serves reports, set the key right after
    that apply, or keep `evaluation_model` on Gemini in its tfvars until it is
    set.
-3. **Set a monthly spend limit on the Anthropic key**, by hand in the
-   Anthropic console. Nothing in the app caps model spend per viva or per day.
+3. **Set a monthly spend limit on the Anthropic workspace** the key belongs
+   to, by hand in the Anthropic console (limits are per workspace, not per
+   key, so give prod and dev a workspace each). Nothing in the app caps model spend per viva or per day.
 4. **Add the API DNS record** shown in the deploy log
    ([docs/domains-and-dns.md](docs/domains-and-dns.md)). Until then the API is
    reachable on its default `execute-api` URL.
