@@ -230,7 +230,7 @@ until it is ready, so three limits matter. Both clients show "Try again" on a
 |---|---|---|---|
 | Feedback route, in the app | 10 a minute per IP address | A client in use today asks every 2 seconds (30 a minute) and would be cut off after 20 seconds. A class shares one address. | Count per signed-in user, 90 a minute: room for two unchanged clients on one account. |
 | Whole API, at API Gateway | 20 requests a second, burst 40 | A class of 40 on unchanged clients is 20 a second of polls alone. Past the limit every route gets a 429, including saving a transcript. | Raise to 50 a second, burst 100 (free). New clients ask every 5 seconds: 40 students is 8 a second. |
-| Sessions table | 5 read units | A poll is two reads (account check, then session). 40 students on new clients is about 16 a second for under a minute. | Covered by DynamoDB's burst allowance for a spike this short. To be checked with a load test in dev, not assumed. |
+| Sessions table | 5 read units | A poll is two reads (account check, then session). 40 students on new clients is about 16 a second for under a minute. | Raise to 15 read units (20 with the memory table, inside the 25 free units an account may have). New clients then run at about the table's rate; unchanged clients (40 a second) draw on the burst allowance, which lasts about 3 minutes. Still to be checked with a load test in dev, not assumed. |
 
 Notes for the builder:
 - The app's limit is kept in memory, so it is per Lambda instance and
@@ -299,12 +299,15 @@ works with either model.
   seconds. If the quota is low, a class finishing together could slow the API.
   Check `aws lambda get-account-settings` in both accounts; a quota increase
   is free.
-- The sessions table has 5 read units. The burst allowance holds at most 300
-  seconds of unused capacity (about 1,500 reads) and is shared with every
-  other read. 40 students on today's clients (a poll every 2 seconds, two
-  reads each) would use it up in about 43 seconds; on the new clients the
-  draw is 16 reads a second. A load test of one class, and of two classes back
-  to back, is a gate for prod.
+- The sessions table has 15 read units (it had 5, which 40 students on
+  today's clients would have outrun in about 43 seconds). The burst allowance
+  holds at most 300 seconds of unused capacity (about 4,500 reads) and is
+  shared with every other read. 40 students on today's clients (a poll every
+  2 seconds, two reads each) draw 40 a second and would use it up in about
+  3 minutes; on the new clients the draw is 16 a second, about the table's
+  rate. This is arithmetic, not a measurement: a load test of one class, and
+  of two classes back to back, is still a gate for prod. Whether the 25 free
+  units apply to these accounts has not been confirmed.
 - The measurements in section 2 cannot be reproduced from this repository: the
   five held-out cases and the scoring scripts are not committed, and
   `scripts/eval_reports.py` overwrites repeated runs. 90 runs with no fault

@@ -23,6 +23,7 @@ Key Design Principles:
 """
 
 import datetime
+import logging
 import os
 from functools import lru_cache
 from typing import Annotated, Any
@@ -42,7 +43,7 @@ from app.db.insight_repository import InsightRepository
 from app.db.learning_repository import LearningRepository
 from app.db.profile_repository import ProfileRepository
 from app.db.transcript_repository import TranscriptRepository
-from app.evaluation import build_evaluator
+from app.evaluation import build_evaluator, preload_model_library
 from app.evaluation.ports import VivaEvaluator
 from app.google_sign_in.id_token import GoogleIdTokenVerifier
 from app.interfaces.insight_generator import ClassInsightGenerator
@@ -67,6 +68,8 @@ from app.services.report_starters import (
 )
 from app.services.viva_feedback_service import VivaFeedbackService
 from app.services.viva_service import VivaService
+
+logger = logging.getLogger(__name__)
 
 # ----------------------------------------------------------------------
 # Signed-in user
@@ -237,11 +240,33 @@ def get_report_starter() -> ReportStarter:
         return LambdaReportStarter(function_name, _lambda_client())
     if os.environ.get("AWS_LAMBDA_FUNCTION_NAME"):
         return NoReportStarter()
+    # Local development: this process is also the writer, so it loads the
+    # model's library, as the worker function does at start-up.
+    preload_model_library(settings.EVALUATION_MODEL)
     return _in_process_starter()
 
 
+def _writer_evaluator() -> VivaEvaluator | None:
+    """The writer's evaluator, or None when the model setting cannot build one.
+
+    None, not an error: the writer then claims the report and records a failed
+    run, which the student sees as "try again". Raising here would leave the
+    report queued, and every later call would start the worker again.
+    """
+    try:
+        return get_evaluator()
+    except Exception as error:
+        # Never the message: it can quote a setting.
+        logger.error("event=evaluator_unavailable error_type=%s", type(error).__name__)
+        return None
+
+
 async def build_feedback_service(starter: ReportStarter | None) -> VivaFeedbackService:
-    """The feedback service, for the API (with a starter) and the worker (without)."""
+    """The feedback service, for the API (with a starter) and the worker (without).
+
+    Only the worker evaluates, so only it gets an evaluator: a request that
+    reports a state or starts the worker builds no model client.
+    """
     await init_db()
     sessions = get_repository()
     # A viva started from an assignment hands its feedback to whoever set it.
@@ -252,7 +277,7 @@ async def build_feedback_service(starter: ReportStarter | None) -> VivaFeedbackS
     return VivaFeedbackService(
         sessions,
         transcripts,
-        get_evaluator(),
+        _writer_evaluator() if starter is None else None,
         results,
         memory=await get_learner_memory(),
         starter=starter,

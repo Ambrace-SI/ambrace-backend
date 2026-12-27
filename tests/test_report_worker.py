@@ -3,6 +3,7 @@
 import asyncio
 import datetime
 import json
+import logging
 
 import boto3
 import pytest
@@ -253,3 +254,47 @@ def test_the_handler_does_not_raise_when_the_service_cannot_be_built(
 
     assert "event=report_worker_failed error_type=RuntimeError" in caplog.text
     assert "private words" not in caplog.text
+
+
+def test_only_the_worker_side_service_builds_an_evaluator(table, monkeypatch):
+    built = 0
+
+    def counting():
+        nonlocal built
+        built += 1
+        return FakeEvaluator()
+
+    monkeypatch.setattr(deps, "get_evaluator", counting)
+
+    # A request reports a state or starts the worker; it never evaluates.
+    for_api = asyncio.run(deps.build_feedback_service(NoReportStarter()))
+    assert for_api.evaluator is None
+    assert built == 0
+
+    for_worker = asyncio.run(deps.build_feedback_service(None))
+    assert for_worker.evaluator is not None
+    assert built == 1
+
+
+def test_a_model_setting_that_cannot_build_an_evaluator_is_a_failed_run(
+    table, monkeypatch, caplog
+):
+    # Not a report left queued: every later call would start the worker again.
+    def broken():
+        raise ValueError("a setting, quoted")
+
+    monkeypatch.setattr(deps, "get_evaluator", broken)
+    lease = utc_now() + QUEUED_LEASE
+    viva = concluded(feedback_lease_until=lease)
+    asyncio.run(table.create_session(viva))
+    event = {"user_id": "owner", "session_id": viva.id, "lease": lease.isoformat()}
+
+    with caplog.at_level(logging.ERROR):
+        assert report_worker.handler(event, None) is None
+
+    stored = asyncio.run(table.get_session_for_user("owner", viva.id))
+    assert stored.feedback is None
+    assert stored.feedback_lease_until is None
+    assert stored.feedback_failed_at is not None
+    assert "event=evaluator_unavailable error_type=ValueError" in caplog.text
+    assert "quoted" not in caplog.text

@@ -578,11 +578,11 @@ def test_claude_is_retried_once_with_native_structured_output():
     assert "tool_choice" not in payload
 
 
-def test_the_chosen_model_library_is_loaded_at_start_up():
-    """Lambda's init phase, not a student's report request, pays for the import."""
+def test_the_report_worker_loads_the_chosen_model_library_at_start_up():
+    """Lambda's init phase, not a report, pays for the import."""
     import sys
 
-    import app.main  # noqa: F401
+    import app.report_worker  # noqa: F401
     from app.core.config import settings
 
     name = settings.EVALUATION_MODEL.partition(":")[0]

@@ -63,8 +63,8 @@ run "dev_sessions" {
     error_message = "Session table must use composite owner/session keys."
   }
   assert {
-    condition     = aws_dynamodb_table.sessions.billing_mode == "PROVISIONED" && aws_dynamodb_table.sessions.read_capacity == 5 && aws_dynamodb_table.sessions.write_capacity == 5
-    error_message = "Prototype capacity must retain the deliberate 5/5 allocation."
+    condition     = aws_dynamodb_table.sessions.billing_mode == "PROVISIONED" && aws_dynamodb_table.sessions.read_capacity == 15 && aws_dynamodb_table.sessions.write_capacity == 5
+    error_message = "Sessions capacity must retain the deliberate 15 read, 5 write allocation."
   }
   assert {
     condition     = length(aws_dynamodb_table.sessions.global_secondary_index) == 0 && length(aws_dynamodb_table.sessions.local_secondary_index) == 0

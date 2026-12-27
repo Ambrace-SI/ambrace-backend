@@ -5,8 +5,9 @@ and evaluating a transcript is a model call that can be slower than that. So the
 work is in two halves:
 
 - `generate` is what `POST /viva/{id}/feedback` calls. It reports the state, or
-  takes a short queued lease and starts the writer. It never calls the model, and
-  is safe to repeat: the client asks again until the answer is "ready".
+  takes a short queued lease and starts the writer. It never calls the model, so
+  the API builds this service without an evaluator, and is safe to repeat: the
+  client asks again until the answer is "ready".
 - `write` is the worker's entry. It claims the queued lease by replacing it with
   a run lease, evaluates the transcript, and saves the report or a failure mark.
   A start delivered twice or late carries a lease that is no longer stored, so
@@ -93,6 +94,10 @@ class AccountGate(Protocol):
     """Says whether an account's deletion has begun."""
 
     async def is_deleted(self, user_id: str) -> bool: ...
+
+
+class NoEvaluator(Exception):
+    """The writer has no evaluator: the model setting could not build one."""
 
 
 class FeedbackUnavailable(Exception):
@@ -187,7 +192,7 @@ class VivaFeedbackService:
         self,
         repository: SessionRepository,
         transcripts: TranscriptStore,
-        evaluator: VivaEvaluator,
+        evaluator: VivaEvaluator | None,
         results: ResultRecorder | None = None,
         memory: LearnerMemory | None = None,
         *,
@@ -285,7 +290,10 @@ class VivaFeedbackService:
             return
         session, run_lease = claimed
         try:
-            saved = await self._write_claimed(session, run_lease)
+            if self.evaluator is None:
+                # A failed run, recorded below, not a report left queued.
+                raise NoEvaluator
+            saved = await self._write_claimed(session, run_lease, self.evaluator)
         except Exception as error:
             # Never the message: errors can carry transcript or feedback text.
             logger.error(
@@ -341,7 +349,10 @@ class VivaFeedbackService:
         return None
 
     async def _write_claimed(
-        self, session: VivaSession, run_lease: datetime.datetime
+        self,
+        session: VivaSession,
+        run_lease: datetime.datetime,
+        evaluator: VivaEvaluator,
     ) -> VivaSession | None:
         """Evaluate and save under the run lease; the session if a report was saved."""
         transcript = await self.transcripts.get(session.user_id, session.id)
@@ -362,7 +373,7 @@ class VivaFeedbackService:
         if await self._account_closed(session.user_id):
             await self._save(session, run_lease, None)
             return None
-        feedback = await self._evaluate(session, transcript, known)
+        feedback = await self._evaluate(evaluator, session, transcript, known)
         if feedback is None:
             await self._save(session, run_lease, None, failed=True)
             return None
@@ -372,13 +383,14 @@ class VivaFeedbackService:
 
     async def _evaluate(
         self,
+        evaluator: VivaEvaluator,
         session: VivaSession,
         transcript: Transcript,
         known: Sequence[KnownConcept],
     ) -> VivaReport | None:
         try:
             return await asyncio.wait_for(
-                self.evaluator.evaluate(evaluation_input(session, transcript, known)),
+                evaluator.evaluate(evaluation_input(session, transcript, known)),
                 EVALUATION_DEADLINE_SECONDS,
             )
         except Exception as error:
@@ -393,7 +405,7 @@ class VivaFeedbackService:
             logger.error(
                 "event=viva_feedback_failed generator=%s error_type=%s kind=%s "
                 "status=%s",
-                self.evaluator.id,
+                evaluator.id,
                 type(error).__name__,
                 kind,
                 status,

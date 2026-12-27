@@ -1,7 +1,11 @@
 resource "aws_dynamodb_table" "sessions" {
-  # Two fixed 5/5 tables per environment (this one and memory) keep DEV + PROD at
-  # 20/20, within the 25/25 provisioned free allowance if other account usage and
-  # eligibility permit.
+  # Fixed capacity: 15 read and 5 write units here, 5/5 on the memory table. Each
+  # environment has its own account, so that is 20 read and 10 write units an
+  # account, within the 25/25 provisioned free allowance if other account usage
+  # and eligibility permit.
+  # Reads are 15 because a client asks for its report until it is ready, and each
+  # ask is two reads (account check, then the viva): a class of 40 asking every
+  # 5 seconds is 16 reads a second (docs/background-reports-design.md, 5.6).
   # This is a low-traffic starting point for small items, not guaranteed throughput
   # for the application's size limits. Reassess before automatic transcript storage;
   # history queries consume capacity for full items, including stored transcripts.
@@ -10,7 +14,7 @@ resource "aws_dynamodb_table" "sessions" {
   # throttling/latency, item sizes, and agreeing a monthly operating budget.
   name           = "${local.name_prefix}-sessions"
   billing_mode   = "PROVISIONED"
-  read_capacity  = 5
+  read_capacity  = 15
   write_capacity = 5
   hash_key       = "pk"
   range_key      = "sk"
@@ -45,7 +49,8 @@ resource "aws_dynamodb_table" "sessions" {
 }
 
 # Derived learner records: one item per student and chapter, built from viva
-# reports. Same capacity, protection and omitted features as the sessions table.
+# reports. 5/5: it is read once per viva start and report, never polled. Same
+# protection and omitted features as the sessions table.
 resource "aws_dynamodb_table" "memory" {
   name           = "${local.name_prefix}-memory"
   billing_mode   = "PROVISIONED"

@@ -5,9 +5,10 @@ a LiveKit worker or its own service unchanged. `build_evaluator` is the one
 composition helper.
 
 LangChain is not imported by this package itself: storage code imports
-`app.evaluation.contracts` without it. The API calls `preload_model_library`
-once at start-up, so the chosen model's library loads during Lambda's init
-phase rather than inside a student's report request.
+`app.evaluation.contracts` without it. Whatever writes reports (the report
+worker function) calls `preload_model_library` once at start-up, so the chosen
+model's library loads during Lambda's init phase rather than inside a report.
+The API itself never evaluates and does not load it.
 """
 
 from typing import TYPE_CHECKING, Any
