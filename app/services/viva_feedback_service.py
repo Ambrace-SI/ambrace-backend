@@ -12,6 +12,11 @@ work is in two halves:
   A start delivered twice or late carries a lease that is no longer stored, so
   it stops without calling the model. It never raises.
 
+The request checked that the account exists; the worker runs later and checks
+again, before the claim and before the model call, so a transcript is never sent
+to the model once account deletion has begun. A failure after the claim leaves
+a failure mark rather than a held lease, when storage allows.
+
 State is derived from what is stored on the session, not kept in a status field:
 - `feedback` saved: ready.
 - `feedback_lease_until` in the future: queued or being written; "pending".
@@ -70,6 +75,8 @@ EVALUATION_DEADLINE_SECONDS = 105
 QUEUED_LEASE = datetime.timedelta(seconds=20)
 # The worker's claim; outlives the worker function's 120 s timeout.
 RUN_LEASE = datetime.timedelta(seconds=130)
+# A rename can win the write a claim needs; more than this is not a rename.
+CLAIM_ATTEMPTS = 3
 # How long a failed attempt is reported before asking again starts a new one.
 FAILURE_VISIBLE = datetime.timedelta(seconds=150)
 
@@ -80,6 +87,12 @@ class ResultRecorder(Protocol):
     """Passes a finished viva on to the assignment it was started from."""
 
     async def record(self, session: VivaSession) -> None: ...
+
+
+class AccountGate(Protocol):
+    """Says whether an account's deletion has begun."""
+
+    async def is_deleted(self, user_id: str) -> bool: ...
 
 
 class FeedbackUnavailable(Exception):
@@ -179,6 +192,7 @@ class VivaFeedbackService:
         memory: LearnerMemory | None = None,
         *,
         starter: ReportStarter | None = None,
+        accounts: AccountGate | None = None,
     ) -> None:
         self.repository = repository
         self.transcripts = transcripts
@@ -186,6 +200,7 @@ class VivaFeedbackService:
         self.results = results
         self.memory = memory
         self.starter = starter
+        self.accounts = accounts
 
     async def generate(self, session_id: str, user_id: str) -> dict:
         """Return the feedback, or start its writer if nothing is writing it."""
@@ -263,26 +278,77 @@ class VivaFeedbackService:
     async def _write(
         self, session_id: str, user_id: str, lease: datetime.datetime
     ) -> None:
+        if await self._account_closed(user_id):
+            return
+        claimed = await self._claim(session_id, user_id, lease)
+        if claimed is None:
+            return
+        session, run_lease = claimed
         try:
-            session = await self.repository.get_session_for_user(user_id, session_id)
-        except SessionNotFound:
+            saved = await self._write_claimed(session, run_lease)
+        except Exception as error:
+            # Never the message: errors can carry transcript or feedback text.
+            logger.error(
+                "event=viva_feedback_write_stopped error_type=%s",
+                type(error).__name__,
+            )
+            # Leave a failure the next call reports, not a lease held for two
+            # minutes. If this fails too, the lease running out is the fallback.
+            await self._save(session, run_lease, None, failed=True)
             return
-        if session.feedback is not None or session.feedback_lease_until != lease:
-            # Already written, or a duplicate or late start: not ours to write.
-            return
-        # The claim: a second delivery of the same start now finds another lease.
-        run_lease = utc_now() + RUN_LEASE
-        session.feedback_lease_until = run_lease
-        try:
-            await self.repository.update_session(session)
-        except SessionConflict:
-            return
+        # Outside the guard above: nothing after the save may undo the report.
+        if saved is not None:
+            await self._pass_on_result(saved)
+            await self._remember(saved)
 
-        transcript = await self.transcripts.get(user_id, session_id)
+    async def _account_closed(self, user_id: str) -> bool:
+        return self.accounts is not None and await self.accounts.is_deleted(user_id)
+
+    async def _claim(
+        self, session_id: str, user_id: str, lease: datetime.datetime
+    ) -> tuple[VivaSession, datetime.datetime] | None:
+        """Replace the queued lease with a run lease, or None if it is not ours.
+
+        A second delivery of the same start finds another lease and stops. A
+        write conflict alone does not mean that: a rename changes the revision
+        too, so the session is read again and the claim retried. The client
+        retries a write whose answer was lost, and that retry conflicts with the
+        write that landed: finding our own run lease stored means we hold it.
+        """
+        attempted: datetime.datetime | None = None
+        for _ in range(CLAIM_ATTEMPTS):
+            try:
+                session = await self.repository.get_session_for_user(
+                    user_id, session_id
+                )
+            except SessionNotFound:
+                return None
+            if session.feedback is not None:
+                return None
+            stored = session.feedback_lease_until
+            if attempted is not None and stored == attempted:
+                return session, attempted
+            if stored != lease:
+                return None
+            run_lease = attempted = utc_now() + RUN_LEASE
+            session.feedback_lease_until = run_lease
+            try:
+                await self.repository.update_session(session)
+            except SessionConflict:
+                continue
+            return session, run_lease
+        logger.warning("event=viva_feedback_claim_abandoned")
+        return None
+
+    async def _write_claimed(
+        self, session: VivaSession, run_lease: datetime.datetime
+    ) -> VivaSession | None:
+        """Evaluate and save under the run lease; the session if a report was saved."""
+        transcript = await self.transcripts.get(session.user_id, session.id)
         if transcript is None:
             # No failure mark: the next call answers "no transcript" itself.
             await self._save(session, run_lease, None)
-            return
+            return None
         recalled = await self._recall(session)
         known: list[KnownConcept] = []
         # A set viva's report is copied to whoever set it, and the evaluator
@@ -292,15 +358,17 @@ class VivaFeedbackService:
                 KnownConcept(key=key, name=name)
                 for key, name in known_concepts(recalled[1])
             ]
+        # Last look before the transcript leaves for the model.
+        if await self._account_closed(session.user_id):
+            await self._save(session, run_lease, None)
+            return None
         feedback = await self._evaluate(session, transcript, known)
         if feedback is None:
             await self._save(session, run_lease, None, failed=True)
-            return
+            return None
         offered = {concept.key for concept in known}
         feedback = self._with_memory(feedback, recalled, offered, session)
-        session = await self._save(session, run_lease, feedback)
-        await self._pass_on_result(session)
-        await self._remember(session)
+        return await self._save(session, run_lease, feedback)
 
     async def _evaluate(
         self,

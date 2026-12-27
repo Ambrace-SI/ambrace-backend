@@ -13,6 +13,7 @@ from moto import mock_aws
 
 from app.api.deps import get_viva_feedback_service
 from app.core.auth import get_current_user
+from app.db.account_repository import AccountRepository
 from app.db.models import AssignmentRef, VivaSession, new_session_id, utc_now
 from app.db.session_repository import (
     RepositoryUnavailable,
@@ -150,6 +151,7 @@ def feedback_service(
         results,
         memory,
         starter=FakeStarter(),
+        accounts=AccountRepository(repository.client, repository.table_name),
     )
 
 
@@ -1224,3 +1226,222 @@ def test_the_limit_key_never_reads_the_token():
     signed_in = Request(dict(scope))
     signed_in.state.user_id = "student-a"
     assert _user_or_address(signed_in) == "student-a"
+
+
+# --- The worker: account closure, renames and storage failures -----------------
+
+
+def close_account(repository) -> None:
+    accounts = AccountRepository(repository.client, repository.table_name)
+    asyncio.run(accounts.mark_deleted("owner"))
+
+
+def test_write_for_an_account_closed_after_the_start_never_reaches_the_model(
+    repository,
+):
+    # Account deletion marks the account first and sweeps its vivas afterwards;
+    # a queued report must not send the transcript to the model in between.
+    session = saved(repository, concluded())
+    service = feedback_service(repository, FakeEvaluator())
+    ask(service, session)
+    close_account(repository)
+
+    work(service, session)
+
+    assert service.evaluator.inputs == []
+    assert reload(repository, session).feedback is None
+
+
+def test_write_for_an_account_closed_after_the_claim_never_reaches_the_model(
+    repository, monkeypatch
+):
+    session = saved(repository, concluded())
+    service = feedback_service(repository, FakeEvaluator())
+    ask(service, session)
+    read = service.transcripts.get
+
+    async def closed_meanwhile(*args):
+        close_account_item = AccountRepository(repository.client, repository.table_name)
+        await close_account_item.mark_deleted("owner")
+        return await read(*args)
+
+    monkeypatch.setattr(service.transcripts, "get", closed_meanwhile)
+
+    work(service, session)
+
+    stored = reload(repository, session)
+    assert service.evaluator.inputs == []
+    assert stored.feedback is None
+    # Released without a failure mark: nothing is left to retry.
+    assert stored.feedback_lease_until is None
+    assert stored.feedback_failed_at is None
+
+
+def test_a_rename_during_the_claim_does_not_abandon_the_report(repository, monkeypatch):
+    session = saved(repository, concluded())
+    service = feedback_service(repository, FakeEvaluator())
+    ask(service, session)
+    update = repository.update_session
+
+    async def renamed_first(claiming):
+        monkeypatch.setattr(repository, "update_session", update)
+        other = await repository.get_session_for_user("owner", session.id)
+        other.title = "Renamed"
+        await update(other)
+        await update(claiming)
+
+    monkeypatch.setattr(repository, "update_session", renamed_first)
+
+    work(service, session)
+
+    stored = reload(repository, session)
+    assert stored.title == "Renamed"
+    assert stored.feedback == REPORT
+
+
+def test_a_claim_that_keeps_losing_gives_up_without_calling_the_model(
+    repository, monkeypatch
+):
+    session = saved(repository, concluded())
+    service = feedback_service(repository, FakeEvaluator())
+    ask(service, session)
+    attempts = 0
+
+    async def always_conflicts(claiming):
+        nonlocal attempts
+        attempts += 1
+        raise SessionConflict
+
+    monkeypatch.setattr(repository, "update_session", always_conflicts)
+
+    work(service, session)
+
+    assert attempts == viva_feedback_service.CLAIM_ATTEMPTS
+    assert service.evaluator.inputs == []
+    # The queued lease is untouched and runs out by itself; nothing failed.
+    stored = reload(repository, session)
+    assert stored.feedback_lease_until == service.starter.calls[-1][2]
+    assert stored.feedback_failed_at is None
+
+
+def test_a_storage_failure_after_the_claim_leaves_a_failure_mark_not_a_held_lease(
+    repository, monkeypatch, caplog
+):
+    session = saved(repository, concluded())
+    service = feedback_service(repository, FakeEvaluator())
+    ask(service, session)
+
+    async def outage(*args):
+        raise RepositoryUnavailable("unavailable")
+
+    with monkeypatch.context() as patched:
+        patched.setattr(service.transcripts, "get", outage)
+        with caplog.at_level(logging.ERROR):
+            work(service, session)
+
+    stored = reload(repository, session)
+    assert stored.feedback is None
+    assert stored.feedback_lease_until is None
+    assert stored.feedback_failed_at is not None
+    assert "error_type=RepositoryUnavailable" in caplog.text
+    # The student's next call reports the failure, and the one after starts again.
+    with pytest.raises(FeedbackFailed):
+        ask(service, session)
+    assert ask(service, session)["status"] == "pending"
+
+
+def test_write_never_raises_when_the_failure_cannot_be_recorded_either(
+    repository, monkeypatch
+):
+    session = saved(repository, concluded())
+    service = feedback_service(repository, FakeEvaluator())
+    ask(service, session)
+    update = repository.update_session
+    calls = 0
+
+    async def claim_then_outage(target):
+        nonlocal calls
+        calls += 1
+        if calls == 1:
+            return await update(target)
+        raise RepositoryUnavailable("unavailable")
+
+    async def outage(*args):
+        raise RepositoryUnavailable("unavailable")
+
+    monkeypatch.setattr(repository, "update_session", claim_then_outage)
+    monkeypatch.setattr(service.transcripts, "get", outage)
+
+    work(service, session)  # must not raise
+
+    # The run lease is the fallback: it stays until it runs out.
+    monkeypatch.setattr(repository, "update_session", update)
+    stored = reload(repository, session)
+    assert stored.feedback is None
+    assert stored.feedback_lease_until is not None
+    assert stored.feedback_failed_at is None
+
+
+def test_a_claim_whose_answer_was_lost_is_still_the_workers_own(
+    repository, monkeypatch
+):
+    # The storage client retries a write whose answer was lost; the retry then
+    # conflicts with the write that landed.
+    session = saved(repository, concluded())
+    service = feedback_service(repository, FakeEvaluator())
+    ask(service, session)
+    update = repository.update_session
+
+    async def lands_then_conflicts(claiming):
+        monkeypatch.setattr(repository, "update_session", update)
+        await update(claiming.model_copy())
+        raise SessionConflict
+
+    monkeypatch.setattr(repository, "update_session", lands_then_conflicts)
+
+    work(service, session)
+
+    assert reload(repository, session).feedback == REPORT
+    assert len(service.evaluator.inputs) == 1
+
+
+def test_an_account_check_that_fails_before_the_model_call_fails_closed(
+    repository, monkeypatch
+):
+    session = saved(repository, concluded())
+    service = feedback_service(repository, FakeEvaluator())
+    ask(service, session)
+    checks = 0
+
+    async def unavailable_second_time(user_id):
+        nonlocal checks
+        checks += 1
+        if checks == 1:
+            return False
+        raise RepositoryUnavailable("unavailable")
+
+    monkeypatch.setattr(service.accounts, "is_deleted", unavailable_second_time)
+
+    work(service, session)
+
+    stored = reload(repository, session)
+    assert service.evaluator.inputs == []
+    assert stored.feedback is None
+    assert stored.feedback_failed_at is not None
+
+
+def test_a_failure_after_the_report_is_saved_does_not_erase_it(repository, monkeypatch):
+    session = saved(repository, concluded())
+    service = feedback_service(repository, FakeEvaluator())
+    ask(service, session)
+
+    async def broken(saved_session):
+        raise RuntimeError("after the save")
+
+    monkeypatch.setattr(service, "_pass_on_result", broken)
+
+    work(service, session)  # must not raise
+
+    stored = reload(repository, session)
+    assert stored.feedback == REPORT
+    assert stored.feedback_failed_at is None

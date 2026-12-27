@@ -256,6 +256,8 @@ async def build_feedback_service(starter: ReportStarter | None) -> VivaFeedbackS
         results,
         memory=await get_learner_memory(),
         starter=starter,
+        # The worker has no request to check the account for it.
+        accounts=AccountRepository(sessions.client, sessions.table_name),
     )
 
 
