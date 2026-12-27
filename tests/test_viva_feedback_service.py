@@ -1,4 +1,4 @@
-"""Feedback is written from the saved transcript, once, behind a lease."""
+"""Feedback is started by the request and written by the worker, once, behind a lease."""
 
 import asyncio
 import datetime
@@ -17,6 +17,7 @@ from app.db.models import AssignmentRef, VivaSession, new_session_id, utc_now
 from app.db.session_repository import (
     RepositoryUnavailable,
     SessionConflict,
+    SessionNotFound,
     SessionRepository,
 )
 from app.db.transcript_repository import TranscriptRepository
@@ -37,13 +38,17 @@ from app.evaluation.contracts import (
     VivaReport,
 )
 from app.evaluation.ports import EvaluationFailed
+from app.interfaces.report_starter import ReportStartFailed
 from app.main import app
 from app.services import viva_feedback_service
 from app.services.viva_feedback_service import (
+    QUEUED_LEASE,
+    RUN_LEASE,
     FeedbackFailed,
     FeedbackUnavailable,
     VivaFeedbackService,
     evaluation_input,
+    feedback_status,
 )
 
 TRANSCRIPT = Transcript(
@@ -122,11 +127,29 @@ def transcripts(repository) -> TranscriptRepository:
     return TranscriptRepository(repository.client, repository.table_name)
 
 
+class FakeStarter:
+    """Records what it was asked to start; `fail` makes it raise instead."""
+
+    def __init__(self):
+        self.calls: list[tuple[str, str, datetime.datetime]] = []
+        self.fail = False
+
+    async def start(self, user_id, session_id, lease):
+        if self.fail:
+            raise ReportStartFailed("private words")
+        self.calls.append((user_id, session_id, lease))
+
+
 def feedback_service(
     repository, evaluator, results=None, memory=None
 ) -> VivaFeedbackService:
     return VivaFeedbackService(
-        repository, transcripts(repository), evaluator, results, memory
+        repository,
+        transcripts(repository),
+        evaluator,
+        results,
+        memory,
+        starter=FakeStarter(),
     )
 
 
@@ -144,12 +167,349 @@ def reload(repository, session: VivaSession) -> VivaSession:
     return asyncio.run(repository.get_session_for_user("owner", session.id))
 
 
+def ask(service, session: VivaSession) -> dict:
+    return asyncio.run(service.generate(session.id, "owner"))
+
+
+def work(service, session: VivaSession, call: int = -1) -> None:
+    """Run the worker for a start the service asked for, the latest by default."""
+    user_id, session_id, lease = service.starter.calls[call]
+    asyncio.run(service.write(session_id, user_id, lease))
+
+
+def written(service, session: VivaSession) -> dict:
+    """Ask, let the worker run if one was started, and return what is stored.
+
+    The stored state, not a further call: a "ready" call also passes the result
+    on and remembers it, which would count twice in the tests that count those.
+    """
+    started = len(service.starter.calls)
+    result = ask(service, session)
+    if len(service.starter.calls) == started:
+        return result
+    work(service, session)
+    stored = reload(service.repository, session)
+    return {"status": feedback_status(stored), "feedback": stored.feedback}
+
+
+def test_a_session_stores_and_reloads_feedback_failed_at(repository):
+    failed_at = datetime.datetime(2026, 3, 4, 5, 6, 7, 123457, tzinfo=datetime.UTC)
+    session = saved(repository, concluded(feedback_failed_at=failed_at))
+
+    assert reload(repository, session).feedback_failed_at == failed_at
+
+
+def test_the_first_call_starts_the_worker_and_answers_pending(repository):
+    session = saved(repository, concluded())
+    evaluator = FakeEvaluator()
+    service = feedback_service(repository, evaluator)
+    before = utc_now()
+
+    result = ask(service, session)
+
+    assert result == {"status": "pending", "feedback": None}
+    stored = reload(repository, session)
+    assert service.starter.calls == [("owner", session.id, stored.feedback_lease_until)]
+    queued_for = stored.feedback_lease_until - before
+    assert QUEUED_LEASE <= queued_for < QUEUED_LEASE + datetime.timedelta(seconds=5)
+    assert evaluator.inputs == []
+
+
+def test_a_call_during_a_live_lease_starts_nothing(repository):
+    lease = utc_now() + datetime.timedelta(seconds=30)
+    session = saved(repository, concluded(feedback_lease_until=lease))
+    evaluator = FakeEvaluator()
+    service = feedback_service(repository, evaluator)
+
+    assert ask(service, session) == {"status": "pending", "feedback": None}
+    assert service.starter.calls == []
+    assert reload(repository, session).feedback_lease_until == lease
+    assert evaluator.inputs == []
+
+
+def test_write_saves_the_report_and_a_later_call_is_ready(repository):
+    memory = FakeMemory()
+    session = saved(repository, catalog_session())
+    evaluator = FakeEvaluator(report=NEW_CONCEPT)
+    service = feedback_service(repository, evaluator, memory=memory)
+
+    assert ask(service, session)["status"] == "pending"
+    work(service, session)
+
+    assert len(memory.recorded) == 1
+    stored = reload(repository, session)
+    assert stored.feedback_lease_until is None
+    assert stored.feedback_failed_at is None
+    assert evaluator.inputs[0].transcript == TRANSCRIPT
+    assert ask(service, session) == {"status": "ready", "feedback": stored.feedback}
+    assert stored.feedback.concepts[0].concept == "Osmosis"
+    assert len(service.starter.calls) == 1
+    assert len(evaluator.inputs) == 1
+
+
+def test_the_lease_survives_the_store_round_trip(repository):
+    """The worker gets the lease as text in a message, and it must still match."""
+    session = saved(repository, concluded())
+    evaluator = FakeEvaluator()
+    service = feedback_service(repository, evaluator)
+    ask(service, session)
+    [(_, _, sent)] = service.starter.calls
+    stored = reload(repository, session).feedback_lease_until
+    # Nothing is lost on the way into the table or into the message.
+    assert stored == sent
+    assert stored.tzinfo is not None
+    assert datetime.datetime.fromisoformat(sent.isoformat()) == stored
+    asyncio.run(
+        service.write(
+            session.id, "owner", datetime.datetime.fromisoformat(stored.isoformat())
+        )
+    )
+
+    assert reload(repository, session).feedback == REPORT
+
+
+def test_write_with_a_stale_lease_does_nothing(repository):
+    session = saved(repository, concluded())
+    seen = []
+
+    async def deliver_the_same_start_again():
+        # The claim has replaced the queued lease, so this one stops.
+        await service.write(session.id, "owner", service.starter.calls[0][2])
+        seen.append(await repository.get_session_for_user("owner", session.id))
+
+    evaluator = FakeEvaluator(deliver_the_same_start_again)
+    service = feedback_service(repository, evaluator)
+    ask(service, session)
+    work(service, session)
+    # And once more after the report is saved.
+    work(service, session)
+
+    assert len(evaluator.inputs) == 1
+    queued = service.starter.calls[0][2]
+    run_for = seen[0].feedback_lease_until - queued
+    assert run_for > RUN_LEASE - QUEUED_LEASE - datetime.timedelta(seconds=5)
+    assert reload(repository, session).feedback == REPORT
+
+
+def test_write_marks_a_failed_evaluation_and_the_next_call_answers_503_once(
+    repository, caplog
+):
+    session = saved(repository, concluded())
+
+    async def fail():
+        raise EvaluationFailed("private transcript words", kind="provider", status=503)
+
+    evaluator = FakeEvaluator(fail)
+    service = feedback_service(repository, evaluator)
+    caplog.set_level(logging.ERROR)
+    ask(service, session)
+    before = utc_now()
+    work(service, session)
+
+    stored = reload(repository, session)
+    assert stored.feedback is None
+    assert stored.feedback_lease_until is None
+    assert before <= stored.feedback_failed_at <= utc_now()
+    assert "event=viva_feedback_failed" in caplog.text
+    assert "error_type=EvaluationFailed" in caplog.text
+    # Whether the provider or grounding failed, and the provider's status,
+    # without the message.
+    assert "kind=provider status=503" in caplog.text
+    assert "private transcript words" not in caplog.text
+
+    with pytest.raises(FeedbackFailed):
+        ask(service, session)
+    assert reload(repository, session).feedback_failed_at is None
+    assert len(service.starter.calls) == 1
+
+    # "Try again": the next call starts a new run.
+    evaluator.behaviour = None
+    assert ask(service, session) == {"status": "pending", "feedback": None}
+    assert len(service.starter.calls) == 2
+    work(service, session)
+    assert ask(service, session) == {"status": "ready", "feedback": REPORT}
+
+
+def test_two_calls_after_a_failure_both_answer_503():
+    """The second poll loses the write that clears the mark. A conflict would
+    reach the client as 409, "no transcript", which has no retry."""
+    session = concluded(feedback_failed_at=utc_now())
+    repository = SimpleNamespace(
+        get_session_for_user=AsyncMock(return_value=session),
+        update_session=AsyncMock(side_effect=SessionConflict()),
+    )
+    starter = FakeStarter()
+    service = VivaFeedbackService(
+        repository, SimpleNamespace(get=AsyncMock()), FakeEvaluator(), starter=starter
+    )
+
+    with pytest.raises(FeedbackFailed):
+        asyncio.run(service.generate(session.id, "owner"))
+
+    repository.update_session.assert_awaited_once()
+    assert starter.calls == []
+
+
+def test_an_old_failure_mark_starts_a_fresh_run(repository):
+    failed_at = utc_now() - datetime.timedelta(seconds=151)
+    session = saved(repository, concluded(feedback_failed_at=failed_at))
+    service = feedback_service(repository, FakeEvaluator())
+
+    assert ask(service, session) == {"status": "pending", "feedback": None}
+
+    assert len(service.starter.calls) == 1
+    assert reload(repository, session).feedback_failed_at is None
+
+
+def test_no_transcript_answers_409_and_starts_nothing(repository):
+    session = saved(repository, concluded(), transcript=None)
+    evaluator = FakeEvaluator()
+    service = feedback_service(repository, evaluator)
+
+    with pytest.raises(FeedbackUnavailable):
+        ask(service, session)
+
+    assert service.starter.calls == []
+    assert reload(repository, session).feedback_lease_until is None
+    assert evaluator.inputs == []
+
+
+def test_write_without_a_transcript_releases_the_lease_and_leaves_no_failure_mark(
+    repository,
+):
+    session = saved(repository, concluded())
+    evaluator = FakeEvaluator()
+    service = feedback_service(repository, evaluator)
+    ask(service, session)
+    asyncio.run(transcripts(repository).delete("owner", session.id))
+
+    work(service, session)
+
+    stored = reload(repository, session)
+    assert stored.feedback_lease_until is None
+    assert stored.feedback_failed_at is None
+    assert evaluator.inputs == []
+    with pytest.raises(FeedbackUnavailable):
+        ask(service, session)
+
+
+def test_a_start_that_fails_releases_the_lease_and_answers_503(repository, caplog):
+    session = saved(repository, concluded())
+    service = feedback_service(repository, FakeEvaluator())
+    service.starter.fail = True
+
+    with pytest.raises(FeedbackFailed):
+        ask(service, session)
+
+    stored = reload(repository, session)
+    assert stored.feedback_lease_until is None
+    assert stored.feedback_failed_at is None
+    assert "event=viva_feedback_start_failed error_type=ReportStartFailed" in (
+        caplog.text
+    )
+    assert "private words" not in caplog.text
+    # Nothing to wait for: asking again starts at once.
+    service.starter.fail = False
+    assert ask(service, session)["status"] == "pending"
+
+
+def test_a_start_that_fails_never_surfaces_a_conflict_from_the_release():
+    session = concluded()
+    repository = SimpleNamespace(
+        get_session_for_user=AsyncMock(return_value=session),
+        update_session=AsyncMock(side_effect=[None, SessionConflict()]),
+    )
+    repository.get_session_for_user.side_effect = [session, SessionNotFound()]
+    starter = FakeStarter()
+    starter.fail = True
+    store = SimpleNamespace(get=AsyncMock(return_value=TRANSCRIPT))
+
+    with pytest.raises(FeedbackFailed):
+        asyncio.run(
+            VivaFeedbackService(
+                repository, store, FakeEvaluator(), starter=starter
+            ).generate(session.id, "owner")
+        )
+
+
+def test_without_a_starter_nothing_is_left_queued(repository):
+    session = saved(repository, concluded())
+    service = VivaFeedbackService(repository, transcripts(repository), FakeEvaluator())
+
+    with pytest.raises(FeedbackFailed):
+        ask(service, session)
+
+    assert reload(repository, session).feedback_lease_until is None
+
+
+def test_write_after_the_viva_is_deleted_returns_and_remembers_nothing(
+    repository, caplog
+):
+    memory = FakeMemory()
+    session = saved(repository, catalog_session())
+
+    async def delete_the_viva():
+        current = await repository.get_session_for_user("owner", session.id)
+        await repository.delete_session(current)
+
+    evaluator = FakeEvaluator(delete_the_viva, NEW_CONCEPT)
+    service = feedback_service(repository, evaluator, memory=memory)
+    ask(service, session)
+
+    work(service, session)
+
+    assert len(evaluator.inputs) == 1
+    assert memory.recorded == []
+    assert "event=viva_feedback_write_stopped error_type=SessionNotFound" in (
+        caplog.text
+    )
+    with pytest.raises(SessionNotFound):
+        reload(repository, session)
+    # A start that arrives after the deletion stops too.
+    work(service, session)
+
+
+def test_write_never_raises(repository, caplog):
+    session = saved(repository, concluded())
+    service = feedback_service(repository, FakeEvaluator())
+    ask(service, session)
+    service.transcripts = SimpleNamespace(
+        get=AsyncMock(side_effect=RepositoryUnavailable("private words"))
+    )
+
+    work(service, session)
+
+    assert "event=viva_feedback_write_stopped error_type=RepositoryUnavailable" in (
+        caplog.text
+    )
+    assert "private words" not in caplog.text
+
+
+def test_an_expired_run_lease_lets_the_next_call_start_again(repository):
+    """The worker crashed or timed out: nothing was saved and no mark was left."""
+    session = saved(repository, concluded())
+    service = feedback_service(repository, FakeEvaluator())
+    ask(service, session)
+    crashed = reload(repository, session)
+    crashed.feedback_lease_until = utc_now() - datetime.timedelta(seconds=1)
+    asyncio.run(repository.update_session(crashed))
+
+    assert ask(service, session) == {"status": "pending", "feedback": None}
+
+    assert len(service.starter.calls) == 2
+    # The crashed run's start, delivered again, is not the one that writes.
+    work(service, session, call=0)
+    assert reload(repository, session).feedback is None
+    work(service, session)
+    assert ask(service, session) == {"status": "ready", "feedback": REPORT}
+
+
 def test_the_report_is_written_saved_and_returned(repository):
     session = saved(repository, concluded())
     evaluator = FakeEvaluator()
     service = feedback_service(repository, evaluator)
 
-    result = asyncio.run(service.generate(session.id, "owner"))
+    result = written(service, session)
 
     assert result == {"status": "ready", "feedback": REPORT}
     stored = reload(repository, session)
@@ -162,9 +522,9 @@ def test_asking_again_returns_the_saved_report_without_evaluating(repository):
     session = saved(repository, concluded())
     evaluator = FakeEvaluator()
     service = feedback_service(repository, evaluator)
-    first = asyncio.run(service.generate(session.id, "owner"))
+    first = written(service, session)
 
-    assert asyncio.run(service.generate(session.id, "owner")) == first
+    assert ask(service, session) == first
     assert len(evaluator.inputs) == 1
 
 
@@ -173,7 +533,7 @@ def test_another_live_lease_means_pending_and_no_second_evaluation(repository):
     session = saved(repository, concluded(feedback_lease_until=lease))
     evaluator = FakeEvaluator()
 
-    # Losing the lease means no transcript read and no evaluation.
+    # A live lease means no transcript read and no evaluation.
     store = SimpleNamespace(get=AsyncMock())
     result = asyncio.run(
         VivaFeedbackService(repository, store, evaluator).generate(session.id, "owner")
@@ -188,9 +548,7 @@ def test_a_stale_lease_is_taken_over(repository):
     lease = utc_now() - datetime.timedelta(seconds=1)
     session = saved(repository, concluded(feedback_lease_until=lease))
 
-    result = asyncio.run(
-        feedback_service(repository, FakeEvaluator()).generate(session.id, "owner")
-    )
+    result = written(feedback_service(repository, FakeEvaluator()), session)
 
     assert result["status"] == "ready"
 
@@ -205,49 +563,19 @@ def test_losing_the_lease_race_returns_the_winners_state():
         update_session=AsyncMock(side_effect=SessionConflict()),
     )
     evaluator = FakeEvaluator()
+    starter = FakeStarter()
 
-    # Losing the lease means no transcript read and no evaluation.
-    store = SimpleNamespace(get=AsyncMock())
+    # Losing the lease means no start and no evaluation.
+    store = SimpleNamespace(get=AsyncMock(return_value=TRANSCRIPT))
     result = asyncio.run(
-        VivaFeedbackService(repository, store, evaluator).generate(session.id, "owner")
+        VivaFeedbackService(repository, store, evaluator, starter=starter).generate(
+            session.id, "owner"
+        )
     )
 
     assert result == {"status": "pending", "feedback": None}
-    store.get.assert_not_awaited()
+    assert starter.calls == []
     assert evaluator.inputs == []
-
-
-def test_a_failed_evaluation_clears_the_lease_and_asking_again_retries(
-    repository, caplog
-):
-    session = saved(repository, concluded())
-
-    async def fail():
-        raise EvaluationFailed("private transcript words", kind="provider", status=503)
-
-    caplog.set_level(logging.ERROR)
-    with pytest.raises(FeedbackFailed):
-        asyncio.run(
-            feedback_service(repository, FakeEvaluator(fail)).generate(
-                session.id, "owner"
-            )
-        )
-
-    stored = reload(repository, session)
-    # Nothing is stored for a failure: no feedback, and the lease is released.
-    assert stored.feedback is None
-    assert stored.feedback_lease_until is None
-    assert "event=viva_feedback_failed" in caplog.text
-    assert "error_type=EvaluationFailed" in caplog.text
-    # Whether the provider or grounding failed, and the provider's status,
-    # without the message.
-    assert "kind=provider status=503" in caplog.text
-    assert "private transcript words" not in caplog.text
-
-    retried = asyncio.run(
-        feedback_service(repository, FakeEvaluator()).generate(session.id, "owner")
-    )
-    assert retried == {"status": "ready", "feedback": REPORT}
 
 
 def test_an_evaluation_past_the_deadline_fails(repository, monkeypatch):
@@ -257,14 +585,13 @@ def test_an_evaluation_past_the_deadline_fails(repository, monkeypatch):
     async def slow():
         await asyncio.sleep(1)
 
-    with pytest.raises(FeedbackFailed):
-        asyncio.run(
-            feedback_service(repository, FakeEvaluator(slow)).generate(
-                session.id, "owner"
-            )
-        )
+    service = feedback_service(repository, FakeEvaluator(slow))
+    ask(service, session)
+    work(service, session)
 
     assert reload(repository, session).feedback_lease_until is None
+    with pytest.raises(FeedbackFailed):
+        ask(service, session)
 
 
 @pytest.mark.parametrize(
@@ -278,11 +605,11 @@ def test_an_evaluation_past_the_deadline_fails(repository, monkeypatch):
 def test_no_feedback_without_a_concluded_transcript(repository, changes, transcript):
     session = saved(repository, concluded(**changes), transcript)
     evaluator = FakeEvaluator()
+    service = feedback_service(repository, evaluator)
 
     with pytest.raises(FeedbackUnavailable):
-        asyncio.run(
-            feedback_service(repository, evaluator).generate(session.id, "owner")
-        )
+        ask(service, session)
+    assert service.starter.calls == []
     assert evaluator.inputs == []
 
 
@@ -294,11 +621,7 @@ def test_a_rename_during_evaluation_keeps_both_the_title_and_the_report(reposito
         current.title = "Renamed while writing"
         await repository.update_session(current)
 
-    result = asyncio.run(
-        feedback_service(repository, FakeEvaluator(rename)).generate(
-            session.id, "owner"
-        )
-    )
+    result = written(feedback_service(repository, FakeEvaluator(rename)), session)
 
     assert result["status"] == "ready"
     stored = reload(repository, session)
@@ -308,7 +631,7 @@ def test_a_rename_during_evaluation_keeps_both_the_title_and_the_report(reposito
 
 
 def test_a_writer_whose_lease_was_taken_over_does_not_overwrite(repository, caplog):
-    """A stalled writer must not clobber the request that took over its lease."""
+    """A stalled writer must not clobber the run that took over its lease."""
     session = saved(repository, concluded())
     newer = utc_now() + datetime.timedelta(seconds=40)
 
@@ -318,10 +641,9 @@ def test_a_writer_whose_lease_was_taken_over_does_not_overwrite(repository, capl
         await repository.update_session(current)
 
     caplog.set_level(logging.WARNING)
-    result = asyncio.run(
-        feedback_service(repository, FakeEvaluator(stall_then_lose_the_lease)).generate(
-            session.id, "owner"
-        )
+    result = written(
+        feedback_service(repository, FakeEvaluator(stall_then_lose_the_lease)),
+        session,
     )
 
     stored = reload(repository, session)
@@ -341,8 +663,8 @@ def test_a_set_viva_passes_its_report_on_and_asking_again_retries_that(repositor
     service = feedback_service(repository, FakeEvaluator(), results)
 
     # The student's report survives a failure to pass it on.
-    assert asyncio.run(service.generate(session.id, "owner"))["status"] == ("ready")
-    assert asyncio.run(service.generate(session.id, "owner"))["feedback"] == REPORT
+    assert written(service, session)["status"] == "ready"
+    assert ask(service, session)["feedback"] == REPORT
     assert results.record.await_count == 2
     assert results.record.await_args.args[0].feedback == REPORT
 
@@ -351,11 +673,7 @@ def test_a_viva_not_set_by_anyone_passes_nothing_on(repository):
     session = saved(repository, concluded())
     results = SimpleNamespace(record=AsyncMock())
 
-    asyncio.run(
-        feedback_service(repository, FakeEvaluator(), results).generate(
-            session.id, "owner"
-        )
-    )
+    written(feedback_service(repository, FakeEvaluator(), results), session)
 
     results.record.assert_not_awaited()
 
@@ -509,8 +827,8 @@ def record_with(key, stage, at, name="Osmosis") -> ChapterLearning:
 
 
 def generate(repository, session, evaluator, memory):
-    service = feedback_service(repository, evaluator, memory=memory)
-    return asyncio.run(service.generate(session.id, "owner"))
+    """What the student gets: the stored report once a started worker has run."""
+    return written(feedback_service(repository, evaluator, memory=memory), session)
 
 
 def test_a_new_concept_is_given_a_key_and_remembered(repository):
@@ -840,3 +1158,69 @@ def test_a_slow_memory_write_does_not_hold_up_the_report_and_is_retried(
     monkeypatch.undo()
     generate(repository, session, evaluator, memory)
     assert len(memory.recorded) == 1
+
+
+# --- Rate limit on the feedback route -----------------------------------------
+
+
+@pytest.fixture
+def polling():
+    """A client whose polls are always answered "pending", with a clean counter.
+
+    The counter lives in process memory, so it is reset on both sides to keep
+    these calls out of other tests.
+    """
+    from app.api.v1.viva import limiter
+
+    limiter.reset()
+    app.dependency_overrides[get_viva_feedback_service] = lambda: SimpleNamespace(
+        generate=AsyncMock(return_value={"status": "pending", "feedback": None})
+    )
+    session_id = new_session_id(utc_now())
+
+    def poll(user_id: str) -> int:
+        app.dependency_overrides[get_current_user] = lambda: SimpleNamespace(
+            user_id=user_id
+        )
+        return TestClient(app).post(f"/api/v1/viva/{session_id}/feedback").status_code
+
+    try:
+        yield poll
+    finally:
+        app.dependency_overrides.pop(get_viva_feedback_service, None)
+        app.dependency_overrides.pop(get_current_user, None)
+        limiter.reset()
+
+
+def test_twenty_five_polls_in_a_row_are_never_rate_limited(polling):
+    # A client in use today asks every 2 seconds for 50 seconds.
+    assert [polling("student-a") for _ in range(25)] == [200] * 25
+
+
+def test_the_feedback_limit_is_counted_per_user_not_per_address(polling, caplog):
+    assert [polling("student-a") for _ in range(90)] == [200] * 90
+    with caplog.at_level(logging.WARNING, logger="slowapi"):
+        assert polling("student-a") == 429
+    # slowapi logs the key it counted by, which here is a user id.
+    assert "ratelimit 90 per 1 minute" in caplog.text
+    assert "student-a" not in caplog.text
+    # A class shares one address: another student there is not cut off.
+    assert polling("student-b") == 200
+
+
+def test_the_limit_key_never_reads_the_token():
+    from starlette.requests import Request
+
+    from app.api.v1.viva import _user_or_address
+
+    scope = {
+        "type": "http",
+        "client": ("203.0.113.9", 4321),
+        "headers": [(b"authorization", b"Bearer header.payload.signature")],
+    }
+
+    assert _user_or_address(Request(scope)) == "203.0.113.9"
+
+    signed_in = Request(dict(scope))
+    signed_in.state.user_id = "student-a"
+    assert _user_or_address(signed_in) == "student-a"

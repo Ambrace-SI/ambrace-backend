@@ -1,18 +1,25 @@
-"""Write a concluded viva's feedback from its transcript, once, within a request.
+"""Write a concluded viva's feedback from its transcript, once, outside the request.
 
-Why a separate call from concluding: API Gateway and the Lambda both stop at
-30 s, and evaluating a transcript is a model call that can be slow or fail.
-Saving the transcript must never wait on that. The browser asks for the feedback next;
-the call is safe to repeat, and is what a server-side worker or a backfill
-would call later.
+Why not inside the request: API Gateway and the API's Lambda both stop at 30 s,
+and evaluating a transcript is a model call that can be slower than that. So the
+work is in two halves:
 
-State is derived from what is stored, not kept in a separate status field:
+- `generate` is what `POST /viva/{id}/feedback` calls. It reports the state, or
+  takes a short queued lease and starts the writer. It never calls the model, and
+  is safe to repeat: the client asks again until the answer is "ready".
+- `write` is the worker's entry. It claims the queued lease by replacing it with
+  a run lease, evaluates the transcript, and saves the report or a failure mark.
+  A start delivered twice or late carries a lease that is no longer stored, so
+  it stops without calling the model. It never raises.
+
+State is derived from what is stored on the session, not kept in a status field:
 - `feedback` saved: ready.
-- `feedback_lease_until` in the future: another request is writing it.
-- neither: not written yet; this request writes it.
-A failed attempt releases the lease and raises `FeedbackFailed` (HTTP 503),
-so asking again retries. A lease outlives the evaluation deadline, so it can
-only expire after its writer has stopped.
+- `feedback_lease_until` in the future: queued or being written; "pending".
+- `feedback_failed_at` set and recent: the last run failed. `generate` clears it
+  and raises `FeedbackFailed` (HTTP 503), so asking again starts a fresh run.
+- none of these: not started, or a run died; `generate` starts one.
+A run lease outlives the worker function's timeout, so it can only expire after
+its writer has stopped.
 """
 
 import asyncio
@@ -23,7 +30,11 @@ from typing import Literal, Protocol
 
 from app.curriculum.resolve import KnownChapter, known_chapter
 from app.db.models import VivaSession, utc_now
-from app.db.session_repository import SessionConflict, SessionRepository
+from app.db.session_repository import (
+    SessionConflict,
+    SessionNotFound,
+    SessionRepository,
+)
 from app.domain.curriculum import CUSTOM_TOPIC_PREFIX
 from app.domain.learning import (
     ChapterLearning,
@@ -46,13 +57,21 @@ from app.interfaces.learner_memory import (
     MEMORY_WRITE_TIMEOUT_SECONDS,
     LearnerMemory,
 )
+from app.interfaces.report_starter import ReportStarter, ReportStartFailed
 from app.interfaces.transcript_store import TranscriptStore
 
 logger = logging.getLogger(__name__)
 
-# Leaves time for storage writes inside the 30 s request limit.
-EVALUATION_DEADLINE_SECONDS = 24
-LEASE = datetime.timedelta(seconds=40)
+# Reports are written by a worker, not inside the request, so these are not
+# bound by the 30 s request limit.
+# The whole evaluation; leaves the 120 s worker time for storage writes.
+EVALUATION_DEADLINE_SECONDS = 105
+# From queuing a report until the worker claims it.
+QUEUED_LEASE = datetime.timedelta(seconds=20)
+# The worker's claim; outlives the worker function's 120 s timeout.
+RUN_LEASE = datetime.timedelta(seconds=130)
+# How long a failed attempt is reported before asking again starts a new one.
+FAILURE_VISIBLE = datetime.timedelta(seconds=150)
 
 FeedbackStatus = Literal["ready", "pending"]
 
@@ -68,7 +87,7 @@ class FeedbackUnavailable(Exception):
 
 
 class FeedbackFailed(Exception):
-    """This attempt failed; the lease is released, so asking again retries."""
+    """The last run failed or could not be started; asking again starts another."""
 
 
 def evaluation_input(
@@ -158,15 +177,18 @@ class VivaFeedbackService:
         evaluator: VivaEvaluator,
         results: ResultRecorder | None = None,
         memory: LearnerMemory | None = None,
+        *,
+        starter: ReportStarter | None = None,
     ) -> None:
         self.repository = repository
         self.transcripts = transcripts
         self.evaluator = evaluator
         self.results = results
         self.memory = memory
+        self.starter = starter
 
     async def generate(self, session_id: str, user_id: str) -> dict:
-        """Return the feedback, writing it first if nobody else is."""
+        """Return the feedback, or start its writer if nothing is writing it."""
         session = await self.repository.get_session_for_user(user_id, session_id)
         if session.status != "completed":
             raise FeedbackUnavailable
@@ -178,9 +200,23 @@ class VivaFeedbackService:
         now = utc_now()
         if session.feedback_lease_until and session.feedback_lease_until > now:
             return _response(session)
+        failed_at = session.feedback_failed_at
+        if failed_at is not None and now - failed_at < FAILURE_VISIBLE:
+            # Reported once: with the mark cleared, asking again starts a run.
+            session.feedback_failed_at = None
+            try:
+                await self.repository.update_session(session)
+            except SessionConflict:
+                # Another call cleared it first. Still a failure, never a 409:
+                # clients read that as "no transcript", which has no retry.
+                pass
+            raise FeedbackFailed
+        if await self.transcripts.get(user_id, session_id) is None:
+            raise FeedbackUnavailable
 
-        lease = now + LEASE
+        lease = now + QUEUED_LEASE
         session.feedback_lease_until = lease
+        session.feedback_failed_at = None
         try:
             await self.repository.update_session(session)
         except SessionConflict:
@@ -188,10 +224,65 @@ class VivaFeedbackService:
             winner = await self.repository.get_session_for_user(user_id, session_id)
             return _response(winner)
 
+        try:
+            if self.starter is None:
+                raise ReportStartFailed
+            await self.starter.start(user_id, session_id, lease)
+        except Exception as error:
+            logger.error(
+                "event=viva_feedback_start_failed error_type=%s",
+                type(error).__name__,
+            )
+            try:
+                await self._save(session, lease, None)
+            except Exception as release_error:
+                # The queued lease runs out by itself.
+                logger.error(
+                    "event=viva_feedback_release_failed error_type=%s",
+                    type(release_error).__name__,
+                )
+            raise FeedbackFailed from None
+        return _response(session)
+
+    async def write(
+        self, session_id: str, user_id: str, lease: datetime.datetime
+    ) -> None:
+        """Write the report queued under `lease`. The worker's entry; never raises.
+
+        Nothing reads a failure from here: the session holds the outcome, and a
+        run that stopped early is started again once its lease has run out.
+        """
+        try:
+            await self._write(session_id, user_id, lease)
+        except Exception as error:
+            logger.error(
+                "event=viva_feedback_write_stopped error_type=%s",
+                type(error).__name__,
+            )
+
+    async def _write(
+        self, session_id: str, user_id: str, lease: datetime.datetime
+    ) -> None:
+        try:
+            session = await self.repository.get_session_for_user(user_id, session_id)
+        except SessionNotFound:
+            return
+        if session.feedback is not None or session.feedback_lease_until != lease:
+            # Already written, or a duplicate or late start: not ours to write.
+            return
+        # The claim: a second delivery of the same start now finds another lease.
+        run_lease = utc_now() + RUN_LEASE
+        session.feedback_lease_until = run_lease
+        try:
+            await self.repository.update_session(session)
+        except SessionConflict:
+            return
+
         transcript = await self.transcripts.get(user_id, session_id)
         if transcript is None:
-            await self._save(session, lease, None)
-            raise FeedbackUnavailable
+            # No failure mark: the next call answers "no transcript" itself.
+            await self._save(session, run_lease, None)
+            return
         recalled = await self._recall(session)
         known: list[KnownConcept] = []
         # A set viva's report is copied to whoever set it, and the evaluator
@@ -203,14 +294,13 @@ class VivaFeedbackService:
             ]
         feedback = await self._evaluate(session, transcript, known)
         if feedback is None:
-            await self._save(session, lease, None)
-            raise FeedbackFailed
+            await self._save(session, run_lease, None, failed=True)
+            return
         offered = {concept.key for concept in known}
         feedback = self._with_memory(feedback, recalled, offered, session)
-        session = await self._save(session, lease, feedback)
+        session = await self._save(session, run_lease, feedback)
         await self._pass_on_result(session)
         await self._remember(session)
-        return _response(session)
 
     async def _evaluate(
         self,
@@ -247,18 +337,24 @@ class VivaFeedbackService:
         session: VivaSession,
         lease: datetime.datetime,
         feedback: VivaReport | None,
+        *,
+        failed: bool = False,
     ) -> VivaSession:
         """Save the outcome and release the lease, only while the lease is still ours.
 
         The lease's expiry doubles as a fencing token: a writer that stalled
-        past its lease, while another request took over, finds a different
+        past its lease, while another run took over, finds a different
         lease and drops its own result instead of overwriting the newer work.
         A concurrent rename leaves the lease unchanged, so the save is retried.
+        `failed` leaves the mark that the next call reports as a failed run.
         """
+        failed_at = utc_now() if failed else None
 
         def apply(target: VivaSession) -> None:
             target.feedback = feedback
             target.feedback_lease_until = None
+            if failed_at is not None:
+                target.feedback_failed_at = failed_at
 
         apply(session)
         try:

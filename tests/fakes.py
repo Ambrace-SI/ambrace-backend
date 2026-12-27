@@ -17,3 +17,24 @@ class InMemoryTranscriptStore:
 
     async def delete(self, user_id: str, session_id: str) -> None:
         self.items.pop((user_id, session_id), None)
+
+
+class InlineStarter:
+    """A `ReportStarter` that writes the report before `start` returns.
+
+    For tests that drive the route over HTTP: a background task under
+    `TestClient` is cancelled when the request's event loop closes. Set
+    `service` to the feedback service it starts for.
+    """
+
+    service = None
+
+    async def start(self, user_id, session_id, lease) -> None:
+        await self.service.write(session_id, user_id, lease)
+
+
+def with_inline_writer(build):
+    """The feedback service `build(starter=...)` makes, writing reports inline."""
+    starter = InlineStarter()
+    starter.service = build(starter=starter)
+    return starter.service

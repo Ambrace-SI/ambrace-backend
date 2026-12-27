@@ -55,10 +55,15 @@ class Settings(BaseSettings):
     # "provider:model". Switching model or provider is a settings change;
     # prompts never change.
     EVALUATION_MODEL: str = Field(
-        default="anthropic:claude-haiku-5-5", pattern=r"^[a-z_]+:\S+$"
+        default="anthropic:claude-sonnet-5-6", pattern=r"^[a-z_]+:\S+$"
     )
     # Anthropic API key, for an "anthropic:" EVALUATION_MODEL.
     ANTHROPIC_API_KEY: str | None = Field(default=None, description="Anthropic API key")
+
+    # The Lambda function that writes reports (see app/report_worker.py), by
+    # name. Empty off Lambda: reports are then written in-process (local
+    # development). Empty on Lambda: no report can be started (503).
+    REPORT_WORKER_FUNCTION: str = ""
 
     # Production Frontend URL (optional, for CORS)
     FRONTEND_URL: str | None = Field(

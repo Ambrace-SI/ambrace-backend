@@ -49,6 +49,7 @@ from app.services.assignment_service import (
 from app.services.group_service import GroupService
 from app.services.viva_feedback_service import VivaFeedbackService
 from app.services.viva_service import VivaService
+from tests.fakes import with_inline_writer
 
 TABLE = "test-sessions"
 PROFILES = {
@@ -172,13 +173,17 @@ def world():
             groups, profiles
         )
         app.dependency_overrides[get_viva_service] = lambda: viva
+        # The report is written inside the first call; the second reads it.
         app.dependency_overrides[get_viva_feedback_service] = lambda: (
-            VivaFeedbackService(
-                sessions,
-                transcripts,
-                evaluator,
-                AssignmentResultRecorder(assignments),
-                memory,
+            with_inline_writer(
+                lambda starter: VivaFeedbackService(
+                    sessions,
+                    transcripts,
+                    evaluator,
+                    AssignmentResultRecorder(assignments),
+                    memory,
+                    starter=starter,
+                )
             )
         )
         app.dependency_overrides[get_assignment_service] = lambda: AssignmentService(
@@ -243,6 +248,8 @@ def conclude(world, student, session_id, report=None):
         },
     )
     assert concluded.status_code == 200, concluded.text
+    # The first call starts the writer and answers "pending".
+    world.api(student).post(f"/api/v1/viva/{session_id}/feedback")
     return world.api(student).post(f"/api/v1/viva/{session_id}/feedback")
 
 

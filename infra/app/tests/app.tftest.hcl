@@ -656,3 +656,51 @@ run "a_first_google_sign_in_on_the_web_can_be_linked" {
     error_message = "Only Cognito, for a user pool of this account, may invoke the trigger."
   }
 }
+
+run "report_worker_is_wired" {
+  command = plan
+
+  assert {
+    condition = (
+      aws_lambda_function.report_worker.function_name == "ambrace-dev-report-worker" &&
+      aws_lambda_function.report_worker.handler == "app.report_worker.handler" &&
+      aws_lambda_function.report_worker.runtime == "python3.13" &&
+      aws_lambda_function.report_worker.architectures == tolist(["arm64"]) &&
+      aws_lambda_function.report_worker.timeout == 120 &&
+      aws_lambda_function.report_worker.layers == null
+    )
+    error_message = "The report worker is a plain Python handler on the API's artifact: 120 seconds, no web adapter layer."
+  }
+  assert {
+    condition = (
+      aws_lambda_function.report_worker.environment[0].variables.DYNAMODB_TABLE_NAME == "ambrace-dev-sessions" &&
+      length([
+        for key in keys(aws_lambda_function.report_worker.environment[0].variables) : key
+        if key == "AWS_LAMBDA_EXEC_WRAPPER" || key == "PORT" || startswith(key, "AWS_LWA_")
+      ]) == 0
+    )
+    error_message = "The worker gets the application settings and none of the Lambda Web Adapter ones."
+  }
+  assert {
+    condition = (
+      aws_lambda_function.backend.environment[0].variables.REPORT_WORKER_FUNCTION == aws_lambda_function.report_worker.function_name &&
+      aws_lambda_function.backend.environment[0].variables.AWS_LAMBDA_EXEC_WRAPPER == "/opt/bootstrap"
+    )
+    error_message = "The API must start the worker by its name, and keep its web adapter settings."
+  }
+  assert {
+    condition     = aws_cloudwatch_log_group.report_worker.name == "/aws/lambda/ambrace-dev-report-worker" && aws_cloudwatch_log_group.report_worker.retention_in_days == 14
+    error_message = "The worker log group must be managed here, with retention."
+  }
+  assert {
+    condition = (
+      toset(data.aws_iam_policy_document.lambda_report_worker.statement[0].actions) == toset(["lambda:InvokeFunction"]) &&
+      data.aws_iam_policy_document.lambda_report_worker.statement[0].resources == toset(["arn:aws:lambda:ap-south-1:798299234172:function:ambrace-dev-report-worker"])
+    )
+    error_message = "The runtime role may start the report worker and no other function."
+  }
+  assert {
+    condition     = var.api_throttling_rate_limit == 50 && var.api_throttling_burst_limit == 100
+    error_message = "The API throttle must leave room for a class polling for reports."
+  }
+}

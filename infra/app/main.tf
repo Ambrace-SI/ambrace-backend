@@ -11,6 +11,34 @@ locals {
   ssm_parameter_prefix = "/ambrace/${var.environment}"
 
   custom_domain_enabled = var.custom_domain_name != ""
+
+  # Application configuration, shared by the API function and the report
+  # worker (report_worker.tf). Secrets are read from SSM at cold start;
+  # everything here is a non-secret identifier or setting.
+  application_environment = merge({
+    AMBRACE_SSM_PARAMETER_PREFIX  = local.ssm_parameter_prefix
+    DYNAMODB_TABLE_NAME           = aws_dynamodb_table.sessions.name
+    MEMORY_TABLE_NAME             = aws_dynamodb_table.memory.name
+    LEARNER_MEMORY_ENABLED        = tostring(var.learner_memory_enabled)
+    GEMINI_LIVE_MODEL             = var.gemini_live_model
+    VIVA_SESSION_DURATION_MINUTES = tostring(var.viva_session_duration_minutes)
+    CLASS_INSIGHT_PROVIDER        = var.class_insight_provider
+    CLASS_INSIGHT_MODEL           = var.class_insight_model
+    EVALUATION_MODEL              = var.evaluation_model
+    # Transcripts are children's speech: never trace them to LangSmith.
+    LANGSMITH_TRACING    = "false"
+    LANGCHAIN_TRACING_V2 = "false"
+    CORS_ORIGINS         = join(",", var.cors_allowed_origins)
+    COGNITO_USER_POOL_ID = aws_cognito_user_pool.main.id
+    # Tokens from the web app and from the Android app are accepted; any
+    # other client is refused.
+    COGNITO_APP_CLIENT_ID        = aws_cognito_user_pool_client.web.id
+    COGNITO_MOBILE_APP_CLIENT_ID = aws_cognito_user_pool_client.mobile.id
+    },
+    # Native Google sign-in (google_sign_in.tf); absent until configured,
+    # and then POST /api/v1/auth/google answers 404.
+    local.native_google_enabled ? local.google_sign_in_environment : {},
+  )
 }
 
 data "aws_caller_identity" "current" {}
@@ -152,31 +180,10 @@ resource "aws_lambda_function" "backend" {
       AWS_LWA_READINESS_CHECK_HEALTHY_STATUS = "200-399"
       AWS_LWA_INVOKE_MODE                    = "buffered"
 
-      # Application configuration. Secrets are read from SSM at cold start;
-      # everything here is a non-secret identifier or setting.
-      AMBRACE_SSM_PARAMETER_PREFIX  = local.ssm_parameter_prefix
-      DYNAMODB_TABLE_NAME           = aws_dynamodb_table.sessions.name
-      MEMORY_TABLE_NAME             = aws_dynamodb_table.memory.name
-      LEARNER_MEMORY_ENABLED        = tostring(var.learner_memory_enabled)
-      GEMINI_LIVE_MODEL             = var.gemini_live_model
-      VIVA_SESSION_DURATION_MINUTES = tostring(var.viva_session_duration_minutes)
-      CLASS_INSIGHT_PROVIDER        = var.class_insight_provider
-      CLASS_INSIGHT_MODEL           = var.class_insight_model
-      EVALUATION_MODEL              = var.evaluation_model
-      # Transcripts are children's speech: never trace them to LangSmith.
-      LANGSMITH_TRACING    = "false"
-      LANGCHAIN_TRACING_V2 = "false"
-      CORS_ORIGINS         = join(",", var.cors_allowed_origins)
-      COGNITO_USER_POOL_ID = aws_cognito_user_pool.main.id
-      # Tokens from the web app and from the Android app are accepted; any
-      # other client is refused.
-      COGNITO_APP_CLIENT_ID        = aws_cognito_user_pool_client.web.id
-      COGNITO_MOBILE_APP_CLIENT_ID = aws_cognito_user_pool_client.mobile.id
-      },
-      # Native Google sign-in (google_sign_in.tf); absent until configured,
-      # and then POST /api/v1/auth/google answers 404.
-      local.native_google_enabled ? local.google_sign_in_environment : {},
-    )
+      # Reports are written by the worker (report_worker.tf); the API starts it
+      # by name.
+      REPORT_WORKER_FUNCTION = local.report_worker_function
+    }, local.application_environment)
   }
 
   depends_on = [
@@ -187,6 +194,7 @@ resource "aws_lambda_function" "backend" {
     aws_iam_role_policy.lambda_memory,
     aws_iam_role_policy.lambda_cognito_delete_user,
     aws_iam_role_policy.lambda_cognito_google_sign_in,
+    aws_iam_role_policy.lambda_report_worker,
     # The app reads these parameters at import time and fails closed without them.
     aws_ssm_parameter.google_api_key,
     aws_ssm_parameter.anthropic_api_key,
@@ -237,7 +245,7 @@ resource "aws_apigatewayv2_stage" "default" {
 
     content {
       route_key = route_settings.value.route_key
-      # Room for a class signing in together, still half the API's ceiling.
+      # Room for a class signing in together, still well inside the API's ceiling.
       throttling_burst_limit = 20
       throttling_rate_limit  = 10
     }

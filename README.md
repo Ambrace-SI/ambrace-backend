@@ -17,6 +17,7 @@ or a score: a separate evaluation agent writes feedback, and there is no score.
 |---|---|
 | Runtime | AWS Lambda, Python 3.13, arm64, zip package |
 | HTTP | API Gateway HTTP API → Lambda Web Adapter → uvicorn |
+| Report writing | a second function, `ambrace-<env>-report-worker`: same zip, plain Python handler, no web address, 120 s; the API starts it |
 | Data | DynamoDB, two tables per environment: `ambrace-<env>-sessions` and `ambrace-<env>-memory` (learner records) |
 | Secrets | SSM Parameter Store SecureString under `/ambrace/<env>/` |
 | Auth | Amazon Cognito access tokens, verified in the app |
@@ -36,6 +37,7 @@ app/
   interfaces/     protocols the services depend on (LLM client, transcript store,
                   insight generator, learner memory)
   domain/         curriculum, class-insight and learner-record rules
+  report_worker.py  handler of the function that writes viva reports
   curriculum/     the catalog (data/), its loader, scope resolution and the
                   topics drawn for a whole-chapter viva
   db/             DynamoDB repositories (sessions, transcripts, profiles, groups,
@@ -333,7 +335,7 @@ model) and `CLASS_INSIGHT_MODEL`; `scripts/eval_insights.py` compares providers.
 |---|---|
 | `POST /api/v1/viva/start` | Start a viva; returns the session and a constrained Gemini Live token. 5 per minute. |
 | `POST /api/v1/viva/conclude-viva` | End a viva with its transcript. The transcript is saved once (first wins), then the session is completed. |
-| `POST /api/v1/viva/{id}/feedback` | Write the feedback from the saved transcript, or return it if already written. Safe to repeat: `pending` means another request is writing it; `503` with `Retry-After` means this attempt failed. 10 per minute. |
+| `POST /api/v1/viva/{id}/feedback` | Return the feedback, or start writing it from the saved transcript. Safe to repeat: `pending` means it is still being written, so ask again; `503` with `Retry-After` means the last attempt failed or could not be started, and asking again starts another; `409` means there is no transcript. 90 per minute per signed-in user. |
 | `GET /api/v1/viva/history` | My vivas, paged with `limit` and `cursor`. |
 | `GET /api/v1/viva/{id}` | One viva with its feedback. |
 | `PATCH /api/v1/viva/{id}/rename`, `POST /api/v1/viva/{id}/abandon`, `DELETE /api/v1/viva/{id}` | Manage my own vivas. |
@@ -345,11 +347,32 @@ student's profile.
 Feedback is written by the agent in `app/evaluation/`: one structured model
 call returns the evidence and then the report written from it, retried once on
 a transient provider error. Code then keeps only evidence quoting the student's
-own words and only findings that cite it. The whole evaluation has a 24-second
-deadline. The model is `EVALUATION_MODEL`, as
-`provider:model`. A report holds an overview, a next goal, up to six concepts
-each at a growth stage, strengths, areas to work on, next steps, a coverage
-note and the stage counts (`progress`). It is written to the student alone.
+own words and only findings that cite it. The model is `EVALUATION_MODEL`, as
+`provider:model` (default Claude Sonnet 5.6, `anthropic:claude-sonnet-5-6`).
+A report holds an overview, a next goal, up to six concepts each at a growth
+stage, strengths, areas to work on, next steps, a coverage note and the stage
+counts (`progress`). It is written to the student alone.
+
+A report is written outside the web request, which API Gateway ends at 30
+seconds (design: [docs/background-reports-design.md](docs/background-reports-design.md)):
+
+1. **Start.** `POST /viva/{id}/feedback` finds no report and nobody writing
+   one. It checks the transcript exists, takes a 20-second queued lease on the
+   session, starts the report worker with `{user_id, session_id, lease}` (an
+   asynchronous invoke, never the transcript) and answers `pending`.
+2. **Worker.** `app/report_worker.py` claims the lease, replacing it with a
+   130-second run lease, so a start delivered twice or late stops without a
+   model call. It evaluates the transcript (50 seconds per model attempt, 105
+   for the whole evaluation), saves the report, passes a set viva's result on
+   and updates memory. If the evaluation fails it leaves a failure mark.
+3. **Poll.** The client asks the same route again until it answers `ready`. A
+   failure mark less than 150 seconds old is answered once with `503`. A start
+   that was lost or a run that died is started again by the next call after its
+   lease runs out.
+
+No queue and no new table. The API Gateway throttle (50 requests a second,
+burst 100) leaves room for a class polling at once. The worker logs to
+`/aws/lambda/ambrace-<env>-report-worker`: event names and error types only.
 
 The transcript is its own write-once item, `USER#<id>/TRANSCRIPT#<session>`,
 behind the `TranscriptStore` interface so it can move to S3 later. Educators
@@ -415,6 +438,8 @@ Dependencies are declared in `pyproject.toml`. After changing them, run
 
 `.env.example` points at DynamoDB Local on port 8000. Leave
 `AMBRACE_SSM_PARAMETER_PREFIX` unset locally so settings come from `.env`.
+Leave `REPORT_WORKER_FUNCTION` unset too: reports are then written by a
+background task in the API process.
 
 ## Tests and checks
 
@@ -488,6 +513,13 @@ second plan is empty.
 
 The one-time account setup is in [infra/bootstrap/README.md](infra/bootstrap/README.md).
 
+**Background reports need bootstrap first, in each account.** Before the app
+stack that adds the report worker is deployed to dev, an administrator applies
+`infra/bootstrap` for the dev account, because the runtime boundary must allow
+the API to invoke the worker. Do the same for the prod account before
+releasing to prod. If the app goes first, the apply still succeeds and every
+report answers `503`.
+
 ### After the first deploy of an environment
 
 1. **Set the real Gemini API key.** Terraform creates
@@ -501,7 +533,9 @@ The one-time account setup is in [infra/bootstrap/README.md](infra/bootstrap/REA
    so on an environment that already serves reports, set the key right after
    that apply, or keep `evaluation_model` on Gemini in its tfvars until it is
    set.
-3. **Add the API DNS record** shown in the deploy log
+3. **Set a monthly spend limit on the Anthropic key**, by hand in the
+   Anthropic console. Nothing in the app caps model spend per viva or per day.
+4. **Add the API DNS record** shown in the deploy log
    ([docs/domains-and-dns.md](docs/domains-and-dns.md)). Until then the API is
    reachable on its default `execute-api` URL.
 
@@ -518,7 +552,8 @@ The one-time account setup is in [infra/bootstrap/README.md](infra/bootstrap/REA
 | `GEMINI_LIVE_MODEL` | Terraform | Gemini Live model name |
 | `VIVA_SESSION_DURATION_MINUTES` | Terraform | 5, 10 or 15 (default 5) |
 | `CLASS_INSIGHT_PROVIDER`, `CLASS_INSIGHT_MODEL` | Terraform | class insight generator (`gemini` or `heuristic`) and its model |
-| `EVALUATION_MODEL` | Terraform | model that writes viva reports from transcripts, as `provider:model` (default `anthropic:claude-haiku-5-5`) |
+| `EVALUATION_MODEL` | Terraform | model that writes viva reports from transcripts, as `provider:model` (default `anthropic:claude-sonnet-5-6`; `dev.tfvars` keeps dev on Haiku while the worker flow is tested) |
+| `REPORT_WORKER_FUNCTION` | Terraform (API function) | name of the function that writes reports. Unset off Lambda: written in-process. Unset on Lambda: every report start answers `503` |
 | `LANGSMITH_TRACING`, `LANGCHAIN_TRACING_V2` | Terraform (`false`) | never send transcripts to LangSmith |
 | `CORS_ORIGINS` | Terraform | exact browser origins, comma-separated, no wildcards |
 | `COGNITO_USER_POOL_ID`, `COGNITO_APP_CLIENT_ID` | Terraform (from the user pool and its web app client) | set together, or both empty (fail closed) |

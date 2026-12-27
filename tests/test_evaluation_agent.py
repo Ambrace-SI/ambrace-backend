@@ -33,12 +33,14 @@ from app.evaluation.models import (
     ATTEMPTS,
     MAX_OUTPUT_TOKENS,
     PROVIDERS,
+    REQUEST_TIMEOUT_SECONDS,
     LangChainStructuredModel,
     build_structured_model,
 )
 from app.evaluation.ports import EvaluationFailed
 from app.evaluation.prompts import _TASK, PROMPT_VERSION, SYSTEM
 from app.evaluation.tool import as_tool
+from app.services.viva_feedback_service import EVALUATION_DEADLINE_SECONDS, RUN_LEASE
 
 TURNS = [
     ("examiner", "Hi Riya! What do plants need to make their food?"),
@@ -542,6 +544,12 @@ def test_a_failed_model_call_is_retried_once():
     )
     assert ATTEMPTS == 2
     assert model._chat.max_retries == ATTEMPTS
+
+
+def test_the_model_timeout_fits_inside_the_evaluation_deadline():
+    assert ATTEMPTS * REQUEST_TIMEOUT_SECONDS <= EVALUATION_DEADLINE_SECONDS
+    # Room is left under the run lease to save the outcome.
+    assert EVALUATION_DEADLINE_SECONDS < RUN_LEASE.total_seconds() - 10
 
 
 def test_claude_is_retried_once_with_native_structured_output():
