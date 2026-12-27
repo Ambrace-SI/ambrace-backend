@@ -29,3 +29,7 @@ google_android_client_ids = [
   "652030700316-12kscn37l79at311mbesck2kat0bknge.apps.googleusercontent.com", # local builds (debug key)
   "652030700316-uaarqu7e6mkdnbra35ejrvp9d4hdj3ro.apps.googleusercontent.com", # EAS cloud builds (AMBRACE-121)
 ]
+
+# Student memory (AMBRACE-126). On in dev for testing; prod stays off until both
+# pre-prod gates in docs/student-memory-design.md pass.
+learner_memory_enabled = true

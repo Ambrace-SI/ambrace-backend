@@ -63,8 +63,8 @@ run "dev_sessions" {
     error_message = "Session table must use composite owner/session keys."
   }
   assert {
-    condition     = aws_dynamodb_table.sessions.billing_mode == "PROVISIONED" && aws_dynamodb_table.sessions.read_capacity == 5 && aws_dynamodb_table.sessions.write_capacity == 5
-    error_message = "Prototype capacity must retain the deliberate 5/5 allocation."
+    condition     = aws_dynamodb_table.sessions.billing_mode == "PROVISIONED" && aws_dynamodb_table.sessions.read_capacity == 15 && aws_dynamodb_table.sessions.write_capacity == 5
+    error_message = "Sessions capacity must retain the deliberate 15 read, 5 write allocation."
   }
   assert {
     condition     = length(aws_dynamodb_table.sessions.global_secondary_index) == 0 && length(aws_dynamodb_table.sessions.local_secondary_index) == 0
@@ -94,6 +94,80 @@ run "prod_sessions" {
   assert {
     condition     = aws_dynamodb_table.sessions.deletion_protection_enabled
     error_message = "PROD table must have deletion protection."
+  }
+}
+
+run "dev_memory" {
+  command = plan
+
+  assert {
+    condition     = aws_dynamodb_table.memory.name == "ambrace-dev-memory"
+    error_message = "DEV must use its own memory table."
+  }
+  assert {
+    condition     = aws_lambda_function.backend.environment[0].variables.MEMORY_TABLE_NAME == "ambrace-dev-memory"
+    error_message = "DEV Lambda must receive the DEV memory table name."
+  }
+  assert {
+    condition     = aws_lambda_function.backend.environment[0].variables.LEARNER_MEMORY_ENABLED == "false"
+    error_message = "Learner memory must stay off unless it is switched on."
+  }
+  assert {
+    condition     = aws_dynamodb_table.memory.hash_key == "pk" && aws_dynamodb_table.memory.range_key == "sk"
+    error_message = "Memory table must use composite owner/chapter keys."
+  }
+  assert {
+    condition     = aws_dynamodb_table.memory.billing_mode == "PROVISIONED" && aws_dynamodb_table.memory.read_capacity == 5 && aws_dynamodb_table.memory.write_capacity == 5
+    error_message = "Memory table capacity must retain the deliberate 5/5 allocation."
+  }
+  assert {
+    condition     = length(aws_dynamodb_table.memory.global_secondary_index) == 0 && length(aws_dynamodb_table.memory.local_secondary_index) == 0
+    error_message = "Current access patterns need no indexes."
+  }
+  assert {
+    condition     = !aws_dynamodb_table.memory.deletion_protection_enabled
+    error_message = "Only PROD protects its tables from deletion."
+  }
+}
+
+run "prod_memory" {
+  command = plan
+
+  variables {
+    environment          = "prod"
+    aws_account_id       = "074259854866"
+    cors_allowed_origins = ["https://app.ambrace.in"]
+    web_app_url          = "https://app.ambrace.in"
+    custom_domain_name   = "api.ambrace.in"
+  }
+
+  assert {
+    condition     = aws_dynamodb_table.memory.name == "ambrace-prod-memory"
+    error_message = "PROD must use its own memory table."
+  }
+  assert {
+    condition     = aws_lambda_function.backend.environment[0].variables.MEMORY_TABLE_NAME == "ambrace-prod-memory"
+    error_message = "PROD Lambda must receive the PROD memory table name."
+  }
+  assert {
+    condition     = aws_lambda_function.backend.environment[0].variables.LEARNER_MEMORY_ENABLED == "false"
+    error_message = "Learner memory must stay off unless it is switched on."
+  }
+  assert {
+    condition     = aws_dynamodb_table.memory.hash_key == "pk" && aws_dynamodb_table.memory.range_key == "sk"
+    error_message = "Memory table must use composite owner/chapter keys."
+  }
+  assert {
+    condition     = aws_dynamodb_table.memory.billing_mode == "PROVISIONED" && aws_dynamodb_table.memory.read_capacity == 5 && aws_dynamodb_table.memory.write_capacity == 5
+    error_message = "Memory table capacity must retain the deliberate 5/5 allocation."
+  }
+  assert {
+    condition     = length(aws_dynamodb_table.memory.global_secondary_index) == 0 && length(aws_dynamodb_table.memory.local_secondary_index) == 0
+    error_message = "Current access patterns need no indexes."
+  }
+  assert {
+    condition     = aws_dynamodb_table.memory.deletion_protection_enabled
+    error_message = "PROD memory table must have deletion protection."
   }
 }
 
@@ -580,5 +654,53 @@ run "a_first_google_sign_in_on_the_web_can_be_linked" {
       aws_lambda_permission.google_web_link_cognito.source_arn == "arn:aws:cognito-idp:ap-south-1:798299234172:userpool/*"
     )
     error_message = "Only Cognito, for a user pool of this account, may invoke the trigger."
+  }
+}
+
+run "report_worker_is_wired" {
+  command = plan
+
+  assert {
+    condition = (
+      aws_lambda_function.report_worker.function_name == "ambrace-dev-report-worker" &&
+      aws_lambda_function.report_worker.handler == "app.report_worker.handler" &&
+      aws_lambda_function.report_worker.runtime == "python3.13" &&
+      aws_lambda_function.report_worker.architectures == tolist(["arm64"]) &&
+      aws_lambda_function.report_worker.timeout == 120 &&
+      aws_lambda_function.report_worker.layers == null
+    )
+    error_message = "The report worker is a plain Python handler on the API's artifact: 120 seconds, no web adapter layer."
+  }
+  assert {
+    condition = (
+      aws_lambda_function.report_worker.environment[0].variables.DYNAMODB_TABLE_NAME == "ambrace-dev-sessions" &&
+      length([
+        for key in keys(aws_lambda_function.report_worker.environment[0].variables) : key
+        if key == "AWS_LAMBDA_EXEC_WRAPPER" || key == "PORT" || startswith(key, "AWS_LWA_")
+      ]) == 0
+    )
+    error_message = "The worker gets the application settings and none of the Lambda Web Adapter ones."
+  }
+  assert {
+    condition = (
+      aws_lambda_function.backend.environment[0].variables.REPORT_WORKER_FUNCTION == aws_lambda_function.report_worker.function_name &&
+      aws_lambda_function.backend.environment[0].variables.AWS_LAMBDA_EXEC_WRAPPER == "/opt/bootstrap"
+    )
+    error_message = "The API must start the worker by its name, and keep its web adapter settings."
+  }
+  assert {
+    condition     = aws_cloudwatch_log_group.report_worker.name == "/aws/lambda/ambrace-dev-report-worker" && aws_cloudwatch_log_group.report_worker.retention_in_days == 14
+    error_message = "The worker log group must be managed here, with retention."
+  }
+  assert {
+    condition = (
+      toset(data.aws_iam_policy_document.lambda_report_worker.statement[0].actions) == toset(["lambda:InvokeFunction"]) &&
+      data.aws_iam_policy_document.lambda_report_worker.statement[0].resources == toset(["arn:aws:lambda:ap-south-1:798299234172:function:ambrace-dev-report-worker"])
+    )
+    error_message = "The runtime role may start the report worker and no other function."
+  }
+  assert {
+    condition     = var.api_throttling_rate_limit == 50 && var.api_throttling_burst_limit == 100
+    error_message = "The API throttle must leave room for a class polling for reports."
   }
 }

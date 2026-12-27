@@ -23,13 +23,14 @@ from app.evaluation.ports import EvaluationFailed, SchemaT
 
 logger = logging.getLogger(__name__)
 
-# Per attempt; the caller's own deadline bounds the whole evaluation.
-REQUEST_TIMEOUT_SECONDS = 20
+# Per attempt; the caller's own deadline bounds the whole evaluation. Reports are
+# written by a worker, not inside a request, so a slower model has room.
+REQUEST_TIMEOUT_SECONDS = 50
 # Attempts in all, the first included: one retry. Google's SDK counts attempts,
 # not retries (`max_retries=1` means none), and retries only transient answers
 # (408, 429, 5xx) after about a second. A 503 "high demand" is the common
-# case: it comes back in a second or two, so the retry fits the deadline. A
-# slow failure does not, and the student's Retry button covers it.
+# case: it comes back in a second or two, and the worker's deadline has room for
+# the retry; the student's Retry button covers what still fails.
 ATTEMPTS = 2
 
 

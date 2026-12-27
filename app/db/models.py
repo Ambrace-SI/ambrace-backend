@@ -88,6 +88,8 @@ class VivaSession(BaseModel):
     language: VivaLanguage = DEFAULT_VIVA_LANGUAGE
     # Written by the evaluation agent from the transcript after the viva ends.
     feedback: ReadableFeedback = None
-    # While in the future, one request is writing the feedback.
+    # While in the future, the feedback is queued for or being written by the worker.
     feedback_lease_until: datetime.datetime | None = None
+    # When the worker's last attempt to write the feedback failed.
+    feedback_failed_at: datetime.datetime | None = None
     revision: int = 0
