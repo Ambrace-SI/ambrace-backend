@@ -26,7 +26,7 @@ import json
 from app.evaluation.contracts import EvaluationInput
 from app.evaluation.grounding import NumberedTurn
 
-PROMPT_VERSION = "v7"
+PROMPT_VERSION = "v8"
 
 _DATA_RULES = """\
 <data_rules>
@@ -82,9 +82,15 @@ For each exchange, fill:
 - question_pattern: the kind of question asked.
 - question_turn: the ref of the examiner turn that asked it.
 - answer_turns: refs of the student turns answering it, including later \
-corrections.
-- student_quote: a few words copied character for character from those student \
-turns that best show their understanding.
+corrections. List student turns only: an examiner turn between them is not \
+part of the answer.
+- student_quote: a few words that best show their understanding, copied \
+character for character as one unbroken run of words from one of those student \
+turns. Keep the wording as transcribed, in its own language and script, \
+including a spoken formula ("one by R" stays "one by R"). When the answer is \
+spread over two turns, quote the turn that shows the most. The quote is \
+checked word for word against that turn, and an exchange whose quote is not \
+found there is removed along with the concept it supports.
 - outcome: correct, partly_correct, misconception or no_answer.
 - support: independent, after_hint or explained_to_them.
 - misconception: the wrong idea, only when the student stated one; else null.
@@ -180,7 +186,7 @@ Better: "Explain in your own words why a plant cannot make food in the dark."
 
 _TASK = (
     "<task>\nBased on the session and transcript above, first list the evidence, "
-    "copying each student_quote exactly from the student's own turns. Then write "
+    "copying each student_quote exactly from one of the student's own turns. Then write "
     'the student\'s feedback to them as "you", from that evidence alone, citing '
     "only answer_turns of your evidence.\n</task>"
 )

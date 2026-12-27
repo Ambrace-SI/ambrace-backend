@@ -37,7 +37,7 @@ from app.evaluation.models import (
     build_structured_model,
 )
 from app.evaluation.ports import EvaluationFailed
-from app.evaluation.prompts import PROMPT_VERSION, SYSTEM
+from app.evaluation.prompts import _TASK, PROMPT_VERSION, SYSTEM
 from app.evaluation.tool import as_tool
 
 TURNS = [
@@ -246,6 +246,42 @@ def test_a_quote_must_appear_in_the_cited_student_turns():
     examiner_answer = evidence[0].model_copy(update={"answer_turns": ["T1"]})
     kept = grounded_exchanges([*evidence, invented, examiner_answer], turns)
     assert kept == evidence
+
+
+def test_a_quote_joined_from_two_turns_drops_the_exchange():
+    """Why the prompt asks for one turn: a tidied, joined quote is not a run of
+    the student's words, and losing the exchange loses its concept."""
+    turns = number_turns(
+        make_input(
+            turns=[
+                ("examiner", "How do we find the resistance of two in parallel?"),
+                (
+                    "student",
+                    "In parallel also we add. No, wait. One by R is one by R1 plus.",
+                ),
+                ("examiner", "Go on."),
+                ("student", "One by R1 plus one by R2. So total becomes less."),
+            ]
+        )
+    )
+    exchange = exchanges()[0].model_copy(
+        update={"question_turn": "T1", "answer_turns": ["T2", "T4"]}
+    )
+    joined = exchange.model_copy(
+        update={"student_quote": "One by R is one by R1 plus one by R2"}
+    )
+    one_turn = exchange.model_copy(update={"student_quote": "One by R1 plus one by R2"})
+    with_examiner = one_turn.model_copy(update={"answer_turns": ["T2", "T3", "T4"]})
+
+    assert grounded_exchanges([joined, one_turn, with_examiner], turns) == [one_turn]
+
+
+def test_the_prompt_asks_for_a_quote_from_one_student_turn():
+    rules = " ".join(SYSTEM.split())
+    assert "from one of those student turns" in rules
+    assert "one unbroken run of words" in rules
+    assert "student turns only" in rules
+    assert "from one of the student's own turns" in " ".join(_TASK.split())
 
 
 def test_quote_matching_ignores_case_and_punctuation():

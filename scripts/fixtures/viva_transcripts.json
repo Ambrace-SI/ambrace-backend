@@ -600,5 +600,153 @@
         }
       ]
     }
+  },
+  {
+    "case": "answered_concept_not_listed",
+    "input": {
+      "class_level": 10,
+      "subject": "Science",
+      "chapter": "Electricity",
+      "topics": [],
+      "topic": "Electricity",
+      "student_name": "Meera Test",
+      "board": "CBSE",
+      "known_concepts": [
+        {
+          "key": "c-ohm-s-law-v-ir",
+          "name": "Ohm's law (V = IR)"
+        },
+        {
+          "key": "c-effect-of-resistance-on-current-at-constant-voltage",
+          "name": "Effect of resistance on current at constant voltage"
+        },
+        {
+          "key": "c-potential-difference-voltage-as-the-push-on-charges",
+          "name": "Potential difference (voltage) as the push on charges"
+        },
+        {
+          "key": "c-factors-affecting-resistance-wire-thickness",
+          "name": "Factors affecting resistance (wire thickness)"
+        },
+        {
+          "key": "c-resistors-in-series",
+          "name": "Resistors in series"
+        },
+        {
+          "key": "c-resistors-in-parallel",
+          "name": "Resistors in parallel"
+        }
+      ],
+      "transcript": {
+        "source": "synthetic",
+        "turns": [
+          {
+            "speaker": "examiner",
+            "text": "Hi Meera! Today we'll have a conversation about Electricity. To start, how would you define electric current?",
+            "at_ms": 0
+          },
+          {
+            "speaker": "student",
+            "text": "Electric current is the rate of flow of charge. I is equal to Q by t. Its unit is ampere.",
+            "at_ms": 21400
+          },
+          {
+            "speaker": "examiner",
+            "text": "Good. And what do we mean by potential difference between two points?",
+            "at_ms": 21410
+          },
+          {
+            "speaker": "student",
+            "text": "It is the work done to move a unit charge. From one point to the other. V is W by Q.",
+            "at_ms": 44900
+          },
+          {
+            "speaker": "examiner",
+            "text": "That's right. If the voltage across a resistor stays the same and I double its resistance, what happens to the current?",
+            "at_ms": 44915
+          },
+          {
+            "speaker": "student",
+            "text": "Current becomes half. Because I is V by R.",
+            "at_ms": 63200
+          },
+          {
+            "speaker": "examiner",
+            "text": "Exactly. What factors decide the resistance of a wire?",
+            "at_ms": 63210
+          },
+          {
+            "speaker": "student",
+            "text": "Length, area of cross section and the material. R is rho L by A. Lamba wire ho to resistance zyada, mota ho to kam.",
+            "at_ms": 88700
+          },
+          {
+            "speaker": "examiner",
+            "text": "Well put. Now, two resistors are joined in parallel. How do we find the equivalent resistance?",
+            "at_ms": 88720
+          },
+          {
+            "speaker": "student",
+            "text": "In parallel also we add. No, wait. One by R is one by R1 plus.",
+            "at_ms": 109300
+          },
+          {
+            "speaker": "examiner",
+            "text": "Go on, complete your thought.",
+            "at_ms": 109800
+          },
+          {
+            "speaker": "student",
+            "text": "One by R1 plus one by R2. So total becomes less than the smallest one.",
+            "at_ms": 121500
+          },
+          {
+            "speaker": "examiner",
+            "text": "You corrected yourself nicely. Let's move on. Why does the filament of a bulb get hot when current passes through it?",
+            "at_ms": 121515
+          },
+          {
+            "speaker": "student",
+            "text": "Why does the filament of a bulb get hot when current passes",
+            "at_ms": 139000
+          },
+          {
+            "speaker": "examiner",
+            "text": "Take your time.",
+            "at_ms": 139600
+          },
+          {
+            "speaker": "student",
+            "text": "I don't know this one.",
+            "at_ms": 151200
+          },
+          {
+            "speaker": "examiner",
+            "text": "No problem. When current flows through a resistor, electrical energy is converted to heat. The heat produced is H equals I squared R t. This is Joule's law of heating.",
+            "at_ms": 151210
+          },
+          {
+            "speaker": "student",
+            "text": "The heat produced is H equals I squared R t. This is Joule's law of heating.",
+            "at_ms": 172400
+          },
+          {
+            "speaker": "examiner",
+            "text": "Yes. Does that make sense to you?",
+            "at_ms": 172900
+          },
+          {
+            "speaker": "student",
+            "text": "Haan. Theek hai.",
+            "at_ms": 181000
+          },
+          {
+            "speaker": "examiner",
+            "text": "Good. Well done today, Meera! Our conversation has come to an end. Your detailed feedback report is being prepared and will open on your screen in a moment.",
+            "at_ms": 181010
+          }
+        ]
+      }
+    }
   }
 ]
