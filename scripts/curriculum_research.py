@@ -6,6 +6,7 @@ ID and name; only its topics change. The loose topics it had are retired, not
 deleted, because history and set vivas refer to them.
 """
 
+import hashlib
 import json
 import re
 import unicodedata
@@ -28,6 +29,51 @@ FOLDERS = {
     (11, "political-science"): "class11-political-science",
     (11, "geography"): "class11-geography",
     (11, "economics"): "class11-economics",
+    # Class 12 folders are named after the catalog subject.
+    **{
+        (12, subject): f"class12-{subject}"
+        for subject in (
+            "accountancy",
+            "applied-mathematics",
+            "biology",
+            "biotechnology",
+            "business-studies",
+            "carnatic-music-melodic-instruments",
+            "carnatic-music-percussion-instruments",
+            "carnatic-music-vocal",
+            "chemistry",
+            "computer-science",
+            "dance",
+            "economics",
+            "engineering-graphics",
+            "english-core",
+            "english-elective",
+            "entrepreneurship",
+            "fine-arts",
+            "geography",
+            "hindi-core",
+            "hindi-elective",
+            "hindustani-music-melodic-instruments",
+            "hindustani-music-percussion-instruments",
+            "hindustani-music-vocal",
+            "history",
+            "home-science",
+            "informatics-practices",
+            "knowledge-tradition-practices-india",
+            "legal-studies",
+            "mathematics",
+            "ncc",
+            "physical-education",
+            "physics",
+            "political-science",
+            "psychology",
+            "sanskrit-core",
+            "sanskrit-elective",
+            "sociology",
+            "urdu-core",
+            "urdu-elective",
+        )
+    },
 }
 # Research files whose title differs from the catalog's chapter name.
 CHAPTER_FOR_FILE = {
@@ -52,6 +98,52 @@ SECTIONS = {
     "vyakaran": "व्याकरण",
     "apathit": "अपठित बोध",
     "rachnatmak-lekhan": "रचनात्मक लेखन",
+    "abhivyakti-aur-madhyam": "अभिव्यक्ति और माध्यम",
+}
+# What CBSE 2026-27 changes in a catalog that is already shipped. Chapters it
+# dropped are retired, not deleted: history and set vivas refer to them.
+RETIRED_CHAPTERS = {
+    (12, "computer-science"): (
+        "Queue",
+        "Sorting",
+        "Searching",
+        "Understanding Data",
+        "Security Aspects",
+    ),
+    (12, "hindi-elective"): ("आरोहण",),
+    (12, "home-science"): ("Production and Quality Control in the Garment Industry",),
+    (12, "ncc"): ("Air Force — Aero Engines", "Air Force — Air Frames"),
+}
+# A chapter keeps its ID when its name is corrected.
+RENAMED_CHAPTERS = {
+    (12, "home-science"): {
+        "Communication and Extension": "Development Communication and Journalism"
+    },
+}
+NEW_CHAPTERS = {
+    (12, "computer-science"): (
+        "Functions",
+        "Interface of Python with an SQL Database",
+    ),
+    (12, "hindi-elective"): ("बिस्कोहर की माटी",),
+    (12, "knowledge-tradition-practices-india"): ("Other Technologies: A Survey",),
+}
+# Subjects the source catalog never had; their chapters come from the research.
+NEW_SUBJECTS = {
+    12: {
+        "hindustani-music-vocal": "Hindustani Music (Vocal)",
+        "hindustani-music-melodic-instruments": (
+            "Hindustani Music (Melodic Instruments)"
+        ),
+        "hindustani-music-percussion-instruments": (
+            "Hindustani Music (Percussion Instruments)"
+        ),
+        "carnatic-music-vocal": "Carnatic Music (Vocal)",
+        "carnatic-music-melodic-instruments": "Carnatic Music (Melodic Instruments)",
+        "carnatic-music-percussion-instruments": (
+            "Carnatic Music (Percussion Instruments)"
+        ),
+    },
 }
 TITLE_KEYS = ("chapter_title", "topic_title", "title", "cbse_chapter_name")
 STREAMS = ("science", "commerce", "humanities")
@@ -77,6 +169,64 @@ def _key(text: str) -> str:
 
 def _slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def _chapter_id(number: int, name: str) -> str:
+    """The catalog's own form: a slug, or a hash where the name has no Latin letters."""
+    slug = _slug(name) or f"lesson-{hashlib.sha256(name.encode()).hexdigest()[:12]}"
+    return f"ch-{number:02d}-{slug}"
+
+
+def new_subject(subject_id: str, name: str, research_dir: Path, folder: str) -> dict:
+    """An empty subject with one chapter per research file, ready for `overlay`."""
+    files = sorted((research_dir / folder).glob("*.json"))
+    titles = [json.loads(f.read_text(encoding="utf-8"))["chapter_title"] for f in files]
+    return {
+        "id": subject_id,
+        "name": name,
+        "streams": list(STREAMS),
+        "status": "ready",
+        "books": [
+            {
+                "id": "main",
+                "name": name,
+                "chapters": [
+                    {
+                        "id": _chapter_id(number, title),
+                        "name": title,
+                        "number": number,
+                        "topics": [],
+                    }
+                    for number, title in enumerate(titles, start=1)
+                ],
+            }
+        ],
+    }
+
+
+def revise_chapters(level: int, subject: dict) -> None:
+    """Retire, rename and add chapters where the syllabus moved on."""
+    key = (level, subject["id"])
+    chapters = subject["books"][0]["chapters"]
+    names = {chapter["name"] for chapter in chapters}
+    retired = RETIRED_CHAPTERS.get(key, ())
+    renamed = RENAMED_CHAPTERS.get(key, {})
+    if unknown := {*retired, *renamed} - names:
+        raise ValueError(f"{subject['id']}: no such chapter: {sorted(unknown)}")
+    for chapter in chapters:
+        if chapter["name"] in retired:
+            chapter["status"] = "retired"
+        chapter["name"] = renamed.get(chapter["name"], chapter["name"])
+    for name in NEW_CHAPTERS.get(key, ()):
+        number = len(chapters) + 1
+        chapters.append(
+            {
+                "id": _chapter_id(number, name),
+                "name": name,
+                "number": number,
+                "topics": [],
+            }
+        )
 
 
 def _titles(research: dict) -> list[str]:

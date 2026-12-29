@@ -1,0 +1,239 @@
+{
+  "id": "carnatic-music-vocal",
+  "name": "Carnatic Music (Vocal)",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Carnatic Music (Vocal)",
+      "chapters": [
+        {
+          "id": "ch-01-lakshana-granthas-composers-and-musical-forms",
+          "name": "Lakshana Granthas, Composers and Musical Forms",
+          "number": 1,
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "An Outline Knowledge of the Lakshana Grandhas",
+              "difficulty": null,
+              "subtopics": [
+                "Sangita Saramrita",
+                "Sangita Sampradaya Pradarsini",
+                "Svaramelakalanidhi",
+                "Raga Vibodha",
+                "Brihaddesi"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "Short life sketch and contributions of composers",
+              "difficulty": null,
+              "subtopics": [
+                "Annamacharya",
+                "Kshetrajna",
+                "Swati Tirunal",
+                "Gopalakrishna Bharati",
+                "Maha Vaidyanatha Iyer",
+                "Patanam Subramanya Iyer",
+                "Ramnad Srinivasa Iyenger",
+                "Mysore Vasudevachar"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "A study of musical forms",
+              "difficulty": null,
+              "subtopics": [
+                "Kriti",
+                "Padam",
+                "Javali",
+                "Tiruppugazh",
+                "Ragamalika"
+              ]
+            },
+            {
+              "id": "t-1-4",
+              "name": "Detailed study of Manodharma Sangita",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-02-musical-terms",
+          "name": "Musical Terms",
+          "number": 2,
+          "topics": [
+            {
+              "id": "t-2-1",
+              "name": "Raga terms",
+              "difficulty": null,
+              "subtopics": [
+                "Janaka-Janya ragas",
+                "Bhashanga, Upanga",
+                "Varja, Vakra ragas"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "Other musical terms",
+              "difficulty": null,
+              "subtopics": [
+                "Arudi",
+                "Eduppu",
+                "Prabandham",
+                "Grama",
+                "Murchana",
+                "Jaati"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-03-raga-lakshanas",
+          "name": "Raga Lakshanas",
+          "number": 3,
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "Lakshanas of the ragas prescribed",
+              "difficulty": null,
+              "subtopics": [
+                "Pantuvarali",
+                "Todi",
+                "Nata",
+                "Goula",
+                "Sri",
+                "Saveri",
+                "Kedaragaula",
+                "Purvikalyani",
+                "Mohanam",
+                "Keeravani",
+                "Ritigoula"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-04-notation-of-kirtanas",
+          "name": "Notation of Kirtanas",
+          "number": 4,
+          "topics": [
+            {
+              "id": "t-4-1",
+              "name": "Notation of the kirtana in the prescribed ragas",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-05-concert-instruments",
+          "name": "Concert Instruments",
+          "number": 5,
+          "topics": [
+            {
+              "id": "t-5-1",
+              "name": "Brief description of concert instruments",
+              "difficulty": null,
+              "subtopics": [
+                "Construction",
+                "Techniques of playing"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-06-classification-of-musical-instruments",
+          "name": "Classification of Musical Instruments",
+          "number": 6,
+          "topics": [
+            {
+              "id": "t-6-1",
+              "name": "Classification of Musical Instruments in general",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-07-practical",
+          "name": "Practical",
+          "number": 7,
+          "topics": [
+            {
+              "id": "t-7-1",
+              "name": "Ragas prescribed",
+              "difficulty": null,
+              "subtopics": [
+                "Pantuvarali",
+                "Todi",
+                "Nata",
+                "Goula",
+                "Sri",
+                "Saveri",
+                "Kedaragaula",
+                "Purvikalyani",
+                "Mohanam",
+                "Keeravani",
+                "Ritigoula"
+              ]
+            },
+            {
+              "id": "t-7-2",
+              "name": "One varnam in Atatala in two degrees of speed",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-3",
+              "name": "Alapana of the ragas prescribed",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-4",
+              "name": "Compositions in the prescribed ragas",
+              "difficulty": null,
+              "subtopics": [
+                "Kritis",
+                "Padams",
+                "Javalis",
+                "Tillanas",
+                "Raga malikas"
+              ]
+            },
+            {
+              "id": "t-7-5",
+              "name": "Niraval and kalpana svaras",
+              "difficulty": null,
+              "subtopics": [
+                "Adi",
+                "Rupaka",
+                "Chapu Talas"
+              ]
+            },
+            {
+              "id": "t-7-6",
+              "name": "One Simple Pallavi (R.T.P) in Adi or Khanda Triputa Tala",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-7",
+              "name": "Knowledge of tuning tambura",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "topics_complete": true
+}

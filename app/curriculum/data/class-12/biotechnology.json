@@ -14,39 +14,419 @@
           "id": "ch-01-recombinant-dna-technology",
           "name": "Recombinant DNA Technology",
           "number": 1,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "An Overview of Recombinant DNA Technology"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "Tools of Recombinant DNA Technology",
+              "difficulty": null,
+              "subtopics": [
+                "Restriction Enzymes: The Molecular Scissors",
+                "Restriction Fragment Length Polymorphism (RFLP)",
+                "Other enzymes used in cloning",
+                "Vectors: Vehicles for cloning",
+                "Plasmids",
+                "Shuttle vectors",
+                "Expression vectors",
+                "Vectors based on bacteriophages",
+                "Cosmids",
+                "YAC vectors",
+                "BAC vectors",
+                "Animal and Plant viral vectors",
+                "Host Cells"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "Making Recombinant DNA Molecule",
+              "difficulty": null,
+              "subtopics": [
+                "Isolation of Nucleic Acids"
+              ]
+            },
+            {
+              "id": "t-1-4",
+              "name": "Introduction of Recombinant DNA into Host Cells",
+              "difficulty": null,
+              "subtopics": [
+                "Transformation",
+                "Transfection",
+                "Electroporation",
+                "Microinjection",
+                "Biolistics"
+              ]
+            },
+            {
+              "id": "t-1-5",
+              "name": "Identification of Recombinants",
+              "difficulty": null,
+              "subtopics": [
+                "Insertional inactivation",
+                "Blue-white selection"
+              ]
+            },
+            {
+              "id": "t-1-6",
+              "name": "Polymerase Chain Reaction (PCR)",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-9",
+              "name": "DNA Sequencing",
+              "difficulty": null,
+              "subtopics": [
+                "Dideoxynucleotide Chain Termination method",
+                "Next (second) generation DNA sequencing technology"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-02-protein-structure-and-engineering",
           "name": "Protein Structure and Engineering",
           "number": 2,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-2-1",
+              "name": "Introduction to the World of Proteins",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-3",
+              "name": "Structure-Function Relationship in Proteins",
+              "difficulty": null,
+              "subtopics": [
+                "Chymotrypsin, a proteolytic enzyme",
+                "Molecular Disease - Sickle cell anaemia",
+                "Protein Finger printing - Peptide Mapping",
+                "2-D Gel Electrophoresis"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "Characterisation of Proteins",
+              "difficulty": null,
+              "subtopics": [
+                "Mass spectrometry"
+              ]
+            },
+            {
+              "id": "t-2-6",
+              "name": "Protein Based Products",
+              "difficulty": null,
+              "subtopics": [
+                "Blood products and vaccines",
+                "Therapeutic antibodies and enzymes",
+                "Therapeutic hormones and growth factors",
+                "Regulatory factors",
+                "Analytical applications",
+                "Industrial enzymes",
+                "Functional non-catalytic proteins",
+                "Nutraceutical Proteins"
+              ]
+            },
+            {
+              "id": "t-2-7",
+              "name": "Designing Proteins (Protein Engineering)",
+              "difficulty": null,
+              "subtopics": [
+                "Improving laundry detergent Subtilisin",
+                "Creation of Novel Proteins",
+                "Improving nutritional value of cereals and legumes"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-03-genomics-proteomics-and-bioinformatics",
           "name": "Genomics, Proteomics and Bioinformatics",
           "number": 3,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-3-3",
+              "name": "Gene Prediction and Counting",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-4",
+              "name": "Genome Similarity, SNPs and Comparative Genomics",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-5",
+              "name": "Functional Genomics",
+              "difficulty": null,
+              "subtopics": [
+                "Fluorescence in situ hybridization",
+                "Microarray Technology"
+              ]
+            },
+            {
+              "id": "t-3-6",
+              "name": "Proteomics",
+              "difficulty": null,
+              "subtopics": [
+                "Types of Proteomics",
+                "Expression Proteomics",
+                "Structural Proteomics",
+                "Functional Proteomics",
+                "Genes and Proteins",
+                "Number of genes vs Number of proteins"
+              ]
+            },
+            {
+              "id": "t-3-9",
+              "name": "Information Sources",
+              "difficulty": null,
+              "subtopics": [
+                "Major databases",
+                "Database retrieval tools",
+                "BLAST family of search tools",
+                "Resources for gene level sequences"
+              ]
+            },
+            {
+              "id": "t-3-10",
+              "name": "Analysis Using Bioinformatics Tools",
+              "difficulty": null,
+              "subtopics": [
+                "Processing raw information",
+                "Genes",
+                "Proteins",
+                "Regulatory sequences",
+                "Inferring phylogenetic relationships",
+                "Making a Discovery"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-04-microbial-cell-culture-and-its-applications",
           "name": "Microbial Cell Culture and its Applications",
           "number": 4,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-4-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Historical Perspective"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "Microbial Nutrition and Culture Techniques",
+              "difficulty": null,
+              "subtopics": [
+                "Nutrients for microbial culture",
+                "Nutritional categories of microbes",
+                "Types of media",
+                "Culture Procedures",
+                "Sterilization procedures",
+                "Aeration and mixing",
+                "Equipment for microbial culture",
+                "Types of microbial culture",
+                "Batch culture",
+                "Fed-batch culture",
+                "Continuous culture",
+                "Pure culture techniques"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "Measurement and Kinetics of Microbial Growth",
+              "difficulty": null,
+              "subtopics": [
+                "Measurement of microbial growth",
+                "Growth kinetics and specific growth rate",
+                "Bacterial Growth Curve",
+                "Factors affecting microbial growth"
+              ]
+            },
+            {
+              "id": "t-4-5",
+              "name": "Isolation of Microbial Products",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-6",
+              "name": "Strain Isolation and Improvement",
+              "difficulty": null,
+              "subtopics": [
+                "Strain isolation",
+                "Strain improvement",
+                "Mutation Selection",
+                "Genetic Engineering Techniques",
+                "Metagenomics",
+                "Strain preservation",
+                "Culture Collections Centers"
+              ]
+            },
+            {
+              "id": "t-4-7",
+              "name": "Applications of Microbial Culture Technology",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-05-plant-cell-culture-and-applications",
           "name": "Plant Cell Culture and Applications",
           "number": 5,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-5-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Historical Perspective"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Cell and Tissue Culture Techniques",
+              "difficulty": null,
+              "subtopics": [
+                "Basic technique",
+                "Nutrient media",
+                "Types of cultures",
+                "Organ culture",
+                "Explant culture",
+                "Callus culture",
+                "Cell suspension culture",
+                "Mass cell culture",
+                "Protoplast culture",
+                "Protoplast fusion",
+                "Plant regeneration pathways",
+                "Organogenesis",
+                "Somatic embryogenesis"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "Applications of Cell and Tissue Culture",
+              "difficulty": null,
+              "subtopics": [
+                "Micropropagation",
+                "Virus-free plants",
+                "Artificial seeds",
+                "Embryo rescue",
+                "Haploids and triploids",
+                "Somatic hybrids and cybrids",
+                "Production of secondary metabolites",
+                "Somaclonal variation",
+                "In vitro plant germplasm conservation"
+              ]
+            },
+            {
+              "id": "t-5-5",
+              "name": "Transgenic Plants with Beneficial Traits",
+              "difficulty": null,
+              "subtopics": [
+                "Stress tolerance",
+                "Biotic stress tolerance",
+                "Herbicide tolerance",
+                "Pest resistance",
+                "Disease resistance",
+                "Abiotic stress tolerance",
+                "Delayed fruit ripening",
+                "Male sterility",
+                "Transgenic plants as bioreactors (Molecular farming)",
+                "Nutrient quality",
+                "Diagnostic and therapeutic proteins",
+                "Edible vaccines",
+                "Biodegradable plastics",
+                "Metabolic engineering and secondary products",
+                "Other applications"
+              ]
+            },
+            {
+              "id": "t-5-6",
+              "name": "Biosafety of Transgenic Plants",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-06-animal-cell-culture-and-applications",
           "name": "Animal Cell Culture and Applications",
           "number": 6,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-6-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Historical Perspective"
+              ]
+            },
+            {
+              "id": "t-6-2",
+              "name": "Animal Cell Culture Techniques",
+              "difficulty": null,
+              "subtopics": [
+                "Features of animal cell growth in culture",
+                "Primary Cell Cultures",
+                "Secondary Cell Cultures and Cell Lines",
+                "Types of Cell Lines",
+                "Finite Cell Lines",
+                "Continuous Cell Lines",
+                "Physical environment for culturing Animal Cells",
+                "Temperature",
+                "pH",
+                "Osmolality",
+                "Medium",
+                "Serum and antibiotics",
+                "Vessels and Equipments required for Animal Cell Culture",
+                "Tissue Culture Hood",
+                "CO2 Incubator",
+                "Centrifuge",
+                "Inverted Microscope",
+                "Cell Viability Determination"
+              ]
+            },
+            {
+              "id": "t-6-6",
+              "name": "Applications of Animal Cell Culture",
+              "difficulty": null,
+              "subtopics": [
+                "Erythropoietin",
+                "Factor VIII",
+                "Factor IX",
+                "Tissue Plasminogen Activator (tPA)",
+                "Hybridoma Technology for Monoclonal Antibody Production",
+                "Therapeutic mAb - OKT3",
+                "Therapeutic mAb - Herceptin"
+              ]
+            },
+            {
+              "id": "t-6-7",
+              "name": "Stem Cell Technology",
+              "difficulty": null,
+              "subtopics": [
+                "ES Cell culture and its applications",
+                "Stem cell classification",
+                "Characteristics of stem cells"
+              ]
+            }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "topics_complete": true
 }

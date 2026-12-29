@@ -14,75 +14,1052 @@
           "id": "ch-01-bricks-beads-and-bones",
           "name": "Bricks, Beads and Bones",
           "number": 1,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1-0",
+              "name": "Introduction: The Harappan seal and Harappan culture",
+              "difficulty": null,
+              "subtopics": [
+                "Archaeological evidence",
+                "Terminologies, Places and Time"
+              ]
+            },
+            {
+              "id": "t-1-1",
+              "name": "Beginnings",
+              "difficulty": null,
+              "subtopics": [
+                "Harappan Settlements",
+                "Early Harappan cultures"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "Subsistence Strategies",
+              "difficulty": null,
+              "subtopics": [
+                "Agricultural technologies"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "Mohanjodaro: A Planned Urban Centre",
+              "difficulty": null,
+              "subtopics": [
+                "Laying out drains",
+                "Domestic architecture",
+                "The Citadel"
+              ]
+            },
+            {
+              "id": "t-1-4",
+              "name": "Tracking Social Differences",
+              "difficulty": null,
+              "subtopics": [
+                "Burials",
+                "Looking for “luxuries”"
+              ]
+            },
+            {
+              "id": "t-1-5",
+              "name": "Finding Out About Craft Production",
+              "difficulty": null,
+              "subtopics": [
+                "Identifying centres of production"
+              ]
+            },
+            {
+              "id": "t-1-6",
+              "name": "Strategies for Procuring Materials",
+              "difficulty": null,
+              "subtopics": [
+                "Materials from the subcontinent and beyond",
+                "Contact with distant lands"
+              ]
+            },
+            {
+              "id": "t-1-7",
+              "name": "Seals, Script, Weights",
+              "difficulty": null,
+              "subtopics": [
+                "Seals and sealings",
+                "An enigmatic script",
+                "Weights"
+              ]
+            },
+            {
+              "id": "t-1-8",
+              "name": "Ancient Authority",
+              "difficulty": null,
+              "subtopics": [
+                "Palaces and kings"
+              ]
+            },
+            {
+              "id": "t-1-9",
+              "name": "The End of the Civilisation",
+              "difficulty": null,
+              "subtopics": [
+                "Late Harappan cultures",
+                "Explanations for the decline",
+                "Evidence of an “invasion”",
+                "Archaeogenetic research at Rakhigarhi"
+              ]
+            },
+            {
+              "id": "t-1-10",
+              "name": "Discovering the Harappan Civilisation",
+              "difficulty": null,
+              "subtopics": [
+                "Cunningham’s confusion",
+                "A new old civilisation",
+                "New techniques and questions"
+              ]
+            },
+            {
+              "id": "t-1-11",
+              "name": "Problems of Piecing Together the Past",
+              "difficulty": null,
+              "subtopics": [
+                "Classifying finds",
+                "Problems of interpretation"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-02-kings-farmers-and-towns",
           "name": "Kings, Farmers and Towns",
           "number": 2,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-2-0",
+              "name": "Introduction: New developments after the Harappan civilisation",
+              "difficulty": null,
+              "subtopics": [
+                "Agricultural settlements and megaliths",
+                "Early states and new towns",
+                "Inscriptions, texts, coins and visual material as sources"
+              ]
+            },
+            {
+              "id": "t-2-1",
+              "name": "Prinsep and Piyadassi",
+              "difficulty": null,
+              "subtopics": [
+                "Decipherment of Brahmi and Kharosthi",
+                "Identification of Asoka as Piyadassi"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "The Earliest States",
+              "difficulty": null,
+              "subtopics": [
+                "The sixteen mahajanapadas",
+                "First amongst the sixteen: Magadha"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "An Early Empire",
+              "difficulty": null,
+              "subtopics": [
+                "Finding out about the Mauryas",
+                "Administering the empire",
+                "How important was the empire?"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "New Notions of Kingship",
+              "difficulty": null,
+              "subtopics": [
+                "Chiefs and kings in the south",
+                "Divine kings"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "A Changing Countryside",
+              "difficulty": null,
+              "subtopics": [
+                "Popular perceptions of kings",
+                "Strategies for increasing production",
+                "Differences in rural society",
+                "Land grants and new rural elites"
+              ]
+            },
+            {
+              "id": "t-2-6",
+              "name": "Towns and Trade",
+              "difficulty": null,
+              "subtopics": [
+                "New cities",
+                "Urban populations: Elites and craftspersons",
+                "Trade in the subcontinent and beyond",
+                "Coins and kings"
+              ]
+            },
+            {
+              "id": "t-2-7",
+              "name": "Back to Basics: How Are Inscriptions Deciphered?",
+              "difficulty": null,
+              "subtopics": [
+                "Deciphering Brahmi",
+                "How Kharosthi was read",
+                "Historical evidence from inscriptions"
+              ]
+            },
+            {
+              "id": "t-2-8",
+              "name": "The Limitations of Inscriptional Evidence",
+              "difficulty": null,
+              "subtopics": [
+                "Technical limitations",
+                "Perspective of those who commissioned inscriptions"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-03-kinship-caste-and-class",
           "name": "Kinship, Caste and Class",
           "number": 3,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-3-0",
+              "name": "Introduction: Textual traditions and social history",
+              "difficulty": null,
+              "subtopics": [
+                "Texts as sources for social history",
+                "The Mahabharata"
+              ]
+            },
+            {
+              "id": "t-3-1",
+              "name": "The Critical Edition of the Mahabharata",
+              "difficulty": null,
+              "subtopics": [
+                "V.S. Sukthankar’s project",
+                "Common elements and regional variations"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "Kinship and Marriage: Many Rules and Varied Practices",
+              "difficulty": null,
+              "subtopics": [
+                "Finding out about families",
+                "The ideal of patriliny",
+                "Rules of marriage",
+                "The gotra of women",
+                "Were mothers important?"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Social Differences: Within and Beyond the Framework of Caste",
+              "difficulty": null,
+              "subtopics": [
+                "The “right” occupation",
+                "Non-Kshatriya kings",
+                "Jatis and social mobility",
+                "Beyond the four varnas: Integration",
+                "Beyond the four varnas: Subordination and conflict"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "Beyond Birth: Resources and Status",
+              "difficulty": null,
+              "subtopics": [
+                "Gendered access to property",
+                "Varna and access to property",
+                "An alternative social scenario: Sharing wealth"
+              ]
+            },
+            {
+              "id": "t-3-5",
+              "name": "Explaining Social Differences: A Social Contract",
+              "difficulty": null,
+              "subtopics": [
+                "Buddhist account in the Sutta Pitaka",
+                "Mahasammata, the great elect"
+              ]
+            },
+            {
+              "id": "t-3-6",
+              "name": "Handling Texts: Historians and the Mahabharata",
+              "difficulty": null,
+              "subtopics": [
+                "Language and content",
+                "Author(s) and dates",
+                "The search for convergence"
+              ]
+            },
+            {
+              "id": "t-3-7",
+              "name": "A Dynamic Text",
+              "difficulty": null,
+              "subtopics": [
+                "Versions of the Mahabharata in many languages",
+                "“Kunti O Nishadi” by Mahashweta Devi"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-04-thinkers-beliefs-and-buildings",
           "name": "Thinkers, Beliefs and Buildings",
           "number": 4,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-4-0",
+              "name": "Introduction: Ideas, beliefs and their sources",
+              "difficulty": null,
+              "subtopics": [
+                "Buddhist, Jaina and Brahmanical texts",
+                "Monuments and inscriptions as sources"
+              ]
+            },
+            {
+              "id": "t-4-1",
+              "name": "A Glimpse of Sanchi",
+              "difficulty": null,
+              "subtopics": [
+                "Sanchi in the nineteenth century",
+                "Begums of Bhopal and preservation of the stupa"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "The Background: Sacrifices and Debates",
+              "difficulty": null,
+              "subtopics": [
+                "The sacrificial tradition",
+                "New questions",
+                "Debates and discussions"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "Beyond Worldly Pleasures: The Message of Mahavira",
+              "difficulty": null,
+              "subtopics": [
+                "Jaina philosophy and the five vows",
+                "The spread of Jainism"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "The Buddha and the Quest for Enlightenment",
+              "difficulty": null,
+              "subtopics": [
+                "Life of Siddhartha",
+                "Enlightenment and the teaching of dhamma"
+              ]
+            },
+            {
+              "id": "t-4-5",
+              "name": "The Teachings of the Buddha",
+              "difficulty": null,
+              "subtopics": [
+                "Anicca, anatta and dukkha",
+                "Individual effort and nibbana"
+              ]
+            },
+            {
+              "id": "t-4-6",
+              "name": "Followers of the Buddha",
+              "difficulty": null,
+              "subtopics": [
+                "The sangha: bhikkhus and bhikkhunis",
+                "The Therigatha",
+                "Growth of Buddhism"
+              ]
+            },
+            {
+              "id": "t-4-7",
+              "name": "Stupas",
+              "difficulty": null,
+              "subtopics": [
+                "Why were stupas built?",
+                "How were stupas built?",
+                "The structure of the stupa"
+              ]
+            },
+            {
+              "id": "t-4-8",
+              "name": "“Discovering” Stupas: The Fate of Amaravati and Sanchi",
+              "difficulty": null,
+              "subtopics": [
+                "Amaravati",
+                "Sanchi and preservation in situ"
+              ]
+            },
+            {
+              "id": "t-4-9",
+              "name": "Sculpture",
+              "difficulty": null,
+              "subtopics": [
+                "Stories in stone",
+                "Symbols of worship",
+                "Popular traditions"
+              ]
+            },
+            {
+              "id": "t-4-10",
+              "name": "New Religious Traditions",
+              "difficulty": null,
+              "subtopics": [
+                "The development of Mahayana Buddhism",
+                "The growth of Puranic Hinduism",
+                "Building temples"
+              ]
+            },
+            {
+              "id": "t-4-11",
+              "name": "Can We “See” Everything?",
+              "difficulty": null,
+              "subtopics": [
+                "Grappling with the unfamiliar",
+                "If text and image do not match …"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-05-through-the-eyes-of-travellers",
           "name": "Through the Eyes of Travellers",
           "number": 5,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-5-0",
+              "name": "Introduction: Travellers and their accounts",
+              "difficulty": null,
+              "subtopics": [
+                "Why people travelled",
+                "Three travellers: Al-Biruni, Ibn Battuta and François Bernier"
+              ]
+            },
+            {
+              "id": "t-5-1",
+              "name": "Al-Biruni and the Kitab-ul-Hind",
+              "difficulty": null,
+              "subtopics": [
+                "From Khwarizm to the Punjab",
+                "The Kitab-ul-Hind"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Ibn Battuta’s Rihla",
+              "difficulty": null,
+              "subtopics": [
+                "An early globe-trotter",
+                "The “enjoyment of curiosities”"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "François Bernier: A Doctor with a Difference",
+              "difficulty": null,
+              "subtopics": [
+                "Comparing “East” and “West”"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "Making Sense of an Alien World: Al-Biruni and the Sanskritic Tradition",
+              "difficulty": null,
+              "subtopics": [
+                "Overcoming barriers to understanding",
+                "Al-Biruni’s description of the caste system"
+              ]
+            },
+            {
+              "id": "t-5-5",
+              "name": "Ibn Battuta and the Excitement of the Unfamiliar",
+              "difficulty": null,
+              "subtopics": [
+                "The coconut and the paan",
+                "Ibn Battuta and Indian cities",
+                "A unique system of communication"
+              ]
+            },
+            {
+              "id": "t-5-6",
+              "name": "Bernier and the “Degenerate” East",
+              "difficulty": null,
+              "subtopics": [
+                "The question of landownership",
+                "A more complex social reality"
+              ]
+            },
+            {
+              "id": "t-5-7",
+              "name": "Women: Slaves, Sati and Labourers",
+              "difficulty": null,
+              "subtopics": [
+                "Female slaves",
+                "Bernier on sati",
+                "Women’s labour"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-06-bhakti-sufi-traditions",
           "name": "Bhakti-Sufi Traditions",
           "number": 6,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-6-0",
+              "name": "Introduction: Bhakti and sufi traditions and their sources",
+              "difficulty": null,
+              "subtopics": [
+                "Compositions of poet-saints",
+                "Hagiographies"
+              ]
+            },
+            {
+              "id": "t-6-1",
+              "name": "A Mosaic of Religious Beliefs and Practices",
+              "difficulty": null,
+              "subtopics": [
+                "The integration of cults",
+                "Difference and conflict"
+              ]
+            },
+            {
+              "id": "t-6-2",
+              "name": "Poems of Prayer: Early Traditions of Bhakti",
+              "difficulty": null,
+              "subtopics": [
+                "The Alvars and Nayanars of Tamil Nadu",
+                "Attitudes towards caste",
+                "Women devotees",
+                "Relations with the state"
+              ]
+            },
+            {
+              "id": "t-6-3",
+              "name": "The Virashaiva Tradition in Karnataka",
+              "difficulty": null,
+              "subtopics": [
+                "Basavanna and the Lingayats",
+                "Vachanas",
+                "Challenge to the idea of caste"
+              ]
+            },
+            {
+              "id": "t-6-4",
+              "name": "Religious Ferment in North India",
+              "difficulty": null,
+              "subtopics": [
+                "Naths, Jogis and Siddhas",
+                "Coming of the Turks"
+              ]
+            },
+            {
+              "id": "t-6-5",
+              "name": "New Strands in the Fabric: Islamic Traditions",
+              "difficulty": null,
+              "subtopics": [
+                "Faiths of rulers and subjects",
+                "The popular practice of Islam",
+                "Names for communities"
+              ]
+            },
+            {
+              "id": "t-6-6",
+              "name": "The Growth of Sufism",
+              "difficulty": null,
+              "subtopics": [
+                "Khanqahs and silsilas",
+                "Outside the khanqah"
+              ]
+            },
+            {
+              "id": "t-6-7",
+              "name": "The Chishtis in the Subcontinent",
+              "difficulty": null,
+              "subtopics": [
+                "Life in the Chishti khanqah",
+                "Chishti devotionalism: ziyarat and qawwali",
+                "Languages and communication",
+                "Sufis and the state"
+              ]
+            },
+            {
+              "id": "t-6-8",
+              "name": "New Devotional Paths: Dialogue and Dissent in Northern India",
+              "difficulty": null,
+              "subtopics": [
+                "Weaving a divine fabric: Kabir",
+                "Baba Guru Nanak and the Sacred Word",
+                "Mirabai, the devotee princess"
+              ]
+            },
+            {
+              "id": "t-6-9",
+              "name": "Reconstructing Histories of Religious Traditions",
+              "difficulty": null,
+              "subtopics": [
+                "Varieties of sources used to reconstruct the history of sufi traditions",
+                "Shankaradeva"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-07-an-imperial-capital-vijayanagar",
           "name": "An Imperial Capital — Vijayanagar",
           "number": 7,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-7-0",
+              "name": "Introduction: Vijayanagara, the “city of victory”",
+              "difficulty": null,
+              "subtopics": [
+                "Name of the city and the empire",
+                "Hampi and Pampadevi"
+              ]
+            },
+            {
+              "id": "t-7-1",
+              "name": "The Discovery of Hampi",
+              "difficulty": null,
+              "subtopics": [
+                "Colin Mackenzie’s survey",
+                "Photographs, inscriptions and travellers’ accounts"
+              ]
+            },
+            {
+              "id": "t-7-2",
+              "name": "Rayas, Nayakas and Sultans",
+              "difficulty": null,
+              "subtopics": [
+                "Kings and traders",
+                "The apogee and decline of the empire",
+                "The rayas and the nayakas"
+              ]
+            },
+            {
+              "id": "t-7-3",
+              "name": "Vijayanagara: The Capital and its Environs",
+              "difficulty": null,
+              "subtopics": [
+                "Water resources",
+                "Fortifications and roads",
+                "The urban core"
+              ]
+            },
+            {
+              "id": "t-7-4",
+              "name": "The Royal Centre",
+              "difficulty": null,
+              "subtopics": [
+                "The mahanavami dibba",
+                "Other buildings in the royal centre"
+              ]
+            },
+            {
+              "id": "t-7-5",
+              "name": "The Sacred Centre",
+              "difficulty": null,
+              "subtopics": [
+                "Choosing a capital",
+                "Gopurams and mandapas"
+              ]
+            },
+            {
+              "id": "t-7-6",
+              "name": "Plotting Palaces, Temples and Bazaars",
+              "difficulty": null,
+              "subtopics": [
+                "Mapping the site",
+                "The bazaar"
+              ]
+            },
+            {
+              "id": "t-7-7",
+              "name": "Questions in Search of Answers",
+              "difficulty": null,
+              "subtopics": [
+                "What buildings tell us",
+                "Questions buildings cannot answer"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-08-peasants-zamindars-and-the-state",
           "name": "Peasants, Zamindars and the State",
           "number": 8,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-8-0",
+              "name": "Introduction: Agrarian society and the Mughal state",
+              "difficulty": null,
+              "subtopics": [
+                "Peasants and landed elites",
+                "The Mughal state and its agents in rural society"
+              ]
+            },
+            {
+              "id": "t-8-1",
+              "name": "Peasants and Agricultural Production",
+              "difficulty": null,
+              "subtopics": [
+                "Looking for sources",
+                "Peasants and their lands",
+                "Irrigation and technology",
+                "An abundance of crops"
+              ]
+            },
+            {
+              "id": "t-8-2",
+              "name": "The Village Community",
+              "difficulty": null,
+              "subtopics": [
+                "Caste and the rural milieu",
+                "Panchayats and headmen",
+                "Village artisans",
+                "A “little republic”?"
+              ]
+            },
+            {
+              "id": "t-8-3",
+              "name": "Women in Agrarian Society",
+              "difficulty": null,
+              "subtopics": [
+                "Women’s labour in production",
+                "Marriage, bride-price and remarriage",
+                "Women’s petitions to the panchayat",
+                "Women’s right to inherit property"
+              ]
+            },
+            {
+              "id": "t-8-4",
+              "name": "Forests and Tribes",
+              "difficulty": null,
+              "subtopics": [
+                "Beyond settled villages",
+                "Inroads into forests"
+              ]
+            },
+            {
+              "id": "t-8-5",
+              "name": "The Zamindars",
+              "difficulty": null,
+              "subtopics": [
+                "Milkiyat lands and sources of power",
+                "Consolidation of zamindaris",
+                "Relations with the peasantry"
+              ]
+            },
+            {
+              "id": "t-8-6",
+              "name": "Land Revenue System",
+              "difficulty": null,
+              "subtopics": [
+                "Assessment and collection: jama and hasil",
+                "Classification of lands under Akbar",
+                "The mansabdari system"
+              ]
+            },
+            {
+              "id": "t-8-7",
+              "name": "The Flow of Silver",
+              "difficulty": null,
+              "subtopics": [
+                "Overland and overseas trade",
+                "Silver bullion and the rupya"
+              ]
+            },
+            {
+              "id": "t-8-8",
+              "name": "The Ain-i Akbari of Abu’l Fazl Allami",
+              "difficulty": null,
+              "subtopics": [
+                "The five books (daftars) of the Ain",
+                "Limitations of the Ain"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-09-colonialism-and-the-countryside",
           "name": "Colonialism and the Countryside",
           "number": 9,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-9-0",
+              "name": "Introduction: Colonial rule in the countryside",
+              "difficulty": null,
+              "subtopics": [
+                "Bengal, the Rajmahal hills and the Deccan",
+                "Official archives as sources"
+              ]
+            },
+            {
+              "id": "t-9-1",
+              "name": "Bengal and the Zamindars",
+              "difficulty": null,
+              "subtopics": [
+                "An auction in Burdwan",
+                "The problem of unpaid revenue",
+                "Why zamindars defaulted on payments",
+                "The rise of the jotedars",
+                "The zamindars resist",
+                "The Fifth Report"
+              ]
+            },
+            {
+              "id": "t-9-2",
+              "name": "The Hoe and the Plough",
+              "difficulty": null,
+              "subtopics": [
+                "In the hills of Rajmahal",
+                "The Santhals: Pioneer settlers",
+                "The accounts of Buchanan"
+              ]
+            },
+            {
+              "id": "t-9-3",
+              "name": "A Revolt in the Countryside: The Bombay Deccan",
+              "difficulty": null,
+              "subtopics": [
+                "Account books are burnt",
+                "A new revenue system",
+                "Revenue demand and peasant debt",
+                "Then came the cotton boom",
+                "Credit dries up",
+                "The experience of injustice"
+              ]
+            },
+            {
+              "id": "t-9-4",
+              "name": "The Deccan Riots Commission",
+              "difficulty": null,
+              "subtopics": [
+                "The Deccan Riots Report",
+                "Reading official sources"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-10-rebels-and-the-raj",
           "name": "Rebels and the Raj",
           "number": 10,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-10-0",
+              "name": "Introduction: The mutiny at Meerut and Delhi",
+              "difficulty": null,
+              "subtopics": [
+                "Sepoys of Meerut, 10 May 1857",
+                "Bahadur Shah and the revolt"
+              ]
+            },
+            {
+              "id": "t-10-1",
+              "name": "Pattern of the Uprising",
+              "difficulty": null,
+              "subtopics": [
+                "How the mutinies began",
+                "Lines of communication",
+                "Leaders and followers",
+                "Rumours and prophecies",
+                "Why did people believe in the rumours?"
+              ]
+            },
+            {
+              "id": "t-10-2",
+              "name": "Awadh in Revolt",
+              "difficulty": null,
+              "subtopics": [
+                "“A cherry that will drop into our mouth one day”",
+                "“The life was gone out of the body”",
+                "Firangi raj and the end of a world"
+              ]
+            },
+            {
+              "id": "t-10-3",
+              "name": "What the Rebels Wanted",
+              "difficulty": null,
+              "subtopics": [
+                "The vision of unity",
+                "Against the symbols of oppression",
+                "The search for alternative power"
+              ]
+            },
+            {
+              "id": "t-10-4",
+              "name": "Repression",
+              "difficulty": null,
+              "subtopics": [
+                "Martial law and special Acts",
+                "Reconquest of Delhi and Awadh"
+              ]
+            },
+            {
+              "id": "t-10-5",
+              "name": "Images of the Revolt",
+              "difficulty": null,
+              "subtopics": [
+                "Celebrating the saviours",
+                "English women and the honour of Britain",
+                "Vengeance and retribution",
+                "The performance of terror",
+                "No time for clemency",
+                "Nationalist imageries"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-11-mahatma-gandhi-and-the-nationalist-movement",
           "name": "Mahatma Gandhi and the Nationalist Movement",
           "number": 11,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-11-0",
+              "name": "Introduction: Gandhi and the nationalist movement",
+              "difficulty": null,
+              "subtopics": [
+                "Gandhi as “Father” of the Indian nation"
+              ]
+            },
+            {
+              "id": "t-11-1",
+              "name": "A Leader Announces Himself",
+              "difficulty": null,
+              "subtopics": [
+                "Gandhi in South Africa",
+                "India in 1915",
+                "Speech at the opening of the Banaras Hindu University, 1916"
+              ]
+            },
+            {
+              "id": "t-11-2",
+              "name": "The Making and Unmaking of Non-cooperation",
+              "difficulty": null,
+              "subtopics": [
+                "Champaran, Ahmedabad and Kheda",
+                "The Rowlatt Act",
+                "Knitting a popular movement",
+                "A people’s leader"
+              ]
+            },
+            {
+              "id": "t-11-3",
+              "name": "The Salt Satyagraha: A Case Study",
+              "difficulty": null,
+              "subtopics": [
+                "Dandi",
+                "Dialogues"
+              ]
+            },
+            {
+              "id": "t-11-4",
+              "name": "Quit India",
+              "difficulty": null,
+              "subtopics": [
+                "The mass movement of 1942",
+                "Parallel governments",
+                "Cabinet Mission and Partition"
+              ]
+            },
+            {
+              "id": "t-11-5",
+              "name": "The Last Heroic Days",
+              "difficulty": null,
+              "subtopics": [
+                "Gandhi’s work for communal peace",
+                "Assassination of Gandhi"
+              ]
+            },
+            {
+              "id": "t-11-6",
+              "name": "Knowing Gandhi",
+              "difficulty": null,
+              "subtopics": [
+                "Public voice and private scripts",
+                "Framing a picture",
+                "Through police eyes",
+                "From newspapers"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-12-framing-the-constitution",
           "name": "Framing the Constitution",
           "number": 12,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-12-0",
+              "name": "Introduction: The longest Constitution in the world",
+              "difficulty": null,
+              "subtopics": [
+                "Why the Constitution is long and complex",
+                "Framing the Constitution, 1946 to 1949"
+              ]
+            },
+            {
+              "id": "t-12-1",
+              "name": "A Tumultuous Time",
+              "difficulty": null,
+              "subtopics": [
+                "The making of the Constituent Assembly",
+                "The dominant voices"
+              ]
+            },
+            {
+              "id": "t-12-2",
+              "name": "The Vision of the Constitution",
+              "difficulty": null,
+              "subtopics": [
+                "The Objectives Resolution",
+                "The will of the people"
+              ]
+            },
+            {
+              "id": "t-12-3",
+              "name": "Defining Rights",
+              "difficulty": null,
+              "subtopics": [
+                "The problem with separate electorates",
+                "“We will need much more than this Resolution”",
+                "“We were suppressed for thousands of years”"
+              ]
+            },
+            {
+              "id": "t-12-4",
+              "name": "The Powers of the State",
+              "difficulty": null,
+              "subtopics": [
+                "“The centre is likely to break”",
+                "“What we want today is a strong Government”"
+              ]
+            },
+            {
+              "id": "t-12-5",
+              "name": "The Language of the Nation",
+              "difficulty": null,
+              "subtopics": [
+                "A plea for Hindi",
+                "The fear of domination"
+              ]
+            }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "topics_complete": true
 }

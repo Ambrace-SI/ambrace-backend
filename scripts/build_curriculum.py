@@ -1,6 +1,7 @@
 """Build the backend's curriculum catalog from one source catalog JSON.
 
 Usage: uv run python scripts/build_curriculum.py <source.json> [research-dir]
+       uv run python scripts/build_curriculum.py --class <level> <research-dir>
 
 The source is the flat catalog (classes -> subjects -> chapters -> topics).
 The output is one file per subject under app/curriculum/data, an index per
@@ -10,6 +11,9 @@ tests fail when a locked ID stops resolving.
 
 With a research folder, the subjects it covers get their real syllabus topics
 and classes 11 and 12 get their streams (see curriculum_research.py).
+
+`--class` lays the research over one class of the catalog that is already
+shipped and leaves every other class as it is, so it needs no source catalog.
 """
 
 import hashlib
@@ -114,5 +118,56 @@ def build(source_path: Path, research_dir: Path | None = None) -> None:
     )
 
 
+def _read(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def build_class(level: int, research_dir: Path) -> None:
+    folder = f"class-{level:02d}"
+    subjects = [
+        _read(DATA_DIR / folder / f"{entry['id']}.json")
+        for entry in _read(DATA_DIR / folder / "index.json")["subjects"]
+    ]
+    known = {subject["id"] for subject in subjects}
+    for subject_id, name in curriculum_research.NEW_SUBJECTS.get(level, {}).items():
+        if subject_id not in known:
+            research = curriculum_research.FOLDERS[level, subject_id]
+            subjects.append(
+                curriculum_research.new_subject(
+                    subject_id, name, research_dir, research
+                )
+            )
+
+    lock_path = DATA_DIR / "ids.lock"
+    locked = set(lock_path.read_text(encoding="utf-8").split())
+    for subject in subjects:
+        curriculum_research.revise_chapters(level, subject)
+        for line in curriculum_research.overlay(level, subject, research_dir):
+            print(f"left out: {line}")
+        _dump(DATA_DIR / folder / f"{subject['id']}.json", subject)
+        locked.update(_lock_lines(f"{level:02d}", subject))
+    index = [{k: s[k] for k in ("id", "name", "streams", "status")} for s in subjects]
+    _dump(DATA_DIR / folder / "index.json", {"subjects": index})
+    lock_path.write_text(
+        "\n".join(sorted(locked)) + "\n", encoding="utf-8", newline="\n"
+    )
+
+    # The version covers every class, so hash the untouched ones too.
+    manifest = _read(DATA_DIR / "manifest.json")
+    digest = hashlib.sha256()
+    for other in manifest["class_levels"]:
+        path = DATA_DIR / f"class-{other:02d}"
+        for entry in _read(path / "index.json")["subjects"]:
+            subject = _read(path / f"{entry['id']}.json")
+            digest.update(
+                json.dumps(subject, sort_keys=True, ensure_ascii=True).encode()
+            )
+    manifest["catalog_version"] = f"sha256-{digest.hexdigest()}"
+    _dump(DATA_DIR / "manifest.json", manifest)
+
+
 if __name__ == "__main__":
-    build(Path(sys.argv[1]), Path(sys.argv[2]) if len(sys.argv) > 2 else None)
+    if sys.argv[1] == "--class":
+        build_class(int(sys.argv[2]), Path(sys.argv[3]))
+    else:
+        build(Path(sys.argv[1]), Path(sys.argv[2]) if len(sys.argv) > 2 else None)

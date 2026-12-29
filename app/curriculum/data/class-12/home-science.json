@@ -15,87 +15,831 @@
           "id": "ch-01-work-livelihood-and-career",
           "name": "Work, Livelihood and Career",
           "number": 1,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Work and Meaningful Work",
+                "Work, Careers and Livelihoods"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "Traditional Occupations of India",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-3",
+              "name": "Work, Age and Gender",
+              "difficulty": null,
+              "subtopics": [
+                "Gender Issues in Relation to Work",
+                "Issues and Concerns Related to Women and Work",
+                "Kasturba Gandhi Balika Vidyalaya (KGBV)",
+                "Woman Entrepreneur",
+                "Organised Efforts for Empowerment of Women"
+              ]
+            },
+            {
+              "id": "t-1-c1",
+              "name": "Beti Bachao, Beti Padhao Yojana",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-4",
+              "name": "Attitudes and Approaches to Work, Life Skills and Quality of Work Life",
+              "difficulty": null,
+              "subtopics": [
+                "Attitudes and Approaches to Work",
+                "Quality of Work Life",
+                "Life Skills for Livelihood",
+                "Improving One's Own Work Life",
+                "Essential Soft Skills at Workplace",
+                "Work, Ethics and Dignity of Labour"
+              ]
+            },
+            {
+              "id": "t-1-5",
+              "name": "Ergonomics",
+              "difficulty": null,
+              "subtopics": [
+                "Need for ergonomics",
+                "Benefits of ergonomics"
+              ]
+            },
+            {
+              "id": "t-1-6",
+              "name": "Entrepreneurship",
+              "difficulty": null,
+              "subtopics": [
+                "Characteristics of Entrepreneurs"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-02-clinical-nutrition-and-dietetics",
           "name": "Clinical Nutrition and Dietetics",
           "number": 2,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-2-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-2",
+              "name": "Significance",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-3",
+              "name": "Basic Concepts",
+              "difficulty": null,
+              "subtopics": [
+                "Objectives of diet therapy",
+                "Types of Diets",
+                "Regular diet",
+                "Modified diets",
+                "Changes in Consistency",
+                "Feeding Routes",
+                "Prevention of Chronic Diseases"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Preparing for a Career",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-5",
+              "name": "Scope",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-03-public-nutrition-and-health",
           "name": "Public Nutrition and Health",
           "number": 3,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-2",
+              "name": "Significance",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-3",
+              "name": "Basic Concepts",
+              "difficulty": null,
+              "subtopics": [
+                "What is Public Health Nutrition?",
+                "Nutritional Problems in India",
+                "Protein-Energy Malnutrition (PEM)",
+                "Micronutrient deficiencies",
+                "Iron-deficiency anemia (IDA)",
+                "Vitamin A deficiency (VAD)",
+                "Iodine deficiency disorders (IDD)"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "Strategies/Intervention to Tackle Nutritional Problems",
+              "difficulty": null,
+              "subtopics": [
+                "Diet or food-based strategies",
+                "Nutrient-based or medicinal approach"
+              ]
+            },
+            {
+              "id": "t-3-5",
+              "name": "Nutrition Programmes Operating in India",
+              "difficulty": null,
+              "subtopics": [
+                "ICDS",
+                "Nutrient Deficiency Control Programmes",
+                "Food Supplementation Programmes",
+                "Food Security Programmes"
+              ]
+            },
+            {
+              "id": "t-3-6",
+              "name": "Health Care",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-7",
+              "name": "Scope",
+              "difficulty": null,
+              "subtopics": [
+                "Role of Public Nutritionist",
+                "Career Avenues"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-04-food-processing-and-technology",
           "name": "Food Processing and Technology",
           "number": 4,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-4-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-2",
+              "name": "Significance",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-3",
+              "name": "Basic Concepts",
+              "difficulty": null,
+              "subtopics": [
+                "Food Science",
+                "Food Processing",
+                "Food Technology",
+                "Food Manufacturing"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Development of Food Processing and Technology",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-5",
+              "name": "Importance of Food Processing and Preservation",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-6",
+              "name": "Classes of Foods Based on Perishability",
+              "difficulty": null,
+              "subtopics": [
+                "Perishable foods",
+                "Semi perishable foods",
+                "Non-perishable foods"
+              ]
+            },
+            {
+              "id": "t-4-7",
+              "name": "Classification of Foods Based on Extent and Type of Processing",
+              "difficulty": null,
+              "subtopics": [
+                "Minimally processed foods",
+                "Preserved foods",
+                "Manufactured foods",
+                "Formulated foods",
+                "Food derivatives",
+                "Functional foods",
+                "Medical foods"
+              ]
+            },
+            {
+              "id": "t-4-8",
+              "name": "Preparing for a Career",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-9",
+              "name": "Scope",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-05-food-quality-and-food-safety",
           "name": "Food Quality and Food Safety",
           "number": 5,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-5-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-2",
+              "name": "Significance",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-3",
+              "name": "Basic Concepts",
+              "difficulty": null,
+              "subtopics": [
+                "Food Safety",
+                "Toxicity",
+                "Hazard",
+                "Physical hazards",
+                "Chemical hazards",
+                "Biological hazards",
+                "Food infection",
+                "Food poisoning",
+                "Food intoxication",
+                "Contamination",
+                "Adulteration",
+                "Food Quality"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "Food Standards",
+              "difficulty": null,
+              "subtopics": [
+                "Company Standards",
+                "National Standards",
+                "Regional Standards",
+                "International Standards"
+              ]
+            },
+            {
+              "id": "t-5-5",
+              "name": "Food Standards and Regulations in India",
+              "difficulty": null,
+              "subtopics": [
+                "Voluntary product certification",
+                "Food Safety and Standards Act, 2006"
+              ]
+            },
+            {
+              "id": "t-5-6",
+              "name": "International Organisations and Agreements in the Area of Food Standards, Quality, Research and Trade",
+              "difficulty": null,
+              "subtopics": [
+                "Codex Alimentarius Commission (CAC)",
+                "International Organisation for Standardisation (ISO)",
+                "World Trade Organisation (WTO)"
+              ]
+            },
+            {
+              "id": "t-5-7",
+              "name": "Food Safety Management Systems",
+              "difficulty": null,
+              "subtopics": [
+                "Good Manufacturing Practices (GMP)",
+                "Good Handling Practices (GHP)",
+                "Hazard Analysis Critical Control Point (HACCP)"
+              ]
+            },
+            {
+              "id": "t-5-8",
+              "name": "Scope",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-06-early-childhood-care-and-education",
           "name": "Early Childhood Care and Education",
           "number": 6,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-6-1",
+              "name": "Significance",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-2",
+              "name": "Basic Concepts",
+              "difficulty": null,
+              "subtopics": [
+                "Objectives of ECCE",
+                "Crèche",
+                "Day care",
+                "Montessori schools",
+                "Guiding principles of ECCE"
+              ]
+            },
+            {
+              "id": "t-6-3",
+              "name": "Preparing for a Career",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-4",
+              "name": "Scope",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-07-management-of-support-services-institutions-and-programmes-for-children-youth-and-elderly",
           "name": "Management of Support Services, Institutions and Programmes for Children, Youth and Elderly",
           "number": 7,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-7-1",
+              "name": "Significance",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-2",
+              "name": "Basic Concepts",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-3",
+              "name": "Why are Children Vulnerable?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-4",
+              "name": "Institutions, Programmes and Initiatives for Children",
+              "difficulty": null,
+              "subtopics": [
+                "Integrated Child Development Services (ICDS)",
+                "SOS Children's Villages",
+                "Children's Homes run by the Government",
+                "Adoption"
+              ]
+            },
+            {
+              "id": "t-7-5",
+              "name": "Why are Youth Vulnerable?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-6",
+              "name": "Youth Programmes in India",
+              "difficulty": null,
+              "subtopics": [
+                "National Service Scheme (NSS)",
+                "National Service Volunteer Scheme",
+                "Promotion of Adventure",
+                "Scouts and Guides",
+                "Commonwealth Youth Programme",
+                "Promotion of National Integration"
+              ]
+            },
+            {
+              "id": "t-7-7",
+              "name": "Why are the Elderly Vulnerable?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-8",
+              "name": "Some Programmes for the Elderly",
+              "difficulty": null,
+              "subtopics": [
+                "Old age homes",
+                "Respite Care Homes and Continuous Care Homes",
+                "Multi-Service Centres",
+                "Day Care Centres for Alzheimer's Disease/Dementia Patients",
+                "National Old Age Pension Scheme (NOAPS)"
+              ]
+            },
+            {
+              "id": "t-7-9",
+              "name": "Preparing for a Career",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-10",
+              "name": "Scope",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-08-design-for-fabric-and-apparel",
           "name": "Design for Fabric and Apparel",
           "number": 8,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-8-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-2",
+              "name": "Basic Concepts",
+              "difficulty": null,
+              "subtopics": [
+                "Structural design",
+                "Applied design"
+              ]
+            },
+            {
+              "id": "t-8-3",
+              "name": "Elements of Design",
+              "difficulty": null,
+              "subtopics": [
+                "Colour",
+                "Colour Theory",
+                "Colour Schemes or Colour Harmonies",
+                "Texture",
+                "Line",
+                "Types of Line",
+                "Shapes or Forms",
+                "Patterns"
+              ]
+            },
+            {
+              "id": "t-8-4",
+              "name": "Principles of Design",
+              "difficulty": null,
+              "subtopics": [
+                "Proportion",
+                "Balance",
+                "Emphasis",
+                "Rhythm",
+                "Harmony",
+                "Composition"
+              ]
+            },
+            {
+              "id": "t-8-5",
+              "name": "Preparing for a Career",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-6",
+              "name": "Scope",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-09-fashion-design-and-merchandising",
           "name": "Fashion Design and Merchandising",
           "number": 9,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-9-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9-2",
+              "name": "Significance",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9-3",
+              "name": "Basic Concepts",
+              "difficulty": null,
+              "subtopics": [
+                "Fashion Terminology",
+                "Fashion",
+                "Style",
+                "Fads",
+                "Classic"
+              ]
+            },
+            {
+              "id": "t-9-4",
+              "name": "Fashion Development",
+              "difficulty": null,
+              "subtopics": [
+                "France — The Centre of Fashion"
+              ]
+            },
+            {
+              "id": "t-9-5",
+              "name": "Fashion Evolution",
+              "difficulty": null,
+              "subtopics": [
+                "Stages of Fashion Cycle"
+              ]
+            },
+            {
+              "id": "t-9-6",
+              "name": "Fashion Merchandising",
+              "difficulty": null,
+              "subtopics": [
+                "Manufacturing",
+                "Buying",
+                "Promoting",
+                "Selling",
+                "Target Market",
+                "Demographic Segmentation",
+                "Geographic Segmentation",
+                "Psychographic Segmentation",
+                "Behavioural Segmentation",
+                "Merchandising Rights"
+              ]
+            },
+            {
+              "id": "t-9-7",
+              "name": "Fashion Retail Organisations",
+              "difficulty": null,
+              "subtopics": [
+                "Small Single-unit Store",
+                "Department Stores",
+                "Chain Store",
+                "Major Divisions"
+              ]
+            },
+            {
+              "id": "t-9-8",
+              "name": "Preparing for a Career",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9-9",
+              "name": "Scope",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-10-production-and-quality-control-in-the-garment-industry",
           "name": "Production and Quality Control in the Garment Industry",
           "number": 10,
-          "topics": []
+          "topics": [],
+          "status": "retired"
         },
         {
           "id": "ch-11-care-and-maintenance-of-fabrics-in-institutions",
           "name": "Care and Maintenance of Fabrics in Institutions",
           "number": 11,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-10-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-10-2",
+              "name": "Basic Concepts",
+              "difficulty": null,
+              "subtopics": [
+                "Washing Equipment",
+                "Drying Equipment and Process",
+                "Ironing and Hot pressing"
+              ]
+            },
+            {
+              "id": "t-10-3",
+              "name": "Institutions",
+              "difficulty": null,
+              "subtopics": [
+                "Process of laundry functioning in hospitals"
+              ]
+            },
+            {
+              "id": "t-10-4",
+              "name": "Preparing for a Career",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-10-5",
+              "name": "Scope",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-12-hospitality-management",
           "name": "Hospitality Management",
           "number": 12,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-11-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-11-2",
+              "name": "Significance",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-11-3",
+              "name": "Basic Concepts",
+              "difficulty": null,
+              "subtopics": [
+                "Hospitality",
+                "Guest Cycle"
+              ]
+            },
+            {
+              "id": "t-11-4",
+              "name": "Departments Involved in Hospitality Management of an Organisation",
+              "difficulty": null,
+              "subtopics": [
+                "Front Office",
+                "Housekeeping Department",
+                "Food and Beverages Department",
+                "Support Service Departments",
+                "Management Functions"
+              ]
+            },
+            {
+              "id": "t-11-5",
+              "name": "Scope",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-13-consumer-education-and-protection",
           "name": "Consumer Education and Protection",
           "number": 13,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-12-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-12-2",
+              "name": "Significance of Consumer Education and Protection",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-12-3",
+              "name": "Basic Concepts",
+              "difficulty": null,
+              "subtopics": [
+                "Consumer product",
+                "Consumer behaviour",
+                "Consumer forum",
+                "Consumer footfalls",
+                "Consumer Problems",
+                "Consumer Protection Act",
+                "Consumer rights",
+                "Standardisation marks",
+                "ISI Mark",
+                "AGMARK",
+                "Woolmark",
+                "Silk mark",
+                "Hallmark",
+                "Ecomark Scheme",
+                "FSSAI",
+                "Consumer Protection Councils",
+                "Consumer responsibilities"
+              ]
+            },
+            {
+              "id": "t-12-4",
+              "name": "Skills Required for Career in Consumer Studies Field",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-12-5",
+              "name": "Scope",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-06-communication-and-extension",
-          "name": "Communication and Extension",
+          "name": "Development Communication and Journalism",
           "number": 14,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-13-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-13-2",
+              "name": "Significance",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-13-3",
+              "name": "Basic Concepts",
+              "difficulty": null,
+              "subtopics": [
+                "Development",
+                "Development Journalism",
+                "Development Communication",
+                "Red Ribbon Express (RRE)"
+              ]
+            },
+            {
+              "id": "t-13-4",
+              "name": "Methods of Communication",
+              "difficulty": null,
+              "subtopics": [
+                "Campaign",
+                "Radio and Television",
+                "Print media",
+                "Information and Communication Technologies (ICTs)"
+              ]
+            },
+            {
+              "id": "t-13-5",
+              "name": "Knowledge and Skills Required for a Career in This Field",
+              "difficulty": null,
+              "subtopics": [
+                "Cognitive skills",
+                "Creative skills",
+                "Technical skills",
+                "Questioning ability",
+                "Ability to work with diverse groups",
+                "Language and computer skills"
+              ]
+            },
+            {
+              "id": "t-13-6",
+              "name": "Scope and Career Avenues in Development Communication",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "topics_complete": true
 }

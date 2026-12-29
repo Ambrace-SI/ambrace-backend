@@ -15,87 +15,1055 @@
           "id": "ch-01-judiciary",
           "name": "Judiciary",
           "number": 1,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "Structure, Hierarchy of Courts, and Legal Officers in India",
+              "difficulty": null,
+              "subtopics": [
+                "Supreme Court of India",
+                "High Courts",
+                "District and Sub-ordinate Courts",
+                "Salient Features of Indian Judiciary",
+                "India as a common law jurisdiction",
+                "Adversarial model of dispute resolution",
+                "Legal officers in India",
+                "Attorney General of India",
+                "Advocate General"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "Constitution, Roles and Impartiality",
+              "difficulty": null,
+              "subtopics": [
+                "Independence of Judiciary as a Constitutional Safeguard",
+                "Provisions relating to the judges",
+                "Role of Indian Judiciary",
+                "Different Roles of the Supreme Court of India",
+                "Original Jurisdiction",
+                "Writ Jurisdiction",
+                "Appellate Jurisdiction",
+                "Special Leave to Appeal",
+                "Advisory Jurisdiction",
+                "Supreme Court as an activist",
+                "Public Interest Litigations- A powerful tool for judicial activism",
+                "‘Suo moto’ action",
+                "Provision of Legal Aid",
+                "Amicus Curiae",
+                "High Courts and Lower Courts"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "Appointments, Retirement and Removal of Judges",
+              "difficulty": null,
+              "subtopics": [
+                "Appointment of Judges Constitutional Mandate",
+                "Current Practice in the Appointment of Judges",
+                "The Collegium System for Supreme Court Judges",
+                "The Collegium System for High Court Judges",
+                "Appointment of the Chief Justice of India",
+                "Appointment of Chief Justice of High Courts",
+                "Retirement of judges",
+                "Removal of Judges",
+                "Removal of judges at District Level"
+              ]
+            },
+            {
+              "id": "t-1-4",
+              "name": "Tribunals",
+              "difficulty": null,
+              "subtopics": [
+                "What are Tribunals?"
+              ]
+            },
+            {
+              "id": "t-1-5",
+              "name": "Courts and Judicial Review",
+              "difficulty": null,
+              "subtopics": [
+                "Madison V Marbury",
+                "Doctrine of Basic Structure",
+                "Evolution of the Basic Structure Concept",
+                "Shankari Prasad Case (1951)",
+                "Golaknath case (1967)",
+                "Kesavananda Bharati case (1973)",
+                "Indira Nehru Gandhi v. Raj Narain case (1975)",
+                "Minerva Mills case (1980)",
+                "Indra Sawhney and Union of India (1992)",
+                "S.R. Bommai case (1994)",
+                "Scope of Judicial Review in India",
+                "Individual and Group Rights",
+                "Centre-State Relations",
+                "Fairness in Executive Actions"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-02-alternative-dispute-resolution-in-india",
           "name": "Alternative Dispute Resolution in India",
           "number": 2,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-2-1",
+              "name": "Adversarial and Inquisitorial Systems",
+              "difficulty": null,
+              "subtopics": [
+                "In an adversarial system",
+                "In an inquisitorial system"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "Advantages and Disadvantages of Adversarial and Inquisitorial System",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-3",
+              "name": "Introduction to Alternative Dispute Resolution",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning and Scope",
+                "Section 89 CPC - Settlement of disputes outside the Court"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Problems faced by Courts",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-5",
+              "name": "Benefits of ADR",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-6",
+              "name": "Types of ADR",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-7",
+              "name": "Arbitration",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning",
+                "Process of Arbitration",
+                "Setting aside of an arbitral award",
+                "Types of Arbitration",
+                "Domestic Arbitration",
+                "Foreign Arbitration",
+                "Ad-hoc Arbitration",
+                "Institutional Arbitration",
+                "Statutory Arbitration",
+                "International Commercial Arbitration"
+              ]
+            },
+            {
+              "id": "t-2-8",
+              "name": "Mediation",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning and Types",
+                "Evaluative mediation",
+                "Facilitative mediation",
+                "Transformative mediation",
+                "Mediation with arbitration",
+                "Online Mediation",
+                "Process of Mediation"
+              ]
+            },
+            {
+              "id": "t-2-9",
+              "name": "Conciliation",
+              "difficulty": null,
+              "subtopics": [
+                "Concept"
+              ]
+            },
+            {
+              "id": "t-2-10",
+              "name": "Lok Adalat",
+              "difficulty": null,
+              "subtopics": [
+                "The benefits of Lok Adalat"
+              ]
+            },
+            {
+              "id": "t-2-11",
+              "name": "Ombudsman",
+              "difficulty": null,
+              "subtopics": [
+                "About Banking and Insurance Ombudsman"
+              ]
+            },
+            {
+              "id": "t-2-12",
+              "name": "Lokpal and Lokayukta",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-03-law-of-contract",
           "name": "Law of Contract",
           "number": 3,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "Introduction to Contracts",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-2",
+              "name": "Formation of Contract",
+              "difficulty": null,
+              "subtopics": [
+                "Competent parties",
+                "Lawful consideration and lawful object",
+                "Free consent",
+                "Not expressly declared as void by the law"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Intention to Contract",
+              "difficulty": null,
+              "subtopics": [
+                "Offer / Proposal and Acceptance",
+                "General offer"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "Consideration",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-5",
+              "name": "Capacity to Contract",
+              "difficulty": null,
+              "subtopics": [
+                "Who is a minor under Indian Law?"
+              ]
+            },
+            {
+              "id": "t-3-6",
+              "name": "Consent",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-7",
+              "name": "Types of Contracts/ Agreements",
+              "difficulty": null,
+              "subtopics": [
+                "Void and Voidable Contracts",
+                "Contingent and Wagering",
+                "Illegal / Unlawful Agreements"
+              ]
+            },
+            {
+              "id": "t-3-8",
+              "name": "Discharge of Contract",
+              "difficulty": null,
+              "subtopics": [
+                "Discharge by Performance",
+                "Discharge by Agreement or Consent",
+                "Novation",
+                "Rescission",
+                "Remission",
+                "Merger",
+                "Discharge by Impossibility of Performance",
+                "Discharge by Lapse of Time",
+                "Discharge by Operation of Law",
+                "Discharge by Breach of Contract"
+              ]
+            },
+            {
+              "id": "t-3-9",
+              "name": "Remedies in Case of Breach",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-04-law-of-torts",
           "name": "Law of Torts",
           "number": 4,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-4-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Concept",
+                "Sources of Law of Torts"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "Kinds of Wrongful Acts",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-3",
+              "name": "Intentional Tort",
+              "difficulty": null,
+              "subtopics": [
+                "Battery and Assault",
+                "False Imprisonment",
+                "Trespass to Land",
+                "Trespass to Chattels",
+                "Conversion",
+                "Unlawful harassment and Intentional Infliction of Emotional Distress",
+                "Defamation",
+                "Criminal Defamation",
+                "Civil Defamation"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Negligence",
+              "difficulty": null,
+              "subtopics": [
+                "Duty of Care",
+                "Breach of Duty of Care",
+                "Harm to the Claimant",
+                "What is No-Fault Liability?",
+                "Strict Liability",
+                "Exceptions to Strict Liability",
+                "Absolute Liability",
+                "Differences Between Strict Liability and Absolute Liability"
+              ]
+            },
+            {
+              "id": "t-4-5",
+              "name": "Summary of the Kinds of Harms",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-05-law-of-property",
           "name": "Law of Property",
           "number": 5,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-5-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-2",
+              "name": "Types of Property",
+              "difficulty": null,
+              "subtopics": [
+                "Movable Property",
+                "Immovable Property"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "Transfer",
+              "difficulty": null,
+              "subtopics": [
+                "Who can transfer property?",
+                "Essentials of a valid transfer",
+                "How can property be transferred?",
+                "Attestation",
+                "Registration",
+                "Mutation"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "Doctrine of Election",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-5",
+              "name": "Doctrine of Lis Pendens",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-6",
+              "name": "Mode of Transfer",
+              "difficulty": null,
+              "subtopics": [
+                "Sale",
+                "Lease",
+                "Exchange",
+                "Gift"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-06-intellectual-property-law",
           "name": "Intellectual Property Law",
           "number": 6,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-6-1",
+              "name": "Meaning of Intellectual Property",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-2",
+              "name": "Intellectual Property Rights",
+              "difficulty": null,
+              "subtopics": [
+                "Industrial property",
+                "Copyright"
+              ]
+            },
+            {
+              "id": "t-6-3",
+              "name": "What are the international obligations that have shaped Indian IPR?",
+              "difficulty": null,
+              "subtopics": [
+                "World Intellectual Property Organisation (WIPO)"
+              ]
+            },
+            {
+              "id": "t-6-4",
+              "name": "Brief Historical Perspective",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-5",
+              "name": "Copyright",
+              "difficulty": null,
+              "subtopics": [
+                "What is copyright?",
+                "What is the scope of protection in the Copyright Act,1957?",
+                "What is a work?",
+                "When is a work protected by Copyright?",
+                "Registration of Copyright",
+                "Term of Copyright",
+                "Rights of the Owner of a Copyright",
+                "Economic rights",
+                "Moral rights",
+                "Why is this protection required in modern society?"
+              ]
+            },
+            {
+              "id": "t-6-6",
+              "name": "Patent",
+              "difficulty": null,
+              "subtopics": [
+                "What is a Patent?",
+                "What is the term of a patent in the Indian system?",
+                "Which Act governs the patent system in India?",
+                "What can be patented?",
+                "Novelty",
+                "Non-obviousness",
+                "Industrial application"
+              ]
+            },
+            {
+              "id": "t-6-7",
+              "name": "Trademark",
+              "difficulty": null,
+              "subtopics": [
+                "What is a trademark?",
+                "What is the function of a trademark?",
+                "Who benefits from a trademark?",
+                "Trade name",
+                "The difference between a trade name and a trademark",
+                "Trade secret"
+              ]
+            },
+            {
+              "id": "t-6-8",
+              "name": "Geographical Indication",
+              "difficulty": null,
+              "subtopics": [
+                "What is a Geographical Indication?",
+                "Geographical Origin"
+              ]
+            },
+            {
+              "id": "t-6-9",
+              "name": "Designs",
+              "difficulty": null,
+              "subtopics": [
+                "What is a Design?"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-07-law-and-sustainable-development",
           "name": "Law and Sustainable Development",
           "number": 7,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-7-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "What is Sustainable Development?",
+                "What is Sustainable development in law?",
+                "What are Sustainable Development Goals (SDGs)?",
+                "Stockholm Declaration, 1972"
+              ]
+            },
+            {
+              "id": "t-7-2",
+              "name": "Initiatives Under International Scenario",
+              "difficulty": null,
+              "subtopics": [
+                "Rio Declaration 1992- Agenda 21",
+                "Agenda 21"
+              ]
+            },
+            {
+              "id": "t-7-3",
+              "name": "Provisions Under Indian Constitution",
+              "difficulty": null,
+              "subtopics": [
+                "Constitution of India",
+                "Legal Mechanism",
+                "Legal Framework"
+              ]
+            },
+            {
+              "id": "t-7-4",
+              "name": "Environment Protection Act, 1986",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-5",
+              "name": "Pollution Control Board",
+              "difficulty": null,
+              "subtopics": [
+                "The Central Pollution Control Board",
+                "The State Pollution Control Boards",
+                "Functions of the Board"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-08-forms-of-legal-entities",
           "name": "Forms of Legal Entities",
           "number": 8,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-8-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Objective of Law Regulation of Legal Entities"
+              ]
+            },
+            {
+              "id": "t-8-2",
+              "name": "Types of legal entities in India",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-3",
+              "name": "Sole Proprietorship",
+              "difficulty": null,
+              "subtopics": [
+                "Advantages and disadvantages of Sole Proprietorship"
+              ]
+            },
+            {
+              "id": "t-8-4",
+              "name": "Partnership",
+              "difficulty": null,
+              "subtopics": [
+                "Partnership Advantages",
+                "Partnership Disadvantages"
+              ]
+            },
+            {
+              "id": "t-8-5",
+              "name": "Limited Liability Partnership",
+              "difficulty": null,
+              "subtopics": [
+                "Advantages of an LLP",
+                "Disadvantages of LLP"
+              ]
+            },
+            {
+              "id": "t-8-6",
+              "name": "Private Limited Company",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-7",
+              "name": "Public Limited Company",
+              "difficulty": null,
+              "subtopics": [
+                "Difference between Public and Private Company"
+              ]
+            },
+            {
+              "id": "t-8-8",
+              "name": "One Person Company (OPC)",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-9",
+              "name": "Comparative Evaluation of some forms of Business Entities",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-09-criminal-laws-in-india",
           "name": "Criminal Laws in India",
           "number": 9,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-9-1",
+              "name": "What do we understand by Crime?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9-2",
+              "name": "Objectives of Criminal Law",
+              "difficulty": null,
+              "subtopics": [
+                "Retribution",
+                "Deterrence",
+                "Incapacitation",
+                "Rehabilitation",
+                "Restoration"
+              ]
+            },
+            {
+              "id": "t-9-3",
+              "name": "Legislations for Criminal Laws in India",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9-4",
+              "name": "Indian Penal Code, 1860",
+              "difficulty": null,
+              "subtopics": [
+                "Fundamental elements of a crime",
+                "What is actus reus?",
+                "What is Mens Rea?",
+                "Distinction between Intention and Motive",
+                "Stages of Crime",
+                "Intention",
+                "Preparation",
+                "Preparation When Punishable",
+                "Attempt",
+                "Commission of Crime",
+                "Crimes under the Special and Local Laws"
+              ]
+            },
+            {
+              "id": "t-9-5",
+              "name": "Criminal Procedure Code, 1973 (CrPC)",
+              "difficulty": null,
+              "subtopics": [
+                "Types of Offences Covered"
+              ]
+            },
+            {
+              "id": "t-9-6",
+              "name": "The Indian Evidence Act, 1872",
+              "difficulty": null,
+              "subtopics": [
+                "Admission and confession",
+                "Difference between Confession and Admission",
+                "Forms of confession",
+                "Judicial confessions",
+                "Extra-judicial confessions",
+                "Dying declaration – Statements by Persons who cannot be called as Witnesses"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-10-human-rights-in-india",
           "name": "Human Rights in India",
           "number": 10,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-10-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Historical Context",
+                "How did the story of Human Rights begin?",
+                "What is a Right?",
+                "What are Human Rights?",
+                "International Human Rights",
+                "What are Fundamental Rights?",
+                "Difference between Fundamental Rights and Human Rights",
+                "Sustainable Development Goals and Human Rights"
+              ]
+            },
+            {
+              "id": "t-10-2",
+              "name": "Indian Constitutional framework on Human Rights and related Laws in India",
+              "difficulty": null,
+              "subtopics": [
+                "The Preamble"
+              ]
+            },
+            {
+              "id": "t-10-3",
+              "name": "Fundamental Rights - Part III of the Constitution",
+              "difficulty": null,
+              "subtopics": [
+                "What is a State?",
+                "Right to Equality - Articles 14-18",
+                "Right to Freedom- Articles 19-22",
+                "Human rights framework to the criminal justice system",
+                "Rights of persons accused of crimes",
+                "Right to life and personal liberty",
+                "Right to education",
+                "Protection against arrest and detention",
+                "Right against exploitation - Articles 23 and 24",
+                "Right to Freedom of Religion - Articles 25-28",
+                "Cultural and Educational Rights – Articles 29-30",
+                "Right to Constitutional Remedies - Articles 32"
+              ]
+            },
+            {
+              "id": "t-10-4",
+              "name": "Directive Principles - Part IV - Articles 36-51",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-10-5",
+              "name": "Fundamental Duties- Part IV(A) - Article 51A",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-11-human-rights-violations-complaint-mechanism",
           "name": "Human Rights Violations — Complaint Mechanism",
           "number": 11,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-11-1",
+              "name": "What are Quasi-judicial Bodies?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-11-2",
+              "name": "Various Human Rights Commissions",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-11-3",
+              "name": "National Human Rights Commission (NHRC)",
+              "difficulty": null,
+              "subtopics": [
+                "Introduction",
+                "Constitution",
+                "Functions of the Commission",
+                "Powers of the Commission",
+                "Complaint Mechanism"
+              ]
+            },
+            {
+              "id": "t-11-4",
+              "name": "National Commission for Minorities",
+              "difficulty": null,
+              "subtopics": [
+                "Introduction",
+                "Constitution",
+                "Functions of the Commission",
+                "Powers",
+                "Complaint Mechanism"
+              ]
+            },
+            {
+              "id": "t-11-5",
+              "name": "National Commission for Women (NCW)",
+              "difficulty": null,
+              "subtopics": [
+                "Introduction",
+                "Constitution",
+                "Functions",
+                "Powers"
+              ]
+            },
+            {
+              "id": "t-11-6",
+              "name": "National Commission for Scheduled Castes & Scheduled Tribes",
+              "difficulty": null,
+              "subtopics": [
+                "Introduction",
+                "Functions",
+                "Powers",
+                "Complaint Mechanism"
+              ]
+            },
+            {
+              "id": "t-11-7",
+              "name": "National Commission for Protection of Child Rights (NCPCR)",
+              "difficulty": null,
+              "subtopics": [
+                "Introduction",
+                "Functions",
+                "Powers",
+                "Complaint Mechanism"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-12-international-law",
           "name": "International Law",
           "number": 12,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-12-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-12-2",
+              "name": "Historical Evolution of International Law",
+              "difficulty": null,
+              "subtopics": [
+                "International Law vs. Domestic Law",
+                "International Law and International Relations"
+              ]
+            },
+            {
+              "id": "t-12-3",
+              "name": "What is international law?",
+              "difficulty": null,
+              "subtopics": [
+                "Public International Law",
+                "Private International Law"
+              ]
+            },
+            {
+              "id": "t-12-4",
+              "name": "Sources of International Law",
+              "difficulty": null,
+              "subtopics": [
+                "Treaties",
+                "Customary International Law",
+                "International Court of Justice (ICJ) decisions"
+              ]
+            },
+            {
+              "id": "t-12-5",
+              "name": "International Human Rights",
+              "difficulty": null,
+              "subtopics": [
+                "Universal Declaration of Human Rights",
+                "International Covenant on Civil and Political Rights (ICCPR)"
+              ]
+            },
+            {
+              "id": "t-12-6",
+              "name": "International Law & Municipal Law",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-12-7",
+              "name": "International Law & India",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-12-8",
+              "name": "Dispute Resolution",
+              "difficulty": null,
+              "subtopics": [
+                "International Court of Justice (ICJ) or World Court",
+                "Jurisdiction of ICJ",
+                "International Criminal Court",
+                "Other Dispute Resolution Mechanisms"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-13-legal-profession-in-india",
           "name": "Legal Profession in India",
           "number": 13,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-13-1",
+              "name": "Brief history",
+              "difficulty": null,
+              "subtopics": [
+                "The Advocates Act, 1961",
+                "One category of practitioners- Advocate",
+                "Senior Advocate and Advocate on record",
+                "State Bar Councils",
+                "The Bar Council of India"
+              ]
+            },
+            {
+              "id": "t-13-2",
+              "name": "Lawyers and Professional Ethics",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-13-3",
+              "name": "Advertising by Lawyers",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-13-4",
+              "name": "Liberalization and Globalization of legal profession",
+              "difficulty": null,
+              "subtopics": [
+                "Liberalization of Legal profession in India",
+                "Globalisation of legal profession"
+              ]
+            },
+            {
+              "id": "t-13-5",
+              "name": "Women and the legal profession in India",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-13-6",
+              "name": "Legal Education",
+              "difficulty": null,
+              "subtopics": [
+                "India",
+                "United States of America (U.S.A)",
+                "United Kingdom (U.K)"
+              ]
+            },
+            {
+              "id": "t-13-7",
+              "name": "Opportunities for Law graduates",
+              "difficulty": null,
+              "subtopics": [
+                "Litigation",
+                "Law Firm Practice",
+                "Corporate Sector",
+                "Public Policy",
+                "Legal Research and Academia",
+                "Non-Governmental Organizations",
+                "Further study",
+                "Judicial Services/ clerkships",
+                "Judge Advocate General (JAG) Officer"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-14-legal-services",
           "name": "Legal Services",
           "number": 14,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-14-1",
+              "name": "Legal Background",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-14-2",
+              "name": "The Indian Legal System",
+              "difficulty": null,
+              "subtopics": [
+                "Legal Aid under the Indian Constitution",
+                "Free Legal Aid under Criminal Law",
+                "Free Legal Aid under International Law"
+              ]
+            },
+            {
+              "id": "t-14-3",
+              "name": "The Legal Services Authorities Act of 1987",
+              "difficulty": null,
+              "subtopics": [
+                "Brief History",
+                "Entitlement to Legal Services"
+              ]
+            },
+            {
+              "id": "t-14-4",
+              "name": "Legal Services- Meaning and types",
+              "difficulty": null,
+              "subtopics": [
+                "The Free Legal Services",
+                "Pre-litigation legal services and Post-litigation legal services"
+              ]
+            },
+            {
+              "id": "t-14-5",
+              "name": "Pre-litigation legal services",
+              "difficulty": null,
+              "subtopics": [
+                "National Legal Services Authority",
+                "NALSA Regulations, 2010"
+              ]
+            },
+            {
+              "id": "t-14-6",
+              "name": "The Legal Services Authorities (Amendment) Act, 2002",
+              "difficulty": null,
+              "subtopics": [
+                "Public utility service",
+                "Permanent Lok Adalat- Important Provisions",
+                "Legal Service Mobile App",
+                "DISHA Scheme"
+              ]
+            },
+            {
+              "id": "t-14-7",
+              "name": "When can Legal Aid be denied or withdrawn?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-14-8",
+              "name": "Legal Aid In Context Of Social Justice And Human Rights",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "topics_complete": true
 }

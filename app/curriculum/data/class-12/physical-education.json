@@ -16,63 +16,832 @@
           "id": "ch-01-management-of-sporting-events",
           "name": "Management of Sporting Events",
           "number": 1,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "Functions of Sports Events Management",
+              "difficulty": null,
+              "subtopics": [
+                "Planning",
+                "Organising",
+                "Staffing",
+                "Directing",
+                "Controlling"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "Formation of Committees",
+              "difficulty": null,
+              "subtopics": [
+                "Technical Committee",
+                "Logistics Committee",
+                "Finance Committee",
+                "Marketing Committee",
+                "Responsibilities of committees: pre, during and post event"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "Fixtures & its procedures",
+              "difficulty": null,
+              "subtopics": [
+                "Tournaments",
+                "Knock – Out Tournament",
+                "League or Round Robin",
+                "Combination",
+                "Fixtures, Byes and Seeding",
+                "Procedure for Drawing Knock-Out Fixture",
+                "Procedure to Draw League or Round Robin Fixture",
+                "Cyclic Method",
+                "Staircase Method",
+                "Procedure to Draw Combination Fixture"
+              ]
+            },
+            {
+              "id": "t-1-4",
+              "name": "Intramural",
+              "difficulty": null,
+              "subtopics": [
+                "Objectives of Intramural Tournaments",
+                "Significance of Intramural Tournaments",
+                "Extramural Tournaments",
+                "Objectives of Extramural Tournaments",
+                "Significance of Extramural Tournaments"
+              ]
+            },
+            {
+              "id": "t-1-5",
+              "name": "Community Sports – Purpose and Benefits",
+              "difficulty": null,
+              "subtopics": [
+                "Benefits of Community Sports",
+                "Community Sports",
+                "Sports Day",
+                "Health Run",
+                "Run for Fun",
+                "Run for Specific Cause",
+                "Run for Unity"
+              ]
+            },
+            {
+              "id": "t-1-c1",
+              "name": "Tabular method of drawing league fixtures",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-02-children-and-women-in-sports",
           "name": "Children and Women in Sports",
           "number": 2,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-2-1",
+              "name": "Exercise Guidelines of WHO for Different Age Groups",
+              "difficulty": null,
+              "subtopics": [
+                "Recommendations for Children Under 5 Years of Age",
+                "Children and Youth 5-17 Years",
+                "Adults 18-64 Years",
+                "Older Adults 65 Years and Above"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "Posture",
+              "difficulty": null,
+              "subtopics": [
+                "Common Postural Deformities",
+                "Knock Knees",
+                "Flat Foot",
+                "Round Shoulders",
+                "Kyphosis",
+                "Lordosis",
+                "Scoliosis",
+                "Bow Legs",
+                "Corrective Measures"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "Women participation in Sports – Physical, Psychological and Social benefits",
+              "difficulty": null,
+              "subtopics": [
+                "Physical Benefits",
+                "Psychological Benefits",
+                "Social Benefits"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Special Consideration (Menarche & Menstrual Dysfunction)",
+              "difficulty": null,
+              "subtopics": [
+                "Menarche",
+                "Menstrual Dysfunction",
+                "Pre-menstrual Syndrome",
+                "Amenorrhea",
+                "Dysmenorrhea",
+                "Menorrhagia",
+                "Polymenorrhea",
+                "Oligomenorrhea",
+                "Metrorrhagia",
+                "Postmenopausal bleeding"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "Female Athlete Triad",
+              "difficulty": null,
+              "subtopics": [
+                "Low Energy Availability with or Without Disordered Eating",
+                "Anorexia nervosa",
+                "Bulimia nervosa",
+                "Menstrual Dysfunction",
+                "Low Bone Mineral Density"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-03-yoga-as-preventive-measure-for-lifestyle-disease",
           "name": "Yoga as Preventive Measure for Lifestyle Disease",
           "number": 3,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "Asanas to Prevent Obesity",
+              "difficulty": null,
+              "subtopics": [
+                "Tadasana",
+                "Katichakrasana",
+                "Pavanmuktasana",
+                "Matsyasana",
+                "Halasana",
+                "Paschimottanasana",
+                "Ardha Matsyendrasana",
+                "Dhanurasana",
+                "Ushtrasana",
+                "Surya Bhedhana Pranayama"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "Asanas to Prevent Diabetes Mellitus",
+              "difficulty": null,
+              "subtopics": [
+                "Katichakrasana",
+                "Pavanmuktasana",
+                "Bhujangasana",
+                "Shalbhasana",
+                "Dhanurasana",
+                "Supta-Vajrasana",
+                "Paschimottanasana",
+                "Ardha Matsyendrasana",
+                "Mandukasana",
+                "Gomukhasana",
+                "Yogamudra",
+                "Ushtrasana",
+                "Kapalabhati"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Asanas to Prevent Bronchial Asthma",
+              "difficulty": null,
+              "subtopics": [
+                "Tadasana",
+                "Urdhvahastottansana",
+                "Uttan Mandukasana",
+                "Bhujangasana",
+                "Dhanurasana",
+                "Ushtrasana",
+                "Vakrasana",
+                "Kapalabhati",
+                "Gomukhasana",
+                "Matsyasana",
+                "Anulom-Vilom"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "Asanas to Prevent Hypertension",
+              "difficulty": null,
+              "subtopics": [
+                "Tadasana",
+                "Katichakrasana",
+                "Uttanpadasana",
+                "Ardha-Halasana",
+                "Sarala Matsyasana",
+                "Gomukhasana",
+                "Uttan Mandukasana",
+                "Vakrasana",
+                "Bhujangasana",
+                "Makarasana",
+                "Shavasana",
+                "Nadi-Shodhana Pranayama",
+                "Sheetali Pranayama"
+              ]
+            },
+            {
+              "id": "t-3-5",
+              "name": "Asanas to Prevent Back Pain and Arthritis",
+              "difficulty": null,
+              "subtopics": [
+                "Tadasana",
+                "Urdhvahastottansana",
+                "Ardha-Chakrasana",
+                "Ushtrasana",
+                "Vakrasana",
+                "Sarala Matsyendrasana",
+                "Bhujangasana",
+                "Gomukhasana",
+                "Bhadrasana",
+                "Makarasana",
+                "Nadi-Shodhana Pranayama"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-04-physical-education-and-sports-for-cwsn",
           "name": "Physical Education and Sports for CWSN",
           "number": 4,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-4-1",
+              "name": "Organizations promoting Disability Sports",
+              "difficulty": null,
+              "subtopics": [
+                "Paralympics",
+                "Special Olympics",
+                "Deaflympics"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "Concept of Classification and Divisioning in Sports",
+              "difficulty": null,
+              "subtopics": [
+                "Classification in Paralympics",
+                "10 Classifications in Paralympics (eligible impairments)",
+                "Divisioning in Sports by Special Olympics",
+                "Implementation of Divisioning",
+                "Process of Divisioning"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "Concept of Inclusion in Sports, its need and implementation",
+              "difficulty": null,
+              "subtopics": [
+                "Encouraging Inclusion through Physical Education and Sports",
+                "Role of Family",
+                "Role of School",
+                "Role of Organisations",
+                "Inclusion - Its Needs and Implication",
+                "Need for Inclusive Education",
+                "Implementation of Inclusive Education in India"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Advantages of Physical Activities for CWSN",
+              "difficulty": null,
+              "subtopics": [
+                "Physical benefits",
+                "Mode of Recreation and Fun",
+                "Improved Emotional Health",
+                "Channelizing the Surplus Energy",
+                "Psychological benefits",
+                "Healthy lifestyle",
+                "Behavioural Benefits",
+                "Increased Independence"
+              ]
+            },
+            {
+              "id": "t-4-5",
+              "name": "Strategies to Make Physical Activities Accessible for CWSN",
+              "difficulty": null,
+              "subtopics": [
+                "Communication",
+                "Space",
+                "Equipment",
+                "Graded Activities",
+                "Social strategies",
+                "Psychological strategies"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-05-sports-and-nutrition",
           "name": "Sports and Nutrition",
           "number": 5,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-5-1",
+              "name": "Balanced Diet",
+              "difficulty": null,
+              "subtopics": [
+                "Nutrition"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Macro and Micro Nutrients: Food sources and functions",
+              "difficulty": null,
+              "subtopics": [
+                "Carbohydrates",
+                "Proteins",
+                "Fats (Lipids)",
+                "Water",
+                "Vitamin",
+                "Water-soluble vitamins",
+                "Fat-soluble vitamins",
+                "Minerals",
+                "Macro-minerals",
+                "Trace minerals (micro-minerals)"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "Nutritive and Non-Nutritive Components of Diet",
+              "difficulty": null,
+              "subtopics": [
+                "Non-Nutritive Components of Diet",
+                "Non-Nutritive Factors that Interfere with Nutrient Absorption",
+                "Beneficial Non-Nutritive Factors of Foods"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "Healthy Weight",
+              "difficulty": null,
+              "subtopics": [
+                "Eating for Weight Control",
+                "The Pitfalls of Dieting",
+                "Food Intolerance",
+                "Food Myths"
+              ]
+            },
+            {
+              "id": "t-5-5",
+              "name": "Importance of Diet in Sports and Pre, During and Post Requirement",
+              "difficulty": null,
+              "subtopics": [
+                "Importance of Diet in Sports",
+                "Carbohydrates in Sports and Exercise",
+                "Proteins for Exercise and Training",
+                "Fat Intake in Sports and Training",
+                "Vitamins and Minerals",
+                "Pre-Exercise or Pre-Event Meal",
+                "During Exercise",
+                "Post-Training/Competition"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-06-test-and-measurement-in-sports",
           "name": "Test and Measurement in Sports",
           "number": 6,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-6-1",
+              "name": "Fitness Test – SAI Khelo India Fitness Test in School",
+              "difficulty": null,
+              "subtopics": [
+                "Age Group 5-8 Years | Class 1 to 3",
+                "Body Mass Index (BMI)",
+                "Plate Tapping Test",
+                "Flamingo Balance Test",
+                "Age Group: 9-18+ Years | Class 4 to 12",
+                "Body Composition (BMI)",
+                "Abdominal (Partial Curl-Up)",
+                "Push Ups (Boys)/Modified Push Ups (Girls)",
+                "Sit and Reach",
+                "600 Mtr Run/Walk",
+                "50 Mtr Dash (Standing Start)"
+              ]
+            },
+            {
+              "id": "t-6-2",
+              "name": "Measurement of Cardio-Vascular Fitness",
+              "difficulty": null,
+              "subtopics": [
+                "Harvard Step Test"
+              ]
+            },
+            {
+              "id": "t-6-3",
+              "name": "Computing Basal Metabolic Rate (BMR)",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-4",
+              "name": "Rikli and Jones Senior Citizen Fitness Test",
+              "difficulty": null,
+              "subtopics": [
+                "30 Second Chair Stand Test",
+                "Arm Curl Test",
+                "Chair Sit and Reach Test",
+                "Back Stretch (Back Scratch Test)",
+                "8 Foot Up and Go",
+                "6 Minute Walk Test",
+                "2 Minutes Step Test"
+              ]
+            },
+            {
+              "id": "t-6-5",
+              "name": "Johnson – Metheny Test of Motor Educability",
+              "difficulty": null,
+              "subtopics": [
+                "Front Roll",
+                "Back Roll",
+                "Jumping Half-Turns",
+                "Jumping Full- Turns"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-07-physiology-and-injuries-in-sports",
           "name": "Physiology and Injuries in Sports",
           "number": 7,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-7-1",
+              "name": "Physiological Factors Determining the Component of Physical Fitness",
+              "difficulty": null,
+              "subtopics": [
+                "Skeletal Muscles Factor",
+                "Energy Production Factor",
+                "Cardiorespiratory Factor",
+                "Physical Fitness Components Determined by the Physiological Factors"
+              ]
+            },
+            {
+              "id": "t-7-2",
+              "name": "Effect of Exercise on Muscular System",
+              "difficulty": null,
+              "subtopics": [
+                "Short Term Effect of Exercises on Muscular system",
+                "Long term effects of Exercise on Muscular system"
+              ]
+            },
+            {
+              "id": "t-7-3",
+              "name": "Effect of Exercise on Cardiorespiratory System",
+              "difficulty": null,
+              "subtopics": [
+                "Effect of Exercise on Cardiovascular System",
+                "Short Term Effects of Exercise on Cardiovascular System",
+                "Long Term Effects of Exercise on Cardiovascular System",
+                "Effect of Exercise on Respiratory System",
+                "Short Term Effects of Exercise in Respiratory System",
+                "Long Term Effects of Exercise in Respiratory System"
+              ]
+            },
+            {
+              "id": "t-7-4",
+              "name": "Physiological Changes Due to Ageing",
+              "difficulty": null,
+              "subtopics": [
+                "Muscular Strength",
+                "Neural Function",
+                "Endocrine Changes with Ageing",
+                "Pulmonary Function",
+                "Cardiovascular Function",
+                "Body Composition",
+                "Bone Mass"
+              ]
+            },
+            {
+              "id": "t-7-5",
+              "name": "Sports Injuries",
+              "difficulty": null,
+              "subtopics": [
+                "Classification of Sports Injuries",
+                "Direct Injuries",
+                "Indirect Injuries",
+                "Overuse Injuries",
+                "Types of Sports Injuries",
+                "Soft Tissue Injuries",
+                "Abrasion",
+                "Contusion",
+                "Laceration",
+                "Strain",
+                "Sprain",
+                "Incision",
+                "Hard Tissue Injuries",
+                "Dislocation",
+                "Fractures",
+                "Stress fracture",
+                "Greenstick",
+                "Comminuted",
+                "Transverse",
+                "Oblique",
+                "Impacted"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-08-biomechanics-and-sports",
           "name": "Biomechanics and Sports",
           "number": 8,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-8-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-1",
+              "name": "Newton’s Laws of Motion and their Application in Sports",
+              "difficulty": null,
+              "subtopics": [
+                "Newton’s First Law of Motion (Law of Inertia)",
+                "Newton’s Second Law of Motion (Law of Momentum)",
+                "Newton’s Third Law (Law of Reaction)"
+              ]
+            },
+            {
+              "id": "t-8-2",
+              "name": "Levers",
+              "difficulty": null,
+              "subtopics": [
+                "Types of Levers",
+                "First-Class Lever",
+                "Second Class Lever",
+                "Third Class Lever",
+                "Application in Sports"
+              ]
+            },
+            {
+              "id": "t-8-3",
+              "name": "Equilibrium (Stability/ Balance)",
+              "difficulty": null,
+              "subtopics": [
+                "Types of Equilibrium",
+                "Static Equilibrium",
+                "Factors Increasing Equilibrium",
+                "Dynamic equilibrium",
+                "Guiding Principles to Determine the Degree of Stability",
+                "Centre of Gravity"
+              ]
+            },
+            {
+              "id": "t-8-4",
+              "name": "Friction & Sports",
+              "difficulty": null,
+              "subtopics": [
+                "Types of Friction",
+                "Static friction",
+                "Kinetic friction",
+                "Sliding friction",
+                "Rolling friction",
+                "Fluid friction",
+                "Methods of Reducing Friction",
+                "Advantages and Disadvantages of Friction in the Field of Sports"
+              ]
+            },
+            {
+              "id": "t-8-5",
+              "name": "Projectile in Sports",
+              "difficulty": null,
+              "subtopics": [
+                "Factors Affecting Projectile Trajectory/ Flight Path",
+                "Gravity",
+                "Air Resistance",
+                "Speed of release",
+                "Angle of release/ projection angle",
+                "Height of release",
+                "Spin",
+                "Application of Projectile in Sports"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-09-psychology-and-sports",
           "name": "Psychology and Sports",
           "number": 9,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-9-1",
+              "name": "Personality: Concept and Definitions",
+              "difficulty": null,
+              "subtopics": [
+                "Personality Types",
+                "Jung’s Classification of Personality Types",
+                "Introvert",
+                "Extrovert",
+                "Ambivert",
+                "Big Five Theory of Personality",
+                "Openness to Experience",
+                "Conscientiousness",
+                "Extraversion",
+                "Agreeableness",
+                "Neuroticism"
+              ]
+            },
+            {
+              "id": "t-9-2",
+              "name": "Motivation",
+              "difficulty": null,
+              "subtopics": [
+                "Intrinsic and Extrinsic Motivation",
+                "Motivation Techniques",
+                "Cognitive Approach",
+                "Pedagogical Approach",
+                "Facilitation Approach",
+                "Motivation and Sports"
+              ]
+            },
+            {
+              "id": "t-9-3",
+              "name": "Exercise Adherence",
+              "difficulty": null,
+              "subtopics": [
+                "Reason to Exercise",
+                "Benefits of Exercise"
+              ]
+            },
+            {
+              "id": "t-9-4",
+              "name": "Strategies for Enhancing Adherence to Exercise",
+              "difficulty": null,
+              "subtopics": [
+                "Goal setting",
+                "Adding variety to exercise",
+                "Social support enhancement",
+                "Contract",
+                "Reinforcement Interventions",
+                "Feedback",
+                "Process Orientation",
+                "Problem Solving",
+                "Health Risk Appraisals",
+                "Health Education"
+              ]
+            },
+            {
+              "id": "t-9-5",
+              "name": "Aggression",
+              "difficulty": null,
+              "subtopics": [
+                "Types of Aggression",
+                "Hostile Aggression",
+                "Instrumental Aggression",
+                "Assertive behaviour",
+                "Aggression Management: A Challenge in Sports"
+              ]
+            },
+            {
+              "id": "t-9-6",
+              "name": "Psychological Attributes in Sports",
+              "difficulty": null,
+              "subtopics": [
+                "Self-Esteem",
+                "Mental Imagery",
+                "Self Talk",
+                "Goal Setting",
+                "Outcome Goal",
+                "Performance Goal",
+                "Process Goal",
+                "Principles of Goal Setting"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-10-training-in-sports",
           "name": "Training in Sports",
           "number": 10,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-10-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-10-1",
+              "name": "Concept of Talent Identification and Talent Development in Sports",
+              "difficulty": null,
+              "subtopics": [
+                "Process of Talent Identification and Development",
+                "Importance of Talent identification",
+                "Components of Talent Identification"
+              ]
+            },
+            {
+              "id": "t-10-2",
+              "name": "Introduction to Sports Training Cycle – Micro, Meso, Macro Cycle",
+              "difficulty": null,
+              "subtopics": [
+                "Micro Cycle",
+                "Meso Cycle",
+                "Macro Cycle"
+              ]
+            },
+            {
+              "id": "t-10-3",
+              "name": "Strength",
+              "difficulty": null,
+              "subtopics": [
+                "Static Strength",
+                "Dynamic Strength",
+                "Maximum Strength",
+                "Explosive Strength",
+                "Strength endurance",
+                "Methods to Develop Strength",
+                "Isometric Exercise",
+                "Isotonic Exercise",
+                "Isokinetic Exercise"
+              ]
+            },
+            {
+              "id": "t-10-4",
+              "name": "Endurance",
+              "difficulty": null,
+              "subtopics": [
+                "Types of Endurance",
+                "Basic Endurance",
+                "Speed Endurance",
+                "Short Term Endurance",
+                "Medium Time Endurance",
+                "Long Time Endurance",
+                "Methods to Develop Endurance",
+                "Continuous Method",
+                "Variable Pace Method",
+                "Fartlek Method",
+                "Interval Method",
+                "Repetition Method"
+              ]
+            },
+            {
+              "id": "t-10-5",
+              "name": "Speed",
+              "difficulty": null,
+              "subtopics": [
+                "Types of Speed",
+                "Reaction Ability",
+                "Acceleration Ability",
+                "Movement Speed",
+                "Locomotor Ability",
+                "Speed Endurance",
+                "Methods Developing Speed",
+                "Acceleration Runs",
+                "Pace Runs"
+              ]
+            },
+            {
+              "id": "t-10-6",
+              "name": "Flexibility",
+              "difficulty": null,
+              "subtopics": [
+                "Importance of Flexibility",
+                "Types of Flexibility",
+                "Passive Flexibility",
+                "Active Flexibility",
+                "Methods to Improve Flexibility",
+                "Slow Stretching",
+                "Slow Stretch and Hold",
+                "Ballistic Method",
+                "Proprioceptive Neuro-Muscular Facilitation (PNF) Technique"
+              ]
+            },
+            {
+              "id": "t-10-7",
+              "name": "Coordinative Abilities",
+              "difficulty": null,
+              "subtopics": [
+                "Types of Coordinative Ability",
+                "Orientation Ability",
+                "Differentiation Ability",
+                "Coupling Ability",
+                "Rhythm Ability",
+                "Reaction Ability",
+                "Adaptation Ability",
+                "Balance Ability"
+              ]
+            },
+            {
+              "id": "t-10-c1",
+              "name": "Circuit Training - Introduction & its importance",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "topics_complete": true
 }

@@ -232,7 +232,11 @@ whole. The real topics come from the syllabus research (one JSON file per
 chapter, kept outside this repo): `uv run python scripts/build_curriculum.py
 <source.json> <research-dir>` lays them over the subjects the research covers,
 retires the loose topics they replace, sets class 11 and 12 streams, and
-prints every research file it left out. The older `curriculum_selection` (one
+prints every research file it left out. To update one class of the shipped
+catalog and leave the others as they are, use `uv run python
+scripts/build_curriculum.py --class 12 <research-dir>`; run it on the catalog
+from before that class's research was imported. Chapters CBSE dropped, renamed
+or added are listed in `scripts/curriculum_research.py`. The older `curriculum_selection` (one
 chapter, names from the client) is still accepted for released apps.
 
 ## Groups (teachers)

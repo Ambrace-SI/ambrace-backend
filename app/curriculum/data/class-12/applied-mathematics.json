@@ -15,43 +15,453 @@
           "id": "ch-01-numbers-quantification-and-numerical-applications",
           "name": "Numbers, Quantification and Numerical Applications",
           "number": 1,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "Modulo Arithmetic",
+              "difficulty": null,
+              "subtopics": [
+                "Definition and meaning",
+                "Introduction to modulo operator",
+                "Modular addition and subtraction"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "Congruence Modulo",
+              "difficulty": null,
+              "subtopics": [
+                "Definition and meaning",
+                "Solution using congruence modulo",
+                "Equivalence class"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "Alligation and Mixture",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning and Application of rule of alligation",
+                "Mean price of a mixture"
+              ]
+            },
+            {
+              "id": "t-1-4",
+              "name": "Numerical Problems",
+              "difficulty": null,
+              "subtopics": [
+                "Boats and Streams (upstream and downstream)",
+                "Pipes and Cisterns",
+                "Races and Games"
+              ]
+            },
+            {
+              "id": "t-1-5",
+              "name": "Numerical Inequalities",
+              "difficulty": null,
+              "subtopics": [
+                "Comparison between two statements/situations which can be compared numerically",
+                "Numerical solution of algebraic inequations"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-02-algebra",
           "name": "Algebra",
           "number": 2,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-2-1",
+              "name": "Matrices and types of matrices",
+              "difficulty": null,
+              "subtopics": [
+                "The entries, rows and columns of matrices",
+                "Order of matrices",
+                "Different kinds of matrices",
+                "Present a set of data in a matrix form"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "Equality of matrices, Transpose of a matrix, Symmetric and Skew symmetric matrix",
+              "difficulty": null,
+              "subtopics": [
+                "Equality of two matrices",
+                "Transpose of matrix",
+                "Symmetric and skew symmetric matrix",
+                "Diagonal elements of skew symmetric matrices are always zero",
+                "A square matrix as a sum of symmetric and skew symmetric matrix"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "Algebra of Matrices",
+              "difficulty": null,
+              "subtopics": [
+                "Addition and Subtraction of matrices",
+                "Multiplication of matrices",
+                "Multiplication of a matrix with a real number"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Determinants",
+              "difficulty": null,
+              "subtopics": [
+                "Singular matrix, Non-singular matrix",
+                "Determinant of a product: |AB| = |A||B|",
+                "Simple problems to find determinant value"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "Inverse of a matrix",
+              "difficulty": null,
+              "subtopics": [
+                "Inverse of a matrix using cofactors",
+                "Properties of inverse of matrices"
+              ]
+            },
+            {
+              "id": "t-2-6",
+              "name": "Solving system of simultaneous equations using matrix method and Cramer’s rule",
+              "difficulty": null,
+              "subtopics": [
+                "Cramer’s Rule",
+                "Inverse of coefficient matrix",
+                "Real life problems as a system of simultaneous linear equations"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-03-calculus",
           "name": "Calculus",
           "number": 3,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "Derivatives up to second order",
+              "difficulty": null,
+              "subtopics": [
+                "Simple problems based on up to second order derivatives",
+                "Differentiation of parametric functions and implicit functions (up to 2nd order)"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "Application of Derivatives",
+              "difficulty": null,
+              "subtopics": [
+                "Rate of change of quantities such as area and volume"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Marginal Cost and Marginal Revenue using derivatives",
+              "difficulty": null,
+              "subtopics": [
+                "Marginal cost",
+                "Marginal revenue"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "Increasing/Decreasing Functions",
+              "difficulty": null,
+              "subtopics": [
+                "Conditions for a function to be increasing or decreasing",
+                "Increasing and decreasing behaviour of a function in the given interval"
+              ]
+            },
+            {
+              "id": "t-3-5",
+              "name": "Maxima and Minima",
+              "difficulty": null,
+              "subtopics": [
+                "Critical points of the function",
+                "Local maxima and local minima",
+                "First Derivative Test",
+                "Second Derivative Test",
+                "Absolute maximum and absolute minimum value of a function",
+                "Optimization of cost, revenue and profit"
+              ]
+            },
+            {
+              "id": "t-3-6",
+              "name": "Integration",
+              "difficulty": null,
+              "subtopics": [
+                "Integration as a reverse process of differentiation",
+                "Vocabulary and Notations related to Integration"
+              ]
+            },
+            {
+              "id": "t-3-7",
+              "name": "Indefinite Integrals as family of curves",
+              "difficulty": null,
+              "subtopics": [
+                "Integration by substitution",
+                "Integration by partial fraction",
+                "Integration by parts"
+              ]
+            },
+            {
+              "id": "t-3-8",
+              "name": "Definite Integrals as area under the curve",
+              "difficulty": null,
+              "subtopics": [
+                "Fundamental theorem of Integral calculus",
+                "Evaluation of area under simple algebraic curves up to 2nd degree"
+              ]
+            },
+            {
+              "id": "t-3-9",
+              "name": "Application of Integration",
+              "difficulty": null,
+              "subtopics": [
+                "Total cost when Marginal Cost is given",
+                "Total Revenue when Marginal Revenue is given",
+                "Equilibrium price and equilibrium quantity",
+                "Consumer and producer surplus"
+              ]
+            },
+            {
+              "id": "t-3-10",
+              "name": "Differential Equations",
+              "difficulty": null,
+              "subtopics": [
+                "Definition, order, degree and examples"
+              ]
+            },
+            {
+              "id": "t-3-11",
+              "name": "Formulating and Solving Differential Equations",
+              "difficulty": null,
+              "subtopics": [
+                "Formation of differential equation by eliminating arbitrary constants",
+                "Verification of the solution of a differential equation",
+                "Solution of simple differential equations (direct integration only)",
+                "Variable separable method"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-04-probability-distributions",
           "name": "Probability Distributions",
           "number": 4,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-4-1",
+              "name": "Probability Distribution",
+              "difficulty": null,
+              "subtopics": [
+                "Discrete and continuous random variable and their distribution",
+                "Probability distribution of discrete random variable"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "Mathematical Expectation",
+              "difficulty": null,
+              "subtopics": [
+                "The expected value of discrete random variable"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "Variance",
+              "difficulty": null,
+              "subtopics": [
+                "Variance and standard deviation of a random variable"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Binomial Distribution",
+              "difficulty": null,
+              "subtopics": [
+                "Bernoulli Trials",
+                "Characteristics of binomial distribution",
+                "Binomial formula",
+                "Mean, Variance and S.D of a binomial distribution"
+              ]
+            },
+            {
+              "id": "t-4-5",
+              "name": "Poisson Distribution",
+              "difficulty": null,
+              "subtopics": [
+                "Characteristics of Poisson Probability distribution",
+                "Poisson formula",
+                "Mean and Variance of Poisson distribution"
+              ]
+            },
+            {
+              "id": "t-4-6",
+              "name": "Normal Distribution",
+              "difficulty": null,
+              "subtopics": [
+                "Characteristics of a normal probability distribution",
+                "Total area under the curve = total probability = 1",
+                "Standard Normal Variate",
+                "Area relationship between Mean and Standard Deviation"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-05-inferential-statistics",
           "name": "Inferential Statistics",
           "number": 5,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-5-1",
+              "name": "Population and Sample",
+              "difficulty": null,
+              "subtopics": [
+                "Population and sample",
+                "Representative and non-representative sample",
+                "Unbiased and biased sampling",
+                "Simple random sampling",
+                "Systematic random sampling"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Parameter and Statistics and Statistical Inferences",
+              "difficulty": null,
+              "subtopics": [
+                "Parameter and Statistic limited to Mean and Standard deviation",
+                "Relation between Parameter and Statistic",
+                "Limitations of generalizing results from sample to population",
+                "Statistical Significance and Statistical Inferences",
+                "Central Limit Theorem",
+                "Sampling Distribution"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "t-Test (one sample t-test and for a small group sample)",
+              "difficulty": null,
+              "subtopics": [
+                "Null and Alternate hypothesis",
+                "Degree of freedom",
+                "Testing a Null Hypothesis to make Statistical Inferences for small sample size"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-06-time-based-data",
           "name": "Time-based Data",
           "number": 6,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-6-1",
+              "name": "Time Series",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning and Definition"
+              ]
+            },
+            {
+              "id": "t-6-2",
+              "name": "Components of Time Series",
+              "difficulty": null,
+              "subtopics": [
+                "Secular trend",
+                "Seasonal variation",
+                "Cyclical variation",
+                "Irregular variation"
+              ]
+            },
+            {
+              "id": "t-6-3",
+              "name": "Time Series analysis for univariate data",
+              "difficulty": null,
+              "subtopics": [
+                "Fitting a straight-line trend and estimating the value"
+              ]
+            },
+            {
+              "id": "t-6-4",
+              "name": "Secular Trend",
+              "difficulty": null,
+              "subtopics": [
+                "The tendency of the variable to increase or decrease over a long period of time"
+              ]
+            },
+            {
+              "id": "t-6-5",
+              "name": "Methods of Measuring trend",
+              "difficulty": null,
+              "subtopics": [
+                "Moving Average method",
+                "Method of Least Squares"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-07-financial-mathematics",
           "name": "Financial Mathematics",
           "number": 7,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-7-1",
+              "name": "Perpetuity, Sinking Funds",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning of Perpetuity and Sinking Fund",
+                "Real life examples of sinking fund",
+                "Advantages of Sinking Fund",
+                "Sinking Fund vs. Savings account"
+              ]
+            },
+            {
+              "id": "t-7-2",
+              "name": "Valuation of Bonds",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning of Bond Valuation",
+                "Terms related to valuation of bond: Coupon rate, Maturity rate and Current price",
+                "Bond Valuation Method: Present Value Approach"
+              ]
+            },
+            {
+              "id": "t-7-3",
+              "name": "Calculation of EMI",
+              "difficulty": null,
+              "subtopics": [
+                "Flat-Rate Method",
+                "Reducing-Balance Method",
+                "Real life examples to calculate EMI of various types of loans, purchase of assets, etc."
+              ]
+            },
+            {
+              "id": "t-7-4",
+              "name": "Compound Annual Growth Rate",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning and use of Compound Annual Growth Rate",
+                "Formula for Compound Annual Growth Rate",
+                "Compound Annual Growth Rate and Annual Growth Rate"
+              ]
+            },
+            {
+              "id": "t-7-5",
+              "name": "Linear method of Depreciation",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning and formula for Linear Method of Depreciation",
+                "Cost, residual value and useful life of an asset",
+                "Advantages and disadvantages of Linear Method"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-08-linear-programming",
@@ -59,23 +469,84 @@
           "number": 8,
           "topics": [
             {
+              "id": "t-8-1",
+              "name": "Introduction and related terminology",
+              "difficulty": null,
+              "subtopics": [
+                "Need for framing linear programming problem",
+                "Decision Variable",
+                "Constraints",
+                "Objective function",
+                "Optimization",
+                "Non negative constraints"
+              ]
+            },
+            {
+              "id": "t-8-2",
+              "name": "Mathematical formulation of Linear Programming Problem",
+              "difficulty": null,
+              "subtopics": [
+                "Decision variables, objective function and constraints of the problem",
+                "Express the problem in terms of inequations"
+              ]
+            },
+            {
+              "id": "t-8-3",
+              "name": "Different types of Linear Programming Problems",
+              "difficulty": null,
+              "subtopics": [
+                "Manufacturing Problem",
+                "Diet Problem"
+              ]
+            },
+            {
+              "id": "t-8-4",
+              "name": "Graphical method of solution for problems in two variables",
+              "difficulty": null,
+              "subtopics": [
+                "Graph for a system of linear inequalities involving two variables",
+                "Corner Point Method for the Optimal solution of LPP"
+              ]
+            },
+            {
+              "id": "t-8-5",
+              "name": "Feasible and Infeasible Regions",
+              "difficulty": null,
+              "subtopics": [
+                "Bounded and unbounded regions"
+              ]
+            },
+            {
+              "id": "t-8-6",
+              "name": "Feasible and infeasible solutions, optimal feasible solution",
+              "difficulty": null,
+              "subtopics": [
+                "Problems based on optimization",
+                "Optimal feasible solution by graphical method"
+              ]
+            },
+            {
               "id": "constraints",
               "name": "Constraints",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "feasible-region",
               "name": "Feasible region",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "optimisation",
               "name": "Optimisation",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "topics_complete": true
 }

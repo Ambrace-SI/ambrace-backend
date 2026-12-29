@@ -14,75 +14,1291 @@
           "id": "ch-01-nature-and-significance-of-management",
           "name": "Nature and Significance of Management",
           "number": 1,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-2",
+              "name": "Concept",
+              "difficulty": null,
+              "subtopics": [
+                "Effectiveness versus Efficiency"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "Characteristics of Management",
+              "difficulty": null,
+              "subtopics": [
+                "Management is a goal-oriented process",
+                "Management is all pervasive",
+                "Management is multidimensional",
+                "Management is a continuous process",
+                "Management is a group activity",
+                "Management is a dynamic function",
+                "Management is an intangible force"
+              ]
+            },
+            {
+              "id": "t-1-4",
+              "name": "Objectives of Management",
+              "difficulty": null,
+              "subtopics": [
+                "Organisational Objectives",
+                "Social objectives",
+                "Personnel objectives"
+              ]
+            },
+            {
+              "id": "t-1-5",
+              "name": "Importance of Management",
+              "difficulty": null,
+              "subtopics": [
+                "Management helps in achieving group goals",
+                "Management increases efficiency",
+                "Management creates a dynamic organisation",
+                "Management helps in achieving personal objectives",
+                "Management helps in the development of society"
+              ]
+            },
+            {
+              "id": "t-1-6",
+              "name": "Nature of Management",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-7",
+              "name": "Management as an Art",
+              "difficulty": null,
+              "subtopics": [
+                "Existence of theoretical knowledge",
+                "Personalised application",
+                "Based on practice and creativity"
+              ]
+            },
+            {
+              "id": "t-1-8",
+              "name": "Management as a Science",
+              "difficulty": null,
+              "subtopics": [
+                "Systematised body of knowledge",
+                "Principles based on experimentation",
+                "Universal validity"
+              ]
+            },
+            {
+              "id": "t-1-9",
+              "name": "Management as a Profession",
+              "difficulty": null,
+              "subtopics": [
+                "Well-defined body of knowledge",
+                "Restricted entry",
+                "Professional association",
+                "Ethical code of conduct",
+                "Service motive"
+              ]
+            },
+            {
+              "id": "t-1-10",
+              "name": "Levels of Management",
+              "difficulty": null,
+              "subtopics": [
+                "Top Management",
+                "Middle Management",
+                "Supervisory or Operational Management"
+              ]
+            },
+            {
+              "id": "t-1-11",
+              "name": "Functions of Management",
+              "difficulty": null,
+              "subtopics": [
+                "Planning",
+                "Organising",
+                "Staffing",
+                "Directing",
+                "Controlling"
+              ]
+            },
+            {
+              "id": "t-1-12",
+              "name": "Coordination — the Essence of Management",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-13",
+              "name": "Characteristics of Coordination",
+              "difficulty": null,
+              "subtopics": [
+                "Coordination integrates group efforts",
+                "Coordination ensures unity of action",
+                "Coordination is a continuous process",
+                "Coordination is an all pervasive function",
+                "Coordination is the responsibility of all managers",
+                "Coordination is a deliberate function"
+              ]
+            },
+            {
+              "id": "t-1-14",
+              "name": "Importance of Coordination",
+              "difficulty": null,
+              "subtopics": [
+                "Growth in size",
+                "Functional differentiation",
+                "Specialisation"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-02-principles-of-management",
           "name": "Principles of Management",
           "number": 2,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-2-1",
+              "name": "Principles of Management: The Concept",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-2",
+              "name": "Nature of Principles of Management",
+              "difficulty": null,
+              "subtopics": [
+                "Universal applicability",
+                "General guidelines",
+                "Formed by practice and experimentation",
+                "Flexible",
+                "Mainly behavioural",
+                "Cause and effect relationships",
+                "Contingent"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "Significance of Principles of Management",
+              "difficulty": null,
+              "subtopics": [
+                "Providing managers with useful insights into reality",
+                "Optimum utilisation of resources and effective administration",
+                "Scientific decisions",
+                "Meeting changing environment requirements",
+                "Fulfilling social responsibility",
+                "Management training, education and research"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Taylor's Scientific Management",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-5",
+              "name": "Principles of Scientific Management",
+              "difficulty": null,
+              "subtopics": [
+                "Science not Rule of Thumb",
+                "Harmony, Not Discord",
+                "Cooperation, Not Individualism",
+                "Development of Each and Every Person to His or Her Greatest Efficiency and Prosperity"
+              ]
+            },
+            {
+              "id": "t-2-6",
+              "name": "Techniques of Scientific Management",
+              "difficulty": null,
+              "subtopics": [
+                "Functional Foremanship",
+                "Standardisation and Simplification of Work",
+                "Method Study",
+                "Motion Study",
+                "Time Study",
+                "Fatigue Study",
+                "Differential Piece Wage System"
+              ]
+            },
+            {
+              "id": "t-2-7",
+              "name": "Fayol's Principles of Management",
+              "difficulty": null,
+              "subtopics": [
+                "Division of Work",
+                "Authority and Responsibility",
+                "Discipline",
+                "Unity of Command",
+                "Unity of Direction",
+                "Difference between Unity of Command and Unity of Direction",
+                "Subordination of Individual Interest to General Interest",
+                "Remuneration of Employees",
+                "Centralisation and Decentralisation",
+                "Scalar Chain",
+                "Order",
+                "Equity",
+                "Stability of Personnel",
+                "Initiative",
+                "Esprit De Corps"
+              ]
+            },
+            {
+              "id": "t-2-8",
+              "name": "Fayol versus Taylor — A Comparison",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-03-business-environment",
           "name": "Business Environment",
           "number": 3,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "Meaning of Business Environment",
+              "difficulty": null,
+              "subtopics": [
+                "Totality of external forces",
+                "Specific and general forces",
+                "Inter-relatedness",
+                "Dynamic nature",
+                "Uncertainty",
+                "Complexity",
+                "Relativity"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "Importance of Business Environment",
+              "difficulty": null,
+              "subtopics": [
+                "It enables the firm to identify opportunities and getting the first mover advantage",
+                "It helps the firm to identify threats and early warning signals",
+                "It helps in tapping useful resources",
+                "It helps in coping with rapid changes",
+                "It helps in assisting in planning and policy formulation",
+                "It helps in improving performance"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Dimensions of Business Environment",
+              "difficulty": null,
+              "subtopics": [
+                "Economic Environment",
+                "Social Environment",
+                "Technological Environment",
+                "Political Environment",
+                "Legal Environment"
+              ]
+            },
+            {
+              "id": "t-3-5",
+              "name": "Demonetisation",
+              "difficulty": null,
+              "subtopics": [
+                "Features",
+                "Impact of Demonetisation"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-04-planning",
           "name": "Planning",
           "number": 4,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-4-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-2",
+              "name": "Concept",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-3",
+              "name": "Importance of Planning",
+              "difficulty": null,
+              "subtopics": [
+                "Planning provides directions",
+                "Planning reduces the risks of uncertainty",
+                "Planning reduces overlapping and wasteful activities",
+                "Planning promotes innovative ideas",
+                "Planning facilitates decision making",
+                "Planning establishes standards for controlling"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Features of Planning",
+              "difficulty": null,
+              "subtopics": [
+                "Planning focuses on achieving objectives",
+                "Planning is a primary function of management",
+                "Planning is pervasive",
+                "Planning is continuous",
+                "Planning is futuristic",
+                "Planning involves decision making",
+                "Planning is a mental exercise"
+              ]
+            },
+            {
+              "id": "t-4-5",
+              "name": "Limitations of Planning",
+              "difficulty": null,
+              "subtopics": [
+                "Planning leads to rigidity",
+                "Planning may not work in a dynamic environment",
+                "Planning reduces creativity",
+                "Planning involves huge costs",
+                "Planning is a time-consuming process",
+                "Planning does not guarantee success"
+              ]
+            },
+            {
+              "id": "t-4-6",
+              "name": "Planning Process",
+              "difficulty": null,
+              "subtopics": [
+                "Setting Objectives",
+                "Developing Premises",
+                "Identifying alternative courses of action",
+                "Evaluating alternative courses",
+                "Selecting an alternative",
+                "Implementing the plan",
+                "Follow-up action"
+              ]
+            },
+            {
+              "id": "t-4-7",
+              "name": "Types of Plans",
+              "difficulty": null,
+              "subtopics": [
+                "Single-use Plan",
+                "Standing Plan",
+                "Objectives",
+                "Strategy",
+                "Policy",
+                "Procedure",
+                "Method",
+                "Rule",
+                "Programme",
+                "Budget"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-05-organising",
           "name": "Organising",
           "number": 5,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-5-1",
+              "name": "Meaning",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-2",
+              "name": "Steps in the Process of Organising",
+              "difficulty": null,
+              "subtopics": [
+                "Identification and division of work",
+                "Departmentalisation",
+                "Assignment of duties",
+                "Establishing authority and reporting relationships"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "Importance of Organising",
+              "difficulty": null,
+              "subtopics": [
+                "Benefits of specialisation",
+                "Clarity in working relationships",
+                "Optimum utilisation of resources",
+                "Adaptation to change",
+                "Effective administration",
+                "Development of personnel",
+                "Expansion and growth"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "Organisation Structure",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-5",
+              "name": "Types of Organisation Structures",
+              "difficulty": null,
+              "subtopics": [
+                "Functional structure",
+                "Advantages, disadvantages and suitability of functional structure",
+                "Divisional Structure",
+                "Advantages, disadvantages and suitability of divisional structure",
+                "Comparative view: Functional and Divisional Structure"
+              ]
+            },
+            {
+              "id": "t-5-6",
+              "name": "Formal and Informal Organisation",
+              "difficulty": null,
+              "subtopics": [
+                "Formal Organisation",
+                "Advantages and limitations of formal organisation",
+                "Informal Organisation",
+                "Advantages and disadvantages of informal organisation",
+                "Formal and informal organisation: A Comparative view"
+              ]
+            },
+            {
+              "id": "t-5-7",
+              "name": "Delegation",
+              "difficulty": null,
+              "subtopics": [
+                "Elements of Delegation",
+                "Authority",
+                "Responsibility",
+                "Accountability",
+                "Overview of the elements of delegation"
+              ]
+            },
+            {
+              "id": "t-5-8",
+              "name": "Importance of Delegation",
+              "difficulty": null,
+              "subtopics": [
+                "Effective management",
+                "Employee development",
+                "Motivation of employees",
+                "Facilitation of growth",
+                "Basis of management hierarchy",
+                "Better coordination"
+              ]
+            },
+            {
+              "id": "t-5-9",
+              "name": "Decentralisation",
+              "difficulty": null,
+              "subtopics": [
+                "Centralisation and Decentralisation",
+                "Delegation and Decentralisation: A Comparative view"
+              ]
+            },
+            {
+              "id": "t-5-10",
+              "name": "Importance of Decentralisation",
+              "difficulty": null,
+              "subtopics": [
+                "Develops initiative among subordinates",
+                "Develops managerial talent for the future",
+                "Quick decision making",
+                "Relief to top management",
+                "Facilitates growth",
+                "Better control"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-06-staffing",
           "name": "Staffing",
           "number": 6,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-6-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-2",
+              "name": "Meaning",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-3",
+              "name": "Importance of Staffing",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-4",
+              "name": "Staffing as part of Human Resource Management",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-5",
+              "name": "Evolution of Human Resource Management",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-6",
+              "name": "Staffing Process",
+              "difficulty": null,
+              "subtopics": [
+                "Estimating the Manpower Requirements",
+                "Recruitment",
+                "Selection",
+                "Placement and Orientation",
+                "Training and Development",
+                "Performance Appraisal",
+                "Promotion and career planning",
+                "Compensation"
+              ]
+            },
+            {
+              "id": "t-6-7",
+              "name": "Aspects of Staffing",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-8",
+              "name": "Recruitment",
+              "difficulty": null,
+              "subtopics": [
+                "Sources of Recruitment",
+                "Internal Sources",
+                "Transfers",
+                "Promotions",
+                "Merits of Internal Sources",
+                "Limitations of Internal Sources",
+                "External Sources",
+                "Direct Recruitment",
+                "Casual Callers",
+                "Advertisement",
+                "Employment Exchange",
+                "Placement Agencies and Management Consultants",
+                "Campus Recruitment",
+                "Recommendations of Employees",
+                "Labour Contractors",
+                "Advertising on Television",
+                "Web Publishing",
+                "Merits of External Sources",
+                "Limitations of External Sources"
+              ]
+            },
+            {
+              "id": "t-6-9",
+              "name": "Selection",
+              "difficulty": null,
+              "subtopics": [
+                "Process of Selection",
+                "Preliminary Screening",
+                "Selection Tests",
+                "Important Tests Used for Selection of Employees",
+                "Intelligence Tests",
+                "Aptitude Test",
+                "Personality Tests",
+                "Trade Test",
+                "Interest Tests",
+                "Employment Interview",
+                "Reference and Background Checks",
+                "Selection Decision",
+                "Medical Examination",
+                "Job Offer",
+                "Contract of Employment"
+              ]
+            },
+            {
+              "id": "t-6-10",
+              "name": "Training and Development",
+              "difficulty": null,
+              "subtopics": [
+                "Importance of Training and Development",
+                "Benefits to the organisation",
+                "Benefits to the Employee",
+                "Training, Development and Education",
+                "Difference between Training and Development"
+              ]
+            },
+            {
+              "id": "t-6-11",
+              "name": "Training Methods",
+              "difficulty": null,
+              "subtopics": [
+                "On the Job Methods",
+                "Apprenticeship Programmes",
+                "Coaching",
+                "Internship Training",
+                "Job Rotation",
+                "Off the Job Methods",
+                "Class Room Lectures/Conferences",
+                "Films",
+                "Case Study",
+                "Computer Modelling",
+                "Vestibule Training",
+                "Programmed Instruction",
+                "Induction training"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-07-directing",
           "name": "Directing",
           "number": 7,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-7-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-2",
+              "name": "Meaning",
+              "difficulty": null,
+              "subtopics": [
+                "Directing initiates action",
+                "Directing takes place at every level of management",
+                "Directing is a continuous process",
+                "Directing flows from top to bottom"
+              ]
+            },
+            {
+              "id": "t-7-3",
+              "name": "Importance of Directing",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-4",
+              "name": "Principles of Directing",
+              "difficulty": null,
+              "subtopics": [
+                "Maximum individual contribution",
+                "Harmony of objectives",
+                "Unity of Command",
+                "Appropriateness of direction technique",
+                "Managerial communication",
+                "Use of informal organisation",
+                "Leadership",
+                "Follow through"
+              ]
+            },
+            {
+              "id": "t-7-5",
+              "name": "Elements of Direction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-6",
+              "name": "Supervision",
+              "difficulty": null,
+              "subtopics": [
+                "Importance of Supervision"
+              ]
+            },
+            {
+              "id": "t-7-7",
+              "name": "Motivation",
+              "difficulty": null,
+              "subtopics": [
+                "Features of Motivation",
+                "Motivation Process",
+                "Importance of Motivation",
+                "Maslow's Need Hierarchy Theory of Motivation",
+                "Financial Incentives",
+                "Non-Financial Incentives"
+              ]
+            },
+            {
+              "id": "t-7-8",
+              "name": "Leadership",
+              "difficulty": null,
+              "subtopics": [
+                "Features of leadership",
+                "Importance of Leadership",
+                "Leadership Style",
+                "Autocratic or Authoritarian leader",
+                "Democratic or Participative leader",
+                "Laissez faire or Free-rein leader"
+              ]
+            },
+            {
+              "id": "t-7-9",
+              "name": "Communication",
+              "difficulty": null,
+              "subtopics": [
+                "Elements of Communication Process",
+                "Importance of Communication"
+              ]
+            },
+            {
+              "id": "t-7-10",
+              "name": "Formal and Informal Communication",
+              "difficulty": null,
+              "subtopics": [
+                "Formal Communication",
+                "Informal Communication",
+                "Grapevine Network"
+              ]
+            },
+            {
+              "id": "t-7-11",
+              "name": "Barriers to Communication",
+              "difficulty": null,
+              "subtopics": [
+                "Semantic barriers",
+                "Psychological barriers",
+                "Organisational barriers",
+                "Personal barriers"
+              ]
+            },
+            {
+              "id": "t-7-12",
+              "name": "Improving Communication Effectiveness",
+              "difficulty": null,
+              "subtopics": [
+                "Clarify the ideas before communication",
+                "Communicate according to the needs of receiver",
+                "Consult others before communicating",
+                "Be aware of languages, tone and content of message",
+                "Convey things of help and value to listeners",
+                "Ensure proper feedback",
+                "Communicate for present as well as future",
+                "Follow up communications",
+                "Be a good listener"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-08-controlling",
           "name": "Controlling",
           "number": 8,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-8-1",
+              "name": "Meaning of Controlling",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-2",
+              "name": "Importance of Controlling",
+              "difficulty": null,
+              "subtopics": [
+                "Accomplishing organisational goals",
+                "Judging accuracy of standards",
+                "Making efficient use of resources",
+                "Improving employee motivation",
+                "Ensuring order and discipline",
+                "Facilitating coordination in action"
+              ]
+            },
+            {
+              "id": "t-8-3",
+              "name": "Limitations of Controlling",
+              "difficulty": null,
+              "subtopics": [
+                "Difficulty in setting quantitative standards",
+                "Little control on external factors",
+                "Resistance from employees",
+                "Costly affair"
+              ]
+            },
+            {
+              "id": "t-8-4",
+              "name": "Relationship between Planning and Controlling",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-5",
+              "name": "Controlling Process",
+              "difficulty": null,
+              "subtopics": [
+                "Setting Performance Standards",
+                "Measurement of Actual Performance",
+                "Comparing Actual Performance with Standards",
+                "Analysing Deviations",
+                "Critical point control",
+                "Management by exception",
+                "Taking Corrective Action"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-09-financial-management",
           "name": "Financial Management",
           "number": 9,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-9-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9-2",
+              "name": "Meaning of Business Finance",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9-3",
+              "name": "Financial Management",
+              "difficulty": null,
+              "subtopics": [
+                "Importance of Financial Management"
+              ]
+            },
+            {
+              "id": "t-9-4",
+              "name": "Objectives",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9-5",
+              "name": "Financial Decisions",
+              "difficulty": null,
+              "subtopics": [
+                "Investment Decision",
+                "Factors affecting Capital Budgeting Decision",
+                "Financing Decision",
+                "Factors Affecting Financing Decisions",
+                "Dividend Decision",
+                "Factors Affecting Dividend Decision"
+              ]
+            },
+            {
+              "id": "t-9-6",
+              "name": "Financial Planning",
+              "difficulty": null,
+              "subtopics": [
+                "Importance of Financial Planning"
+              ]
+            },
+            {
+              "id": "t-9-7",
+              "name": "Capital Structure",
+              "difficulty": null,
+              "subtopics": [
+                "Factors affecting the Choice of Capital Structure"
+              ]
+            },
+            {
+              "id": "t-9-8",
+              "name": "Fixed and Working Capital",
+              "difficulty": null,
+              "subtopics": [
+                "Management of Fixed Capital",
+                "Factors affecting the Requirement of Fixed Capital",
+                "Working Capital"
+              ]
+            },
+            {
+              "id": "t-9-9",
+              "name": "Factors Affecting the Working Capital Requirements",
+              "difficulty": null,
+              "subtopics": [
+                "Nature of Business",
+                "Scale of Operations",
+                "Business Cycle",
+                "Seasonal Factors",
+                "Production Cycle",
+                "Credit Allowed",
+                "Credit Availed",
+                "Operating Efficiency",
+                "Availability of Raw Material",
+                "Growth Prospects",
+                "Level of Competition",
+                "Inflation"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-10-financial-markets",
           "name": "Financial Markets",
           "number": 10,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-10-1",
+              "name": "Financial Markets: Concept",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-10-2",
+              "name": "Money Market: Concept",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-10-3",
+              "name": "Capital market and its types (primary and secondary)",
+              "difficulty": null,
+              "subtopics": [
+                "Primary and secondary markets as types of capital market",
+                "Difference between capital market and money market",
+                "Difference between primary and secondary markets"
+              ]
+            },
+            {
+              "id": "t-10-4",
+              "name": "Stock Exchange - Functions and trading procedure",
+              "difficulty": null,
+              "subtopics": [
+                "Meaning of a stock exchange",
+                "Functions of a stock exchange",
+                "Trading procedure in a stock exchange",
+                "Depository services and demat account"
+              ]
+            },
+            {
+              "id": "t-10-5",
+              "name": "Securities and Exchange Board of India (SEBI) - objectives and functions",
+              "difficulty": null,
+              "subtopics": [
+                "Objectives of SEBI",
+                "Functions of SEBI"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-11-marketing",
           "name": "Marketing",
           "number": 11,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-10-1",
+              "name": "Understanding Market",
+              "difficulty": null,
+              "subtopics": [
+                "Needs and Wants",
+                "Creating a Market Offering",
+                "Customer Value",
+                "Exchange Mechanism"
+              ]
+            },
+            {
+              "id": "t-10-2",
+              "name": "Marketing Management",
+              "difficulty": null,
+              "subtopics": [
+                "Marketing versus Selling"
+              ]
+            },
+            {
+              "id": "t-10-3",
+              "name": "Marketing Management Philosophies",
+              "difficulty": null,
+              "subtopics": [
+                "The Production Concept",
+                "The Product Concept",
+                "The Selling Concept",
+                "The Marketing Concept",
+                "The Societal Marketing Concept",
+                "Differences in the Marketing Management Philosophies"
+              ]
+            },
+            {
+              "id": "t-10-4",
+              "name": "Functions of Marketing",
+              "difficulty": null,
+              "subtopics": [
+                "Gathering and Analysing Market Information",
+                "Marketing Planning",
+                "Product Designing and Development",
+                "Standardisation and Grading",
+                "Packaging and Labelling",
+                "Branding",
+                "Customer Support Services",
+                "Pricing of Product",
+                "Promotion",
+                "Physical Distribution",
+                "Transportation",
+                "Storage or Warehousing"
+              ]
+            },
+            {
+              "id": "t-10-5",
+              "name": "Marketing Mix",
+              "difficulty": null,
+              "subtopics": [
+                "Product",
+                "Price",
+                "Place",
+                "Promotion"
+              ]
+            },
+            {
+              "id": "t-10-6",
+              "name": "Products",
+              "difficulty": null,
+              "subtopics": [
+                "Classification of Products",
+                "Consumer Products",
+                "Convenience Products",
+                "Shopping Products",
+                "Speciality Products",
+                "Durability of Products",
+                "Non-durable Products",
+                "Durable Products",
+                "Services",
+                "Industrial Products",
+                "Materials and Parts",
+                "Capital Items",
+                "Supplies and Business Services"
+              ]
+            },
+            {
+              "id": "t-10-7",
+              "name": "Branding",
+              "difficulty": null,
+              "subtopics": [
+                "Brand",
+                "Brand Name",
+                "Brand Mark",
+                "Trade Mark",
+                "Characteristics of Good Brand Name"
+              ]
+            },
+            {
+              "id": "t-10-8",
+              "name": "Packaging",
+              "difficulty": null,
+              "subtopics": [
+                "Levels of Packaging",
+                "Importance of Packaging",
+                "Functions of Packaging"
+              ]
+            },
+            {
+              "id": "t-10-9",
+              "name": "Labelling",
+              "difficulty": null,
+              "subtopics": [
+                "Describe the Product and specify its contents",
+                "Identification of the Product or brand",
+                "Grading of Products",
+                "Helps in Promotion of Products",
+                "Providing Information Required by Law"
+              ]
+            },
+            {
+              "id": "t-10-10",
+              "name": "Pricing",
+              "difficulty": null,
+              "subtopics": [
+                "Factors affecting Price Determination",
+                "Product Cost",
+                "The Utility and Demand",
+                "Extent of Competition in the Market",
+                "Government and Legal Regulations",
+                "Pricing Objectives",
+                "Marketing Methods Used"
+              ]
+            },
+            {
+              "id": "t-10-11",
+              "name": "Physical Distribution",
+              "difficulty": null,
+              "subtopics": [
+                "Components of Physical Distribution",
+                "Order Processing",
+                "Transportation",
+                "Warehousing",
+                "Inventory Control"
+              ]
+            },
+            {
+              "id": "t-10-12",
+              "name": "Promotion",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-10-13",
+              "name": "Promotion Mix",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-10-14",
+              "name": "Advertising",
+              "difficulty": null,
+              "subtopics": [
+                "Merits of Advertising"
+              ]
+            },
+            {
+              "id": "t-10-15",
+              "name": "Objections to Advertising",
+              "difficulty": null,
+              "subtopics": [
+                "Adds to Cost",
+                "Undermines Social Values",
+                "Confuses the Buyers",
+                "Encourages Sale of Inferior Products"
+              ]
+            },
+            {
+              "id": "t-10-16",
+              "name": "Personal Selling",
+              "difficulty": null,
+              "subtopics": [
+                "Features of Personal Selling",
+                "Merits of Personal Selling"
+              ]
+            },
+            {
+              "id": "t-10-17",
+              "name": "Role of Personal Selling",
+              "difficulty": null,
+              "subtopics": [
+                "Importance to Businessmen",
+                "Importance to Customers",
+                "Importance to Society"
+              ]
+            },
+            {
+              "id": "t-10-18",
+              "name": "Sales Promotion",
+              "difficulty": null,
+              "subtopics": [
+                "Merits of Sales Promotion",
+                "Limitation of Sales Promotion",
+                "Commonly used Sales Promotion activities"
+              ]
+            },
+            {
+              "id": "t-10-19",
+              "name": "Public Relations",
+              "difficulty": null,
+              "subtopics": [
+                "Role of Public Relations",
+                "Publicity",
+                "Press release",
+                "Corporate communication",
+                "Lobbying",
+                "Difference between Advertising and Personal Selling"
+              ]
+            },
+            {
+              "id": "t-10-c1",
+              "name": "Channels of distribution",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-12-consumer-protection",
           "name": "Consumer Protection",
           "number": 12,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-11-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-11-2",
+              "name": "Importance of Consumer Protection",
+              "difficulty": null,
+              "subtopics": [
+                "From Consumers' point of view",
+                "From the point of view of Business"
+              ]
+            },
+            {
+              "id": "t-11-3",
+              "name": "The Consumer Protection Act, 2019",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-11-4",
+              "name": "Who is a Consumer?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-11-5",
+              "name": "Consumer Rights",
+              "difficulty": null,
+              "subtopics": [
+                "Right to Safety",
+                "Right to be Informed",
+                "Right to be Assured",
+                "Right to be Heard",
+                "Right to seek Redressal",
+                "Right to Consumer Education"
+              ]
+            },
+            {
+              "id": "t-11-6",
+              "name": "Consumer Responsibilities",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-11-7",
+              "name": "Ways and Means of Consumer Protection",
+              "difficulty": null,
+              "subtopics": [
+                "Self-regulation by Business",
+                "Business Associations",
+                "Consumer Awareness",
+                "Consumer Organisations",
+                "Government"
+              ]
+            },
+            {
+              "id": "t-11-8",
+              "name": "Redressal Agencies under the Consumer Protection Act",
+              "difficulty": null,
+              "subtopics": [
+                "District Commission",
+                "State Commission",
+                "National Commission",
+                "Relief Available"
+              ]
+            },
+            {
+              "id": "t-11-9",
+              "name": "Role of Consumer Organisations and NGOs",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-11-c1",
+              "name": "Who can file a complaint?",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "topics_complete": true
 }

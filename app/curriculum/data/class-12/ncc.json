@@ -16,207 +16,771 @@
           "id": "ch-01-national-integration-and-awareness",
           "name": "National Integration and Awareness",
           "number": 1,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "National Interests, Objectives, Threats and Opportunities",
+              "difficulty": null,
+              "subtopics": [
+                "National interests",
+                "Objectives",
+                "Threats",
+                "Opportunities"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "Problems/ Challenges of National Integration",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-02-drill",
           "name": "Drill",
           "number": 2,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-2-1",
+              "name": "Drill with Arms",
+              "difficulty": null,
+              "subtopics": [
+                "Getting on parade with rifle and dressing at the order",
+                "Dismissing and falling out",
+                "Gun salute, Salami Shastra",
+                "Squad drill",
+                "Short/long trail from the order and vice-versa",
+                "Examine arms"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "Ceremonial Drill",
+              "difficulty": null,
+              "subtopics": [
+                "Guard Mounting"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-03-weapon-training",
           "name": "Weapon Training",
           "number": 3,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "The lying position, holding and aiming",
+              "difficulty": null,
+              "subtopics": [
+                "Lying position",
+                "Holding",
+                "Aiming"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "Trigger operation and firing a shot",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-3",
+              "name": "Range precautions and safety precautions",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-4",
+              "name": "Theory of group and snap shooting",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-04-personality-development-and-leadership",
           "name": "Personality Development and Leadership",
           "number": 4,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-4-1",
+              "name": "Self-Awareness-know yourself/ insight",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-2",
+              "name": "Inter personal relationship and communication",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-3",
+              "name": "Communication skills: group discussions/ lectures",
+              "difficulty": null,
+              "subtopics": [
+                "Group discussions",
+                "Lectures"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Time management",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-5",
+              "name": "Interview Skills",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-6",
+              "name": "Sociability: Social Skills",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-05-disaster-management",
           "name": "Disaster Management",
           "number": 5,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-5-1",
+              "name": "Fire Service and Fire Fighting",
+              "difficulty": null,
+              "subtopics": [
+                "Fire service",
+                "Fire fighting"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Assistance during natural/ other calamities",
+              "difficulty": null,
+              "subtopics": [
+                "Flood",
+                "Cyclone",
+                "Earthquake",
+                "Accident"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-06-social-awareness-and-community-development",
           "name": "Social Awareness and Community Development",
           "number": 6,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-6-1",
+              "name": "NGOs – Role and contribution",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-2",
+              "name": "Drug abuse and trafficking",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-3",
+              "name": "Corruption",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-4",
+              "name": "Social evils",
+              "difficulty": null,
+              "subtopics": [
+                "Dowry",
+                "Female feticide",
+                "Child abuse and trafficking"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-07-health-and-hygiene",
           "name": "Health and Hygiene",
           "number": 7,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-7-1",
+              "name": "Hygiene and sanitation (Personal and Food Hygiene)",
+              "difficulty": null,
+              "subtopics": [
+                "Personal hygiene",
+                "Food hygiene"
+              ]
+            },
+            {
+              "id": "t-7-2",
+              "name": "Basics of first aid in common medical emergencies",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-3",
+              "name": "Wounds and fractures",
+              "difficulty": null,
+              "subtopics": [
+                "Wounds",
+                "Fractures"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-08-adventure-training-and-obstacle-training",
           "name": "Adventure Training and Obstacle Training",
           "number": 8,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-8-1",
+              "name": "Para sailing",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-09-environment-awareness-and-conservation",
           "name": "Environment Awareness and Conservation",
           "number": 9,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-9-1",
+              "name": "Waste management",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9-2",
+              "name": "Pollution control",
+              "difficulty": null,
+              "subtopics": [
+                "Water",
+                "Air",
+                "Noise",
+                "Soil"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-10-army-armed-forces",
           "name": "Army — Armed Forces",
           "number": 10,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-10-1",
+              "name": "Modes of entry in to army",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-10-2",
+              "name": "Honours and awards",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-11-army-map-reading",
           "name": "Army — Map Reading",
           "number": 11,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-11-1",
+              "name": "Cardinal points and types of North",
+              "difficulty": null,
+              "subtopics": [
+                "Cardinal points",
+                "Types of North"
+              ]
+            },
+            {
+              "id": "t-11-2",
+              "name": "Types of bearings and use of service protractor",
+              "difficulty": null,
+              "subtopics": [
+                "Types of bearings",
+                "Use of service protractor"
+              ]
+            },
+            {
+              "id": "t-11-3",
+              "name": "Setting a map, finding North and own position",
+              "difficulty": null,
+              "subtopics": [
+                "Setting a map",
+                "Finding North",
+                "Finding own position"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-12-army-field-craft-and-battle-craft",
           "name": "Army — Field Craft and Battle Craft",
           "number": 12,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-12-1",
+              "name": "Judging distance observation, camouflage and concealment",
+              "difficulty": null,
+              "subtopics": [
+                "Judging distance",
+                "Observation",
+                "Camouflage and concealment"
+              ]
+            },
+            {
+              "id": "t-12-2",
+              "name": "Field signals",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-13-army-introduction-to-infantry-weapons-and-equipment",
           "name": "Army — Introduction to Infantry Weapons and Equipment",
           "number": 13,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-13-1",
+              "name": "Characteristics of 5.56 INSAS rifle, ammunition, firepower, stripping, assembling and cleaning",
+              "difficulty": null,
+              "subtopics": [
+                "Characteristics of 5.56 INSAS rifle",
+                "Ammunition",
+                "Firepower",
+                "Stripping, assembling and cleaning"
+              ]
+            },
+            {
+              "id": "t-13-2",
+              "name": "Organization of infantry battalion",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-14-army-military-history",
           "name": "Army — Military History",
           "number": 14,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-14-1",
+              "name": "Indian Army War Heroes",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-14-2",
+              "name": "Study of Indo Pak wars of 1965, 1971 and Kargil",
+              "difficulty": null,
+              "subtopics": [
+                "Indo-Pak war of 1965",
+                "Indo-Pak war of 1971",
+                "Kargil"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-15-army-communication",
           "name": "Army — Communication",
           "number": 15,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-15-1",
+              "name": "Characteristics of walkie–talkie",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-16-navy-naval-orientation-and-service-subjects",
           "name": "Navy — Naval Orientation and Service Subjects",
           "number": 16,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-16-1",
+              "name": "Organization of Ships and on board organization",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-16-2",
+              "name": "Naval customs and traditions",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-16-3",
+              "name": "Modes of entry into the Indian Navy",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-17-navy-naval-warfare-and-its-components",
           "name": "Navy — Naval Warfare and its Components",
           "number": 17,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-17-1",
+              "name": "Introduction to anti-submarine warfare",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-18-navy-naval-communication",
           "name": "Navy — Naval Communication",
           "number": 18,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-18-1",
+              "name": "Introduction to Semaphore",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-18-2",
+              "name": "Phonetic Alphabets",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-19-navy-navigation",
           "name": "Navy — Navigation",
           "number": 19,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-19-1",
+              "name": "Navigation of ships–basic requirements",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-19-2",
+              "name": "Types of compass–gyro and magnetic, types of North",
+              "difficulty": null,
+              "subtopics": [
+                "Gyro compass",
+                "Magnetic compass",
+                "Types of North"
+              ]
+            },
+            {
+              "id": "t-19-3",
+              "name": "Simple chart work",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-19-4",
+              "name": "Brief characteristics of its tides and its effects on ships",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-20-navy-seamanship",
           "name": "Navy — Seamanship",
           "number": 20,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-20-1",
+              "name": "Types of anchor, purpose and holding ground",
+              "difficulty": null,
+              "subtopics": [
+                "Types of anchor",
+                "Purpose",
+                "Holding ground"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-21-navy-boat-work",
           "name": "Navy — Boat Work",
           "number": 21,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-21-1",
+              "name": "Demonstrate rigging of a whaler and enterprise boat and parts of a sail",
+              "difficulty": null,
+              "subtopics": [
+                "Rigging of a whaler",
+                "Rigging of an enterprise boat",
+                "Parts of a sail"
+              ]
+            },
+            {
+              "id": "t-21-2",
+              "name": "Instructions in enterprise class boat including elementary sailing rules",
+              "difficulty": null,
+              "subtopics": [
+                "Elementary sailing rules"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-22-navy-fire-fighting-flooding-and-damage-control",
           "name": "Navy — Fire Fighting, Flooding and Damage Control",
           "number": 22,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-22-1",
+              "name": "Causes of damage, flooding and damage control",
+              "difficulty": null,
+              "subtopics": [
+                "Causes of damage",
+                "Flooding",
+                "Damage control"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-23-navy-ship-and-boat-modeling",
           "name": "Navy — Ship and Boat Modeling",
           "number": 23,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-23-1",
+              "name": "Types of models",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-23-2",
+              "name": "Ship model competition",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-23-3",
+              "name": "Care and handling of power tools",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-24-air-force-general-service-knowledge",
           "name": "Air Force — General Service Knowledge",
           "number": 24,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-24-1",
+              "name": "Organization of Air Force",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-24-2",
+              "name": "Branches of Air Force",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-25-air-force-air-campaigns",
           "name": "Air Force — Air Campaigns",
           "number": 25,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-25-1",
+              "name": "Indo Pak War 1971",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-25-2",
+              "name": "OP Safed Sagar",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-26-air-force-aircraft-recognition",
           "name": "Air Force — Aircraft Recognition",
           "number": 26,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-26-1",
+              "name": "Fighters",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-26-2",
+              "name": "Transports",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-26-3",
+              "name": "Helicopters",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-27-air-force-principles-of-flight",
           "name": "Air Force — Principles of Flight",
           "number": 27,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-27-1",
+              "name": "Bernoulli’s theorem and Venturi Effect",
+              "difficulty": null,
+              "subtopics": [
+                "Bernoulli’s theorem",
+                "Venturi Effect"
+              ]
+            },
+            {
+              "id": "t-27-2",
+              "name": "Aerofoil",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-27-3",
+              "name": "Forces on an aircraft",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-28-air-force-airmanship",
           "name": "Air Force — Airmanship",
           "number": 28,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-28-1",
+              "name": "ATC/RT Procedure",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-28-2",
+              "name": "Aviation Medicine",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-29-air-force-navigation",
           "name": "Air Force — Navigation",
           "number": 29,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-29-1",
+              "name": "Requirement of navigation",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-29-2",
+              "name": "Glossary of terms",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-30-air-force-meteorology",
           "name": "Air Force — Meteorology",
           "number": 30,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-30-1",
+              "name": "Importance of met in aviation",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-31-air-force-aero-engines",
           "name": "Air Force — Aero Engines",
           "number": 31,
-          "topics": []
+          "topics": [],
+          "status": "retired"
         },
         {
           "id": "ch-32-air-force-air-frames",
           "name": "Air Force — Air Frames",
           "number": 32,
-          "topics": []
+          "topics": [],
+          "status": "retired"
         },
         {
           "id": "ch-33-air-force-instruments",
           "name": "Air Force — Instruments",
           "number": 33,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-33-1",
+              "name": "Introduction to Radars",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-34-air-force-aero-modeling",
           "name": "Air Force — Aero-modeling",
           "number": 34,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-34-1",
+              "name": "Materials used in different types of models",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-34-2",
+              "name": "Building /Flying of aero-models",
+              "difficulty": null,
+              "subtopics": [
+                "Building of aero-models",
+                "Flying of aero-models"
+              ]
+            }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "topics_complete": true
 }

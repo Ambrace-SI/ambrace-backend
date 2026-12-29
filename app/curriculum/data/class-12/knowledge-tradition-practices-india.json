@@ -14,45 +14,671 @@
           "id": "ch-01-agriculture-a-survey",
           "name": "Agriculture: A Survey",
           "number": 1,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "Agriculture in Prehistory and Protohistory",
+              "difficulty": null,
+              "subtopics": [
+                "Mehrgarh granaries",
+                "Kalibangan field and intercropping"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "Textual Sources",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-3",
+              "name": "Types of Lands",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-4",
+              "name": "Rain-Fed and Irrigated Crops",
+              "difficulty": null,
+              "subtopics": [
+                "Grand Anicut (Kallanai)"
+              ]
+            },
+            {
+              "id": "t-1-5",
+              "name": "Implements",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-6",
+              "name": "Seed and Sowing",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-7",
+              "name": "Manures",
+              "difficulty": null,
+              "subtopics": [
+                "Panchagavya"
+              ]
+            },
+            {
+              "id": "t-1-8",
+              "name": "Pests and Their Management",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-9",
+              "name": "Cattle Management",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-10",
+              "name": "Horticulture and Arboriculture",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-11",
+              "name": "Fishing",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-12",
+              "name": "Agriculture and Society",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-13",
+              "name": "Agricultural Heritage: Excerpts from Primary Texts",
+              "difficulty": null,
+              "subtopics": [
+                "Rigveda",
+                "Kṛṣiparāśara (c. 400 BCE)",
+                "Kauṭilya (3rd or 4th century BCE)",
+                "Kaśyapiyakṛṣisukti (800 CE)",
+                "Vṛkṣāyurveda (c. 1000 CE)",
+                "Kṛṣigītā (c. 1500 AD)"
+              ]
+            },
+            {
+              "id": "t-1-c1",
+              "name": "Current trends and issues in agriculture",
+              "difficulty": null,
+              "subtopics": [
+                "Role of technology and innovation in agriculture",
+                "Sustainable practices and impact on natural resources"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-02-architecture-a-survey",
           "name": "Architecture: A Survey",
           "number": 2,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-2-0",
+              "name": "Introduction: Vāstu-vidyā, the science of architecture",
+              "difficulty": null,
+              "subtopics": [
+                "Mayamata and Mānasāra"
+              ]
+            },
+            {
+              "id": "t-2-1",
+              "name": "Temple Architecture",
+              "difficulty": null,
+              "subtopics": [
+                "Nāgara, Drāviḍa and Vesara styles",
+                "Vāstupuruṣa-maṇḍala"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "Rock-Cut Structures",
+              "difficulty": null,
+              "subtopics": [
+                "Lomas Ṛṣī cave",
+                "Ajanta and Ellora caves"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "Monolithic Temples",
+              "difficulty": null,
+              "subtopics": [
+                "Five Rathas of Mamallapuram",
+                "Kailāśa temple at Ellora"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Constructed Temples",
+              "difficulty": null,
+              "subtopics": [
+                "The great stūpa at Sanchi",
+                "Main parts of a Hindu temple",
+                "Orissan temples",
+                "Cōḻa temples",
+                "Hoysāla temples",
+                "Vijayanagara temples"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "Public and Private Architecture",
+              "difficulty": null,
+              "subtopics": [
+                "Harappan cities",
+                "Dholavira"
+              ]
+            },
+            {
+              "id": "t-2-6",
+              "name": "Excerpts from Primary Texts",
+              "difficulty": null,
+              "subtopics": [
+                "Viṣṇudharmottarapurāṇa",
+                "Kautilya's Arthaśāstra",
+                "Mayamata",
+                "Mānasāra"
+              ]
+            },
+            {
+              "id": "t-2-7",
+              "name": "Fort and Palace Architecture",
+              "difficulty": null,
+              "subtopics": [
+                "Six types of forts",
+                "Rajput forts and palaces"
+              ]
+            },
+            {
+              "id": "t-2-8",
+              "name": "Mosques",
+              "difficulty": null,
+              "subtopics": [
+                "Elements of a mosque: minbār, mīnār, mehrāb, domes and prayer hall"
+              ]
+            },
+            {
+              "id": "t-2-9",
+              "name": "Mausoleums",
+              "difficulty": null,
+              "subtopics": [
+                "Taj Mahal",
+                "Gol Gumbaz"
+              ]
+            },
+            {
+              "id": "t-2-10",
+              "name": "Colonial Architecture",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-03-dance-a-survey",
           "name": "Dance: A Survey",
           "number": 3,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "Classical Period",
+              "difficulty": null,
+              "subtopics": [
+                "Bharata Muni's Nāṭyaśāstra",
+                "Abhinaya Darpaṇa",
+                "Tāṇḍava and lāsya",
+                "Nāṭya, nṛtya and nṛtta",
+                "Abhinaya: āṅgika, vācika, āhārya and sāttvika"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "Middle Period",
+              "difficulty": null,
+              "subtopics": [
+                "Śuddha and deśī"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Modern Period",
+              "difficulty": null,
+              "subtopics": [
+                "Uday Shankar and modern Indian dance"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "Classical Dance Forms",
+              "difficulty": null,
+              "subtopics": [
+                "Bharatanāṭyam",
+                "Kathakali",
+                "Kathak",
+                "Kucipudī",
+                "Maṇipurī",
+                "Oḍissī",
+                "Sattriya"
+              ]
+            },
+            {
+              "id": "t-3-5",
+              "name": "Primary Texts on Dance in India: A Selection",
+              "difficulty": null,
+              "subtopics": [
+                "Nāṭyaśāstra"
+              ]
+            },
+            {
+              "id": "t-3-6",
+              "name": "Folk Dance Forms",
+              "difficulty": null,
+              "subtopics": [
+                "Chāū",
+                "Bihū",
+                "Rauf",
+                "Padayānī",
+                "Dollu Kunitha",
+                "Dāndiyā",
+                "Ghūmar",
+                "Kālbeliā",
+                "Chauṅflā",
+                "Bhaṅgrā",
+                "Giddhā",
+                "Garbā",
+                "Lāvaṇī",
+                "Bamboo Dance"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-04-education-systems-and-practices-a-survey",
           "name": "Education Systems and Practices: A Survey",
           "number": 4,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-4-1",
+              "name": "Goals of Indian Education",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-2",
+              "name": "Teaching and Learning",
+              "difficulty": null,
+              "subtopics": [
+                "Apaurūṣeya and paurūṣeya disciplines",
+                "Three distinct stages of learning"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "The Teacher and the Student",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-4",
+              "name": "Centres of Education",
+              "difficulty": null,
+              "subtopics": [
+                "Temples as First Schools",
+                "Gurukulas",
+                "Vihāras and Universities"
+              ]
+            },
+            {
+              "id": "t-4-5",
+              "name": "Community-Supported Education",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-6",
+              "name": "The Continuing System",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-7",
+              "name": "Primary Texts on Education in India: A Selection",
+              "difficulty": null,
+              "subtopics": [
+                "Two Types of Knowledge and the Right Pupil",
+                "Mere Intellectual Knowledge Is Not Enough",
+                "The Link between Teacher and Pupil",
+                "Teachers Invite Students to Come to Them",
+                "Controlling the Mind and the Senses: the Goal of Indian Education",
+                "Teacher's Directives to Students on their Completion of Study",
+                "What Is a Useful Life?",
+                "Hsüan-tsang's (Xuanzang) Impressions of Indian Education",
+                "Hsüan-tsang's (Xuan Zang) Description of Nālandā University"
+              ]
+            },
+            {
+              "id": "t-4-8",
+              "name": "Narratives of Indian Education in the 17th, 18th and 19th Centuries",
+              "difficulty": null,
+              "subtopics": [
+                "An Italian Explorer's Record of Indian Education in the 17th Century",
+                "A Description of Indian Education in the 18th Century",
+                "The Teacher's Subsistence",
+                "Respect for the Teacher",
+                "Physical Education and Sports",
+                "Description of the University at Navadveep (Nuddeah) in Bengal in 1791",
+                "Love of Learning and Support for Education among Indians",
+                "A Widespread Pre-Colonial Network of Indigenous Schools"
+              ]
+            },
+            {
+              "id": "t-4-c1",
+              "name": "Impact of British rule on Indian education",
+              "difficulty": null,
+              "subtopics": [
+                "Educational reforms of the British"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-05-ethics-individual-and-social",
           "name": "Ethics: Individual and Social",
           "number": 5,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-5-0",
+              "name": "Introduction: Individual and social ethics",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-1",
+              "name": "The Cosmic Order",
+              "difficulty": null,
+              "subtopics": [
+                "Ṛta and dharma",
+                "The four āśramas",
+                "The four ends of life (puruṣārthas)",
+                "Ethics in the Bhagavad-Gītā and the Mahābhārata",
+                "Texts that directly deal with ethical issues"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Buddhist Ethics",
+              "difficulty": null,
+              "subtopics": [
+                "Pañcaśīla",
+                "Four Noble Truths"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "Jain Ethics",
+              "difficulty": null,
+              "subtopics": [
+                "Three gems (triratna)",
+                "Ahiṁsā"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "Sikh Ethics",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-5",
+              "name": "The Bhakti Movement",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-6",
+              "name": "Primary Texts on Ethics: Individual and Social",
+              "difficulty": null,
+              "subtopics": [
+                "From Jain Granthas",
+                "From Buddhist Granthas",
+                "From Aśoka's Edicts",
+                "From the Kural"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-06-martial-arts-tradition-a-survey",
           "name": "Martial Arts Tradition: A Survey",
           "number": 6,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-6-0",
+              "name": "Introduction: Martial arts in India",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-1",
+              "name": "Texts",
+              "difficulty": null,
+              "subtopics": [
+                "Dhanurveda",
+                "Mallapurāṇa",
+                "Mānasollāsa"
+              ]
+            },
+            {
+              "id": "t-6-2",
+              "name": "Practice of Martial Arts",
+              "difficulty": null,
+              "subtopics": [
+                "Mallaśālā, the wrestling arena",
+                "Mallakhamba",
+                "Warrior clans and their techniques",
+                "Kuśti"
+              ]
+            },
+            {
+              "id": "t-6-3",
+              "name": "Stick Combat",
+              "difficulty": null,
+              "subtopics": [
+                "Lāthi khela",
+                "Silambam",
+                "Kuruṇṭāḍi",
+                "Valari vīcu",
+                "Gatkā"
+              ]
+            },
+            {
+              "id": "t-6-4",
+              "name": "Kaḷarippayaṯṯu",
+              "difficulty": null,
+              "subtopics": [
+                "Northern, southern and central styles",
+                "Five stages of practice",
+                "Marma and Ayurvedic treatment"
+              ]
+            },
+            {
+              "id": "t-6-5",
+              "name": "Martial Arts Traditions: A Selection from Primary Texts",
+              "difficulty": null,
+              "subtopics": [
+                "Wrestling in the Mahābhārata",
+                "Mallapurāṇa",
+                "Marmaśāstram"
+              ]
+            },
+            {
+              "id": "t-6-c1",
+              "name": "Modern relevance of martial arts",
+              "difficulty": null,
+              "subtopics": [
+                "Self-defence",
+                "Physical fitness",
+                "Stress management"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-07-language-and-grammar",
           "name": "Language and Grammar",
           "number": 7,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-7-0",
+              "name": "Introduction: Language and grammar in the Indian knowledge tradition",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-1",
+              "name": "Languages of India",
+              "difficulty": null,
+              "subtopics": [
+                "Indo-Aryan and Dravidian language families",
+                "Scripts used in Indian languages"
+              ]
+            },
+            {
+              "id": "t-7-2",
+              "name": "Study of Language in India",
+              "difficulty": null,
+              "subtopics": [
+                "The six vedāṅgas",
+                "Three features of language"
+              ]
+            },
+            {
+              "id": "t-7-3",
+              "name": "Disciplines of Language Studies in India",
+              "difficulty": null,
+              "subtopics": [
+                "Śikṣā (Phonetics)",
+                "Places of articulation",
+                "Efforts of articulation",
+                "Articulation of consonants",
+                "Classification of Speech-Sounds",
+                "Nirukta (Etymology)",
+                "Vyākaraṇa (Grammar)",
+                "Theory of Grammar",
+                "Chanda (Prosody)"
+              ]
+            },
+            {
+              "id": "t-7-4",
+              "name": "Primary Texts on Language: A Selection",
+              "difficulty": null,
+              "subtopics": [
+                "Reflections on Language from Vedic Sources",
+                "Phonetics: Pāṇinīya Śikṣā",
+                "Nirukta (Etymology)",
+                "Patañjali's Mahābhāṣya",
+                "Grammar, Language and Knowledge: Bhartṛhari's Vākyapadīya"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-08-other-technologies-a-survey",
+          "name": "Other Technologies: A Survey",
+          "number": 8,
+          "topics": [
+            {
+              "id": "t-8-1",
+              "name": "Harappan Technologies",
+              "difficulty": null,
+              "subtopics": [
+                "Harappan pottery",
+                "Fired bricks",
+                "Beads and jewellery"
+              ]
+            },
+            {
+              "id": "t-8-2",
+              "name": "Later Pottery",
+              "difficulty": null,
+              "subtopics": [
+                "Painted Grey Ware",
+                "Northern Black-Polished Ware"
+              ]
+            },
+            {
+              "id": "t-8-3",
+              "name": "Glass",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-4",
+              "name": "Water Management",
+              "difficulty": null,
+              "subtopics": [
+                "Dholavira",
+                "Kallaṇai or Grand Anicut"
+              ]
+            },
+            {
+              "id": "t-8-5",
+              "name": "Textile Technology",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-6",
+              "name": "Writing Technology",
+              "difficulty": null,
+              "subtopics": [
+                "Birch bark and palm leaves"
+              ]
+            },
+            {
+              "id": "t-8-7",
+              "name": "Pyrotechnics",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-8",
+              "name": "Cosmetics and Perfumes",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-9",
+              "name": "Other Technologies: A Selection from Primary Texts",
+              "difficulty": null,
+              "subtopics": [
+                "Gemmology",
+                "Water Management",
+                "Textiles and Garments",
+                "Perfumes and Cosmetics"
+              ]
+            },
+            {
+              "id": "t-8-c1",
+              "name": "Relationship between technology, economic systems, and cultural values",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "topics_complete": true
 }

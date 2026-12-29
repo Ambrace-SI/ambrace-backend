@@ -15,7 +15,53 @@
           "id": "ch-01-exception-handling-in-python",
           "name": "Exception Handling in Python",
           "number": 1,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-2",
+              "name": "Syntax Errors",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-3",
+              "name": "Exceptions",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-4",
+              "name": "Built-in Exceptions",
+              "difficulty": null,
+              "subtopics": [
+                "Common built-in exceptions",
+                "User-defined exceptions"
+              ]
+            },
+            {
+              "id": "t-1-6",
+              "name": "Handling Exceptions",
+              "difficulty": null,
+              "subtopics": [
+                "Need for Exception Handling",
+                "Process of Handling Exception",
+                "Catching Exceptions"
+              ]
+            },
+            {
+              "id": "t-1-7",
+              "name": "Finally Clause",
+              "difficulty": null,
+              "subtopics": [
+                "Recovering and continuing with finally clause"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-02-file-handling-in-python",
@@ -23,19 +69,126 @@
           "number": 2,
           "topics": [
             {
+              "id": "t-2-1",
+              "name": "Introduction to Files",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-2",
+              "name": "Types of Files",
+              "difficulty": null,
+              "subtopics": [
+                "Text file",
+                "Binary Files"
+              ]
+            },
+            {
+              "id": "t-2-c1",
+              "name": "Relative and absolute paths",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-3",
+              "name": "Opening and Closing a Text File",
+              "difficulty": null,
+              "subtopics": [
+                "Opening a file",
+                "File Open Modes",
+                "Closing a file",
+                "Opening a file using with clause"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Writing to a Text File",
+              "difficulty": null,
+              "subtopics": [
+                "The write() method",
+                "The writelines() method"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "Reading from a Text File",
+              "difficulty": null,
+              "subtopics": [
+                "The read() method",
+                "The readline([n]) method",
+                "The readlines() method"
+              ]
+            },
+            {
+              "id": "t-2-6",
+              "name": "Setting Offsets in a File",
+              "difficulty": null,
+              "subtopics": [
+                "The tell() method",
+                "The seek() method"
+              ]
+            },
+            {
+              "id": "t-2-7",
+              "name": "Creating and Traversing a Text File",
+              "difficulty": null,
+              "subtopics": [
+                "Creating a file and writing data",
+                "Traversing a file and displaying data"
+              ]
+            },
+            {
+              "id": "t-2-8",
+              "name": "The Pickle Module",
+              "difficulty": null,
+              "subtopics": [
+                "The dump() method",
+                "The load() method",
+                "File handling using pickle module"
+              ]
+            },
+            {
+              "id": "t-2-c2",
+              "name": "Basic operations on a binary file",
+              "difficulty": null,
+              "subtopics": [
+                "Open using file open modes (rb, rb+, wb, wb+, ab, ab+)",
+                "Close a binary file",
+                "Read",
+                "Write/create",
+                "Search",
+                "Append",
+                "Update"
+              ]
+            },
+            {
+              "id": "t-2-c3",
+              "name": "CSV file",
+              "difficulty": null,
+              "subtopics": [
+                "Import csv module",
+                "Open / close csv file",
+                "Write into a csv file using writer(), writerow(), writerows()",
+                "Read from a csv file using reader()"
+              ]
+            },
+            {
               "id": "text-files",
               "name": "Text files",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "binary-files",
               "name": "Binary files",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "csv-files",
               "name": "CSV files",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -43,31 +196,67 @@
           "id": "ch-03-stack",
           "name": "Stack",
           "number": 3,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-2",
+              "name": "Stack",
+              "difficulty": null,
+              "subtopics": [
+                "Last-In-First-out (LIFO) principle",
+                "Applications of Stack"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Operations on Stack",
+              "difficulty": null,
+              "subtopics": [
+                "PUSH and POP Operations"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "Implementation of Stack in Python",
+              "difficulty": null,
+              "subtopics": [
+                "Implementation using list"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-04-queue",
           "name": "Queue",
           "number": 4,
-          "topics": []
+          "topics": [],
+          "status": "retired"
         },
         {
           "id": "ch-05-sorting",
           "name": "Sorting",
           "number": 5,
-          "topics": []
+          "topics": [],
+          "status": "retired"
         },
         {
           "id": "ch-06-searching",
           "name": "Searching",
           "number": 6,
-          "topics": []
+          "topics": [],
+          "status": "retired"
         },
         {
           "id": "ch-07-understanding-data",
           "name": "Understanding Data",
           "number": 7,
-          "topics": []
+          "topics": [],
+          "status": "retired"
         },
         {
           "id": "ch-08-database-concepts",
@@ -75,19 +264,84 @@
           "number": 8,
           "topics": [
             {
+              "id": "t-8-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-2",
+              "name": "File System",
+              "difficulty": null,
+              "subtopics": [
+                "Limitations of a File System",
+                "Difficulty in Access",
+                "Data Redundancy",
+                "Data Inconsistency",
+                "Data Isolation",
+                "Data Dependence",
+                "Controlled Data Sharing"
+              ]
+            },
+            {
+              "id": "t-8-3",
+              "name": "Database Management System",
+              "difficulty": null,
+              "subtopics": [
+                "File System to DBMS",
+                "Key Concepts in DBMS",
+                "Database Schema",
+                "Data Constraint",
+                "Meta-data or Data Dictionary",
+                "Database Instance",
+                "Query",
+                "Data Manipulation",
+                "Database Engine"
+              ]
+            },
+            {
+              "id": "t-8-4",
+              "name": "Relational Data Model",
+              "difficulty": null,
+              "subtopics": [
+                "Relation",
+                "Attribute",
+                "Tuple",
+                "Domain",
+                "Degree",
+                "Cardinality",
+                "Three Important Properties of a Relation"
+              ]
+            },
+            {
+              "id": "t-8-5",
+              "name": "Keys in a Relational Database",
+              "difficulty": null,
+              "subtopics": [
+                "Candidate Key",
+                "Primary Key",
+                "Alternate key",
+                "Composite Primary Key",
+                "Foreign Key"
+              ]
+            },
+            {
               "id": "tables-and-keys",
               "name": "Tables and keys",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "relational-databases",
               "name": "Relational databases",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "database-management",
               "name": "Database management",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -97,19 +351,135 @@
           "number": 9,
           "topics": [
             {
+              "id": "t-9-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9-2",
+              "name": "Structured Query Language (SQL)",
+              "difficulty": null,
+              "subtopics": [
+                "Installing MySQL"
+              ]
+            },
+            {
+              "id": "t-9-3",
+              "name": "Data Types and Constraints in MySQL",
+              "difficulty": null,
+              "subtopics": [
+                "Data type of Attribute",
+                "Constraints"
+              ]
+            },
+            {
+              "id": "t-9-4",
+              "name": "SQL for Data Definition",
+              "difficulty": null,
+              "subtopics": [
+                "CREATE Database",
+                "Show databases",
+                "Use database",
+                "Show tables",
+                "CREATE Table",
+                "Describe Table",
+                "ALTER Table",
+                "Add primary key to a relation",
+                "Add an attribute to an existing table",
+                "Modify datatype of an attribute",
+                "Remove an attribute",
+                "Remove primary key from the table",
+                "DROP Statement"
+              ]
+            },
+            {
+              "id": "t-9-5",
+              "name": "SQL for Data Manipulation",
+              "difficulty": null,
+              "subtopics": [
+                "INSERTION of Records"
+              ]
+            },
+            {
+              "id": "t-9-6",
+              "name": "SQL for Data Query",
+              "difficulty": null,
+              "subtopics": [
+                "SELECT Statement",
+                "QUERYING using Database OFFICE",
+                "Retrieve selected columns",
+                "Renaming of columns",
+                "Distinct Clause",
+                "WHERE Clause",
+                "BETWEEN operator",
+                "Membership operator IN",
+                "ORDER BY Clause",
+                "Handling NULL Values",
+                "Substring pattern matching"
+              ]
+            },
+            {
+              "id": "t-9-7",
+              "name": "Data Updation and Deletion",
+              "difficulty": null,
+              "subtopics": [
+                "Data Updation",
+                "Data Deletion"
+              ]
+            },
+            {
+              "id": "t-9-8",
+              "name": "Functions in SQL",
+              "difficulty": null,
+              "subtopics": [
+                "Aggregate Functions"
+              ]
+            },
+            {
+              "id": "t-9-9",
+              "name": "GROUP BY Clause in SQL",
+              "difficulty": null,
+              "subtopics": [
+                "HAVING Clause"
+              ]
+            },
+            {
+              "id": "t-9-10",
+              "name": "Operations on Relations",
+              "difficulty": null,
+              "subtopics": [
+                "Cartesian Product (X)"
+              ]
+            },
+            {
+              "id": "t-9-11",
+              "name": "Using Two Relations in a Query",
+              "difficulty": null,
+              "subtopics": [
+                "Cartesian product on two tables",
+                "JOIN on two tables",
+                "Equi-join",
+                "Natural join"
+              ]
+            },
+            {
               "id": "select-queries",
               "name": "SELECT queries",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "filtering-and-sorting",
               "name": "Filtering and sorting",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "joins",
               "name": "Joins",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -119,19 +489,114 @@
           "number": 10,
           "topics": [
             {
+              "id": "t-10-1",
+              "name": "Introduction to Computer Networks",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-10-2",
+              "name": "Evolution of Networking",
+              "difficulty": null,
+              "subtopics": [
+                "ARPANET",
+                "NSFNET",
+                "INTERNET"
+              ]
+            },
+            {
+              "id": "t-10-3",
+              "name": "Types of Networks",
+              "difficulty": null,
+              "subtopics": [
+                "Personal Area Network (PAN)",
+                "Local Area Network (LAN)",
+                "Metropolitan Area Network (MAN)",
+                "Wide Area Network (WAN)"
+              ]
+            },
+            {
+              "id": "t-10-4",
+              "name": "Network Devices",
+              "difficulty": null,
+              "subtopics": [
+                "Modem",
+                "Ethernet Card",
+                "RJ45",
+                "Repeater",
+                "Hub",
+                "Switch",
+                "Router",
+                "Gateway",
+                "WIFI card"
+              ]
+            },
+            {
+              "id": "t-10-5",
+              "name": "Networking Topologies",
+              "difficulty": null,
+              "subtopics": [
+                "Bus Topology",
+                "Star Topology",
+                "Tree or Hybrid Topology"
+              ]
+            },
+            {
+              "id": "t-10-6",
+              "name": "Identifying Nodes in a Networked Communication",
+              "difficulty": null,
+              "subtopics": [
+                "IP Address"
+              ]
+            },
+            {
+              "id": "t-10-7",
+              "name": "Internet, Web and the Internet of Things",
+              "difficulty": null,
+              "subtopics": [
+                "The World Wide Web (WWW)",
+                "HTML – HyperText Markup Language",
+                "Uniform Resource Locator (URL)"
+              ]
+            },
+            {
+              "id": "t-10-8",
+              "name": "Domain Name System",
+              "difficulty": null,
+              "subtopics": [
+                "Domain names",
+                "DNS Server"
+              ]
+            },
+            {
+              "id": "t-10-c1",
+              "name": "Introduction to web services",
+              "difficulty": null,
+              "subtopics": [
+                "Extensible Markup Language (XML)",
+                "Website",
+                "Web browser",
+                "Web servers",
+                "Web hosting"
+              ]
+            },
+            {
               "id": "network-types",
               "name": "Network types",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "network-devices",
               "name": "Network devices",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "protocols",
               "name": "Protocols",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -139,21 +604,245 @@
           "id": "ch-11-data-communication",
           "name": "Data Communication",
           "number": 11,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-11-1",
+              "name": "Concept of Communication",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-11-2",
+              "name": "Components of Data Communication",
+              "difficulty": null,
+              "subtopics": [
+                "Sender",
+                "Receiver",
+                "Message",
+                "Communication media",
+                "Protocols"
+              ]
+            },
+            {
+              "id": "t-11-3",
+              "name": "Measuring Capacity of Communication Media",
+              "difficulty": null,
+              "subtopics": [
+                "Bandwidth",
+                "Data Transfer Rate"
+              ]
+            },
+            {
+              "id": "t-11-5",
+              "name": "Switching Techniques",
+              "difficulty": null,
+              "subtopics": [
+                "Circuit Switching",
+                "Packet Switching"
+              ]
+            },
+            {
+              "id": "t-11-6",
+              "name": "Transmission Media",
+              "difficulty": null,
+              "subtopics": [
+                "Wired Transmission Media",
+                "Twisted Pair Cable",
+                "Coaxial cable",
+                "Optical Fibre",
+                "Wireless Transmission Media",
+                "Radio Waves",
+                "Microwaves",
+                "Infrared Waves"
+              ]
+            },
+            {
+              "id": "t-11-8",
+              "name": "Protocol",
+              "difficulty": null,
+              "subtopics": [
+                "Need for Protocols",
+                "HyperText Transfer Protocol (HTTP)",
+                "File Transfer Protocol (FTP)",
+                "Point to Point Protocol (PPP)",
+                "Simple Mail Transfer Protocol (SMTP)",
+                "Transmission Control Protocol (TCP)/ Internet Protocol (IP)"
+              ]
+            },
+            {
+              "id": "t-11-c1",
+              "name": "Network protocol: POP3, HTTPS, TELNET, VoIP",
+              "difficulty": null,
+              "subtopics": [
+                "POP3",
+                "HTTPS",
+                "TELNET",
+                "VoIP"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-12-security-aspects",
           "name": "Security Aspects",
           "number": 12,
-          "topics": []
+          "topics": [],
+          "status": "retired"
         },
         {
           "id": "ch-13-project-based-learning",
           "name": "Project Based Learning",
           "number": 13,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-13-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-13-2",
+              "name": "Approaches for Solving Projects",
+              "difficulty": null,
+              "subtopics": [
+                "Modular approach, top down approach and bottom up approach",
+                "Identification of a project",
+                "Defining a plan",
+                "Fixing of a time frame and processing",
+                "Providing guidance and monitoring a project",
+                "Outcome of a project"
+              ]
+            },
+            {
+              "id": "t-13-3",
+              "name": "Teamwork",
+              "difficulty": null,
+              "subtopics": [
+                "Components of Teamwork",
+                "Communicate with Others",
+                "Listen to Others",
+                "Share with Others",
+                "Respect for Others",
+                "Help Others",
+                "Participate"
+              ]
+            },
+            {
+              "id": "t-13-4",
+              "name": "Project Descriptions",
+              "difficulty": null,
+              "subtopics": [
+                "Automation of Order Processing in a Restaurant",
+                "Development of a Puzzle",
+                "Development of an Educational Game"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-14-functions",
+          "name": "Functions",
+          "number": 14,
+          "topics": [
+            {
+              "id": "t-14-1",
+              "name": "Types of function",
+              "difficulty": null,
+              "subtopics": [
+                "Built-in functions",
+                "Functions defined in module",
+                "User defined functions"
+              ]
+            },
+            {
+              "id": "t-14-2",
+              "name": "Creating user defined function",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-14-3",
+              "name": "Arguments and parameters",
+              "difficulty": null,
+              "subtopics": [
+                "Default parameters",
+                "Positional parameters"
+              ]
+            },
+            {
+              "id": "t-14-4",
+              "name": "Function returning value(s)",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-14-5",
+              "name": "Flow of execution",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-14-6",
+              "name": "Scope of a variable",
+              "difficulty": null,
+              "subtopics": [
+                "Global scope",
+                "Local scope"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-15-interface-of-python-with-an-sql-database",
+          "name": "Interface of Python with an SQL Database",
+          "number": 15,
+          "topics": [
+            {
+              "id": "t-15-1",
+              "name": "Connecting SQL with Python",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-15-2",
+              "name": "Performing insert, update, delete queries using cursor",
+              "difficulty": null,
+              "subtopics": [
+                "Insert",
+                "Update",
+                "Delete"
+              ]
+            },
+            {
+              "id": "t-15-3",
+              "name": "Display data",
+              "difficulty": null,
+              "subtopics": [
+                "connect()",
+                "cursor()",
+                "execute()",
+                "commit()",
+                "fetchone()",
+                "fetchall()",
+                "rowcount"
+              ]
+            },
+            {
+              "id": "t-15-4",
+              "name": "Creating database connectivity applications",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-15-5",
+              "name": "Use of %s format specifier or format() to perform queries",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "topics_complete": true
 }
