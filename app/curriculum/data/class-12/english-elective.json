@@ -16,111 +16,1220 @@
           "id": "ch-01-i-sell-my-dreams",
           "name": "I Sell my Dreams",
           "number": 1,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Gabriel Garcia Marquez and magical realism",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "The wave at the Havana Riviera and the snake ring",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Meeting Frau Frieda in Vienna",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "'I sell my dreams': her childhood and her trade",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Her power over the Viennese family",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "The warning to leave Vienna",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "Pablo Neruda in Barcelona",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8",
+              "name": "Two dreams: Neruda and Frau Frieda",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9",
+              "name": "The Portuguese ambassador's answer: 'She dreamed'",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-10",
+              "name": "Themes: dreams, reality and survival",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-02-eveline",
           "name": "Eveline",
           "number": 2,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "James Joyce and Dubliners",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Eveline at the window: memories of childhood",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Home and the weight of duty",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Her father's violence and the money quarrels",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Frank and the promise of Buenos Aires",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "The promise to her dying mother",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "At the North Wall: the decision not to go",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8",
+              "name": "Themes: escape, paralysis and family ties",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9",
+              "name": "Narrative technique: flow of thought and memory",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-03-a-wedding-in-brownsville",
           "name": "A Wedding in Brownsville",
           "number": 3,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Isaac Bashevis Singer and Yiddish writing",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Dr Solomon Margolin and Gretl",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "The Senciminers and the invitation to the wedding",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Margolin's success and his sense of failure",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "The taxi ride and the accident",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "The wedding hall: celebration and memories of the dead",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "Meeting Raizel",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8",
+              "name": "The missing wallet and the suspicion of death",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9",
+              "name": "The open ending: illusion and reality",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-10",
+              "name": "Themes: the Holocaust, lost love and survival",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-04-a-lecture-upon-the-shadow",
           "name": "A Lecture Upon the Shadow",
           "number": 4,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "John Donne and metaphysical poetry",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "The setting: a lecture on love's philosophy",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "The morning shadows: disguises of growing love",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Noon: love in full clearness",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "The afternoon shadows: love in decline",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "The closing couplet: love as constant light",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "The extended image of the shadow (conceit)",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-05-poems-by-milton",
           "name": "Poems by Milton",
           "number": 5,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "John Milton: about the poet",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "On Time",
+              "difficulty": null,
+              "subtopics": [
+                "Envious Time and what it devours",
+                "Eternity, joy and the soul's triumph over Time"
+              ]
+            },
+            {
+              "id": "t-3",
+              "name": "On Shakespeare",
+              "difficulty": null,
+              "subtopics": [
+                "No need for a monument of stone",
+                "A live-long monument in readers' wonder and astonishment"
+              ]
+            },
+            {
+              "id": "t-4",
+              "name": "Contrast of the temporal and the eternal",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Poetic devices and classical allusions",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-06-poems-by-blake",
           "name": "Poems by Blake",
           "number": 6,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "William Blake: Songs of Innocence and Songs of Experience",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "The Divine Image",
+              "difficulty": null,
+              "subtopics": [
+                "Mercy, Pity, Peace and Love as virtues of delight",
+                "The human form divine in every man"
+              ]
+            },
+            {
+              "id": "t-3",
+              "name": "The Human Abstract",
+              "difficulty": null,
+              "subtopics": [
+                "Pity and mercy born of poverty and unhappiness",
+                "Cruelty, humility, mystery and deceit",
+                "The tree that grows in the human brain"
+              ]
+            },
+            {
+              "id": "t-4",
+              "name": "The two contrary states of the human soul",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Symbols and personification",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-07-kubla-khan",
           "name": "Kubla Khan",
           "number": 7,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "S. T. Coleridge and the story of the unfinished poem",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "The pleasure-dome in Xanadu and its gardens",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "The deep romantic chasm and the mighty fountain",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "The sacred river Alph and the prophecy of war",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "The dome of pleasure and the caves of ice",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "The damsel with a dulcimer and poetic inspiration",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "The poet in ecstasy",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8",
+              "name": "Contrasting images and the supernatural",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-08-trees",
           "name": "Trees",
           "number": 8,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Emily Dickinson: about the poet and her style",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Trees, tunes and the music of summer",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "The playful sun and the clouds",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Birds, snake and flowers",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Nature's picture greater than Vandyke's delineation",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "Imagery and personification",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "Unconventional capitals and dashes",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-09-the-wild-swans-of-coole",
           "name": "The Wild Swans of Coole",
           "number": 9,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "W. B. Yeats: about the poet",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Autumn, twilight and nine-and-fifty swans",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "The nineteenth autumn: memory and the sore heart",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "The unwearied swans and their passion",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "The fear of finding them gone",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "Contrast between the ageing poet and the swans",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "Symbolism and rhyme scheme",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-10-time-and-time-again",
           "name": "Time and Time Again",
           "number": 10,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "A. K. Ramanujan: about the poet",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "The clocktowers and their differing gongs",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Reasons why the clocks differ",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Hindu, Christian and Muslim: feuds and seasonal alliance",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "The eyeless, silent clocktower after violence",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "Human violence and nature's fury",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "Theme: communal disharmony; symbolism of clocks",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-11-freedom",
           "name": "Freedom",
           "number": 11,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "George Bernard Shaw: about the author",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "What is a perfectly free person?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Governments, votes and the illusion of freedom",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Natural slavery to Nature and unnatural slavery of man to man",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "How the master class is deluded",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "Aristotle's view and the shaping of human nature",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "Distribution of income, landlords and employers",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8",
+              "name": "Trade Unions and the strike",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9",
+              "name": "Freedom as leisure",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-10",
+              "name": "Understanding Freedom and Discipline (J. Krishnamurti)",
+              "difficulty": null,
+              "subtopics": [
+                "Discipline as resistance",
+                "Breaking the enclosure of tradition",
+                "Intelligence and freedom to question",
+                "Fear and the loss of sensitivity"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-12-the-mark-on-the-wall",
           "name": "The Mark on the Wall",
           "number": 12,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Virginia Woolf and the stream of consciousness",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "First sight of the mark on the wall",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Life's haphazardness and lost possessions",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "The image of oneself and the novels of the future",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Generalisations, standard things and the masculine point of view",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "The antiquary, knowledge and learned men",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "Whitaker's Table of Precedency and Nature's game",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8",
+              "name": "Thoughts on wood and the tree",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9",
+              "name": "The mark revealed as a snail",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-13-film-making",
           "name": "Film-making",
           "number": 13,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Ingmar Bergman and The Virgin Spring",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Childhood Foretells Future",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Split Second Impressions",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "The Rhythm of a Film",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Film and Written Literature",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "Significant Persons",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "The Tightrope of Film-making",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8",
+              "name": "Cathedral-building",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9",
+              "name": "Interview with Umberto Eco",
+              "difficulty": null,
+              "subtopics": [
+                "Success of The Name of the Rose",
+                "Eco's view on filming books"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-14-why-the-novel-matters",
           "name": "Why the Novel Matters",
           "number": 14,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "D. H. Lawrence: about the author",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "The body as 'me alive'",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Parson, philosopher and scientist against the novelist",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Man alive: the whole is greater than the part",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "The novel as the one bright book of life",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "The Bible, Homer and Shakespeare as supreme old novels",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "No absolutes: change and integrity",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8",
+              "name": "Characters in the novel must live",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9",
+              "name": "The novel helps us develop an instinct for life",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-15-the-argumentative-indian",
           "name": "The Argumentative Indian",
           "number": 15,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Amartya Sen and the book The Argumentative Indian",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "The Indian love of speech and the epics",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Dialogue and Significance",
+              "difficulty": null,
+              "subtopics": [
+                "The Krishna-Arjuna debate",
+                "Oppenheimer and the nuclear explosion",
+                "Relevance of Arjuna's doubts today"
+              ]
+            },
+            {
+              "id": "t-4",
+              "name": "Gender, Caste and Voice",
+              "difficulty": null,
+              "subtopics": [
+                "Women in politics and in ancient debates: Gargi, Maitreyi, Draupadi",
+                "Challenge to caste and orthodoxy",
+                "Medieval mystical poets"
+              ]
+            },
+            {
+              "id": "t-5",
+              "name": "Democracy as Public Reasoning",
+              "difficulty": null,
+              "subtopics": [
+                "Argument, heterodoxy and secularism",
+                "Roots of democracy in public discussion"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-16-chandalika",
           "name": "Chandalika",
           "number": 16,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Rabindranath Tagore as a dramatist",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "The Buddhist legend behind the play",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Prakriti's new birth: 'Give me water'",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "The mother's warnings about caste and destiny",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "The decision to work the spell",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "Act II: the magic mirror and Ananda's torment",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7",
+              "name": "Undoing the spell and the mother's death",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8",
+              "name": "Characters: Prakriti, the Mother and Ananda",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9",
+              "name": "Themes: untouchability, self-consciousness, possession and love",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-10",
+              "name": "Imagery and symbols",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-17-a-tiger-for-malgudi",
           "name": "A Tiger for Malgudi",
           "number": 17,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Characters",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Events and episodes",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Interpersonal relationships",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Inferences from the text",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Forming and defending a personal point of view",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-18-the-financial-expert",
           "name": "The Financial Expert",
           "number": 18,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Characters",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Events and episodes",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Interpersonal relationships",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Inferences from the text",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Forming and defending a personal point of view",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grammar",
+      "name": "Grammar",
+      "chapters": [
+        {
+          "id": "grammar-01-transformation-of-sentences",
+          "name": "Transformation of Sentences",
+          "number": 19,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "What transformation of sentences means",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Common types of transformation",
+              "difficulty": null,
+              "subtopics": [
+                "Simple, compound and complex sentences",
+                "Active and passive voice",
+                "Direct and indirect speech",
+                "Affirmative and negative sentences",
+                "Degrees of comparison"
+              ]
+            },
+            {
+              "id": "t-3",
+              "name": "Keeping the meaning unchanged",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Question types: Multiple Choice Questions / Objective Type Questions",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "name": "Reading",
+      "chapters": [
+        {
+          "id": "reading-01-literary-discursive-passage",
+          "name": "Unseen Literary or Discursive Passage",
+          "number": 20,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Literary passage",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Discursive passage",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Skills assessed",
+              "difficulty": null,
+              "subtopics": [
+                "Comprehension",
+                "Interpretation",
+                "Inference",
+                "Analysis",
+                "Appreciation",
+                "Vocabulary"
+              ]
+            },
+            {
+              "id": "t-4",
+              "name": "Question types: Multiple Choice Questions / Objective Type Questions",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "reading-02-unseen-poem",
+          "name": "Unseen Poem",
+          "number": 21,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Interpretation",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Inference",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Appreciation",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Question types: Multiple Choice Questions / Objective Type Questions",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "reading-03-case-based-passage",
+          "name": "Unseen Case-Based Factual Passage",
+          "number": 22,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Visual input",
+              "difficulty": null,
+              "subtopics": [
+                "Statistical data",
+                "Chart"
+              ]
+            },
+            {
+              "id": "t-2",
+              "name": "Skills assessed",
+              "difficulty": null,
+              "subtopics": [
+                "Interpretation",
+                "Analysis",
+                "Evaluation"
+              ]
+            },
+            {
+              "id": "t-3",
+              "name": "Question types: Multiple Choice Questions / Objective Type Questions",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "writing",
+      "name": "Writing",
+      "chapters": [
+        {
+          "id": "writing-01-discursive-interpretative-writing",
+          "name": "Discursive and Interpretative Writing",
+          "number": 23,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Discursive writing",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Interpretative writing",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Organisation of ideas",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Appropriate style, tone, format and fluency",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Length: 120-150 words",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "writing-02-essay-argumentative-discursive",
+          "name": "Essay on an Argumentative/Discursive Topic (Article/Report/Speech)",
+          "number": 24,
+          "topics": [
+            {
+              "id": "t-1",
+              "name": "Article",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2",
+              "name": "Report",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3",
+              "name": "Speech",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4",
+              "name": "Contemporary topics and issues",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5",
+              "name": "Forming and defending an argument",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6",
+              "name": "Length: 120-150 words",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "topics_complete": true
 }

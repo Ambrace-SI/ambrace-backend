@@ -17,6 +17,7 @@ from app.evaluation.contracts import (
     Assessment,
     EvaluationInput,
     Exchange,
+    KnownConcept,
     NextStep,
     ReportDraft,
     Transcript,
@@ -32,12 +33,14 @@ from app.evaluation.models import (
     ATTEMPTS,
     MAX_OUTPUT_TOKENS,
     PROVIDERS,
+    REQUEST_TIMEOUT_SECONDS,
     LangChainStructuredModel,
     build_structured_model,
 )
 from app.evaluation.ports import EvaluationFailed
-from app.evaluation.prompts import PROMPT_VERSION, SYSTEM
+from app.evaluation.prompts import _TASK, PROMPT_VERSION, SYSTEM
 from app.evaluation.tool import as_tool
+from app.services.viva_feedback_service import EVALUATION_DEADLINE_SECONDS, RUN_LEASE
 
 TURNS = [
     ("examiner", "Hi Riya! What do plants need to make their food?"),
@@ -247,6 +250,42 @@ def test_a_quote_must_appear_in_the_cited_student_turns():
     assert kept == evidence
 
 
+def test_a_quote_joined_from_two_turns_drops_the_exchange():
+    """Why the prompt asks for one turn: a tidied, joined quote is not a run of
+    the student's words, and losing the exchange loses its concept."""
+    turns = number_turns(
+        make_input(
+            turns=[
+                ("examiner", "How do we find the resistance of two in parallel?"),
+                (
+                    "student",
+                    "In parallel also we add. No, wait. One by R is one by R1 plus.",
+                ),
+                ("examiner", "Go on."),
+                ("student", "One by R1 plus one by R2. So total becomes less."),
+            ]
+        )
+    )
+    exchange = exchanges()[0].model_copy(
+        update={"question_turn": "T1", "answer_turns": ["T2", "T4"]}
+    )
+    joined = exchange.model_copy(
+        update={"student_quote": "One by R is one by R1 plus one by R2"}
+    )
+    one_turn = exchange.model_copy(update={"student_quote": "One by R1 plus one by R2"})
+    with_examiner = one_turn.model_copy(update={"answer_turns": ["T2", "T3", "T4"]})
+
+    assert grounded_exchanges([joined, one_turn, with_examiner], turns) == [one_turn]
+
+
+def test_the_prompt_asks_for_a_quote_from_one_student_turn():
+    rules = " ".join(SYSTEM.split())
+    assert "from one of those student turns" in rules
+    assert "one unbroken run of words" in rules
+    assert "student turns only" in rules
+    assert "from one of the student's own turns" in " ".join(_TASK.split())
+
+
 def test_quote_matching_ignores_case_and_punctuation():
     turns = number_turns(make_input())
     loose = exchanges()[1].model_copy(
@@ -374,6 +413,27 @@ def test_the_session_scope_reaches_the_model():
     assert '"custom_topics": ["Hydroponics"]' in prompt
 
 
+def test_known_concepts_reach_the_model_as_session_data():
+    model = ScriptedModel(ANSWER)
+    known = [KnownConcept(key="c-osmosis", name="Osmosis")]
+    evaluate(model, make_input().model_copy(update={"known_concepts": known}))
+
+    _, _, prompt = model.calls[0]
+    assert '"known_concepts": [{"key": "c-osmosis", "name": "Osmosis"}]' in prompt
+
+
+def test_without_known_concepts_the_prompt_does_not_mention_them():
+    model = ScriptedModel(ANSWER)
+    evaluate(model)
+    assert "known_concepts" not in model.calls[0][2]
+
+
+def test_a_returned_concept_key_survives_grounding():
+    keyed = [REPORT["concepts"][0] | {"concept_key": "c-osmosis"}]
+    report = evaluate(ScriptedModel(answer(concepts=keyed)))
+    assert report.concepts[0].concept_key == "c-osmosis"
+
+
 def test_no_board_or_textbook_is_hardcoded():
     assert "NCERT" not in SYSTEM and "CBSE" not in SYSTEM
 
@@ -486,6 +546,12 @@ def test_a_failed_model_call_is_retried_once():
     assert model._chat.max_retries == ATTEMPTS
 
 
+def test_the_model_timeout_fits_inside_the_evaluation_deadline():
+    assert ATTEMPTS * REQUEST_TIMEOUT_SECONDS <= EVALUATION_DEADLINE_SECONDS
+    # Room is left under the run lease to save the outcome.
+    assert EVALUATION_DEADLINE_SECONDS < RUN_LEASE.total_seconds() - 10
+
+
 def test_claude_is_retried_once_with_native_structured_output():
     """Anthropic's SDK counts retries, so one retry is max_retries=1. A forced
     tool choice cannot be combined with thinking, so the schema goes through
@@ -512,11 +578,11 @@ def test_claude_is_retried_once_with_native_structured_output():
     assert "tool_choice" not in payload
 
 
-def test_the_chosen_model_library_is_loaded_at_start_up():
-    """Lambda's init phase, not a student's report request, pays for the import."""
+def test_the_report_worker_loads_the_chosen_model_library_at_start_up():
+    """Lambda's init phase, not a report, pays for the import."""
     import sys
 
-    import app.main  # noqa: F401
+    import app.report_worker  # noqa: F401
     from app.core.config import settings
 
     name = settings.EVALUATION_MODEL.partition(":")[0]
@@ -563,6 +629,17 @@ def test_langchain_adapter_returns_the_schema_instance():
     assert [m.type for m in chat.messages] == ["system", "human"]
 
 
+def keys(node):
+    """Every key anywhere in a JSON schema."""
+    if isinstance(node, dict):
+        for key, value in node.items():
+            yield key
+            yield from keys(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from keys(value)
+
+
 def test_the_model_is_sent_a_schema_without_size_limits():
     """Gemini rejects nested item and length limits as "too many states"; we validate them."""
     sent = {}
@@ -574,15 +651,6 @@ def test_the_model_is_sent_a_schema_without_size_limits():
     model = LangChainStructuredModel(StubChat(capture), model_id="stub")  # type: ignore[arg-type]
     asyncio.run(model.generate(Assessment, system="s", prompt="p"))
 
-    def keys(node):
-        if isinstance(node, dict):
-            for key, value in node.items():
-                yield key
-                yield from keys(value)
-        elif isinstance(node, list):
-            for value in node:
-                yield from keys(value)
-
     sent_keys = set(keys(sent["schema"]))
     assert not {"maxItems", "minItems", "maxLength", "minLength", "pattern"} & sent_keys
     assert {"question_pattern", "description", "enum"} <= sent_keys
@@ -591,6 +659,35 @@ def test_the_model_is_sent_a_schema_without_size_limits():
     assert {"student_quote", "next_goal", "turn_refs"} <= sent_keys
     # Evidence first, then the report, in the schema the model fills.
     assert list(sent["schema"]["properties"]) == ["evidence", "report"]
+
+
+def test_the_model_is_never_offered_previous_stages():
+    """Earlier stages are written by code, so the model cannot be anchored by them."""
+    sent = {}
+
+    def capture(schema):
+        sent["schema"] = schema
+        return ANSWER
+
+    model = LangChainStructuredModel(StubChat(capture), model_id="stub")  # type: ignore[arg-type]
+    asyncio.run(model.generate(Assessment, system="s", prompt="p"))
+
+    sent_keys = set(keys(sent["schema"]))
+    assert "previous_stages" not in sent_keys
+    assert "concept_key" in sent_keys
+
+
+def test_a_report_written_before_memory_still_reads():
+    stored = REPORT | {
+        "schema_version": 1,
+        "evidence_status": "assessed",
+        "progress": {"starting": 0, "building": 1, "secure": 1, "extending": 0},
+        "generator_id": "google_genai:gemini-3.8-flash:prompt-v6",
+    }
+    report = VivaReport.model_validate(stored)
+
+    assert report.previous_stages is None
+    assert [c.concept_key for c in report.concepts] == [None, None]
 
 
 def test_the_provider_options_reach_with_structured_output():

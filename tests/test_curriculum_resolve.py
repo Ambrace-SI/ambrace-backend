@@ -3,6 +3,7 @@ from pydantic import ValidationError
 
 from app.curriculum import catalog, resolve
 from app.domain.curriculum import CurriculumSelection, SelectedChapter
+from app.domain.learning import ChapterRef
 from app.schemas.viva import CurriculumScopeRequest, VivaStartRequest
 
 
@@ -173,3 +174,37 @@ def test_a_retired_chapter_in_a_stored_selection_still_resolves(monkeypatch):
     )
     assert subject is not None
     assert adopted.chapters[0].name == "Sets"
+
+
+UNKNOWN_CHAPTER = CurriculumSelection.model_validate(
+    OLD_SELECTION | {"chapters": [dict(id="motion", name="Motion", topics=[])]}
+)
+
+
+def test_a_catalog_chapter_is_known_with_the_catalogs_own_names():
+    known = resolve.known_chapter(CurriculumSelection.model_validate(OLD_SELECTION))
+
+    assert known == resolve.KnownChapter(
+        ref=ChapterRef(
+            subject_id="mathematics", class_level=11, chapter_id="ch-01-sets"
+        ),
+        subject_name="Mathematics",
+        chapter_name="Sets",
+    )
+
+
+def test_a_chapter_the_catalog_lacks_is_not_known():
+    assert resolve.known_chapter(UNKNOWN_CHAPTER) is None
+
+
+def test_no_selection_is_not_known():
+    empty = UNKNOWN_CHAPTER.model_copy(update={"chapters": []})
+    for selection in (None, empty):
+        assert resolve.known_chapter(selection) is None
+        assert resolve.stored_chapter(selection) is None
+
+
+def test_the_stored_chapter_needs_no_catalog():
+    assert resolve.stored_chapter(UNKNOWN_CHAPTER) == ChapterRef(
+        subject_id="mathematics", class_level=11, chapter_id="motion"
+    )

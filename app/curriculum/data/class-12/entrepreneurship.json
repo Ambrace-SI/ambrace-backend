@@ -15,39 +15,713 @@
           "id": "ch-01-entrepreneurial-opportunity",
           "name": "Entrepreneurial Opportunity",
           "number": 1,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "What is a business opportunity?",
+              "difficulty": null,
+              "subtopics": [
+                "Elements of a business opportunity"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "Exploring opportunities in the environment",
+              "difficulty": null,
+              "subtopics": [
+                "Perceiving and sensing opportunities"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "Factors involved in sensing opportunities",
+              "difficulty": null,
+              "subtopics": [
+                "Ability to perceive and preserve basic ideas",
+                "Ability to harness different sources of information",
+                "Vision and creativity"
+              ]
+            },
+            {
+              "id": "t-1-4",
+              "name": "Environment scanning",
+              "difficulty": null,
+              "subtopics": [
+                "What is environment scanning?",
+                "Why do we need to scan our environment?",
+                "Importance of environment"
+              ]
+            },
+            {
+              "id": "t-1-5",
+              "name": "Analysis of environment",
+              "difficulty": null,
+              "subtopics": [
+                "SWOT Analysis Framework"
+              ]
+            },
+            {
+              "id": "t-1-6",
+              "name": "Environmental factors",
+              "difficulty": null,
+              "subtopics": [
+                "Micro Environment",
+                "Macro Environment",
+                "The PESTEL Model"
+              ]
+            },
+            {
+              "id": "t-1-7",
+              "name": "Problem identification",
+              "difficulty": null,
+              "subtopics": [
+                "Objectives of problem identification",
+                "Uses of problem identification"
+              ]
+            },
+            {
+              "id": "t-1-8",
+              "name": "Idea generation",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-9",
+              "name": "Idea fields",
+              "difficulty": null,
+              "subtopics": [
+                "Various sources of idea fields",
+                "Natural resources",
+                "Existing products or services",
+                "Market driven or demand driven ideas",
+                "Trading related ideas",
+                "Service sector ideas",
+                "Creative efforts"
+              ]
+            },
+            {
+              "id": "t-1-10",
+              "name": "Transformation of ideas into opportunities",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-11",
+              "name": "Idea and opportunity assessment",
+              "difficulty": null,
+              "subtopics": [
+                "Product identification",
+                "Application and use",
+                "Level of operation",
+                "Cost",
+                "Competition",
+                "Technical complexity",
+                "Annual turnover and profit margin"
+              ]
+            },
+            {
+              "id": "t-1-12",
+              "name": "Market assessment",
+              "difficulty": null,
+              "subtopics": [
+                "Demand",
+                "Supply and nature of competition",
+                "Cost and price of product",
+                "Project innovation and change"
+              ]
+            },
+            {
+              "id": "t-1-13",
+              "name": "Trend spotting",
+              "difficulty": null,
+              "subtopics": [
+                "Ways in which an entrepreneur spots trends",
+                "Read trends",
+                "Talk trends",
+                "Watch trends",
+                "Think trends"
+              ]
+            },
+            {
+              "id": "t-1-14",
+              "name": "Creativity",
+              "difficulty": null,
+              "subtopics": [
+                "The creative process",
+                "Idea germination",
+                "Preparation",
+                "Incubation",
+                "Illumination",
+                "Verification"
+              ]
+            },
+            {
+              "id": "t-1-15",
+              "name": "Innovation",
+              "difficulty": null,
+              "subtopics": [
+                "Elements in the innovation process",
+                "Analytical planning",
+                "Resource organization",
+                "Implementation",
+                "Commercial application"
+              ]
+            },
+            {
+              "id": "t-1-16",
+              "name": "Selecting the right opportunity",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-02-entrepreneurial-planning",
           "name": "Entrepreneurial Planning",
           "number": 2,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-2-2",
+              "name": "Forms of business organisation",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-4",
+              "name": "Sole proprietorship",
+              "difficulty": null,
+              "subtopics": [
+                "Characteristics of sole proprietorship",
+                "Suitability of sole proprietorship form of business"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "Partnership",
+              "difficulty": null,
+              "subtopics": [
+                "Characteristics of partnership",
+                "Suitability of partnership",
+                "Consequences for non-registration of a partnership firm",
+                "Drafting of partnership deed",
+                "Registration procedure"
+              ]
+            },
+            {
+              "id": "t-2-6",
+              "name": "Joint Stock Company",
+              "difficulty": null,
+              "subtopics": [
+                "Characteristics of a Company",
+                "Private company",
+                "Public company",
+                "Why private company is more desirable",
+                "Suitability of a company"
+              ]
+            },
+            {
+              "id": "t-2-10",
+              "name": "Business Plan",
+              "difficulty": null,
+              "subtopics": [
+                "What is the business plan",
+                "Who should write the plan?",
+                "Importance of the business plan",
+                "Formats of a business plan"
+              ]
+            },
+            {
+              "id": "t-2-11",
+              "name": "Introductory profile/general introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Entrepreneur's bio-data",
+                "Industry's profile",
+                "Constitution and organisation",
+                "Product details"
+              ]
+            },
+            {
+              "id": "t-2-12",
+              "name": "Description of venture/business venture",
+              "difficulty": null,
+              "subtopics": [
+                "Site",
+                "Physical infrastructure",
+                "Raw material",
+                "Labour",
+                "Utilities",
+                "Pollution control",
+                "Transport and communication system",
+                "Machinery and equipments",
+                "Production process"
+              ]
+            },
+            {
+              "id": "t-2-13",
+              "name": "Production Plan",
+              "difficulty": null,
+              "subtopics": [
+                "No manufacturing involved",
+                "Partial manufacturing",
+                "Complete manufacturing"
+              ]
+            },
+            {
+              "id": "t-2-14",
+              "name": "Operational plan",
+              "difficulty": null,
+              "subtopics": [
+                "Elements of operational plan",
+                "Routing",
+                "Scheduling",
+                "Dispatching",
+                "Follow-Up",
+                "Inspection",
+                "Shipping"
+              ]
+            },
+            {
+              "id": "t-2-15",
+              "name": "Organizational plan",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-16",
+              "name": "Financial plan",
+              "difficulty": null,
+              "subtopics": [
+                "Components of financial plan",
+                "Proforma investment decisions",
+                "Proforma financing decisions",
+                "Proforma income statement",
+                "Proforma cash flow",
+                "Proforma balance sheet",
+                "Break-even point",
+                "Economic and social variables"
+              ]
+            },
+            {
+              "id": "t-2-17",
+              "name": "Manpower planning",
+              "difficulty": null,
+              "subtopics": [
+                "What kind of people are required?",
+                "How many people are required?",
+                "How to procure personnel?"
+              ]
+            },
+            {
+              "id": "t-2-18",
+              "name": "Marketing plan",
+              "difficulty": null,
+              "subtopics": [
+                "Steps in preparing the marketing plan",
+                "Business situation analysis",
+                "Identify the target market",
+                "Conduct SWOT analysis",
+                "Establish goals",
+                "Define marketing strategy",
+                "Implementation and monitoring of the plan"
+              ]
+            },
+            {
+              "id": "t-2-19",
+              "name": "Assessment of risk",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-03-enterprise-marketing",
           "name": "Enterprise Marketing",
           "number": 3,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-3-2",
+              "name": "Marketing Strategy",
+              "difficulty": null,
+              "subtopics": [
+                "What does the Marketing strategy of a company include?",
+                "Components of marketing mix"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Product",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-4",
+              "name": "Branding",
+              "difficulty": null,
+              "subtopics": [
+                "Branding as a Concept",
+                "Various terms relating to branding",
+                "Brand name",
+                "Brand mark",
+                "Trade mark",
+                "Qualities of a good brand",
+                "Individual brand name",
+                "Family brand name",
+                "Corporate names",
+                "Alpha-numeric names"
+              ]
+            },
+            {
+              "id": "t-3-5",
+              "name": "Logos and tag lines",
+              "difficulty": null,
+              "subtopics": [
+                "Logo",
+                "Tagline"
+              ]
+            },
+            {
+              "id": "t-3-6",
+              "name": "Packaging",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-7",
+              "name": "Labelling",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-9",
+              "name": "Price",
+              "difficulty": null,
+              "subtopics": [
+                "Cost-plus pricing",
+                "Penetration pricing",
+                "Creaming or skimming",
+                "Variable price method"
+              ]
+            },
+            {
+              "id": "t-3-10",
+              "name": "Place mix (distribution)",
+              "difficulty": null,
+              "subtopics": [
+                "Producer-customer (Direct channel-zero level)",
+                "Producer-retailer-customer (Indirect-one level)",
+                "Producer-wholesaler-retailer-customer (Two levels)",
+                "Producer-agent-wholesaler-retailer-customer (Three levels)",
+                "Considerations related to product",
+                "Considerations related to market",
+                "Considerations related to manufacturer/company",
+                "Considerations related to government",
+                "Other considerations"
+              ]
+            },
+            {
+              "id": "t-3-11",
+              "name": "Sales strategy",
+              "difficulty": null,
+              "subtopics": [
+                "Significance",
+                "Types",
+                "Direct sales strategy",
+                "Indirect sales",
+                "Components",
+                "Function",
+                "Considerations"
+              ]
+            },
+            {
+              "id": "t-3-12",
+              "name": "Promotion strategy",
+              "difficulty": null,
+              "subtopics": [
+                "Above-the-line",
+                "Below-the-line",
+                "Through-the-line",
+                "Difference between above the line (ATL) and below the line (BTL)"
+              ]
+            },
+            {
+              "id": "t-3-13",
+              "name": "Advertising",
+              "difficulty": null,
+              "subtopics": [
+                "Objectives",
+                "The rules",
+                "Developing effective advertising (AIDA)",
+                "Commonly used media"
+              ]
+            },
+            {
+              "id": "t-3-14",
+              "name": "Personal selling",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-15",
+              "name": "Sales promotion",
+              "difficulty": null,
+              "subtopics": [
+                "The major sales promotion activities",
+                "Consumer promotions",
+                "Business promotions",
+                "Trade promotions",
+                "Sales force promotions"
+              ]
+            },
+            {
+              "id": "t-3-16",
+              "name": "Public relations",
+              "difficulty": null,
+              "subtopics": [
+                "The main public relations tools"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-04-enterprise-growth-strategies",
           "name": "Enterprise Growth Strategies",
           "number": 4,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-4-1",
+              "name": "Growth and development of an enterprise",
+              "difficulty": null,
+              "subtopics": [
+                "Internal expansion",
+                "External expansion or business combination"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "Franchising",
+              "difficulty": null,
+              "subtopics": [
+                "The main ingredients of a franchise agreement"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "Types of franchising",
+              "difficulty": null,
+              "subtopics": [
+                "Product franchise business opportunity",
+                "Manufacturing franchise opportunity",
+                "Business franchise opportunity ventures",
+                "Business format franchise opportunity",
+                "How Franchising help start-ups"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Advantages of franchising",
+              "difficulty": null,
+              "subtopics": [
+                "Advantages to the franchisee",
+                "Advantages of franchising to the franchisor"
+              ]
+            },
+            {
+              "id": "t-4-5",
+              "name": "Disadvantages of franchising to the franchisee",
+              "difficulty": null,
+              "subtopics": [
+                "Right and the only way of doing things",
+                "Continuing cost implication",
+                "Risk of franchisor getting bought",
+                "Inability to provide services"
+              ]
+            },
+            {
+              "id": "t-4-6",
+              "name": "Disadvantage to the franchisor",
+              "difficulty": null,
+              "subtopics": [
+                "Difficulty in identifying quality franchisees"
+              ]
+            },
+            {
+              "id": "t-4-7",
+              "name": "Growth through mergers and acquisitions (M&A)",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-8",
+              "name": "Mergers",
+              "difficulty": null,
+              "subtopics": [
+                "Types of mergers",
+                "Conglomerate",
+                "Horizontal merger",
+                "Market extension mergers",
+                "Product extension mergers",
+                "Vertical merger"
+              ]
+            },
+            {
+              "id": "t-4-9",
+              "name": "Acquisitions",
+              "difficulty": null,
+              "subtopics": [
+                "Friendly acquisition",
+                "Reverse acquisition",
+                "Back flip acquisition",
+                "Hostile acquisition"
+              ]
+            },
+            {
+              "id": "t-4-10",
+              "name": "Reasons for mergers and acquisitions",
+              "difficulty": null,
+              "subtopics": [
+                "Synergy",
+                "Acquiring new technology",
+                "Improved profitability",
+                "Acquiring a competency",
+                "Entry into new markets",
+                "Access to funds",
+                "Tax benefits"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-05-business-arithmetic",
           "name": "Business Arithmetic",
           "number": 5,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-5-1",
+              "name": "Unit of sale, unit price and unit cost (multiple products or services)",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-2",
+              "name": "Break even analysis",
+              "difficulty": null,
+              "subtopics": [
+                "Sales mix break-even point calculation",
+                "Multiple-product break even analysis"
+              ]
+            },
+            {
+              "id": "t-5-5",
+              "name": "Working capital",
+              "difficulty": null,
+              "subtopics": [
+                "Need for capital",
+                "Operating Cycle",
+                "Cash Conversion Cycle",
+                "Gross and net working capital"
+              ]
+            },
+            {
+              "id": "t-5-6",
+              "name": "Inventory control and economic order quantity",
+              "difficulty": null,
+              "subtopics": [
+                "Items that make up the inventory",
+                "Pareto's Principle and ABC analysis for control",
+                "ABC analysis",
+                "Economic order quantity",
+                "Final note on inventory control and EOQ"
+              ]
+            },
+            {
+              "id": "t-5-7",
+              "name": "Return on investment and return on equity",
+              "difficulty": null,
+              "subtopics": [
+                "Measure of profitability",
+                "Return on investment",
+                "Return on equity",
+                "Which one to use? ROI or ROE"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-06-resource-mobilization",
           "name": "Resource Mobilization",
           "number": 6,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-6-1",
+              "name": "Capital markets",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-2",
+              "name": "Primary market (new issues market)",
+              "difficulty": null,
+              "subtopics": [
+                "Initial issues",
+                "Methods of flotation of new issues"
+              ]
+            },
+            {
+              "id": "t-6-3",
+              "name": "Public issue / going public",
+              "difficulty": null,
+              "subtopics": [
+                "Access to capital",
+                "Other advantages",
+                "Drawbacks",
+                "I.P.O.'s (Initial Public Offer)"
+              ]
+            },
+            {
+              "id": "t-6-4",
+              "name": "Rights issue",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-5",
+              "name": "Private placement",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-6",
+              "name": "Offer to employees",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-9",
+              "name": "Angel investors",
+              "difficulty": null,
+              "subtopics": [
+                "Stages of business development funding",
+                "Features of angel investors"
+              ]
+            },
+            {
+              "id": "t-6-10",
+              "name": "Venture capital",
+              "difficulty": null,
+              "subtopics": [
+                "Features of venture capital",
+                "Funding",
+                "When to seek venture capital finance",
+                "Early stage financing",
+                "Last stage financing/bridge/pre-public stage",
+                "Venture capital institutions in India"
+              ]
+            }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "topics_complete": true
 }

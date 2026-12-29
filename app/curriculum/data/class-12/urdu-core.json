@@ -16,55 +16,511 @@
           "id": "ch-01-lesson-f20a74606d63",
           "name": "میگھالیہ",
           "number": 1,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1-a",
+              "name": "مختصر مضمون کی صنف اور سبق کا تعارف",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-b",
+              "name": "میگھالیہ کا محلِ وقوع، قیام اور نام کا مطلب",
+              "difficulty": null,
+              "subtopics": [
+                "بادلوں کا گھر، شیلانگ پیک، برہم پُتر"
+              ]
+            },
+            {
+              "id": "t-1-c",
+              "name": "راجدھانی شیلانگ",
+              "difficulty": null,
+              "subtopics": [
+                "بوٹینیکل پارک اور وارڈ لیک"
+              ]
+            },
+            {
+              "id": "t-1-d",
+              "name": "کھاسی اور گارو قبیلے، عورت کا مقام",
+              "difficulty": null,
+              "subtopics": [
+                "وراثت اور خاندان عورت کے نام سے"
+              ]
+            },
+            {
+              "id": "t-1-e",
+              "name": "شادی بیاہ کے رسم و رواج",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-f",
+              "name": "شکار، نشانہ بازی، خوراک اور کھیتی",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-g",
+              "name": "چیراپونجی، پنچایت اور قابلِ دید مقامات",
+              "difficulty": null,
+              "subtopics": [
+                "آبشار: ایگل سوئیٹ، ایلی فینٹ، موسمائی"
+              ]
+            },
+            {
+              "id": "t-1-h",
+              "name": "زبانیں، تعلیم اور ترقی",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-02-lesson-2be6d1ec0764",
           "name": "دعوت",
           "number": 2,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-2-a",
+              "name": "انشائیہ کی صنف",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-b",
+              "name": "رشید احمد صدیقی: حیات اور تصانیف",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-c",
+              "name": "\"مجھے دعوتوں سے بچاؤ\": دعوت سے بیزاری",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-d",
+              "name": "پہلی دعوت: غازی میاں کے معتقد کا گھر اور کتوں کا ہنگامہ",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-e",
+              "name": "دولت مند میزبان کی پُرتکلف دعوت",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-f",
+              "name": "رئیس کی دعوت اور قورمے پر اصرار",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-g",
+              "name": "اصرار کرنے والے میزبان اور بدتمیز مہمان",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-h",
+              "name": "طنز و مزاح کا اسلوب",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-03-lesson-d7f103fd5209",
           "name": "گاؤں کی لاج",
           "number": 3,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-3-a",
+              "name": "افسانہ کی صنف",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-b",
+              "name": "علی عباس حسینی: حیات اور افسانہ نگاری",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-c",
+              "name": "لکھن پور کے دو زمین دار: امراؤ سنگھ اور دلدار خاں",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-d",
+              "name": "گڑھیا کا جھگڑا اور مقدمہ",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-e",
+              "name": "خان صاحب کی بیٹی کی بارات اور مہر پر تکرار",
+              "difficulty": null,
+              "subtopics": [
+                "پچپن ہزار مہر کا دستور"
+              ]
+            },
+            {
+              "id": "t-3-f",
+              "name": "رائے صاحب کی حمیت: گاؤں بھر کی بیٹی",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-g",
+              "name": "بارات کا گھیراؤ اور سمدھی سے مکالمہ",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-h",
+              "name": "دشمنی کا خاتمہ اور نکاح",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-i",
+              "name": "مرکزی خیال: گاؤں کی عزت اور ہندو مسلم یک جہتی",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-04-lesson-9109af2dfa50",
           "name": "بے مثال گلوکارہ — لتا منگیشکر",
           "number": 4,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-4-a",
+              "name": "کمار گندھرو: حیات اور فن",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-b",
+              "name": "لتا کی آواز سے پہلا تعارف",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-c",
+              "name": "نور جہاں اور لتا کا موازنہ",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-d",
+              "name": "لتا کا اثر: عوام اور نئی نسل کا ذوقِ موسیقی",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-e",
+              "name": "لتا کی گائیکی کی خصوصیات: نغمگی، لطافت، بلند آہنگی",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-f",
+              "name": "کلاسیکی اور فلمی سنگیت",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-g",
+              "name": "فلمی سنگیت میں لوک گیتوں کا استعمال",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-h",
+              "name": "لتا کی مقبولیت اور مقام",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-05-lesson-aedf41b02947",
           "name": "چچا چھکن نے خط لکھا",
           "number": 5,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-5-a",
+              "name": "سید امتیاز علی تاج: حیات اور تصانیف",
+              "difficulty": null,
+              "subtopics": [
+                "انارکلی اور \"چچا چھکن کے کارنامے\""
+              ]
+            },
+            {
+              "id": "t-5-b",
+              "name": "منصرم صاحب کی بیوی کا دعوت نامہ",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-c",
+              "name": "چچا کی ضد اور خط لکھنے کا سامان",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-d",
+              "name": "گھر بھر کی بھاگ دوڑ: چشمہ، نب اور دوات",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-e",
+              "name": "کاغذ ضائع کرنا اور ڈیڑھ گھنٹے میں خط",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-f",
+              "name": "غلط لفافہ اور خط کی مشکل عبارت",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-g",
+              "name": "چچا چھکن اور چچی کا کردار",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-h",
+              "name": "مزاح نگاری اور پرانی تہذیب کی تصویر",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-06-lesson-0bfbe7241299",
           "name": "ذرا فون کر لوں",
           "number": 6,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-6-a",
+              "name": "ابنِ انشا: حیات اور تصانیف",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-b",
+              "name": "گھر میں ٹیلیفون اور محلے والوں کی مقبولیت",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-c",
+              "name": "شیخ نبی بخش تاجرِ چرم کی مزاج پرسی",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-d",
+              "name": "میر باقر علی سندیلوی اور ان کا فون",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-e",
+              "name": "پروفیسر کے بخش کے نسخے",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-f",
+              "name": "رانگ نمبر: حلوہ مرچنٹ اور چھولداریوں کی فرمائش",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-g",
+              "name": "طنز و مزاح: ہمدردی کے پردے میں مفت فون",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-07-lesson-26a1642f5e39",
           "name": "خط",
           "number": 7,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-7-a",
+              "name": "مکتوب نگاری کی صنف",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-b",
+              "name": "مرزا غالب: حیات اور خطوط کے مجموعے",
+              "difficulty": null,
+              "subtopics": [
+                "عودِ ہندی اور اردوئے معلّیٰ"
+              ]
+            },
+            {
+              "id": "t-7-c",
+              "name": "میر مہدی مجروح کے نام خط: پس منظر",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-d",
+              "name": "غالب اور میرن صاحب کا مکالمہ",
+              "difficulty": null,
+              "subtopics": [
+                "میرن صاحب خط لکھنے سے کیوں روکتے ہیں"
+              ]
+            },
+            {
+              "id": "t-7-e",
+              "name": "مجروح کی صحت اور پرہیز کی تاکید",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-f",
+              "name": "مکالماتی اور ڈرامائی اسلوب",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-08-lesson-15f1c5f3184f",
           "name": "پھول والوں کی سیر",
           "number": 8,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-8-a",
+              "name": "مرزا فرحت اللہ بیگ: حیات اور اسلوب",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-b",
+              "name": "دہلی کا بادشاہ اور رعایا کا رشتہ",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-c",
+              "name": "قلعے کی تیاریاں اور شاہی سواری",
+              "difficulty": null,
+              "subtopics": [
+                "نواب زینت محل کی سواری"
+              ]
+            },
+            {
+              "id": "t-8-d",
+              "name": "پرانے قلعے سے ہمایوں کے مقبرے اور درگاہ تک کا سفر",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-e",
+              "name": "مہرولی کا بازار",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-f",
+              "name": "پنکھے کا جلوس، جوگ مایا اور درگاہ",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-g",
+              "name": "شمسی تالاب کی آتش بازی اور واپسی",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-h",
+              "name": "مشترکہ تہذیب اور دلّی کی زبان",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-09-lesson-f96235ac7dcc",
           "name": "آگرہ بازار",
           "number": 9,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-9-a",
+              "name": "ڈراما کی صنف اور اردو ڈرامے کی روایت",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9-b",
+              "name": "حبیب تنویر: حیات اور ڈرامے",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9-c",
+              "name": "ڈرامے کے کردار اور بازار کا منظر",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9-d",
+              "name": "شہر آشوب: آگرے کی بے روزگاری اور مفلسی",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9-e",
+              "name": "مداری، بندر اور تاریخ پر طنز",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9-f",
+              "name": "ککڑی والا: ککڑی پر نظم کی تلاش",
+              "difficulty": null,
+              "subtopics": [
+                "پھیری والوں کا جھگڑا اور دکانوں کی لوٹ",
+                "داروغہ کی پوچھ گچھ"
+              ]
+            },
+            {
+              "id": "t-9-g",
+              "name": "شاعر، ہمجولی اور کتب فروش: میر اور عہد کا زوال",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9-h",
+              "name": "دوسرا ایکٹ: پتنگ والا اور نظیر کا کردار",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9-i",
+              "name": "نظیر اکبرآبادی کی نظمیں: مفلسی، پیسا، بنجارا نامہ اور آدمی نامہ",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-10-lesson-dd7e53b3f08d",
@@ -76,9 +532,53 @@
           "id": "ch-11-lesson-e8df11e3e53a",
           "name": "اپنے گھر کا حال",
           "number": 11,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-11-a",
+              "name": "مثنوی کی صنف اور اجزا",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-11-b",
+              "name": "میر تقی میر: حیات اور کلام",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-11-c",
+              "name": "گھر کی خستہ حالی: دیواریں، لونی، بان اور چھپر",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-11-d",
+              "name": "کھٹملوں کی مصیبت اور بے خوابی",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-11-e",
+              "name": "بارش سے دیوار کا گرنا اور کتوں کا راستہ",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-11-f",
+              "name": "\"گھر ہے کاہے کا نام ہے گھر کا\"",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-11-g",
+              "name": "حقیقت نگاری، مبالغہ اور طنز",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "topics_complete": true
 }

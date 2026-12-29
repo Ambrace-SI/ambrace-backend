@@ -49,6 +49,33 @@ FeedbackService = Annotated[VivaFeedbackService, Depends(get_viva_feedback_servi
 SessionIdPath = Annotated[str, Path(pattern=SESSION_ID_PATTERN, max_length=53)]
 
 
+class _WithholdLimitKey(logging.Filter):
+    """Keep the limit key out of slowapi's "ratelimit ... exceeded" warning.
+
+    slowapi logs the key it counted by. For the feedback route that is a user
+    id, which must never be logged; the limit and the endpoint stay.
+    """
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        if isinstance(record.args, tuple) and len(record.args) == 3:
+            limit, _key, endpoint = record.args
+            record.args = (limit, "key withheld", endpoint)
+        return True
+
+
+limiter.logger.addFilter(_WithholdLimitKey())
+
+
+def _user_or_address(request: Request) -> str:
+    """Count per signed-in user, since a class shares one address.
+
+    The id is the one `get_active_user` verified and left on the request. The
+    token is never parsed here: an unverified claim must not choose the counter.
+    """
+    user_id = getattr(request.state, "user_id", None)
+    return user_id or get_remote_address(request)
+
+
 async def _run[T](operation: Awaitable[T], event: str, failure: str) -> T:
     """Translate domain errors consistently without logging tokens or session text.
 
@@ -135,17 +162,20 @@ async def conclude_viva(
 
 
 @router.post("/{session_id}/feedback", response_model=FeedbackResponse)
-@limiter.limit("10/minute")
+# A report is polled for until it is ready. 90 a minute leaves room for two
+# clients on one account that each ask every 2 seconds.
+@limiter.limit("90/minute", key_func=_user_or_address)
 async def generate_feedback(
     request: Request,
     session_id: SessionIdPath,
     service: FeedbackService,
     current_user: CurrentUser,
 ):
-    """Write the feedback from the saved transcript, or return it if already written.
+    """Return the feedback, or start the worker that writes it from the transcript.
 
-    Safe to repeat: "pending" means another request is writing it, so ask again
-    shortly; a 503 means this attempt failed, and asking again retries.
+    Safe to repeat: "pending" means it is queued or being written, so ask again
+    shortly; a 503 means the last run failed or could not be started, and asking
+    again starts a new one.
     """
     return await _run(
         service.generate(session_id, current_user.user_id),

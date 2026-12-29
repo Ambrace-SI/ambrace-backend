@@ -25,6 +25,17 @@ data "aws_iam_policy_document" "runtime_boundary" {
     ]
   }
 
+  # A viva's report is written by a worker function the API starts (AMBRACE-126).
+  # Only that one function can be invoked, not every function under the prefix.
+  statement {
+    sid     = "StartReportWorker"
+    effect  = "Allow"
+    actions = ["lambda:InvokeFunction"]
+    resources = [
+      "arn:aws:lambda:${local.aws_region}:${local.account_id}:function:${local.name_prefix}-report-worker",
+    ]
+  }
+
   statement {
     sid    = "ApplicationTables"
     effect = "Allow"

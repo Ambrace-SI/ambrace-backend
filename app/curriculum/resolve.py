@@ -5,6 +5,8 @@ built from IDs, so the examiner is told what the syllabus says rather than
 whatever text a request carried.
 """
 
+from typing import NamedTuple
+
 from app.curriculum import catalog
 from app.curriculum.models import Chapter, Subject
 from app.domain.curriculum import (
@@ -13,6 +15,7 @@ from app.domain.curriculum import (
     SelectedChapter,
     SelectedTopic,
 )
+from app.domain.learning import ChapterRef
 from app.schemas.viva import CurriculumScopeRequest
 
 
@@ -86,3 +89,38 @@ def adopt_selection(
         for topic in chosen.topics
     ]
     return _selection(selection.class_level, subject, chapter, topics), subject
+
+
+class KnownChapter(NamedTuple):
+    """A chapter the catalog vouches for, with the catalog's own names."""
+
+    ref: ChapterRef
+    subject_name: str
+    chapter_name: str
+
+
+def known_chapter(selection: CurriculumSelection | None) -> KnownChapter | None:
+    """The selection's chapter, or None when the catalog does not know it."""
+    ref = stored_chapter(selection)
+    if ref is None:
+        return None
+    subject = catalog.ready_subject(ref.class_level, ref.subject_id)
+    chapter = subject.chapter(ref.chapter_id) if subject else None
+    if subject is None or chapter is None:
+        return None
+    return KnownChapter(ref, subject.name, chapter.name)
+
+
+def stored_chapter(selection: CurriculumSelection | None) -> ChapterRef | None:
+    """The selection's chapter exactly as stored, with no catalog check.
+
+    For forgetting only: a chapter that has since left the catalog must still
+    be erasable.
+    """
+    if selection is None or not selection.chapters:
+        return None
+    return ChapterRef(
+        subject_id=selection.subject_id,
+        class_level=selection.class_level,
+        chapter_id=selection.chapters[0].id,
+    )

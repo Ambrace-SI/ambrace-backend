@@ -16,171 +16,1949 @@
           "id": "ch-01-lesson-66a600b39eae",
           "name": "देवसेना का गीत",
           "number": 1,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1-a",
+              "name": "कवि परिचय: जयशंकर प्रसाद",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-b",
+              "name": "प्रसंग: स्कंदगुप्त नाटक और देवसेना का जीवन",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-c",
+              "name": "भ्रमवश संचित जीवन और मधुकरियों की भीख",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-d",
+              "name": "श्रमित स्वप्न और विहाग की तान",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-e",
+              "name": "बावली आशा और खोई हुई कमाई",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-f",
+              "name": "दुर्बल पद-बल और प्रलय से होड़",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-g",
+              "name": "देवसेना की वेदना और निराशा के कारण",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-h",
+              "name": "काव्य-सौंदर्य: मानवीकरण और गीत का शिल्प",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-02-lesson-59d9a596bcd5",
           "name": "कार्नेलिया का गीत",
           "number": 2,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-2-a",
+              "name": "कवि परिचय: जयशंकर प्रसाद",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-b",
+              "name": "प्रसंग: चंद्रगुप्त नाटक और सिल्यूकस की बेटी कार्नेलिया",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-c",
+              "name": "अरुण यह मधुमय देश: भारत की गौरवगाथा",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-d",
+              "name": "अनजान क्षितिज को सहारा: भारत की विशेषता",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-e",
+              "name": "उड़ते खग और अपना प्यारा नीड़",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-f",
+              "name": "करुणा जल से भरे बादल",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-g",
+              "name": "हेम कुंभ लिए उषा: प्रातः का चित्र",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-h",
+              "name": "काव्य-सौंदर्य: प्रकृति-चित्रण और मानवीकरण",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-03-lesson-8b20b60f1a5d",
           "name": "सरोज स्मृति",
           "number": 3,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-3-a",
+              "name": "कवि परिचय: सूर्यकांत त्रिपाठी 'निराला'",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-b",
+              "name": "प्रसंग: दिवंगत पुत्री सरोज पर शोकगीत",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-c",
+              "name": "सरोज का नव-वधू रूप",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-d",
+              "name": "स्वर्गीया पत्नी की याद",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-e",
+              "name": "सादा और अलग ढंग का विवाह",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-f",
+              "name": "माँ की शिक्षा और शकुंतला का स्मरण",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-g",
+              "name": "ननिहाल का स्नेह और सरोज का अंत",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-h",
+              "name": "भाग्यहीन पिता का संघर्ष और तर्पण",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-i",
+              "name": "काव्य-सौंदर्य",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-04-lesson-0db325639daa",
           "name": "यह दीप अकेला",
           "number": 4,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-4-a",
+              "name": "कवि परिचय: अज्ञेय",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-b",
+              "name": "दीप का प्रतीकार्थ: स्नेह, गर्व और अकेलापन",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-c",
+              "name": "व्यष्टि का समष्टि में विलय",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-d",
+              "name": "गीत, मोती और समिधा के बिंब",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-e",
+              "name": "मधु, गोरस और अंकुर",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-f",
+              "name": "विश्वास, पीड़ा और अखंड अपनापा",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-g",
+              "name": "लघु मानव का अस्तित्व और महत्त्व",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-h",
+              "name": "काव्य-सौंदर्य: प्रयोगवादी शिल्प और आवृत्ति",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-05-lesson-b2476be65905",
           "name": "मैंने देखा, एक बूँद",
           "number": 5,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-5-a",
+              "name": "कवि परिचय: अज्ञेय",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-b",
+              "name": "सागर के झाग से उछली बूँद",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-c",
+              "name": "ढलते सूरज की आग से रंगा क्षण",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-d",
+              "name": "सागर और बूँद का प्रतीकार्थ",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-e",
+              "name": "विराट के सम्मुख नश्वरता के दाग से मुक्ति",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-f",
+              "name": "क्षण का महत्त्व",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-g",
+              "name": "काव्य-सौंदर्य",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-06-lesson-c12931bf0ef9",
           "name": "बनारस",
           "number": 6,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-6-a",
+              "name": "कवि परिचय: केदारनाथ सिंह",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-b",
+              "name": "बनारस में वसंत का अचानक आना",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-c",
+              "name": "खाली कटोरों में वसंत का उतरना",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-d",
+              "name": "शहर का भरना और खाली होना",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-e",
+              "name": "धीरे-धीरे होने की सामूहिक लय",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-f",
+              "name": "सई-साँझ और आधे-आधे का रहस्य",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-g",
+              "name": "एक टाँग पर खड़ा शहर: आस्था और अर्घ्य",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-h",
+              "name": "प्राचीनता, आध्यात्मिकता और आधुनिकता",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-i",
+              "name": "शिल्प-सौंदर्य",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-07-lesson-2bb7075e2335",
           "name": "दिशा",
           "number": 7,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-7-a",
+              "name": "कवि परिचय: केदारनाथ सिंह",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-b",
+              "name": "प्रसंग: बाल मनोविज्ञान",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-c",
+              "name": "पतंग उड़ाते बच्चे से कवि का सवाल",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-d",
+              "name": "'उधर-उधर': बच्चे का उत्तर और उसका यथार्थ",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-e",
+              "name": "बच्चों से सीखने का भाव",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-f",
+              "name": "भाषा और शिल्प की सहजता",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-08-lesson-80ce91710648",
           "name": "वसंत आया",
           "number": 8,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-8-a",
+              "name": "कवि परिचय: रघुवीर सहाय",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-b",
+              "name": "चिड़िया की कूक, पियराए पत्ते और सुबह की हवा",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-c",
+              "name": "कैलेंडर और दफ़्तर की छुट्टी से वसंत का पता",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-d",
+              "name": "कविताओं में पढ़ा वसंत: ढाक, आम और नंदन-वन",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-e",
+              "name": "प्रकृति से मनुष्य का टूटता रिश्ता",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-f",
+              "name": "आधुनिक जीवन-शैली पर व्यंग्य",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-g",
+              "name": "काव्य-सौंदर्य: बिंब, देशज शब्द और अलंकार",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-09-lesson-a8d551850b06",
           "name": "तोड़ो",
           "number": 9,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-9-a",
+              "name": "कवि परिचय: रघुवीर सहाय",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9-b",
+              "name": "उद्बोधनपरक कविता: सृजन का आह्वान",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9-c",
+              "name": "पत्थर, चट्टान और झूठे बंधन",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9-d",
+              "name": "ऊसर-बंजर को खेत बनाना",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9-e",
+              "name": "धरती और मन की तुलना: ऊब और खीज",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9-f",
+              "name": "'तोड़ो' से 'गोड़ो' तक",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-9-g",
+              "name": "काव्य-सौंदर्य: आवृत्ति और प्रतीक",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-10-lesson-e6fa27c2a635",
           "name": "भरत-राम का प्रेम",
           "number": 10,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-10-a",
+              "name": "कवि परिचय: तुलसीदास",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-10-b",
+              "name": "प्रसंग: रामचरितमानस का अयोध्या कांड",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-10-c",
+              "name": "सभा में भरत की भावुकता",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-10-d",
+              "name": "राम का स्वभाव और बचपन का स्नेह",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-10-e",
+              "name": "विधि, माता और अपने अभाग्य को दोष",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-10-f",
+              "name": "भरत का आत्म-परिताप",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-10-g",
+              "name": "माताओं और नगरवासियों का दुख",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-10-h",
+              "name": "काव्य-सौंदर्य: अवधी, चौपाई, दोहा और दृष्टांत",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-11-lesson-fbc1d4dd8fe7",
           "name": "पद — तुलसीदास",
           "number": 11,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-11-a",
+              "name": "कवि और प्रसंग: गीतावली के दो पद",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-11-b",
+              "name": "राम की वस्तुएँ देखती माता कौशल्या",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-11-c",
+              "name": "'चित्रलिखी सी' कौशल्या की दशा",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-11-d",
+              "name": "'राघौ! एक बार फिरि आवौ': लौटने का निवेदन",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-11-e",
+              "name": "राम के वियोग में दुखी घोड़े",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-11-f",
+              "name": "करुणा और वात्सल्य",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-11-g",
+              "name": "काव्य-सौंदर्य: ब्रजभाषा, उपमा और उत्प्रेक्षा",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-12-lesson-3587bbe49e0b",
           "name": "बारहमासा",
           "number": 12,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-12-a",
+              "name": "कवि परिचय: मलिक मुहम्मद जायसी",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-12-b",
+              "name": "प्रसंग: पद्मावत और नागमती का विरह",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-12-c",
+              "name": "अगहन: बढ़ती रातें और भँवरे-काग से संदेश",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-12-d",
+              "name": "पूस: जाड़ा, चकई और कोकिला",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-12-e",
+              "name": "माघ: पाला, वर्षा और विरह-पवन",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-12-f",
+              "name": "फागुन: फाग का उल्लास और विरहिणी की उदासी",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-12-g",
+              "name": "अंतिम अभिलाषा: प्रिय के मार्ग की राख",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-12-h",
+              "name": "काव्य-सौंदर्य: अवधी, दोहा-चौपाई और अलंकार",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-13-lesson-5feb6c38bbe0",
           "name": "पद — विद्यापति",
           "number": 13,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-13-a",
+              "name": "कवि परिचय: विद्यापति",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-13-b",
+              "name": "पहला पद: सावन में विरहिणी और प्रिय को पत्र",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-13-c",
+              "name": "दूसरा पद: प्रेम का तिल-तिल नूतन होना",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-13-d",
+              "name": "अतृप्त नयन और प्राण",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-13-e",
+              "name": "तीसरा पद: विरह में क्षीण होती नायिका",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-13-f",
+              "name": "कोयल और भौंरों के कलरव का प्रभाव",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-13-g",
+              "name": "काव्य-सौंदर्य: मैथिली भाषा और अलंकार",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-14-lesson-8cea10b3db57",
           "name": "कवित्त",
           "number": 14,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-14-a",
+              "name": "कवि परिचय: घनानंद",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-14-b",
+              "name": "रीतिमुक्त काव्यधारा और सुजान से प्रेम",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-14-c",
+              "name": "पहला कवित्त: सुजान के दर्शन की अभिलाषा",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-14-d",
+              "name": "संदेश के लिए अटके प्राण",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-14-e",
+              "name": "दूसरा कवित्त: आनाकानी और मौन की पुकार",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-14-f",
+              "name": "काव्य-सौंदर्य: ब्रजभाषा, अनुप्रास और श्लेष",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-15-lesson-6a24cb30d8fd",
           "name": "प्रेमघन की छाया-स्मृति",
           "number": 15,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-15-a",
+              "name": "लेखक परिचय: रामचंद्र शुक्ल",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-15-b",
+              "name": "संस्मरणात्मक निबंध और पारिवारिक साहित्यिक परिवेश",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-15-c",
+              "name": "भारतेंदु के प्रति बाल-मन की भावना",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-15-d",
+              "name": "प्रेमघन की पहली झलक",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-15-e",
+              "name": "हिंदी साहित्य की ओर बढ़ता झुकाव और केदारनाथ पाठक",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-15-f",
+              "name": "'निस्संदेह' मंडली",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-15-g",
+              "name": "चौधरी साहब का व्यक्तित्व और रईसी",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-15-h",
+              "name": "बातचीत की वक्रता और विनोदपूर्ण प्रसंग",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-15-i",
+              "name": "भाषा-शैली",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-16-lesson-377e034a19a6",
           "name": "सुमिरिनी के मनके",
           "number": 16,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-16-a",
+              "name": "लेखक परिचय: चंद्रधर शर्मा गुलेरी",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-16-b",
+              "name": "बालक बच गया",
+              "difficulty": null,
+              "subtopics": [
+                "रटाई हुई शिक्षा का प्रदर्शन",
+                "'लड्डू' की माँग और स्वाभाविक प्रवृत्ति"
+              ]
+            },
+            {
+              "id": "t-16-c",
+              "name": "घड़ी के पुर्ज़े",
+              "difficulty": null,
+              "subtopics": [
+                "घड़ी का दृष्टांत और धर्म का रहस्य",
+                "धर्माचार्यों के एकाधिकार पर व्यंग्य"
+              ]
+            },
+            {
+              "id": "t-16-d",
+              "name": "ढेले चुन लो",
+              "difficulty": null,
+              "subtopics": [
+                "वैदिक काल की ढेलों की लाटरी",
+                "अंधविश्वास पर चोट और कबीर की साखी"
+              ]
+            },
+            {
+              "id": "t-16-e",
+              "name": "तीनों निबंधों का संदेश",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-16-f",
+              "name": "भाषा-शैली",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-17-lesson-c383d628381a",
           "name": "संवदिया",
           "number": 17,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-17-a",
+              "name": "लेखक परिचय: फणीश्वरनाथ 'रेणु'",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-17-b",
+              "name": "संवदिया का काम और गाँव वालों की धारणा",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-17-c",
+              "name": "बड़ी हवेली का पतन और बड़ी बहुरिया की दशा",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-17-d",
+              "name": "मायके के लिए संवाद",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-17-e",
+              "name": "हरगोबिन की यात्रा और मन का द्वंद्व",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-17-f",
+              "name": "संवाद न सुना पाना",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-17-g",
+              "name": "वापसी, भटकना और संकल्प",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-17-h",
+              "name": "हरगोबिन और बड़ी बहुरिया का चरित्र",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-17-i",
+              "name": "आंचलिक भाषा और मानवीय संवेदना",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-18-lesson-bdb5e5972b49",
           "name": "गांधी, नेहरू और यास्सेर अराफात",
           "number": 18,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-18-a",
+              "name": "लेखक परिचय: भीष्म साहनी",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-18-b",
+              "name": "संस्मरण और आत्मकथा 'आज के अतीत'",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-18-c",
+              "name": "सेवाग्राम में गांधी जी के साथ",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-18-d",
+              "name": "बीमार बालक और रोगी के प्रति गांधी जी का व्यवहार",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-18-e",
+              "name": "कश्मीर में नेहरू जी",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-18-f",
+              "name": "नेहरू जी की सुनाई बाज़ीगर की कहानी",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-18-g",
+              "name": "अखबार वाला प्रसंग",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-18-h",
+              "name": "ट्यूनिस में यास्सेर अराफ़ात का आतिथ्य",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-18-i",
+              "name": "राष्ट्रीयता और अंतरराष्ट्रीय मैत्री",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-19-lesson-f75ea1e36962",
           "name": "शेर",
           "number": 19,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-19-a",
+              "name": "लेखक परिचय: असगर वजाहत",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-19-b",
+              "name": "लघुकथा का रूप: प्रतीक और व्यंग्य",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-19-c",
+              "name": "शेर के मुँह में जाते जानवर",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-19-d",
+              "name": "गधे, लोमड़ी, उल्लू और कुत्तों के प्रलोभन",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-19-e",
+              "name": "शेर: व्यवस्था का प्रतीक",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-19-f",
+              "name": "प्रमाण और विश्वास",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-19-g",
+              "name": "विरोध पर सत्ता का असली रूप",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-20-lesson-64d2ea87e5b5",
           "name": "पहचान",
           "number": 20,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-20-a",
+              "name": "लेखक परिचय: असगर वजाहत",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-20-b",
+              "name": "राजा के हुक्म: आँख, कान और होंठ बंद",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-20-c",
+              "name": "उत्पादन और प्रगति का झाँसा",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-20-d",
+              "name": "खैराती, रामू और छिद्दू का आँखें खोलना",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-20-e",
+              "name": "एक-दूसरे को न देख पाने का अर्थ",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-20-f",
+              "name": "सत्ता और जनता पर व्यंग्य",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-21-lesson-1fa1af6d67d4",
           "name": "चार हाथ",
           "number": 21,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-21-a",
+              "name": "लेखक परिचय: असगर वजाहत",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-21-b",
+              "name": "मिल मालिक के अजीब ख्याल",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-21-c",
+              "name": "चार हाथ लगाने के प्रयास और परिणाम",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-21-d",
+              "name": "आधी मज़दूरी और दुगुने मज़दूर",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-21-e",
+              "name": "पूँजीवादी व्यवस्था में मज़दूरों का शोषण",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-21-f",
+              "name": "व्यंग्य और प्रतीक",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-22-lesson-54b1266ec4ea",
           "name": "साझा",
           "number": 22,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-22-a",
+              "name": "लेखक परिचय: असगर वजाहत",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-22-b",
+              "name": "अकेले खेती से डरता किसान",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-22-c",
+              "name": "हाथी का साझे की खेती का प्रस्ताव",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-22-d",
+              "name": "हाथी की डुग्गी और गन्ने की रखवाली",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-22-e",
+              "name": "फसल का बँटवारा",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-22-f",
+              "name": "हाथी का प्रतीकार्थ: प्रभुत्वशाली वर्ग",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-22-g",
+              "name": "किसानों की बदहाली पर व्यंग्य",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-23-lesson-49a3aba3d49b",
           "name": "जहाँ कोई वापसी नहीं",
           "number": 23,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-23-a",
+              "name": "लेखक परिचय: निर्मल वर्मा",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-23-b",
+              "name": "यात्रा-वृत्तांत का प्रसंग: सिंगरौली, 1983",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-23-c",
+              "name": "अमझर गाँव और सूखते आम के पेड़",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-23-d",
+              "name": "विस्थापन से पहले का ग्रामीण जीवन",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-23-e",
+              "name": "आधुनिक भारत के नए शरणार्थी",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-23-f",
+              "name": "संपदा का अभिशाप: औद्योगिक योजनाएँ",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-23-g",
+              "name": "यूरोप और भारत की पर्यावरण-चिंता का अंतर",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-23-h",
+              "name": "प्रकृति, मनुष्य और संस्कृति का संतुलन",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-23-i",
+              "name": "भाषा-शैली",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-24-lesson-7029b07b48dc",
           "name": "दूसरा देवदास",
           "number": 24,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-24-a",
+              "name": "लेखिका परिचय: ममता कालिया",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-24-b",
+              "name": "हर की पौड़ी की आरती",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-24-c",
+              "name": "गंगापुत्रों का जीवन",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-24-d",
+              "name": "संभव और लड़की की पहली मुलाकात",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-24-e",
+              "name": "पुजारी का आशीर्वाद और गलतफ़हमी",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-24-f",
+              "name": "संभव के मन की हलचल और नानी",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-24-g",
+              "name": "मंसा देवी, केबिल कार और मनोकामना की गाँठ",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-24-h",
+              "name": "पारो से भेंट और शीर्षक की सार्थकता",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-24-i",
+              "name": "प्रेम का पवित्र रूप",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-25-lesson-6c04ff1fa0df",
           "name": "कुटज",
           "number": 25,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-25-a",
+              "name": "लेखक परिचय: हजारी प्रसाद द्विवेदी",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-25-b",
+              "name": "शिवालिक की सूखी पहाड़ियाँ और कुटज",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-25-c",
+              "name": "नाम और रूप: कौन बड़ा",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-25-d",
+              "name": "'गाढ़े के साथी': कालिदास और रहीम का प्रसंग",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-25-e",
+              "name": "कुटज शब्द की व्युत्पत्ति",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-25-f",
+              "name": "अपराजेय जीवनी-शक्ति",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-25-g",
+              "name": "स्वार्थ, जिजीविषा और आत्मा की व्यापकता",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-25-h",
+              "name": "सुख-दुख मन के विकल्प",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-25-i",
+              "name": "कुटज का उपदेश और भाषा-शैली",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-26-lesson-574617e85429",
           "name": "सूरदास की झोंपड़ी",
           "number": 26,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-26-a",
+              "name": "लेखक परिचय: प्रेमचंद और उपन्यास रंगभूमि",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-26-b",
+              "name": "झोंपड़ी में आग और लोगों की प्रतिक्रिया",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-26-c",
+              "name": "पोटली का खो जाना: अभिलाषाओं की राख",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-26-d",
+              "name": "भैरों का बदला और जगधर की ईर्ष्या",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-26-e",
+              "name": "सूरदास का आर्थिक हानि छिपाना",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-26-f",
+              "name": "सुभागी का निश्चय",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-26-g",
+              "name": "'तुम खेल में रोते हो': मनोदशा का बदलना",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-26-h",
+              "name": "सौ लाख बार बनाने का संकल्प",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-26-i",
+              "name": "सूरदास का चरित्र",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-27-lesson-3ff4a8f914b3",
           "name": "आरोहण",
           "number": 27,
-          "topics": []
+          "topics": [],
+          "status": "retired"
         },
         {
           "id": "ch-28-lesson-7a9415d06221",
           "name": "अपना मालवा — खाऊ-उजाड़ू सभ्यता में",
           "number": 28,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-28-a",
+              "name": "लेखक परिचय: प्रभाष जोशी",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-28-b",
+              "name": "प्रसंग: जनसत्ता का स्तंभ 'कागद कारे'",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-28-c",
+              "name": "नवरात्रि और मालवा की बरसात",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-28-d",
+              "name": "नर्मदा, शिप्रा, चंबल और अन्य नदियाँ",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-28-e",
+              "name": "तालाब, बावड़ियाँ और पुराना जल-प्रबंध",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-28-f",
+              "name": "नदियों का गंदे नालों में बदलना",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-28-g",
+              "name": "पानी के पुराने रिकॉर्ड और छप्पन का काल",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-28-h",
+              "name": "खाऊ-उजाड़ू सभ्यता और धरती का गरम होना",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-28-i",
+              "name": "भाषा-शैली: मालवी का प्रयोग",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-29-lesson-f6b929667f0f",
+          "name": "बिस्कोहर की माटी",
+          "number": 29,
+          "topics": [
+            {
+              "id": "t-29-a",
+              "name": "लेखक परिचय: विश्वनाथ त्रिपाठी",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-29-b",
+              "name": "आत्मकथा 'नंगातलाई का गाँव' और पात्र बिसनाथ",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-29-c",
+              "name": "कमल, कोइयाँ और हरसिंगार",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-29-d",
+              "name": "माँ और बच्चे का संबंध; बत्तख की ममता",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-29-e",
+              "name": "छोटे भाई का जन्म और बिसनाथ पर 'अत्याचार'",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-29-f",
+              "name": "गाँव के फूल, साँप और लोक-मान्यताएँ",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-29-g",
+              "name": "गरमी, लू और घरेलू उपचार",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-29-h",
+              "name": "वर्षा, बाढ़ और शरद का गाँव",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-29-i",
+              "name": "प्रकृति, नारी और सौंदर्य",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-29-j",
+              "name": "आंचलिक भाषा और शैली",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abhivyakti-aur-madhyam",
+      "name": "अभिव्यक्ति और माध्यम",
+      "chapters": [
+        {
+          "id": "abhivyakti-aur-madhyam-01-vibhinn-madhyamon-ke-lie-lekhan",
+          "name": "विभिन्न माध्यमों के लिए लेखन",
+          "number": 30,
+          "topics": [
+            {
+              "id": "t-1-a",
+              "name": "प्रमुख जनसंचार माध्यम (प्रिंट, टी.वी., रेडियो और इंटरनेट)",
+              "difficulty": null,
+              "subtopics": [
+                "जनसंचार के विभिन्न माध्यमों की खूबियाँ और खामियाँ"
+              ]
+            },
+            {
+              "id": "t-1-b",
+              "name": "प्रिंट माध्यम",
+              "difficulty": null,
+              "subtopics": [
+                "मुद्रित माध्यमों में लेखन के लिए ध्यान रखने योग्य बातें"
+              ]
+            },
+            {
+              "id": "t-1-c",
+              "name": "रेडियो",
+              "difficulty": null,
+              "subtopics": [
+                "रेडियो समाचार की संरचना",
+                "उलटा पिरामिड-शैली: इंट्रो, बॉडी और समापन"
+              ]
+            },
+            {
+              "id": "t-1-d",
+              "name": "रेडियो के लिए समाचार लेखन: बुनियादी बातें",
+              "difficulty": null,
+              "subtopics": [
+                "साफ़-सुथरी और टाइप्ड कॉपी",
+                "डेडलाइन, संदर्भ और संक्षिप्ताक्षर का प्रयोग"
+              ]
+            },
+            {
+              "id": "t-1-e",
+              "name": "टेलीविज़न",
+              "difficulty": null,
+              "subtopics": [
+                "टी.वी. खबरों के विभिन्न चरण",
+                "बाइट, वॉयस ओवर और नेट साउंड"
+              ]
+            },
+            {
+              "id": "t-1-f",
+              "name": "रेडियो और टेलीविज़न समाचार की भाषा और शैली",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-g",
+              "name": "इंटरनेट",
+              "difficulty": null,
+              "subtopics": [
+                "इंटरनेट पत्रकारिता",
+                "इंटरनेट पत्रकारिता का इतिहास",
+                "भारत में इंटरनेट पत्रकारिता"
+              ]
+            },
+            {
+              "id": "t-1-h",
+              "name": "हिंदी नेट संसार",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "abhivyakti-aur-madhyam-02-patrakariya-lekhan",
+          "name": "पत्रकारीय लेखन के विभिन्न रूप और लेखन प्रक्रिया",
+          "number": 31,
+          "topics": [
+            {
+              "id": "t-2-a",
+              "name": "पत्रकारीय लेखन क्या है?",
+              "difficulty": null,
+              "subtopics": [
+                "पूर्णकालिक, अंशकालिक और फ्रीलांसर पत्रकार",
+                "अच्छे लेखन के लिए ध्यान रखने योग्य बातें"
+              ]
+            },
+            {
+              "id": "t-2-b",
+              "name": "समाचार कैसे लिखा जाता है?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-c",
+              "name": "समाचार लेखन और छह ककार",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-d",
+              "name": "फ़ीचर क्या है?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-e",
+              "name": "फ़ीचर कैसे लिखें?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-f",
+              "name": "विशेष रिपोर्ट कैसे लिखें?",
+              "difficulty": null,
+              "subtopics": [
+                "खोजी, इन-डेप्थ, विश्लेषणात्मक और विवरणात्मक रिपोर्ट"
+              ]
+            },
+            {
+              "id": "t-2-g",
+              "name": "विचारपरक लेखन: लेख, टिप्पणियाँ और संपादकीय",
+              "difficulty": null,
+              "subtopics": [
+                "संपादकीय लेखन",
+                "स्तंभ लेखन",
+                "संपादक के नाम पत्र",
+                "लेख",
+                "साक्षात्कार/इंटरव्यू"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "abhivyakti-aur-madhyam-03-vishesh-lekhan",
+          "name": "विशेष लेखन: स्वरूप और प्रकार",
+          "number": 32,
+          "topics": [
+            {
+              "id": "t-3-a",
+              "name": "क्या है विशेष लेखन",
+              "difficulty": null,
+              "subtopics": [
+                "डेस्क और बीट",
+                "बीट रिपोर्टिंग और विशेषीकृत रिपोर्टिंग का अंतर"
+              ]
+            },
+            {
+              "id": "t-3-b",
+              "name": "विशेष लेखन की भाषा और शैली",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-c",
+              "name": "विशेष लेखन के क्षेत्र",
+              "difficulty": null,
+              "subtopics": [
+                "कारोबार और व्यापार",
+                "खेल"
+              ]
+            },
+            {
+              "id": "t-3-d",
+              "name": "कैसे हासिल करें विशेषज्ञता",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-e",
+              "name": "सूचनाओं के स्रोत",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "abhivyakti-aur-madhyam-04-kaise-banti-hai-kavita",
+          "name": "कैसे बनती है कविता",
+          "number": 33,
+          "topics": [
+            {
+              "id": "t-4-a",
+              "name": "कविता क्या है?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-b",
+              "name": "कविता कैसे बनती है?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-c",
+              "name": "कविता में शब्दों का चयन",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-d",
+              "name": "कविता में बिंब और छंद",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-e",
+              "name": "कविता की संरचना",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-f",
+              "name": "कविता के घटक",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "abhivyakti-aur-madhyam-05-natak-likhne-ka-vyakaran",
+          "name": "नाटक लिखने का व्याकरण",
+          "number": 34,
+          "topics": [
+            {
+              "id": "t-5-a",
+              "name": "नाटक और अन्य विधाएँ",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-b",
+              "name": "नाटक में समय का बंधन",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-c",
+              "name": "नाटक के तत्त्व",
+              "difficulty": null,
+              "subtopics": [
+                "शब्द",
+                "कथ्य",
+                "संवाद",
+                "चरित्र"
+              ]
+            },
+            {
+              "id": "t-5-d",
+              "name": "नाटक के विषय",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-e",
+              "name": "नाटक में स्वीकार एवं अस्वीकार की अवधारणा",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-f",
+              "name": "नाटक की शिल्प संरचना",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "abhivyakti-aur-madhyam-06-kaise-likhen-kahani",
+          "name": "कैसे लिखें कहानी",
+          "number": 35,
+          "topics": [
+            {
+              "id": "t-6-a",
+              "name": "कहानी क्या है?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-b",
+              "name": "कहानी कितनी पुरानी?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-c",
+              "name": "कहानी के तत्त्व",
+              "difficulty": null,
+              "subtopics": [
+                "कथानक",
+                "देशकाल और वातावरण",
+                "पात्र और चरित्र-चित्रण",
+                "संवाद",
+                "द्वंद्व",
+                "चरम उत्कर्ष (क्लाइमेक्स)"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "abhivyakti-aur-madhyam-07-naye-aur-apratyashit-vishay",
+          "name": "नए और अप्रत्याशित विषयों पर लेखन",
+          "number": 36,
+          "topics": [
+            {
+              "id": "t-7-a",
+              "name": "क्या है अप्रत्याशित विषयों पर लेखन?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-b",
+              "name": "क्या हो सकती है इसकी कोई तकनीक?",
+              "difficulty": null,
+              "subtopics": [
+                "आकर्षक शुरुआत और रूपरेखा",
+                "सुसंबद्धता और सुसंगति",
+                "'मैं' शैली का प्रयोग"
+              ]
+            },
+            {
+              "id": "t-7-c",
+              "name": "कैसे करें तैयारी?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-d",
+              "name": "नमूने: दीवाल घड़ी और जातिवाद का ज़हर",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apathit",
+      "name": "अपठित बोध",
+      "chapters": [
+        {
+          "id": "apathit-01-apathit-gadyansh",
+          "name": "अपठित गद्यांश",
+          "number": 37,
+          "topics": [
+            {
+              "id": "t-1-a",
+              "name": "गद्यांश का बोध",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-b",
+              "name": "चिंतन",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-c",
+              "name": "विश्लेषण",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-d",
+              "name": "प्रश्नों के प्रकार: बहुविकल्पीय, अतिलघूत्तरात्मक, लघूत्तरात्मक",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "apathit-02-apathit-padyansh",
+          "name": "अपठित पद्यांश",
+          "number": 38,
+          "topics": [
+            {
+              "id": "t-2-a",
+              "name": "पद्यांश का बोध",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-b",
+              "name": "सराहना",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-c",
+              "name": "सौंदर्य",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-d",
+              "name": "चिंतन",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-e",
+              "name": "विश्लेषण",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-f",
+              "name": "प्रश्नों के प्रकार: बहुविकल्पीय, अतिलघूत्तरात्मक, लघूत्तरात्मक",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "topics_complete": true
 }

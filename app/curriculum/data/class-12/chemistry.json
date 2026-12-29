@@ -16,19 +16,107 @@
           "number": 1,
           "topics": [
             {
+              "id": "t-1-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Importance of solutions in life"
+              ]
+            },
+            {
+              "id": "t-1-1",
+              "name": "Types of Solutions",
+              "difficulty": null,
+              "subtopics": [
+                "Solvent and solutes",
+                "Binary solutions"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "Expressing Concentration of Solutions",
+              "difficulty": null,
+              "subtopics": [
+                "Mass percentage (w/w)",
+                "Volume percentage (V/V)",
+                "Mass by volume percentage (w/V)",
+                "Parts per million",
+                "Mole fraction",
+                "Molarity",
+                "Molality"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "Solubility",
+              "difficulty": null,
+              "subtopics": [
+                "Solubility of a Solid in a Liquid",
+                "Solubility of a Gas in a Liquid",
+                "Henry's law",
+                "Effect of temperature",
+                "Effect of pressure"
+              ]
+            },
+            {
+              "id": "t-1-4",
+              "name": "Vapour Pressure of Liquid Solutions",
+              "difficulty": null,
+              "subtopics": [
+                "Vapour Pressure of Liquid-Liquid Solutions",
+                "Raoult's Law as a special case of Henry's Law",
+                "Vapour Pressure of Solutions of Solids in Liquids"
+              ]
+            },
+            {
+              "id": "t-1-5",
+              "name": "Ideal and Non-ideal Solutions",
+              "difficulty": null,
+              "subtopics": [
+                "Ideal Solutions",
+                "Non-ideal Solutions",
+                "Positive and negative deviation from Raoult's law",
+                "Azeotropes"
+              ]
+            },
+            {
+              "id": "t-1-6",
+              "name": "Colligative Properties and Determination of Molar Mass",
+              "difficulty": null,
+              "subtopics": [
+                "Relative Lowering of Vapour Pressure",
+                "Elevation of Boiling Point",
+                "Depression of Freezing Point",
+                "Osmosis and Osmotic Pressure",
+                "Reverse Osmosis and Water Purification"
+              ]
+            },
+            {
+              "id": "t-1-7",
+              "name": "Abnormal Molar Masses",
+              "difficulty": null,
+              "subtopics": [
+                "Association and dissociation of solute particles",
+                "van't Hoff factor"
+              ]
+            },
+            {
               "id": "concentration",
               "name": "Concentration",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "raoult-s-law",
               "name": "Raoult's law",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "colligative-properties",
               "name": "Colligative properties",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -38,19 +126,116 @@
           "number": 2,
           "topics": [
             {
+              "id": "t-2-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Study and uses of electrochemistry"
+              ]
+            },
+            {
+              "id": "t-2-1",
+              "name": "Electrochemical Cells",
+              "difficulty": null,
+              "subtopics": [
+                "Daniell cell",
+                "Galvanic or voltaic cell",
+                "Electrolytic cell"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "Galvanic Cells",
+              "difficulty": null,
+              "subtopics": [
+                "Electrode potential",
+                "Cell potential and emf",
+                "Measurement of Electrode Potential",
+                "Standard hydrogen electrode"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "Nernst Equation",
+              "difficulty": null,
+              "subtopics": [
+                "Equilibrium Constant from Nernst Equation",
+                "Electrochemical Cell and Gibbs Energy of the Reaction"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Conductance of Electrolytic Solutions",
+              "difficulty": null,
+              "subtopics": [
+                "Resistivity",
+                "Conductivity",
+                "Measurement of the Conductivity of Ionic Solutions",
+                "Molar conductivity",
+                "Variation of Conductivity and Molar Conductivity with Concentration",
+                "Strong Electrolytes",
+                "Kohlrausch law of independent migration of ions",
+                "Weak Electrolytes",
+                "Applications of Kohlrausch law"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "Electrolytic Cells and Electrolysis",
+              "difficulty": null,
+              "subtopics": [
+                "Quantitative Aspects of Electrolysis",
+                "Faraday's Laws of Electrolysis",
+                "Products of Electrolysis"
+              ]
+            },
+            {
+              "id": "t-2-6",
+              "name": "Batteries",
+              "difficulty": null,
+              "subtopics": [
+                "Primary Batteries",
+                "Dry cell",
+                "Mercury cell",
+                "Secondary Batteries",
+                "Lead storage battery",
+                "Nickel-cadmium cell"
+              ]
+            },
+            {
+              "id": "t-2-7",
+              "name": "Fuel Cells",
+              "difficulty": null,
+              "subtopics": [
+                "Hydrogen-oxygen fuel cell"
+              ]
+            },
+            {
+              "id": "t-2-8",
+              "name": "Corrosion",
+              "difficulty": null,
+              "subtopics": [
+                "Rusting of iron",
+                "Prevention of corrosion"
+              ]
+            },
+            {
               "id": "electrochemical-cells",
               "name": "Electrochemical cells",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "nernst-equation",
               "name": "Nernst equation",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "electrolysis",
               "name": "Electrolysis",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -60,19 +245,83 @@
           "number": 3,
           "topics": [
             {
+              "id": "t-3-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Feasibility, extent and speed of a reaction"
+              ]
+            },
+            {
+              "id": "t-3-1",
+              "name": "Rate of a Chemical Reaction",
+              "difficulty": null,
+              "subtopics": [
+                "Average rate",
+                "Units of rate of a reaction",
+                "Instantaneous rate"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "Factors Influencing Rate of a Reaction",
+              "difficulty": null,
+              "subtopics": [
+                "Dependence of Rate on Concentration",
+                "Rate Expression and Rate Constant",
+                "Order of a Reaction",
+                "Units of rate constant",
+                "Molecularity of a Reaction",
+                "Rate determining step"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Integrated Rate Equations",
+              "difficulty": null,
+              "subtopics": [
+                "Zero Order Reactions",
+                "First Order Reactions",
+                "Half-Life of a Reaction",
+                "Pseudo first order reactions"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "Temperature Dependence of the Rate of a Reaction",
+              "difficulty": null,
+              "subtopics": [
+                "Arrhenius equation",
+                "Activation energy",
+                "Effect of Catalyst"
+              ]
+            },
+            {
+              "id": "t-3-5",
+              "name": "Collision Theory of Chemical Reactions",
+              "difficulty": null,
+              "subtopics": [
+                "Collision frequency",
+                "Effective collisions"
+              ]
+            },
+            {
               "id": "rate-of-reaction",
               "name": "Rate of reaction",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "order-of-reaction",
               "name": "Order of reaction",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "activation-energy",
               "name": "Activation energy",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -82,19 +331,107 @@
           "number": 4,
           "topics": [
             {
+              "id": "t-4-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Transition metals",
+                "Inner transition metals"
+              ]
+            },
+            {
+              "id": "t-4-1",
+              "name": "Position in the Periodic Table",
+              "difficulty": null,
+              "subtopics": [
+                "The four rows of the transition metals"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "Electronic Configurations of the d-Block Elements",
+              "difficulty": null,
+              "subtopics": [
+                "Exceptions such as Cr and Cu"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "General Properties of the Transition Elements (d-Block)",
+              "difficulty": null,
+              "subtopics": [
+                "Physical Properties",
+                "Variation in Atomic and Ionic Sizes of Transition Metals",
+                "Ionisation Enthalpies",
+                "Oxidation States",
+                "Trends in the M2+/M Standard Electrode Potentials",
+                "Trends in the M3+/M2+ Standard Electrode Potentials",
+                "Trends in Stability of Higher Oxidation States",
+                "Chemical Reactivity and E° Values",
+                "Magnetic Properties",
+                "Formation of Coloured Ions",
+                "Formation of Complex Compounds",
+                "Catalytic Properties",
+                "Formation of Interstitial Compounds",
+                "Alloy Formation"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Some Important Compounds of Transition Elements",
+              "difficulty": null,
+              "subtopics": [
+                "Oxides and Oxoanions of Metals",
+                "Potassium dichromate K2Cr2O7",
+                "Potassium permanganate KMnO4"
+              ]
+            },
+            {
+              "id": "t-4-5",
+              "name": "The Lanthanoids",
+              "difficulty": null,
+              "subtopics": [
+                "Electronic Configurations",
+                "Atomic and Ionic Sizes",
+                "Lanthanoid contraction",
+                "Oxidation States",
+                "General Characteristics"
+              ]
+            },
+            {
+              "id": "t-4-6",
+              "name": "The Actinoids",
+              "difficulty": null,
+              "subtopics": [
+                "Electronic Configurations",
+                "Ionic Sizes",
+                "Oxidation States",
+                "General Characteristics and Comparison with Lanthanoids"
+              ]
+            },
+            {
+              "id": "t-4-7",
+              "name": "Some Applications of d- and f-Block Elements",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
               "id": "transition-elements",
               "name": "Transition elements",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "oxidation-states",
               "name": "Oxidation states",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "lanthanoids",
               "name": "Lanthanoids",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -104,19 +441,114 @@
           "number": 5,
           "topics": [
             {
+              "id": "t-5-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Coordination compounds"
+              ]
+            },
+            {
+              "id": "t-5-1",
+              "name": "Werner's Theory of Coordination Compounds",
+              "difficulty": null,
+              "subtopics": [
+                "Primary valence and secondary valence",
+                "Difference between a double salt and a complex"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Definitions of Some Important Terms Pertaining to Coordination Compounds",
+              "difficulty": null,
+              "subtopics": [
+                "Coordination entity",
+                "Central atom/ion",
+                "Ligands",
+                "Coordination number",
+                "Coordination sphere",
+                "Coordination polyhedron",
+                "Oxidation number of central atom",
+                "Homoleptic and heteroleptic complexes"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "Nomenclature of Coordination Compounds",
+              "difficulty": null,
+              "subtopics": [
+                "Formulas of Mononuclear Coordination Entities",
+                "Naming of Mononuclear Coordination Compounds"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "Isomerism in Coordination Compounds",
+              "difficulty": null,
+              "subtopics": [
+                "Stereoisomerism",
+                "Structural isomerism",
+                "Geometric Isomerism",
+                "Optical Isomerism",
+                "Linkage Isomerism",
+                "Coordination Isomerism",
+                "Ionisation Isomerism",
+                "Solvate Isomerism"
+              ]
+            },
+            {
+              "id": "t-5-5",
+              "name": "Bonding in Coordination Compounds",
+              "difficulty": null,
+              "subtopics": [
+                "Valence Bond Theory",
+                "Magnetic Properties of Coordination Compounds",
+                "Limitations of Valence Bond Theory",
+                "Crystal Field Theory",
+                "Crystal field splitting in octahedral coordination entities",
+                "Crystal field splitting in tetrahedral coordination entities",
+                "Colour in Coordination Compounds",
+                "Limitations of Crystal Field Theory"
+              ]
+            },
+            {
+              "id": "t-5-6",
+              "name": "Bonding in Metal Carbonyls",
+              "difficulty": null,
+              "subtopics": [
+                "Homoleptic carbonyls",
+                "Synergic effect"
+              ]
+            },
+            {
+              "id": "t-5-7",
+              "name": "Importance and Applications of Coordination Compounds",
+              "difficulty": null,
+              "subtopics": [
+                "Analytical chemistry",
+                "Metallurgy",
+                "Biological systems",
+                "Industry",
+                "Medicinal chemistry"
+              ]
+            },
+            {
               "id": "ligands",
               "name": "Ligands",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "nomenclature",
               "name": "Nomenclature",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "isomerism",
               "name": "Isomerism",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -126,19 +558,127 @@
           "number": 6,
           "topics": [
             {
+              "id": "t-6-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Haloalkanes and haloarenes"
+              ]
+            },
+            {
+              "id": "t-6-1",
+              "name": "Classification",
+              "difficulty": null,
+              "subtopics": [
+                "On the Basis of Number of Halogen Atoms",
+                "Compounds Containing sp3 C—X Bond (X = F, Cl, Br, I)",
+                "Alkyl halides or haloalkanes (R—X)",
+                "Allylic halides",
+                "Benzylic halides",
+                "Compounds Containing sp2 C—X Bond",
+                "Vinylic halides",
+                "Aryl halides"
+              ]
+            },
+            {
+              "id": "t-6-2",
+              "name": "Nomenclature",
+              "difficulty": null,
+              "subtopics": [
+                "Common and IUPAC names",
+                "Geminal and vicinal halides"
+              ]
+            },
+            {
+              "id": "t-6-3",
+              "name": "Nature of C–X Bond",
+              "difficulty": null,
+              "subtopics": [
+                "Bond length, bond enthalpy and dipole moment"
+              ]
+            },
+            {
+              "id": "t-6-4",
+              "name": "Methods of Preparation of Haloalkanes",
+              "difficulty": null,
+              "subtopics": [
+                "From Alcohols",
+                "From Hydrocarbons",
+                "From alkanes by free radical halogenation",
+                "From alkenes",
+                "Halogen Exchange"
+              ]
+            },
+            {
+              "id": "t-6-5",
+              "name": "Preparation of Haloarenes",
+              "difficulty": null,
+              "subtopics": [
+                "From hydrocarbons by electrophilic substitution",
+                "From amines by Sandmeyer's reaction"
+              ]
+            },
+            {
+              "id": "t-6-6",
+              "name": "Physical Properties",
+              "difficulty": null,
+              "subtopics": [
+                "Melting and boiling points",
+                "Density",
+                "Solubility"
+              ]
+            },
+            {
+              "id": "t-6-7",
+              "name": "Chemical Reactions",
+              "difficulty": null,
+              "subtopics": [
+                "Reactions of Haloalkanes",
+                "Nucleophilic substitution reactions",
+                "Substitution nucleophilic bimolecular (SN2)",
+                "Substitution nucleophilic unimolecular (SN1)",
+                "Stereochemical aspects of nucleophilic substitution reactions",
+                "Elimination reactions",
+                "Reaction with metals",
+                "Grignard reagents",
+                "Wurtz reaction",
+                "Reactions of Haloarenes",
+                "Nucleophilic substitution of haloarenes",
+                "Electrophilic substitution reactions",
+                "Wurtz-Fittig reaction",
+                "Fittig reaction"
+              ]
+            },
+            {
+              "id": "t-6-8",
+              "name": "Polyhalogen Compounds",
+              "difficulty": null,
+              "subtopics": [
+                "Dichloromethane (Methylene chloride)",
+                "Trichloromethane (Chloroform)",
+                "Triiodomethane (Iodoform)",
+                "Tetrachloromethane (Carbon tetrachloride)",
+                "Freons",
+                "p,p'-Dichlorodiphenyltrichloroethane (DDT)"
+              ]
+            },
+            {
               "id": "nucleophilic-substitution",
               "name": "Nucleophilic substitution",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "reactivity",
               "name": "Reactivity",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "preparation-and-properties",
               "name": "Preparation and properties",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -148,19 +688,115 @@
           "number": 7,
           "topics": [
             {
+              "id": "t-7-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Alcohols, phenols and ethers"
+              ]
+            },
+            {
+              "id": "t-7-1",
+              "name": "Classification",
+              "difficulty": null,
+              "subtopics": [
+                "Alcohols— Mono, Di, Tri or Polyhydric alcohols",
+                "Phenols— Mono, Di and trihydric phenols",
+                "Ethers"
+              ]
+            },
+            {
+              "id": "t-7-2",
+              "name": "Nomenclature",
+              "difficulty": null,
+              "subtopics": [
+                "Alcohols",
+                "Phenols",
+                "Ethers"
+              ]
+            },
+            {
+              "id": "t-7-3",
+              "name": "Structures of Functional Groups",
+              "difficulty": null,
+              "subtopics": [
+                "Structures of methanol, phenol and methoxymethane"
+              ]
+            },
+            {
+              "id": "t-7-4",
+              "name": "Alcohols and Phenols",
+              "difficulty": null,
+              "subtopics": [
+                "Preparation of Alcohols",
+                "From alkenes",
+                "From carbonyl compounds",
+                "From Grignard reagents",
+                "Preparation of Phenols",
+                "From haloarenes",
+                "From benzenesulphonic acid",
+                "From diazonium salts",
+                "From cumene",
+                "Physical Properties",
+                "Boiling points",
+                "Solubility",
+                "Chemical Reactions",
+                "Reactions involving cleavage of O–H bond",
+                "Acidity of alcohols and phenols",
+                "Esterification",
+                "Reactions involving cleavage of carbon – oxygen (C–O) bond in alcohols",
+                "Reaction with hydrogen halides",
+                "Reaction with phosphorus trihalides",
+                "Dehydration",
+                "Oxidation of alcohols",
+                "Reactions of phenols",
+                "Electrophilic aromatic substitution",
+                "Kolbe's reaction",
+                "Reimer-Tiemann reaction",
+                "Reaction of phenol with zinc dust",
+                "Oxidation of phenol"
+              ]
+            },
+            {
+              "id": "t-7-5",
+              "name": "Some Commercially Important Alcohols",
+              "difficulty": null,
+              "subtopics": [
+                "Methanol",
+                "Ethanol"
+              ]
+            },
+            {
+              "id": "t-7-6",
+              "name": "Ethers",
+              "difficulty": null,
+              "subtopics": [
+                "Preparation of Ethers",
+                "By dehydration of alcohols",
+                "Williamson synthesis",
+                "Physical Properties",
+                "Chemical Reactions",
+                "Cleavage of C–O bond in ethers",
+                "Electrophilic substitution"
+              ]
+            },
+            {
               "id": "preparation",
               "name": "Preparation",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "chemical-reactions",
               "name": "Chemical reactions",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "acidity-of-phenols",
               "name": "Acidity of phenols",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -170,19 +806,159 @@
           "number": 8,
           "topics": [
             {
+              "id": "t-8-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Carbonyl compounds"
+              ]
+            },
+            {
+              "id": "t-8-1",
+              "name": "Nomenclature and Structure of Carbonyl Group",
+              "difficulty": null,
+              "subtopics": [
+                "Nomenclature",
+                "Common names",
+                "IUPAC names",
+                "Structure of the Carbonyl Group"
+              ]
+            },
+            {
+              "id": "t-8-2",
+              "name": "Preparation of Aldehydes and Ketones",
+              "difficulty": null,
+              "subtopics": [
+                "Preparation of Aldehydes and Ketones",
+                "By oxidation of alcohols",
+                "By dehydrogenation of alcohols",
+                "From hydrocarbons",
+                "Preparation of Aldehydes",
+                "From acyl chloride (acid chloride)",
+                "Rosenmund reduction",
+                "From nitriles and esters",
+                "Stephen reaction",
+                "From aromatic hydrocarbons",
+                "Etard reaction",
+                "Gatterman-Koch reaction",
+                "Preparation of Ketones",
+                "From acyl chlorides",
+                "From nitriles",
+                "From benzene or substituted benzenes",
+                "Friedel-Crafts acylation reaction"
+              ]
+            },
+            {
+              "id": "t-8-3",
+              "name": "Physical Properties of Aldehydes and Ketones",
+              "difficulty": null,
+              "subtopics": [
+                "Boiling points",
+                "Solubility"
+              ]
+            },
+            {
+              "id": "t-8-4",
+              "name": "Chemical Reactions of Aldehydes and Ketones",
+              "difficulty": null,
+              "subtopics": [
+                "Nucleophilic addition reactions",
+                "Reduction",
+                "Clemmensen reduction",
+                "Wolff-Kishner reduction",
+                "Oxidation",
+                "Tollens' test",
+                "Fehling's test",
+                "Haloform reaction",
+                "Reactions due to α-hydrogen",
+                "Acidity of α-hydrogens of aldehydes and ketones",
+                "Aldol condensation",
+                "Cross aldol condensation",
+                "Cannizzaro reaction",
+                "Electrophilic substitution reaction"
+              ]
+            },
+            {
+              "id": "t-8-5",
+              "name": "Uses of Aldehydes and Ketones",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-6",
+              "name": "Nomenclature and Structure of Carboxyl Group",
+              "difficulty": null,
+              "subtopics": [
+                "Nomenclature",
+                "Structure of Carboxyl Group"
+              ]
+            },
+            {
+              "id": "t-8-7",
+              "name": "Methods of Preparation of Carboxylic Acids",
+              "difficulty": null,
+              "subtopics": [
+                "From primary alcohols and aldehydes",
+                "From alkylbenzenes",
+                "From nitriles and amides",
+                "From Grignard reagents",
+                "From acyl halides and anhydrides",
+                "From esters"
+              ]
+            },
+            {
+              "id": "t-8-8",
+              "name": "Physical Properties of Carboxylic Acids",
+              "difficulty": null,
+              "subtopics": [
+                "Boiling points",
+                "Solubility"
+              ]
+            },
+            {
+              "id": "t-8-9",
+              "name": "Chemical Reactions of Carboxylic Acids",
+              "difficulty": null,
+              "subtopics": [
+                "Reactions Involving Cleavage of O–H Bond",
+                "Acidity",
+                "Effect of substituents on the acidity of carboxylic acids",
+                "Reactions Involving Cleavage of C–OH Bond",
+                "Formation of anhydride",
+                "Esterification",
+                "Reactions with PCl5, PCl3 and SOCl2",
+                "Reaction with ammonia",
+                "Reactions Involving –COOH Group",
+                "Reduction",
+                "Decarboxylation",
+                "Substitution Reactions in the Hydrocarbon Part",
+                "Halogenation",
+                "Ring substitution"
+              ]
+            },
+            {
+              "id": "t-8-10",
+              "name": "Uses of Carboxylic Acids",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
               "id": "carbonyl-compounds",
               "name": "Carbonyl compounds",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "nucleophilic-addition",
               "name": "Nucleophilic addition",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "acidity",
               "name": "Acidity",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -192,19 +968,131 @@
           "number": 9,
           "topics": [
             {
+              "id": "t-9-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Occurrence and uses of amines"
+              ]
+            },
+            {
+              "id": "t-9-1",
+              "name": "Structure of Amines",
+              "difficulty": null,
+              "subtopics": [
+                "Pyramidal shape of amines"
+              ]
+            },
+            {
+              "id": "t-9-2",
+              "name": "Classification",
+              "difficulty": null,
+              "subtopics": [
+                "Primary, secondary and tertiary amines",
+                "Simple and mixed amines"
+              ]
+            },
+            {
+              "id": "t-9-3",
+              "name": "Nomenclature",
+              "difficulty": null,
+              "subtopics": [
+                "Common and IUPAC names"
+              ]
+            },
+            {
+              "id": "t-9-4",
+              "name": "Preparation of Amines",
+              "difficulty": null,
+              "subtopics": [
+                "Reduction of nitro compounds",
+                "Ammonolysis of alkyl halides",
+                "Reduction of nitriles",
+                "Reduction of amides",
+                "Gabriel phthalimide synthesis",
+                "Hoffmann bromamide degradation reaction"
+              ]
+            },
+            {
+              "id": "t-9-5",
+              "name": "Physical Properties of Amines",
+              "difficulty": null,
+              "subtopics": [
+                "Solubility",
+                "Boiling points"
+              ]
+            },
+            {
+              "id": "t-9-6",
+              "name": "Chemical Reactions of Amines",
+              "difficulty": null,
+              "subtopics": [
+                "Basic character of amines",
+                "Structure-basicity relationship of amines",
+                "Alkanamines versus ammonia",
+                "Arylamines versus ammonia",
+                "Alkylation",
+                "Acylation",
+                "Carbylamine reaction",
+                "Reaction with nitrous acid",
+                "Reaction with arylsulphonyl chloride",
+                "Electrophilic substitution",
+                "Bromination",
+                "Nitration",
+                "Sulphonation"
+              ]
+            },
+            {
+              "id": "t-9-7",
+              "name": "Method of Preparation of Diazonium Salts",
+              "difficulty": null,
+              "subtopics": [
+                "Diazotisation"
+              ]
+            },
+            {
+              "id": "t-9-8",
+              "name": "Physical Properties of Diazonium Salts",
+              "difficulty": null,
+              "subtopics": [
+                "Properties of benzenediazonium chloride"
+              ]
+            },
+            {
+              "id": "t-9-9",
+              "name": "Chemical Reactions of Diazonium Salts",
+              "difficulty": null,
+              "subtopics": [
+                "Reactions involving displacement of nitrogen",
+                "Sandmeyer reaction",
+                "Gatterman reaction",
+                "Reactions involving retention of diazo group",
+                "Coupling reactions"
+              ]
+            },
+            {
+              "id": "t-9-10",
+              "name": "Importance of Diazonium Salts in Synthesis of Aromatic Compounds",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
               "id": "classification",
               "name": "Classification",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "basicity",
               "name": "Basicity",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "diazonium-salts",
               "name": "Diazonium salts",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -214,23 +1102,108 @@
           "number": 10,
           "topics": [
             {
+              "id": "t-10-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Biomolecules in living systems"
+              ]
+            },
+            {
+              "id": "t-10-1",
+              "name": "Carbohydrates",
+              "difficulty": null,
+              "subtopics": [
+                "Classification of Carbohydrates",
+                "Monosaccharides",
+                "Glucose",
+                "Preparation of Glucose",
+                "Structure of Glucose",
+                "Cyclic Structure of Glucose",
+                "Fructose",
+                "Structure of Fructose",
+                "Disaccharides",
+                "Polysaccharides",
+                "Importance of Carbohydrates"
+              ]
+            },
+            {
+              "id": "t-10-2",
+              "name": "Proteins",
+              "difficulty": null,
+              "subtopics": [
+                "Amino Acids",
+                "Classification of Amino Acids",
+                "Structure of Proteins",
+                "Fibrous proteins",
+                "Globular proteins",
+                "Primary structure of proteins",
+                "Secondary structure of proteins",
+                "Tertiary structure of proteins",
+                "Quaternary structure of proteins",
+                "Denaturation of Proteins"
+              ]
+            },
+            {
+              "id": "t-10-3",
+              "name": "Enzymes",
+              "difficulty": null,
+              "subtopics": [
+                "Mechanism of Enzyme Action"
+              ]
+            },
+            {
+              "id": "t-10-4",
+              "name": "Vitamins",
+              "difficulty": null,
+              "subtopics": [
+                "Classification of Vitamins",
+                "Fat soluble vitamins",
+                "Water soluble vitamins",
+                "Deficiency diseases"
+              ]
+            },
+            {
+              "id": "t-10-5",
+              "name": "Nucleic Acids",
+              "difficulty": null,
+              "subtopics": [
+                "Chemical Composition of Nucleic Acids",
+                "Structure of Nucleic Acids",
+                "Biological Functions of Nucleic Acids"
+              ]
+            },
+            {
+              "id": "t-10-6",
+              "name": "Hormones",
+              "difficulty": null,
+              "subtopics": [
+                "Chemical nature of hormones",
+                "Functions of hormones"
+              ]
+            },
+            {
               "id": "carbohydrates",
               "name": "Carbohydrates",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "proteins",
               "name": "Proteins",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "nucleic-acids",
               "name": "Nucleic acids",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "topics_complete": true
 }

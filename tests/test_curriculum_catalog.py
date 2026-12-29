@@ -108,8 +108,40 @@ def test_topics_outside_the_cbse_syllabus_are_not_imported():
 
 
 def test_a_subject_without_research_is_not_complete():
+    science = catalog.subject(8, "science")
+    assert science is not None and not science.topics_complete
+
+
+def test_every_class_12_chapter_a_student_can_pick_has_topics():
+    for summary in catalog.class_index(12):
+        subject = catalog.subject(12, summary.id)
+        assert subject is not None and subject.topics_complete, summary.id
+        if summary.status != "ready":
+            continue
+        for chapter in subject.chapters:
+            if chapter.status == "retired":
+                continue
+            names = [t.name for t in chapter.topics if t.status == "active"]
+            assert names, f"{summary.id}: {chapter.name}"
+            assert len(set(names)) == len(names), f"{summary.id}: {chapter.name}"
+
+
+def test_class_12_topics_carry_the_ncert_section_number():
     physics = catalog.subject(12, "physics")
-    assert physics is not None and not physics.topics_complete
+    assert physics is not None
+    capacitance = physics.chapter("ch-02-electrostatic-potential-and-capacitance")
+    assert capacitance is not None
+    topic = capacitance.topic("t-2-14")
+    assert topic is not None and topic.name == "Combination of Capacitors"
+    assert topic.subtopics
+
+
+def test_chapters_cbse_dropped_from_class_12_are_retired_not_deleted():
+    computing = catalog.subject(12, "computer-science")
+    assert computing is not None
+    status = {c.name: c.status for c in computing.chapters}
+    assert status["Queue"] == status["Sorting"] == "retired"
+    assert status["Stack"] == status["Functions"] == "active"
 
 
 def test_senior_subjects_carry_their_streams():

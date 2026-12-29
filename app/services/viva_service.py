@@ -1,12 +1,18 @@
 """Session lifecycle and assessment rules, independent of DynamoDB expressions."""
 
+import asyncio
 import datetime
 import logging
 from typing import Protocol
 
 from app.core.config import settings
 from app.curriculum.planner import draw_topics, topic_budget
-from app.curriculum.resolve import adopt_selection, resolve_scope
+from app.curriculum.resolve import (
+    adopt_selection,
+    known_chapter,
+    resolve_scope,
+    stored_chapter,
+)
 from app.db.models import (
     AssignmentRef,
     VivaSession,
@@ -16,7 +22,9 @@ from app.db.models import (
 from app.db.profile_repository import UserProfile
 from app.db.session_repository import SessionConflict, SessionRepository
 from app.domain.curriculum import CurriculumSelection, viva_title
+from app.domain.learning import prior_learning_block
 from app.evaluation.contracts import Transcript
+from app.interfaces.learner_memory import MEMORY_READ_TIMEOUT_SECONDS, LearnerMemory
 from app.interfaces.llm_client import LLMClient
 from app.interfaces.transcript_store import TranscriptStore
 from app.schemas.viva import VivaStartRequest
@@ -75,12 +83,14 @@ class VivaService:
         repository: SessionRepository,
         profiles: ProfileReader | None = None,
         transcripts: TranscriptStore | None = None,
+        memory: LearnerMemory | None = None,
     ) -> None:
         """Inject provider provisioning and storage without coupling routes to either implementation."""
         self.llm_client = llm_client
         self.repository = repository
         self.profiles = profiles
         self.transcripts = transcripts
+        self.memory = memory
 
     def _transcript_store(self) -> TranscriptStore:
         if self.transcripts is None:
@@ -94,6 +104,32 @@ class VivaService:
         profile = await self.profiles.get(user_id)
         return BOARD_NAMES.get(profile.board) if profile and profile.board else None
 
+    async def _prior_learning(
+        self,
+        viva_request: VivaStartRequest,
+        user_id: str,
+        assignment: AssignmentRef | None,
+    ) -> dict[str, object] | None:
+        """What earlier vivas on this chapter showed, for the examiner.
+
+        A set viva gets none, so every student in the group starts equal.
+        """
+        if self.memory is None or assignment is not None:
+            return None
+        try:
+            chapter = known_chapter(viva_request.curriculum_selection)
+            if chapter is None:
+                return None
+            async with asyncio.timeout(MEMORY_READ_TIMEOUT_SECONDS):
+                record = await self.memory.chapter(user_id, chapter.ref)
+            return prior_learning_block(record, utc_now())
+        except Exception as error:
+            logger.error(
+                "event=learner_memory_read_failed error_type=%s",
+                type(error).__name__,
+            )
+            return None
+
     async def start_new_viva_session(
         self,
         viva_request: VivaStartRequest,
@@ -102,9 +138,15 @@ class VivaService:
     ) -> dict:
         """Provision a usable credential before persisting the viva and its original deadline."""
         viva_request = _scoped(viva_request)
-        # The board comes from the profile, never from the client.
+        # Both are the server's to say, never the client's, so both are set on
+        # every start, even to None.
         viva_request = viva_request.model_copy(
-            update={"board": await self._board(user_id)}
+            update={
+                "board": await self._board(user_id),
+                "prior_learning": await self._prior_learning(
+                    viva_request, user_id, assignment
+                ),
+            }
         )
         # A failed token request must not leave a session that was never usable.
         token_data = await self.llm_client.create_ephemeral_token(viva_request)
@@ -293,11 +335,30 @@ class VivaService:
         await self.repository.update_session(session)
         return {"status": "success", "message": "Session renamed successfully"}
 
+    async def _forget(self, session: VivaSession) -> None:
+        """Remove what this viva taught memory, even when memory is switched off."""
+        chapter = stored_chapter(session.curriculum_selection)
+        if self.memory is None or chapter is None:
+            return
+        await self.memory.forget(session.user_id, "viva", session.id, chapter)
+
     async def delete_session(self, session_id: str, user_id: str) -> dict:
-        """Verify ownership before removing the session and its saved report."""
+        """Verify ownership before removing the session, its saved report and
+        what memory learned from it."""
         session = await self.repository.get_session_for_user(user_id, session_id)
+        # While the session still exists, so a failure here can be retried.
+        await self._forget(session)
         # Transcript first: a failure part-way can leave a session without its
         # transcript, but never a child's transcript without its session.
         await self._transcript_store().delete(user_id, session_id)
         await self.repository.delete_session(session)
+        # A report may have been recorded since the first pass. None can be now:
+        # memory refuses evidence from a session that is gone.
+        try:
+            await self._forget(session)
+        except Exception as error:
+            logger.error(
+                "event=learner_memory_forget_failed error_type=%s",
+                type(error).__name__,
+            )
         return {"status": "success", "message": "Session deleted successfully"}

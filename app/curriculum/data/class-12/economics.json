@@ -16,7 +16,26 @@
           "id": "ch-01-introduction",
           "name": "Introduction",
           "number": 1,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-1",
+              "name": "Emergence of Macroeconomics",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-2",
+              "name": "Context of the Present Book of Macroeconomics",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-02-national-income-accounting",
@@ -24,19 +43,74 @@
           "number": 2,
           "topics": [
             {
+              "id": "t-2-1",
+              "name": "Some Basic Concepts of Macroeconomics",
+              "difficulty": null,
+              "subtopics": [
+                "Final goods",
+                "Consumption goods",
+                "Capital goods",
+                "Intermediate goods",
+                "Stocks and flows",
+                "Gross investment and depreciation"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "Circular Flow of Income and Methods of Calculating National Income",
+              "difficulty": null,
+              "subtopics": [
+                "The Product or Value Added Method",
+                "Expenditure Method",
+                "Income Method",
+                "Factor Cost, Basic Prices and Market Prices"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "Some Macroeconomic Identities",
+              "difficulty": null,
+              "subtopics": [
+                "Gross National Product (GNP)",
+                "Net National Product (NNP)",
+                "GDP and NDP at market price and at factor cost"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Nominal and Real GDP",
+              "difficulty": null,
+              "subtopics": [
+                "GDP Deflator"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "GDP and Welfare",
+              "difficulty": null,
+              "subtopics": [
+                "Distribution of GDP",
+                "Non-monetary exchanges",
+                "Externalities"
+              ]
+            },
+            {
               "id": "gdp",
               "name": "GDP",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "real-and-nominal-gdp",
               "name": "Real and nominal GDP",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "national-income-methods",
               "name": "National income methods",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -46,19 +120,76 @@
           "number": 3,
           "topics": [
             {
+              "id": "t-3-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-1",
+              "name": "Functions of Money",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-2",
+              "name": "Demand for Money and Supply of Money",
+              "difficulty": null,
+              "subtopics": [
+                "Supply of Money"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Money Creation by Banking System",
+              "difficulty": null,
+              "subtopics": [
+                "Balance Sheet of a Fictional Bank",
+                "Limits to Credit Creation and Money Multiplier"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "Policy Tools to Control Money Supply",
+              "difficulty": null,
+              "subtopics": [
+                "Open Market Operations",
+                "Bank Rate",
+                "Repo Rate",
+                "Reverse Repo Rate",
+                "Cash Reserve Ratio",
+                "Statutory Liquidity Ratio"
+              ]
+            },
+            {
+              "id": "t-3-c1",
+              "name": "Central bank and its functions",
+              "difficulty": null,
+              "subtopics": [
+                "Bank of issue",
+                "Govt. Bank",
+                "Banker's Bank",
+                "Control of Credit",
+                "Margin requirement"
+              ]
+            },
+            {
               "id": "functions-of-money",
               "name": "Functions of money",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "commercial-banks",
               "name": "Commercial banks",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "central-bank",
               "name": "Central bank",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -68,19 +199,74 @@
           "number": 4,
           "topics": [
             {
+              "id": "t-4-1",
+              "name": "Aggregate Demand and its Components",
+              "difficulty": null,
+              "subtopics": [
+                "Consumption",
+                "Propensity to consume and propensity to save (average and marginal)",
+                "Investment"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "Determination of Income in Two-Sector Model",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-3",
+              "name": "Determination of Equilibrium Income in the Short Run",
+              "difficulty": null,
+              "subtopics": [
+                "Macroeconomic Equilibrium with Price Level Fixed",
+                "Effect of an Autonomous Change in Aggregate Demand on Income and Output",
+                "The Multiplier Mechanism"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Some More Concepts",
+              "difficulty": null,
+              "subtopics": [
+                "Full employment",
+                "Deficient demand",
+                "Excess demand"
+              ]
+            },
+            {
+              "id": "t-4-c1",
+              "name": "Involuntary unemployment",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-c2",
+              "name": "Measures to correct excess demand and deficient demand",
+              "difficulty": null,
+              "subtopics": [
+                "Changes in government spending",
+                "Changes in taxes",
+                "Changes in money supply"
+              ]
+            },
+            {
               "id": "aggregate-demand",
               "name": "Aggregate demand",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "multiplier",
               "name": "Multiplier",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "equilibrium-income",
               "name": "Equilibrium income",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -88,63 +274,577 @@
           "id": "ch-05-the-government-budget-and-the-economy",
           "name": "The Government Budget and the Economy",
           "number": 5,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-5-1",
+              "name": "Government Budget — Meaning and its Components",
+              "difficulty": null,
+              "subtopics": [
+                "Objectives of Government Budget",
+                "Allocation Function of Government Budget",
+                "Redistribution Function of Government Budget",
+                "Stabilisation Function of Government Budget",
+                "Classification of Receipts",
+                "Revenue Receipts",
+                "Capital Receipts",
+                "Classification of Expenditure",
+                "Revenue Expenditure",
+                "Capital Expenditure"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Balanced, Surplus and Deficit Budget",
+              "difficulty": null,
+              "subtopics": [
+                "Measures of Government Deficit",
+                "Revenue Deficit",
+                "Fiscal Deficit",
+                "Primary Deficit"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-06-open-economy-macroeconomics",
           "name": "Open Economy Macroeconomics",
           "number": 6,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-6-0",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-1",
+              "name": "The Balance of Payments",
+              "difficulty": null,
+              "subtopics": [
+                "Current Account",
+                "Capital Account",
+                "Balance of Payments Surplus and Deficit",
+                "Autonomous and Accommodating Transactions",
+                "Errors and Omissions"
+              ]
+            },
+            {
+              "id": "t-6-2",
+              "name": "The Foreign Exchange Market",
+              "difficulty": null,
+              "subtopics": [
+                "Foreign Exchange Rate",
+                "Demand for Foreign Exchange",
+                "Supply of Foreign Exchange",
+                "Determination of the Exchange Rate",
+                "Flexible Exchange Rate",
+                "Speculation",
+                "Interest Rates and the Exchange Rate",
+                "Income and the Exchange Rate",
+                "Exchange Rates in the Long Run",
+                "Fixed Exchange Rates",
+                "Merits and Demerits of Flexible and Fixed Exchange Rate Systems",
+                "Managed Floating"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-07-indian-economy-on-the-eve-of-independence",
           "name": "Indian Economy on the Eve of Independence",
           "number": 7,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-2",
+              "name": "Low Level of Economic Development under the Colonial Rule",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-3",
+              "name": "Agricultural Sector",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-4",
+              "name": "Industrial Sector",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-5",
+              "name": "Foreign Trade",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-6",
+              "name": "Demographic Condition",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-7",
+              "name": "Occupational Structure",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-8",
+              "name": "Infrastructure",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-9",
+              "name": "Conclusion",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-08-indian-economy-19501990",
           "name": "Indian Economy 1950–1990",
           "number": 8,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-2-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Types of Economic Systems"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "The Goals of Five Year Plans",
+              "difficulty": null,
+              "subtopics": [
+                "Growth",
+                "Modernisation",
+                "Self-reliance",
+                "Equity"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "Agriculture",
+              "difficulty": null,
+              "subtopics": [
+                "Land Reforms",
+                "The Green Revolution",
+                "The Debate Over Subsidies"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Industry and Trade",
+              "difficulty": null,
+              "subtopics": [
+                "Public and Private Sectors in Indian Industrial Development",
+                "Industrial Policy Resolution 1956 (IPR 1956)",
+                "Small-Scale Industry"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "Trade Policy: Import Substitution",
+              "difficulty": null,
+              "subtopics": [
+                "Effect of Policies on Industrial Development"
+              ]
+            },
+            {
+              "id": "t-2-6",
+              "name": "Conclusion",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-09-liberalisation-privatisation-and-globalisation-an-appraisal",
           "name": "Liberalisation, Privatisation and Globalisation: An Appraisal",
           "number": 9,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-2",
+              "name": "Background",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-3",
+              "name": "Liberalisation",
+              "difficulty": null,
+              "subtopics": [
+                "Deregulation of Industrial Sector",
+                "Financial Sector Reforms",
+                "Tax Reforms",
+                "Foreign Exchange Reforms",
+                "Trade and Investment Policy Reforms"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "Privatisation",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-5",
+              "name": "Globalisation",
+              "difficulty": null,
+              "subtopics": [
+                "Outsourcing",
+                "World Trade Organisation (WTO)"
+              ]
+            },
+            {
+              "id": "t-3-6",
+              "name": "Indian Economy during Reforms: An Assessment",
+              "difficulty": null,
+              "subtopics": [
+                "Growth and Employment",
+                "Reforms in Agriculture",
+                "Reforms in Industry",
+                "Disinvestment",
+                "Reforms and Fiscal Policies"
+              ]
+            },
+            {
+              "id": "t-3-7",
+              "name": "Conclusion",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-c1",
+              "name": "Concepts of demonetization and GST",
+              "difficulty": null,
+              "subtopics": [
+                "Demonetization",
+                "GST"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-10-human-capital-formation-in-india",
           "name": "Human Capital Formation in India",
           "number": 10,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-4-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-2",
+              "name": "What is Human Capital?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-3",
+              "name": "Sources of Human Capital",
+              "difficulty": null,
+              "subtopics": [
+                "Human Capital and Economic Growth"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Human Capital and Human Development",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-5",
+              "name": "State of Human Capital Formation in India",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-6",
+              "name": "Education Sector in India",
+              "difficulty": null,
+              "subtopics": [
+                "Growth in Government Expenditure on Education",
+                "Educational Achievements in India"
+              ]
+            },
+            {
+              "id": "t-4-7",
+              "name": "Future Prospects",
+              "difficulty": null,
+              "subtopics": [
+                "Education for All — Still a Distant Dream",
+                "Gender Equity — Better than Before",
+                "Higher Education — a Few Takers"
+              ]
+            },
+            {
+              "id": "t-4-8",
+              "name": "Conclusion",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-11-rural-development",
           "name": "Rural Development",
           "number": 11,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-5-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-2",
+              "name": "What is Rural Development?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-3",
+              "name": "Credit and Marketing in Rural Areas",
+              "difficulty": null,
+              "subtopics": [
+                "Credit",
+                "Rural Banking — a Critical Appraisal"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "Agricultural Market System",
+              "difficulty": null,
+              "subtopics": [
+                "Role of cooperatives"
+              ]
+            },
+            {
+              "id": "t-5-5",
+              "name": "Diversification into Productive Activities",
+              "difficulty": null,
+              "subtopics": [
+                "Animal Husbandry",
+                "Fisheries",
+                "Horticulture",
+                "Other Alternate Livelihood Options"
+              ]
+            },
+            {
+              "id": "t-5-6",
+              "name": "Sustainable Development and Organic Farming",
+              "difficulty": null,
+              "subtopics": [
+                "Benefits of Organic Farming"
+              ]
+            },
+            {
+              "id": "t-5-7",
+              "name": "Conclusion",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-12-employment-growth-informalisation-and-other-issues",
           "name": "Employment: Growth, Informalisation and Other Issues",
           "number": 12,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-6-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-2",
+              "name": "Workers and Employment",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-3",
+              "name": "Participation of People in Employment",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-4",
+              "name": "Self-Employed and Hired Workers",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-5",
+              "name": "Employment in Firms, Factories and Offices",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-6",
+              "name": "Growth and Changing Structure of Employment",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-7",
+              "name": "Informalisation of Indian Workforce",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-8",
+              "name": "Unemployment",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-9",
+              "name": "Government and Employment Generation",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-10",
+              "name": "Conclusion",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-13-environment-and-sustainable-development",
           "name": "Environment and Sustainable Development",
           "number": 13,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-7-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-2",
+              "name": "Environment — Definition and Functions",
+              "difficulty": null,
+              "subtopics": [
+                "Functions of the Environment",
+                "Global Warming"
+              ]
+            },
+            {
+              "id": "t-7-3",
+              "name": "State of India's Environment",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-4",
+              "name": "Sustainable Development",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-5",
+              "name": "Strategies for Sustainable Development",
+              "difficulty": null,
+              "subtopics": [
+                "Use of Non-conventional Sources of Energy",
+                "LPG, Gobar Gas in Rural Areas",
+                "CNG in Urban Areas",
+                "Wind Power",
+                "Solar Power through Photovoltaic Cells",
+                "Mini-hydel Plants",
+                "Traditional Knowledge and Practices",
+                "Biocomposting",
+                "Biopest Control"
+              ]
+            },
+            {
+              "id": "t-7-6",
+              "name": "Conclusion",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-14-comparative-development-experiences-of-india-and-its-neighbours",
           "name": "Comparative Development Experiences of India and its Neighbours",
           "number": 14,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-8-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-2",
+              "name": "Developmental Path — A Snapshot View",
+              "difficulty": null,
+              "subtopics": [
+                "China",
+                "Pakistan"
+              ]
+            },
+            {
+              "id": "t-8-3",
+              "name": "Demographic Indicators",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-4",
+              "name": "Gross Domestic Product and Sectors",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-5",
+              "name": "Indicators of Human Development",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-6",
+              "name": "Development Strategies — An Appraisal",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-7",
+              "name": "Conclusion",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "topics_complete": true
 }

@@ -64,11 +64,11 @@ variable "class_insight_model" {
 variable "evaluation_model" {
   type        = string
   description = "Model that writes students' viva reports from transcripts, as provider:model."
-  default     = "anthropic:claude-haiku-5-5"
+  default     = "anthropic:claude-sonnet-5-6"
 
   validation {
     condition     = can(regex("^[a-z_]+:\\S+$", var.evaluation_model))
-    error_message = "Evaluation model must look like provider:model, e.g. anthropic:claude-haiku-5-5."
+    error_message = "Evaluation model must look like provider:model, e.g. anthropic:claude-sonnet-5-6."
   }
 }
 
@@ -81,6 +81,12 @@ variable "viva_session_duration_minutes" {
     condition     = contains([5, 10, 15], var.viva_session_duration_minutes)
     error_message = "Viva duration must be 5, 10, or 15 minutes."
   }
+}
+
+variable "learner_memory_enabled" {
+  type        = bool
+  description = "Record what each student showed per chapter and use it in later vivas and reports. Off until the environment is ready for it."
+  default     = false
 }
 
 # ------------------------------------------------------------------------------
@@ -148,13 +154,13 @@ variable "cors_allowed_origins" {
 variable "api_throttling_rate_limit" {
   type        = number
   description = "Steady-state requests per second allowed across the whole API."
-  default     = 20
+  default     = 50
 }
 
 variable "api_throttling_burst_limit" {
   type        = number
   description = "Short burst of requests allowed across the whole API."
-  default     = 40
+  default     = 100
 }
 
 variable "web_app_url" {

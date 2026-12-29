@@ -34,6 +34,7 @@ from app.db.models import AssignmentRef
 from app.db.profile_repository import ProfileRepository, UserProfile
 from app.db.session_repository import SessionRepository
 from app.db.transcript_repository import TranscriptRepository
+from app.domain.learning import ChapterLearning, ConceptLearning, Observation
 from app.evaluation.contracts import (
     ConceptFinding,
     GapPoint,
@@ -48,6 +49,7 @@ from app.services.assignment_service import (
 from app.services.group_service import GroupService
 from app.services.viva_feedback_service import VivaFeedbackService
 from app.services.viva_service import VivaService
+from tests.fakes import with_inline_writer
 
 TABLE = "test-sessions"
 PROFILES = {
@@ -163,18 +165,25 @@ def world():
         transcripts = TranscriptRepository(client, TABLE)
         viva = VivaService(llm, sessions, profiles, transcripts)
         evaluator = FakeEvaluator()
+        # Switched on by the `remembered` fixture.
+        memory = SimpleNamespace(enabled=False, chapter=AsyncMock(), record=AsyncMock())
         identity = SimpleNamespace(user_id="teacher")
         app.dependency_overrides[get_current_user] = lambda: identity
         app.dependency_overrides[get_group_service] = lambda: GroupService(
             groups, profiles
         )
         app.dependency_overrides[get_viva_service] = lambda: viva
+        # The report is written inside the first call; the second reads it.
         app.dependency_overrides[get_viva_feedback_service] = lambda: (
-            VivaFeedbackService(
-                sessions,
-                transcripts,
-                evaluator,
-                AssignmentResultRecorder(assignments),
+            with_inline_writer(
+                lambda starter: VivaFeedbackService(
+                    sessions,
+                    transcripts,
+                    evaluator,
+                    AssignmentResultRecorder(assignments),
+                    memory,
+                    starter=starter,
+                )
             )
         )
         app.dependency_overrides[get_assignment_service] = lambda: AssignmentService(
@@ -193,6 +202,7 @@ def world():
             sessions=sessions,
             assignments=assignments,
             evaluator=evaluator,
+            memory=memory,
         )
         app.dependency_overrides.clear()
 
@@ -238,6 +248,8 @@ def conclude(world, student, session_id, report=None):
         },
     )
     assert concluded.status_code == 200, concluded.text
+    # The first call starts the writer and answers "pending".
+    world.api(student).post(f"/api/v1/viva/{session_id}/feedback")
     return world.api(student).post(f"/api/v1/viva/{session_id}/feedback")
 
 
@@ -545,6 +557,143 @@ def test_the_owner_reads_a_students_report_but_never_the_transcript(world, group
         f"/api/v1/groups/{group}/assignments/{aid}/results/aman"
     )
     assert missing.status_code == 404
+
+
+EARLIER_STAGES = {"c-osmosis": "starting"}
+
+
+# Memory applies only to a chapter the catalog knows.
+CATALOG_CHAPTER = selection(
+    chapters=[{"id": "ch-04-describing-motion-around-us", "name": "Motion"}]
+)
+
+
+@pytest.fixture
+def remembered(world):
+    """Memory is on and holds the student's earlier stage on Osmosis."""
+    earlier = datetime.datetime(2026, 1, 1, tzinfo=datetime.UTC)
+    observation = Observation(
+        source="viva",
+        source_id="earlier",
+        at=earlier,
+        stage="starting",
+        support="independent",
+    )
+    world.memory.enabled = True
+    world.memory.chapter.return_value = ChapterLearning(
+        class_level=9,
+        subject_id="science",
+        subject_name="Science",
+        chapter_id="ch-04-describing-motion-around-us",
+        chapter_name="Motion",
+        updated_at=earlier,
+        concepts={
+            "c-osmosis": ConceptLearning(
+                key="c-osmosis", name="Osmosis", history=[observation]
+            )
+        },
+    )
+
+
+def keyed_report() -> VivaReport:
+    report = make_report()
+    finding = report.concepts[0].model_copy(
+        update={"concept": "Osmosis", "concept_key": "c-osmosis"}
+    )
+    return report.model_copy(update={"concepts": [finding]})
+
+
+def concept_keys(feedback) -> list[str | None]:
+    return [finding["concept_key"] for finding in feedback["concepts"]]
+
+
+def owners_copy(world, group_id, assignment_id, student="riya"):
+    response = world.api("teacher").get(
+        f"/api/v1/groups/{group_id}/assignments/{assignment_id}/results/{student}"
+    )
+    assert response.status_code == 200, response.text
+    return response.json()["feedback"]
+
+
+def test_the_teachers_copy_never_carries_earlier_stages(world, group, remembered):
+    aid = set_viva(world, group, curriculum_selection=CATALOG_CHAPTER)["assignment_id"]
+
+    session_id = finish(world, "riya", group, aid, keyed_report())
+
+    # The saved report has both, so what is missing below was removed.
+    saved = asyncio.run(world.sessions.get_session_for_user("riya", session_id))
+    assert saved.feedback.previous_stages == EARLIER_STAGES
+    assert saved.feedback.concepts[0].concept_key == "c-osmosis"
+    copy = owners_copy(world, group, aid)
+    assert copy["previous_stages"] is None
+    # A remembered key can reveal an earlier viva and its language.
+    assert concept_keys(copy) == [None]
+
+
+def test_the_teachers_copy_made_on_a_retry_never_carries_them_either(
+    world, group, remembered
+):
+    aid = set_viva(world, group, curriculum_selection=CATALOG_CHAPTER)["assignment_id"]
+    working = world.assignments.record_result
+    world.assignments.record_result = AsyncMock(side_effect=RuntimeError("down"))
+    session_id = finish(world, "riya", group, aid, keyed_report())
+
+    world.assignments.record_result = working
+    world.api("riya").post(f"/api/v1/viva/{session_id}/feedback")
+
+    copy = owners_copy(world, group, aid)
+    assert copy["previous_stages"] is None
+    assert concept_keys(copy) == [None]
+
+
+def test_the_student_keeps_the_stage_change_in_their_own_report(
+    world, group, remembered
+):
+    aid = set_viva(world, group, curriculum_selection=CATALOG_CHAPTER)["assignment_id"]
+    session_id = finish(world, "riya", group, aid, keyed_report())
+
+    again = world.api("riya").post(f"/api/v1/viva/{session_id}/feedback").json()
+
+    assert again["feedback"]["previous_stages"] == EARLIER_STAGES
+    assert concept_keys(again["feedback"]) == ["c-osmosis"]
+    assert owners_copy(world, group, aid)["previous_stages"] is None
+
+
+def test_the_teachers_copy_does_not_depend_on_the_students_own_vivas(
+    world, group, remembered
+):
+    """Riya has a history on this chapter and Aman has none."""
+    record = world.memory.chapter.return_value
+    world.memory.chapter.side_effect = lambda user_id, chapter: (
+        record if user_id == "riya" else None
+    )
+
+    async def reuse_a_listed_name(data):
+        """What the prompt asks for when a listed concept is the same idea."""
+        report = world.evaluator.report
+        if not data.known_concepts:
+            return report
+        listed = data.known_concepts[0]
+        first = report.concepts[0].model_copy(
+            update={"concept": listed.name, "concept_key": listed.key}
+        )
+        return report.model_copy(update={"concepts": [first, *report.concepts[1:]]})
+
+    world.evaluator.evaluate = reuse_a_listed_name
+    speed = make_report().concepts[0].model_copy(update={"concept": "Speed"})
+    # Not tested, and keyed like a concept only Riya's record holds.
+    untested = speed.model_copy(
+        update={"concept": "Velocity", "stage": None, "concept_key": "c-osmosis"}
+    )
+    report = make_report().model_copy(update={"concepts": [speed, untested]})
+    aid = set_viva(world, group, curriculum_selection=CATALOG_CHAPTER)["assignment_id"]
+
+    finish(world, "riya", group, aid, report)
+    finish(world, "aman", group, aid, report)
+
+    copy = owners_copy(world, group, aid)
+    assert [f["concept"] for f in copy["concepts"]] == ["Speed", "Velocity"]
+    assert copy == owners_copy(world, group, aid, "aman")
 
 
 def test_a_student_who_left_after_finishing_stays_in_the_results(world, group):

@@ -16,7 +16,45 @@
           "id": "ch-01-querying-and-sql-functions",
           "name": "Querying and SQL Functions",
           "number": 1,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-2",
+              "name": "Functions in SQL",
+              "difficulty": null,
+              "subtopics": [
+                "Single Row Functions",
+                "Numeric Functions",
+                "String Functions",
+                "Date and Time Functions",
+                "Aggregate Functions"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "GROUP BY in SQL",
+              "difficulty": null,
+              "subtopics": [
+                "HAVING Clause",
+                "Order by"
+              ]
+            },
+            {
+              "id": "t-1-5",
+              "name": "Using Two Relations in a Query",
+              "difficulty": null,
+              "subtopics": [
+                "Cartesian product on two tables",
+                "JOIN on two tables",
+                "Equi-join"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-01-data-handling-using-pandas-i",
@@ -24,19 +62,91 @@
           "number": 2,
           "topics": [
             {
+              "id": "t-2-1",
+              "name": "Introduction to Python Libraries",
+              "difficulty": null,
+              "subtopics": [
+                "Installing Pandas",
+                "Data Structure in Pandas"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "Series",
+              "difficulty": null,
+              "subtopics": [
+                "Creation of Series",
+                "Creation of Series from Scalar Values",
+                "Creation of Series from NumPy Arrays",
+                "Creation of Series from Dictionary",
+                "Accessing Elements of a Series",
+                "Indexing",
+                "Slicing",
+                "Attributes of Series",
+                "Methods of Series",
+                "Mathematical Operations on Series",
+                "Addition of two Series",
+                "Subtraction of two Series",
+                "Multiplication of two Series",
+                "Division of two Series"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "DataFrame",
+              "difficulty": null,
+              "subtopics": [
+                "Creation of DataFrame",
+                "Creation of DataFrame from List of Dictionaries",
+                "Creation of DataFrame from Dictionary of Series",
+                "Operations on rows and columns in DataFrames",
+                "Adding a New Column to a DataFrame",
+                "Adding a New Row to a DataFrame",
+                "Deleting Rows or Columns from a DataFrame",
+                "Renaming Row Labels of a DataFrame",
+                "Renaming Column Labels of a DataFrame",
+                "Accessing DataFrames Element through Indexing",
+                "Label Based Indexing",
+                "Boolean Indexing",
+                "Accessing DataFrames Element through Slicing",
+                "Filtering Rows in DataFrames",
+                "Attributes of DataFrames",
+                "Head and Tail functions",
+                "Iteration"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Importing and Exporting Data between CSV Files and DataFrames",
+              "difficulty": null,
+              "subtopics": [
+                "Importing a CSV file to a DataFrame",
+                "Exporting a DataFrame to a CSV file"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "Pandas Series Vs NumPy ndarray",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
               "id": "series",
               "name": "Series",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "dataframes",
               "name": "DataFrames",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "data-selection",
               "name": "Data selection",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -44,7 +154,52 @@
           "id": "ch-03-data-handling-using-pandas-ii",
           "name": "Data Handling using Pandas - II",
           "number": 3,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-2",
+              "name": "Descriptive Statistics",
+              "difficulty": null,
+              "subtopics": [
+                "Calculating Maximum Values",
+                "Calculating Minimum Values",
+                "Calculating Sum of Values",
+                "Calculating Number of Values",
+                "Calculating Mean",
+                "Calculating Median",
+                "Calculating Mode",
+                "Calculating Quartile",
+                "Calculating Variance",
+                "Calculating Standard Deviation"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Data Aggregations",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-5",
+              "name": "GROUP BY Functions",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-9",
+              "name": "Import and Export of Data between Pandas and MySQL",
+              "difficulty": null,
+              "subtopics": [
+                "Importing Data from MySQL to Pandas",
+                "Exporting Data from Pandas to MySQL"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-04-plotting-data-using-matplotlib",
@@ -52,19 +207,60 @@
           "number": 4,
           "topics": [
             {
+              "id": "t-4-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Purpose of plotting"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "Plotting using Matplotlib",
+              "difficulty": null,
+              "subtopics": [
+                "Components of a plot",
+                "Saving a plot using savefig()"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "Customisation of Plots",
+              "difficulty": null,
+              "subtopics": [
+                "Adding label",
+                "Adding title",
+                "Adding legend"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "The Pandas Plot function (Pandas Visualisation)",
+              "difficulty": null,
+              "subtopics": [
+                "Plotting a Line chart",
+                "Plotting Bar Chart",
+                "Plotting Histogram",
+                "Using Open Data"
+              ]
+            },
+            {
               "id": "line-charts",
               "name": "Line charts",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "bar-charts",
               "name": "Bar charts",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "histograms",
               "name": "Histograms",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -72,21 +268,255 @@
           "id": "ch-05-internet-and-web",
           "name": "Internet and Web",
           "number": 5,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-5-1",
+              "name": "Introduction to Computer Networks",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-2",
+              "name": "Types of Networks",
+              "difficulty": null,
+              "subtopics": [
+                "PAN",
+                "Local Area Network (LAN)",
+                "Metropolitan Area Network (MAN)",
+                "Wide Area Network (WAN)"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "Network Devices",
+              "difficulty": null,
+              "subtopics": [
+                "Modem",
+                "Repeater",
+                "Hub",
+                "Switch",
+                "Router",
+                "Gateway"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "Networking Topologies",
+              "difficulty": null,
+              "subtopics": [
+                "Mesh Topology",
+                "Bus Topology",
+                "Star Topology",
+                "Tree or Hybrid Topology"
+              ]
+            },
+            {
+              "id": "t-5-5",
+              "name": "The Internet",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-6",
+              "name": "Applications of Internet",
+              "difficulty": null,
+              "subtopics": [
+                "The World Wide Web (WWW)",
+                "Uniform Resource Locator (URL)",
+                "Electronic Mail (Email)",
+                "Chat",
+                "VoIP"
+              ]
+            },
+            {
+              "id": "t-5-7",
+              "name": "Website",
+              "difficulty": null,
+              "subtopics": [
+                "Purpose of a Website"
+              ]
+            },
+            {
+              "id": "t-5-8",
+              "name": "Web Page",
+              "difficulty": null,
+              "subtopics": [
+                "Difference between a website and webpage",
+                "Static and Dynamic Web Pages"
+              ]
+            },
+            {
+              "id": "t-5-9",
+              "name": "Web Server",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-10",
+              "name": "Hosting of a Website",
+              "difficulty": null,
+              "subtopics": [
+                "How to host a website?"
+              ]
+            },
+            {
+              "id": "t-5-11",
+              "name": "Browser",
+              "difficulty": null,
+              "subtopics": [
+                "Commonly used browsers",
+                "Browser Settings",
+                "Add-Ons and Plug-ins",
+                "Cookies"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-04-societal-impacts",
           "name": "Societal Impacts",
           "number": 6,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-6-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-2",
+              "name": "Digital Footprints",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-3",
+              "name": "Digital Society and Netizen",
+              "difficulty": null,
+              "subtopics": [
+                "Net Etiquettes",
+                "Be Ethical",
+                "Be Respectful",
+                "Be Responsible",
+                "Cyber bullying",
+                "Communication Etiquettes",
+                "Be Precise",
+                "Be Polite",
+                "Be Credible"
+              ]
+            },
+            {
+              "id": "t-6-4",
+              "name": "Data Protection",
+              "difficulty": null,
+              "subtopics": [
+                "Intellectual Property Right (IPR)",
+                "Copyright",
+                "Patent",
+                "Trademark",
+                "Licensing",
+                "Violation of IPR",
+                "Plagiarism",
+                "Copyright Infringement",
+                "Trademark Infringement",
+                "Public Access and Open Source Software"
+              ]
+            },
+            {
+              "id": "t-6-5",
+              "name": "Creative Commons",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-6",
+              "name": "Cyber Crime",
+              "difficulty": null,
+              "subtopics": [
+                "Hacking",
+                "Phishing and Fraud Emails",
+                "Identity Theft",
+                "Ransomware",
+                "Combatting and Preventing Cyber Crime"
+              ]
+            },
+            {
+              "id": "t-6-7",
+              "name": "Indian Information Technology Act (IT Act)",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-8",
+              "name": "E-waste: Hazards and Management",
+              "difficulty": null,
+              "subtopics": [
+                "Impact of e-waste on environment",
+                "Impact of e-waste on humans",
+                "Management of e-waste",
+                "E-waste Management in India"
+              ]
+            },
+            {
+              "id": "t-6-9",
+              "name": "Impact on Health",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-07-project-based-learning",
           "name": "Project Based Learning",
           "number": 7,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-7-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-2",
+              "name": "Approaches for Solving Projects",
+              "difficulty": null,
+              "subtopics": [
+                "Identification of a project",
+                "Defining a plan",
+                "Fixing of a time frame and processing",
+                "Providing guidance and monitoring a project",
+                "Outcome of a project"
+              ]
+            },
+            {
+              "id": "t-7-3",
+              "name": "Teamwork",
+              "difficulty": null,
+              "subtopics": [
+                "Components of Teamwork",
+                "Communicate with Others",
+                "Listen to Others",
+                "Share with Others",
+                "Respect for Others",
+                "Help Others",
+                "Participate"
+              ]
+            },
+            {
+              "id": "t-7-4",
+              "name": "Project Descriptions",
+              "difficulty": null,
+              "subtopics": [
+                "Online Shopping Platform",
+                "Automating a Books Donation Camp",
+                "A survey of the effect of social networking sites on behaviour of teenagers",
+                "Utilising an open data source to use a national, state or district level Dataset"
+              ]
+            }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "topics_complete": true
 }

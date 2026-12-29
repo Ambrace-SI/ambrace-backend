@@ -1,0 +1,199 @@
+{
+  "id": "hindustani-music-vocal",
+  "name": "Hindustani Music (Vocal)",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Hindustani Music (Vocal)",
+      "chapters": [
+        {
+          "id": "ch-01-musical-terms-and-ornaments",
+          "name": "Musical Terms and Ornaments",
+          "number": 1,
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "Brief study of ornaments",
+              "difficulty": null,
+              "subtopics": [
+                "Alankar",
+                "Kan",
+                "Meend",
+                "Khatka",
+                "Murki",
+                "Gamak"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "Brief study of musical terms",
+              "difficulty": null,
+              "subtopics": [
+                "Gram",
+                "Murchhana",
+                "Alap",
+                "Tana"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-02-time-theory-of-ragas",
+          "name": "Time Theory of Ragas",
+          "number": 2,
+          "topics": [
+            {
+              "id": "t-2-1",
+              "name": "Historical development of Time Theory of Ragas",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-03-music-texts-and-great-musicians",
+          "name": "Music Texts and Great Musicians",
+          "number": 3,
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "Sangeet Ratnakar",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-2",
+              "name": "Sangeet Parijat",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-3",
+              "name": "Life sketch and Contribution of musicians",
+              "difficulty": null,
+              "subtopics": [
+                "Faiyaz Khan",
+                "Bade Ghulam Ali Khan",
+                "Krishna Rao Shankar Pandit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-04-talas-and-tuning-of-tanpura",
+          "name": "Talas and Tuning of Tanpura",
+          "number": 4,
+          "topics": [
+            {
+              "id": "t-4-1",
+              "name": "Description of Prescribed Talas along with Tala Notation",
+              "difficulty": null,
+              "subtopics": [
+                "Jhaptala",
+                "Rupak",
+                "Dhamar",
+                "Thah, Dugun, Tigun and Chaugun"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "Tuning of Tanpura",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-05-study-of-ragas-and-notation",
+          "name": "Study of Ragas and Notation",
+          "number": 5,
+          "topics": [
+            {
+              "id": "t-5-1",
+              "name": "Critical study of Prescribed Ragas",
+              "difficulty": null,
+              "subtopics": [
+                "Bhairav",
+                "Bageshri",
+                "Malkauns"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Recognizing the Ragas from phrases of Swaras and elaborating them",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-3",
+              "name": "Writing in Notation the Compositions of Prescribed Ragas",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-06-practical",
+          "name": "Practical",
+          "number": 6,
+          "topics": [
+            {
+              "id": "t-6-1",
+              "name": "Vilambit Khayal in any two of the prescribed Ragas",
+              "difficulty": null,
+              "subtopics": [
+                "Simple elaborations",
+                "Few Tanas"
+              ]
+            },
+            {
+              "id": "t-6-2",
+              "name": "Drut Khayal with simple elaborations and few tanas",
+              "difficulty": null,
+              "subtopics": [
+                "Bhairav",
+                "Bageshri",
+                "Malkauns"
+              ]
+            },
+            {
+              "id": "t-6-3",
+              "name": "One Tarana and one Dhamar with dugun and chaugun",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-4",
+              "name": "Ability to recognize the Ragas from the Phrases of Swaras",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-5",
+              "name": "Recitation of the Thekas with Dugun and Chaugun",
+              "difficulty": null,
+              "subtopics": [
+                "Jhaptala",
+                "Rupak",
+                "Dhamar"
+              ]
+            },
+            {
+              "id": "t-6-6",
+              "name": "Tuning of Tanpura",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "topics_complete": true
+}

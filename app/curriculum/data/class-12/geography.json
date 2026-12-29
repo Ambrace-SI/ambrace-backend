@@ -15,67 +15,828 @@
           "id": "ch-01-human-geography-nature-and-scope",
           "name": "Human Geography: Nature and Scope",
           "number": 1,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1-0",
+              "name": "Introduction: systematic and regional geography, dualism",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-1",
+              "name": "Human Geography Defined",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-2",
+              "name": "Nature of Human Geography",
+              "difficulty": null,
+              "subtopics": [
+                "Naturalisation of Humans and Humanisation of Nature",
+                "The Naturalisation of Humans",
+                "Environmental determinism",
+                "Humanisation of Nature",
+                "Possibilism",
+                "Neodeterminism or stop and go determinism"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "Broad Stages and Thrust of Human Geography",
+              "difficulty": null,
+              "subtopics": [
+                "Welfare or humanistic school of thought",
+                "Radical school of thought",
+                "Behavioural school of thought"
+              ]
+            },
+            {
+              "id": "t-1-4",
+              "name": "Fields and Sub-fields of Human Geography",
+              "difficulty": null,
+              "subtopics": [
+                "Human Geography and Sister Disciplines of Social Sciences"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-02-the-world-population-distribution-density-and-growth",
           "name": "The World Population Distribution, Density and Growth",
           "number": 2,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-2-1",
+              "name": "Patterns of Population Distribution in the World",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-2",
+              "name": "Density of Population",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-3",
+              "name": "Factors Influencing the Distribution of Population",
+              "difficulty": null,
+              "subtopics": [
+                "Geographical Factors",
+                "Economic Factors",
+                "Social and Cultural Factors"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Population Growth",
+              "difficulty": null,
+              "subtopics": [
+                "Some Basic Concepts of Population Geography",
+                "Components of Population Change",
+                "Migration",
+                "Push factors and pull factors of migration"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "Demographic Transition",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-6",
+              "name": "Population Control Measures",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-03-human-development",
           "name": "Human Development",
           "number": 3,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "Growth and Development",
+              "difficulty": null,
+              "subtopics": [
+                "Concept of human development"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "The Four Pillars of Human Development",
+              "difficulty": null,
+              "subtopics": [
+                "Equity",
+                "Sustainability",
+                "Productivity",
+                "Empowerment"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Approaches to Human Development",
+              "difficulty": null,
+              "subtopics": [
+                "Income Approach",
+                "Welfare Approach",
+                "Basic Needs Approach",
+                "Capability Approach"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "Measuring Human Development",
+              "difficulty": null,
+              "subtopics": [
+                "Human development index",
+                "Human poverty index",
+                "Gross National Happiness"
+              ]
+            },
+            {
+              "id": "t-3-5",
+              "name": "International Comparisons",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-04-primary-activities",
           "name": "Primary Activities",
           "number": 4,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-4-1",
+              "name": "Hunting and Gathering",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-2",
+              "name": "Pastoralism",
+              "difficulty": null,
+              "subtopics": [
+                "Nomadic Herding",
+                "Commercial Livestock Rearing"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "Agriculture",
+              "difficulty": null,
+              "subtopics": [
+                "Subsistence Agriculture",
+                "Primitive Subsistence Agriculture",
+                "Intensive Subsistence Agriculture",
+                "Plantation Agriculture",
+                "Extensive Commercial Grain Cultivation",
+                "Mixed Farming",
+                "Dairy Farming",
+                "Mediterranean Agriculture",
+                "Market Gardening and Horticulture",
+                "Co-operative Farming",
+                "Collective Farming"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Mining",
+              "difficulty": null,
+              "subtopics": [
+                "Factors Affecting Mining Activity",
+                "Methods of Mining"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-05-secondary-activities",
           "name": "Secondary Activities",
           "number": 5,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-5-1",
+              "name": "Manufacturing",
+              "difficulty": null,
+              "subtopics": [
+                "'Manufacturing' Industry and 'Manufacturing Industry'"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Characteristics of Modern Large Scale Manufacturing",
+              "difficulty": null,
+              "subtopics": [
+                "Specialisation of Skills/Methods of Production",
+                "Mechanisation",
+                "Technological Innovation",
+                "Organisational Structure and Stratification",
+                "Uneven Geographic Distribution"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "Factors influencing industrial locations",
+              "difficulty": null,
+              "subtopics": [
+                "Access to Market",
+                "Access to Raw Material",
+                "Access to Labour Supply",
+                "Access to Sources of Energy",
+                "Access to Transportation and Communication Facilities",
+                "Government Policy",
+                "Access to Agglomeration Economies/Links between Industries",
+                "Foot Loose Industries"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "Classification of Manufacturing Industries",
+              "difficulty": null,
+              "subtopics": [
+                "Industries based on Size",
+                "Household Industries or Cottage Manufacturing",
+                "Small Scale Manufacturing",
+                "Large Scale Manufacturing",
+                "Industries based on Inputs/Raw Materials",
+                "Agro based Industries",
+                "Mineral based Industries",
+                "Chemical based Industries",
+                "Forest based Raw Material using Industries",
+                "Animal based Industries",
+                "Industries Based on Output/Product",
+                "Industries Based on Ownership"
+              ]
+            },
+            {
+              "id": "t-5-5",
+              "name": "Concept of High Technology Industry",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-06-tertiary-activities",
           "name": "Tertiary Activities",
           "number": 6,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-6-1",
+              "name": "Types of Tertiary Activities",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-2",
+              "name": "Trade and commerce",
+              "difficulty": null,
+              "subtopics": [
+                "Rural marketing centres",
+                "Periodic markets in rural areas",
+                "Urban marketing centres",
+                "Retail Trading",
+                "Consumer cooperatives",
+                "Departmental stores",
+                "Chain stores",
+                "Wholesale Trading"
+              ]
+            },
+            {
+              "id": "t-6-3",
+              "name": "Transport",
+              "difficulty": null,
+              "subtopics": [
+                "Network and Accessibility",
+                "Factors Affecting Transport"
+              ]
+            },
+            {
+              "id": "t-6-4",
+              "name": "Communication",
+              "difficulty": null,
+              "subtopics": [
+                "Telecommunications"
+              ]
+            },
+            {
+              "id": "t-6-5",
+              "name": "Services",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-6",
+              "name": "People Engaged in Tertiary Activities",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-7",
+              "name": "Some Selected Examples",
+              "difficulty": null,
+              "subtopics": [
+                "Tourism",
+                "Tourist Regions",
+                "Tourist Attractions",
+                "Medical Services for Overseas Patients in India",
+                "Medical Tourism"
+              ]
+            },
+            {
+              "id": "t-6-8",
+              "name": "Quaternary Activities",
+              "difficulty": null,
+              "subtopics": [
+                "The Quaternary Sector"
+              ]
+            },
+            {
+              "id": "t-6-9",
+              "name": "Quinary Activities",
+              "difficulty": null,
+              "subtopics": [
+                "Outsourcing"
+              ]
+            },
+            {
+              "id": "t-6-10",
+              "name": "The Digital Divide",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-07-transport-and-communication",
           "name": "Transport and Communication",
           "number": 7,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-7-1",
+              "name": "Transport",
+              "difficulty": null,
+              "subtopics": [
+                "What is a Transport Network?"
+              ]
+            },
+            {
+              "id": "t-7-2",
+              "name": "Modes of Transportation",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-3",
+              "name": "Land Transport",
+              "difficulty": null,
+              "subtopics": [
+                "Pack Animals",
+                "Roads",
+                "Road density",
+                "Traffic Flows",
+                "Highways",
+                "Border Roads"
+              ]
+            },
+            {
+              "id": "t-7-4",
+              "name": "Railways",
+              "difficulty": null,
+              "subtopics": [
+                "Trans-Continental Railways",
+                "Trans-Siberian Railway",
+                "Trans-Canadian Railways",
+                "The Union and Pacific Railway",
+                "The Australian Trans-Continental Railway",
+                "The Orient Express"
+              ]
+            },
+            {
+              "id": "t-7-5",
+              "name": "Water Transport",
+              "difficulty": null,
+              "subtopics": [
+                "Sea Routes",
+                "Important Sea Routes",
+                "The Northern Atlantic Sea Route",
+                "The Mediterranean–Indian Ocean Sea Route",
+                "The Cape of Good Hope Sea Route",
+                "The Southern Atlantic Sea Route",
+                "The North Pacific Sea Route",
+                "The South Pacific Sea Route",
+                "Coastal Shipping",
+                "Shipping Canals",
+                "The Suez Canal",
+                "The Panama Canal"
+              ]
+            },
+            {
+              "id": "t-7-6",
+              "name": "Inland Waterways",
+              "difficulty": null,
+              "subtopics": [
+                "The Rhine Waterways",
+                "The Danube Waterway",
+                "The Volga Waterway",
+                "The Great Lakes – St. Lawrence Seaway",
+                "The Mississippi Waterways"
+              ]
+            },
+            {
+              "id": "t-7-7",
+              "name": "Air Transport",
+              "difficulty": null,
+              "subtopics": [
+                "Inter-Continental Air Routes"
+              ]
+            },
+            {
+              "id": "t-7-8",
+              "name": "Pipelines",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-9",
+              "name": "Communications",
+              "difficulty": null,
+              "subtopics": [
+                "Satellite Communication",
+                "Cyber Space – Internet"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-08-international-trade",
           "name": "International Trade",
           "number": 8,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-8-0",
+              "name": "Introduction: international and national trade, barter system",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-1",
+              "name": "History of International Trade",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-2",
+              "name": "Why Does International Trade Exist?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-3",
+              "name": "Basis of International Trade",
+              "difficulty": null,
+              "subtopics": [
+                "Difference in national resources",
+                "Population factors",
+                "Stage of economic development",
+                "Extent of foreign investment",
+                "Transport"
+              ]
+            },
+            {
+              "id": "t-8-4",
+              "name": "Balance of Trade",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-5",
+              "name": "Types of International Trade",
+              "difficulty": null,
+              "subtopics": [
+                "Bilateral trade",
+                "Multi-lateral trade"
+              ]
+            },
+            {
+              "id": "t-8-6",
+              "name": "Case for Free Trade",
+              "difficulty": null,
+              "subtopics": [
+                "Dumping"
+              ]
+            },
+            {
+              "id": "t-8-7",
+              "name": "World Trade Organisation",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-8",
+              "name": "Regional Trade Blocs",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-9",
+              "name": "Concerns Related to International Trade",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-10",
+              "name": "Gateways of International Trade",
+              "difficulty": null,
+              "subtopics": [
+                "Ports",
+                "Types of Port",
+                "Types of port according to cargo handled",
+                "Industrial Ports",
+                "Commercial Ports",
+                "Comprehensive Ports",
+                "Types of port on the basis of location",
+                "Inland Ports",
+                "Out Ports",
+                "Types of port on the basis of specialised functions",
+                "Oil Ports",
+                "Ports of Call",
+                "Packet Station",
+                "Entrepot Ports",
+                "Naval Ports"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-09-population-distribution-density-growth-and-composition",
           "name": "Population Distribution, Density, Growth and Composition",
           "number": 9,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "Sources of Population Data",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-2",
+              "name": "Distribution of Population",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-3",
+              "name": "Density of Population",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-4",
+              "name": "Growth of Population",
+              "difficulty": null,
+              "subtopics": [
+                "Population Doubling Time",
+                "Phase I",
+                "Phase II",
+                "Phase III",
+                "Phase IV"
+              ]
+            },
+            {
+              "id": "t-1-5",
+              "name": "Regional Variation in Population Growth",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-6",
+              "name": "Population Composition",
+              "difficulty": null,
+              "subtopics": [
+                "Rural – Urban Composition",
+                "Linguistic Composition",
+                "Linguistic Classification",
+                "Religious Composition",
+                "Religion and Landscape",
+                "Composition of Working Population",
+                "Occupational Categories"
+              ]
+            },
+            {
+              "id": "t-1-7",
+              "name": "Promoting Gender Sensitivity through 'Beti Bachao–Beti Padhao' Social Campaign",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-10-human-settlements",
           "name": "Human Settlements",
           "number": 10,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-2-1",
+              "name": "Types of Rural Settlement",
+              "difficulty": null,
+              "subtopics": [
+                "Clustered Settlements",
+                "Semi-Clustered Settlements",
+                "Hamleted Settlements",
+                "Dispersed Settlements"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "Urban Settlements",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-3",
+              "name": "Evolution of Towns in India",
+              "difficulty": null,
+              "subtopics": [
+                "Ancient Towns",
+                "Medieval Towns",
+                "Modern Towns"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Urbanisation in India",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-5",
+              "name": "Functional Classification of Towns",
+              "difficulty": null,
+              "subtopics": [
+                "Administrative towns and cities",
+                "Industrial towns",
+                "Transport Cities",
+                "Commercial towns",
+                "Mining towns",
+                "Garrison Cantonment towns",
+                "Educational towns",
+                "Religious and cultural towns",
+                "Tourist towns"
+              ]
+            },
+            {
+              "id": "t-2-6",
+              "name": "Smart Cities Mission",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-11-land-resources-and-agriculture",
           "name": "Land Resources and Agriculture",
           "number": 11,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "Land Use Categories",
+              "difficulty": null,
+              "subtopics": [
+                "Forests",
+                "Barren and Wastelands",
+                "Land put to Non-agricultural Uses",
+                "Area under Permanent Pastures and Grazing Lands",
+                "Area under Miscellaneous Tree Crops and Groves",
+                "Culturable Wasteland",
+                "Current Fallow",
+                "Fallow other than Current Fallow",
+                "Net Area Sown"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "Land-use Changes in India",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-3",
+              "name": "Common Property Resources",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-4",
+              "name": "Agricultural Land Use in India",
+              "difficulty": null,
+              "subtopics": [
+                "Cropping intensity"
+              ]
+            },
+            {
+              "id": "t-3-5",
+              "name": "Cropping Seasons in India",
+              "difficulty": null,
+              "subtopics": [
+                "Kharif",
+                "Rabi",
+                "Zaid"
+              ]
+            },
+            {
+              "id": "t-3-6",
+              "name": "Types of Farming",
+              "difficulty": null,
+              "subtopics": [
+                "Irrigated farming",
+                "Rainfed farming",
+                "Dryland farming",
+                "Wetland farming"
+              ]
+            },
+            {
+              "id": "t-3-7",
+              "name": "Foodgrains",
+              "difficulty": null,
+              "subtopics": [
+                "Cereals",
+                "Rice",
+                "Wheat",
+                "Jowar",
+                "Bajra",
+                "Maize",
+                "Pulses",
+                "Gram",
+                "Tur (Arhar)"
+              ]
+            },
+            {
+              "id": "t-3-8",
+              "name": "Oilseeds",
+              "difficulty": null,
+              "subtopics": [
+                "Groundnut",
+                "Rapeseed and Mustard",
+                "Other Oilseeds"
+              ]
+            },
+            {
+              "id": "t-3-9",
+              "name": "Fibre Crops",
+              "difficulty": null,
+              "subtopics": [
+                "Cotton",
+                "Jute"
+              ]
+            },
+            {
+              "id": "t-3-10",
+              "name": "Other Crops",
+              "difficulty": null,
+              "subtopics": [
+                "Sugarcane",
+                "Tea",
+                "Coffee"
+              ]
+            },
+            {
+              "id": "t-3-c1",
+              "name": "Geographical conditions and distribution of Rubber",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-11",
+              "name": "Agricultural Development in India",
+              "difficulty": null,
+              "subtopics": [
+                "Green Revolution",
+                "Growth of Agricultural Output and Technology"
+              ]
+            },
+            {
+              "id": "t-3-12",
+              "name": "Problems of Indian Agriculture",
+              "difficulty": null,
+              "subtopics": [
+                "Dependence on Erratic Monsoon",
+                "Low productivity",
+                "Constraints of Financial Resources and Indebtedness",
+                "Lack of Land Reforms",
+                "Small Farm Size and Fragmentation of Landholdings",
+                "Lack of Commercialisation",
+                "Vast Underemployment",
+                "Degradation of Cultivable Land"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-12-water-resources",
@@ -83,19 +844,77 @@
           "number": 12,
           "topics": [
             {
+              "id": "t-4-1",
+              "name": "Water Resources of India",
+              "difficulty": null,
+              "subtopics": [
+                "Surface Water Resources",
+                "Groundwater Resources",
+                "Lagoons and Backwaters"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "Water Demand and Utilisation",
+              "difficulty": null,
+              "subtopics": [
+                "Demand of Water for Irrigation"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "Emerging Water Problems",
+              "difficulty": null,
+              "subtopics": [
+                "Deterioration of Water Quality"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Water Conservation and Management",
+              "difficulty": null,
+              "subtopics": [
+                "Prevention of Water Pollution",
+                "Recycle and Reuse of Water"
+              ]
+            },
+            {
+              "id": "t-4-5",
+              "name": "Watershed Management",
+              "difficulty": null,
+              "subtopics": [
+                "Haryali",
+                "Neeru-Meeru",
+                "Arvary Pani Sansad",
+                "Watershed Development in Ralegan Siddhi, Ahmadnagar, Maharashtra: A Case Study"
+              ]
+            },
+            {
+              "id": "t-4-6",
+              "name": "Rainwater Harvesting",
+              "difficulty": null,
+              "subtopics": [
+                "Highlights of India's National Water Policy 2012",
+                "Jal Kranti Abhiyan (2015-16)"
+              ]
+            },
+            {
               "id": "water-scarcity",
               "name": "Water scarcity",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "rainwater-harvesting",
               "name": "Rainwater harvesting",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "dams",
               "name": "Dams",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -103,57 +922,609 @@
           "id": "ch-13-mineral-and-energy-resources",
           "name": "Mineral and Energy Resources",
           "number": 13,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-5-1",
+              "name": "Types of Mineral Resources",
+              "difficulty": null,
+              "subtopics": [
+                "Metallic minerals",
+                "Non-metallic minerals"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "Distribution of Minerals in India",
+              "difficulty": null,
+              "subtopics": [
+                "The North-Eastern Plateau Region",
+                "The South-Western Plateau Region",
+                "The North-Western Region"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "Ferrous Mineral",
+              "difficulty": null,
+              "subtopics": [
+                "Iron Ore",
+                "Manganese"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "Non-Ferrous Minerals",
+              "difficulty": null,
+              "subtopics": [
+                "Bauxite",
+                "Copper"
+              ]
+            },
+            {
+              "id": "t-5-5",
+              "name": "Non-metallic Minerals",
+              "difficulty": null,
+              "subtopics": [
+                "Mica"
+              ]
+            },
+            {
+              "id": "t-5-6",
+              "name": "Energy Resources",
+              "difficulty": null,
+              "subtopics": [
+                "Coal",
+                "Petroleum",
+                "Natural Gas"
+              ]
+            },
+            {
+              "id": "t-5-7",
+              "name": "Non-Conventional Energy Sources",
+              "difficulty": null,
+              "subtopics": [
+                "Nuclear Energy Resources",
+                "Solar Energy",
+                "Wind Energy",
+                "Tidal and Wave Energy",
+                "Geothermal Energy",
+                "Bio-energy"
+              ]
+            },
+            {
+              "id": "t-5-8",
+              "name": "Conservation of Mineral Resources",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-14-planning-and-sustainable-development-in-indian-context",
           "name": "Planning and Sustainable Development in Indian Context",
           "number": 14,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-6-0",
+              "name": "Introduction: planning in India",
+              "difficulty": null,
+              "subtopics": [
+                "Sectoral planning",
+                "Regional planning",
+                "NITI Aayog"
+              ]
+            },
+            {
+              "id": "t-6-1",
+              "name": "Target Area Planning",
+              "difficulty": null,
+              "subtopics": [
+                "Hill Area Development Programme",
+                "Drought Prone Area Programme"
+              ]
+            },
+            {
+              "id": "t-6-2",
+              "name": "Case Study – Integrated Tribal Development Project in Bharmaur Region",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-3",
+              "name": "Sustainable Development",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-4",
+              "name": "Case Study: Indira Gandhi Canal (Nahar) Command Area",
+              "difficulty": null,
+              "subtopics": [
+                "Measures for Promotion of Sustainable Development"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-15-transport-and-communication-india",
           "name": "Transport and Communication — India",
           "number": 15,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-7-1",
+              "name": "Land Transport",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-2",
+              "name": "Road Transport",
+              "difficulty": null,
+              "subtopics": [
+                "National Highways",
+                "National Highways Development Projects",
+                "Golden Quadrilateral",
+                "North-South and East-West Corridors",
+                "State Highways",
+                "District Roads",
+                "Rural Roads",
+                "Other Roads",
+                "Bharatmala Pariyojana"
+              ]
+            },
+            {
+              "id": "t-7-3",
+              "name": "Rail Transport",
+              "difficulty": null,
+              "subtopics": [
+                "Broad gauge",
+                "Metre gauge",
+                "Narrow gauge",
+                "Konkan Railway"
+              ]
+            },
+            {
+              "id": "t-7-4",
+              "name": "Water Transport",
+              "difficulty": null,
+              "subtopics": [
+                "Inland Waterways",
+                "Oceanic Routes"
+              ]
+            },
+            {
+              "id": "t-7-5",
+              "name": "Air Transportation",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-6",
+              "name": "Oil and Gas Pipelines",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-7-7",
+              "name": "Communication Networks",
+              "difficulty": null,
+              "subtopics": [
+                "Personal Communication System",
+                "Mass Communication System",
+                "Radio",
+                "Television (T.V.)",
+                "Satellite Communication"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-16-international-trade-india",
           "name": "International Trade — India",
           "number": 16,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-8-1",
+              "name": "Changing Pattern of the Composition of India's Exports",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-2",
+              "name": "Changing Patterns of the Composition of India's Import",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-3",
+              "name": "Direction of Trade",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-4",
+              "name": "Sea Ports as Gateways of International Trade",
+              "difficulty": null,
+              "subtopics": [
+                "Deendayal Port",
+                "Mumbai",
+                "Jawaharlal Nehru Port",
+                "Mormugao Port",
+                "New Mangalore Port",
+                "Cochin Port",
+                "Shyama Prasad Mookerjee, Kolkata Port",
+                "Haldia Port",
+                "Paradwip Port",
+                "Visakhapatnam Port",
+                "Chennai Port",
+                "Kamarajar (Ennore)",
+                "V.O. Chidambaranar (Tuticorin) Port"
+              ]
+            },
+            {
+              "id": "t-8-5",
+              "name": "Airports",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
         },
         {
           "id": "ch-17-geographical-perspective-on-selected-issues-and-problems",
           "name": "Geographical Perspective on Selected Issues and Problems",
           "number": 17,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-9-1",
+              "name": "Environmental Pollution",
+              "difficulty": null,
+              "subtopics": [
+                "Water Pollution",
+                "Namami Gange Programme",
+                "Air Pollution",
+                "Noise Pollution"
+              ]
+            },
+            {
+              "id": "t-9-2",
+              "name": "Urban Waste Disposal",
+              "difficulty": null,
+              "subtopics": [
+                "Case Study: A Role Model to Restore the Ecology and Safeguard Human Health in Daurala"
+              ]
+            },
+            {
+              "id": "t-9-3",
+              "name": "Rural–Urban Migration",
+              "difficulty": null,
+              "subtopics": [
+                "A Case Study"
+              ]
+            },
+            {
+              "id": "t-9-4",
+              "name": "Problems of Slums",
+              "difficulty": null,
+              "subtopics": [
+                "Dharavi–Asia's Largest Slum"
+              ]
+            },
+            {
+              "id": "t-9-5",
+              "name": "Land Degradation",
+              "difficulty": null,
+              "subtopics": [
+                "A Case Study"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-18-data-its-source-and-compilation",
           "name": "Data — Its Source and Compilation",
           "number": 18,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "What is Data?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-2",
+              "name": "Need of Data",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-3",
+              "name": "Presentation of the Data",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-4",
+              "name": "Sources of Data",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-5",
+              "name": "Sources of Primary Data",
+              "difficulty": null,
+              "subtopics": [
+                "Personal Observations",
+                "Interview",
+                "Questionnaire/Schedule",
+                "Other Methods"
+              ]
+            },
+            {
+              "id": "t-1-6",
+              "name": "Secondary Source of Data",
+              "difficulty": null,
+              "subtopics": [
+                "Published Sources",
+                "Unpublished Sources"
+              ]
+            },
+            {
+              "id": "t-1-7",
+              "name": "Tabulation and Classification of Data",
+              "difficulty": null,
+              "subtopics": [
+                "Statistical Table"
+              ]
+            },
+            {
+              "id": "t-1-8",
+              "name": "Data Compilation and Presentation",
+              "difficulty": null,
+              "subtopics": [
+                "Absolute Data",
+                "Percentage/Ratio",
+                "Index Number"
+              ]
+            },
+            {
+              "id": "t-1-9",
+              "name": "Processing of Data",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-10",
+              "name": "Grouping of Data",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-11",
+              "name": "Process of Classification",
+              "difficulty": null,
+              "subtopics": [
+                "Four and Cross Method",
+                "Frequency Distribution",
+                "Simple Frequencies",
+                "Cumulative Frequencies",
+                "Exclusive Method",
+                "Inclusive Method",
+                "Frequency Polygon",
+                "Ogive",
+                "Less than Method",
+                "More than Method"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-19-data-processing",
           "name": "Data Processing",
           "number": 19,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-2-1",
+              "name": "Measures of Central Tendency",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-2",
+              "name": "Mean",
+              "difficulty": null,
+              "subtopics": [
+                "Computing Mean from Ungrouped Data",
+                "Computing Mean from Grouped Data",
+                "Direct Method",
+                "Indirect Method"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "Median",
+              "difficulty": null,
+              "subtopics": [
+                "Computing Median for Ungrouped Data",
+                "Computing Median for Grouped Data"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Mode",
+              "difficulty": null,
+              "subtopics": [
+                "Computing Mode for Ungrouped Data"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "Comparison of Mean, Median and Mode",
+              "difficulty": null,
+              "subtopics": [
+                "Normal Distribution Curve",
+                "Positive Skew",
+                "Negative Skew"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-20-graphical-representation-of-data",
           "name": "Graphical Representation of Data",
           "number": 20,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "Representation of Data",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-2",
+              "name": "General Rules for Drawing Graphs, Diagrams and Maps",
+              "difficulty": null,
+              "subtopics": [
+                "Selection of a Suitable Method",
+                "Selection of Suitable Scale",
+                "Design"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Construction of Diagrams",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-4",
+              "name": "Line Graph",
+              "difficulty": null,
+              "subtopics": [
+                "Construction of a Line Graph",
+                "Polygraph"
+              ]
+            },
+            {
+              "id": "t-3-5",
+              "name": "Bar Diagram",
+              "difficulty": null,
+              "subtopics": [
+                "Simple Bar Diagram",
+                "Line and Bar Graph",
+                "Multiple Bar Diagram",
+                "Compound Bar Diagram"
+              ]
+            },
+            {
+              "id": "t-3-6",
+              "name": "Pie Diagram",
+              "difficulty": null,
+              "subtopics": [
+                "Calculation of Angles"
+              ]
+            },
+            {
+              "id": "t-3-7",
+              "name": "Flow Maps/Chart",
+              "difficulty": null,
+              "subtopics": [
+                "Requirements for the Preparation of a Flow Map"
+              ]
+            },
+            {
+              "id": "t-3-8",
+              "name": "Thematic Maps",
+              "difficulty": null,
+              "subtopics": [
+                "Requirements for Making a Thematic Map",
+                "Rules for Making Thematic Maps"
+              ]
+            },
+            {
+              "id": "t-3-9",
+              "name": "Classification of Thematic Maps based on Method of Construction",
+              "difficulty": null,
+              "subtopics": [
+                "Dot Maps",
+                "Choropleth Map",
+                "Isopleth Map",
+                "Interpolation"
+              ]
+            }
+          ]
         },
         {
           "id": "ch-21-spatial-information-technology",
           "name": "Spatial Information Technology",
           "number": 21,
-          "topics": []
+          "topics": [
+            {
+              "id": "t-4-1",
+              "name": "What is Spatial Information Technology?",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-2",
+              "name": "What is GIS (Geographical Information System)?",
+              "difficulty": null,
+              "subtopics": [
+                "Forms of Geographical Information"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "Advantages of GIS over Manual Methods",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-4",
+              "name": "Components of GIS",
+              "difficulty": null,
+              "subtopics": [
+                "Hardware",
+                "Software",
+                "Data",
+                "People",
+                "Procedures"
+              ]
+            },
+            {
+              "id": "t-4-5",
+              "name": "Spatial Data Formats",
+              "difficulty": null,
+              "subtopics": [
+                "Raster Data Format",
+                "Vector Data Format",
+                "Comparison of Raster and Vector Data Formats"
+              ]
+            },
+            {
+              "id": "t-4-6",
+              "name": "Sequence of GIS Activities",
+              "difficulty": null,
+              "subtopics": [
+                "Spatial Data Input",
+                "Entering the Attribute Data",
+                "Data Verification and Editing",
+                "Data Conversion",
+                "Geographic Data: Linkages and Matching"
+              ]
+            },
+            {
+              "id": "t-4-7",
+              "name": "Spatial Analysis",
+              "difficulty": null,
+              "subtopics": [
+                "Overlay Analysis Operations",
+                "Buffer Operation"
+              ]
+            }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "topics_complete": true
 }

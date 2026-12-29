@@ -18,14 +18,126 @@
           "number": 1,
           "topics": [
             {
+              "id": "t-1-1",
+              "name": "A brief history with other classical dance styles of India",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-2",
+              "name": "Basic understanding of the term Abhinaya",
+              "difficulty": null,
+              "subtopics": [
+                "Angika",
+                "Vachika",
+                "Aharya",
+                "Satvika"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "Three gharanas of Kathak dance",
+              "difficulty": null,
+              "subtopics": [
+                "Lucknow",
+                "Jaipur",
+                "Banaras"
+              ]
+            },
+            {
+              "id": "t-1-4",
+              "name": "Rasa: definition and explanation of nine rasas",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-5",
+              "name": "Knowledge of terms",
+              "difficulty": null,
+              "subtopics": [
+                "Sangeet",
+                "Tal",
+                "Laya",
+                "Angahara",
+                "Bhramari",
+                "Lokadharmi",
+                "Natyadharmi",
+                "Rasa and bhava"
+              ]
+            },
+            {
+              "id": "t-1-6",
+              "name": "Technical terminology of the dance form",
+              "difficulty": null,
+              "subtopics": [
+                "Vandana",
+                "Tihaayi",
+                "Aamad",
+                "Toda/Tukraa",
+                "Paran",
+                "Chakardar Toda/Tukraa and Paran",
+                "Gatnikas",
+                "Gatbhaav",
+                "Theka of Dadra, Kaharwa, Roopak",
+                "Tali, Khali, Sam, Tihaayi",
+                "Notation of a Tukraa/Toda and Paran"
+              ]
+            },
+            {
+              "id": "t-1-7",
+              "name": "Traditional costumes and makeup",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-p1",
+              "name": "Practical: Tatkar in teen taal and jhap taal",
+              "difficulty": null,
+              "subtopics": [
+                "Slower tempo",
+                "Double (dugun) tempo",
+                "Four times (chougun) tempo"
+              ]
+            },
+            {
+              "id": "t-1-p2",
+              "name": "Practical: Techniques and compositions",
+              "difficulty": null,
+              "subtopics": [
+                "Vandanaa",
+                "Thaat",
+                "Aamad",
+                "Fast aamad",
+                "Tukda, Toda",
+                "Tihaayi",
+                "Gatnikas",
+                "Gatbhav",
+                "Parhant of tukra/todaa, with hasta-kriyaa"
+              ]
+            },
+            {
+              "id": "t-1-p3",
+              "name": "Practical: Improvisation in nritta and abhinaya",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-1-p4",
+              "name": "Practical: Parhant (recitation of bols) to the basic theka",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
               "id": "theory",
               "name": "Theory",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "practical",
               "name": "Practical",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -35,14 +147,125 @@
           "number": 2,
           "topics": [
             {
+              "id": "t-2-1",
+              "name": "Life history of the chief exponents and contributors of the past",
+              "difficulty": null,
+              "subtopics": [
+                "Rukmini Devi Arundale",
+                "Balasraswati",
+                "Meenakshi Sundaram Pillai",
+                "Tanjore quartette"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "Contents of the Abhinaya Darpana",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-3",
+              "name": "Knowledge of terms",
+              "difficulty": null,
+              "subtopics": [
+                "Nritta, Nritya, Natya",
+                "Tandava (7 tandavas with detailed stories)",
+                "Lasya",
+                "Lokadharmi, Natyadharmi",
+                "Sthana, Chari, Mandala, Bhramari, Utplavana",
+                "Abhinaya (Angika, Vachika, Satvika, Aharya)",
+                "Sangeeta, Tala, Laya",
+                "Rasa (names of the nine rasas)"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Technical terminology of the dance form",
+              "difficulty": null,
+              "subtopics": [
+                "Araimandi, muzhumandi, kuttanam",
+                "Korvai, karvai, adavu, shollu",
+                "Aradhi, theerumanam",
+                "Jati, jaati, gati",
+                "Avartana, yati, taalanga",
+                "Thattukazhi, nattuvangam, arangetram"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "Traditional costumes and makeup",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-p1",
+              "name": "Practical: Revision of all the adavus in class XI",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-p2",
+              "name": "Practical: Jatiswaram in Rupakataal",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-p3",
+              "name": "Practical: Padam on Krishna or Keertanam on Shiva/Krishna/Vinayaka/Rama",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-p4",
+              "name": "Practical: Tillana in Adi taalam",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-p5",
+              "name": "Practical: Adavu syllables and the Sapta talas",
+              "difficulty": null,
+              "subtopics": [
+                "Adavu syllables in Rupaka and Triputa Talas",
+                "Sapta talas with hasta kriya"
+              ]
+            },
+            {
+              "id": "t-2-p6",
+              "name": "Practical: Hasta-Viniyoga (Abhinaya Darpanam)",
+              "difficulty": null,
+              "subtopics": [
+                "14 Asamyuta hastas",
+                "12 Samyuta hastas",
+                "Deva Hastas"
+              ]
+            },
+            {
+              "id": "t-2-p7",
+              "name": "Practical: Pada Bhedas, Mandalas, Bhramaris and Utplavanas in the items learnt",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-2-p8",
+              "name": "Practical: Basic knowledge of Carnatic Music",
+              "difficulty": null,
+              "subtopics": [
+                "The 72 melakarta ragams",
+                "The music of the items learnt"
+              ]
+            },
+            {
               "id": "theory",
               "name": "Theory",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "practical",
               "name": "Practical",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -52,14 +275,96 @@
           "number": 3,
           "topics": [
             {
+              "id": "t-3-1",
+              "name": "A brief history and some traditional dance forms of the region",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-2",
+              "name": "Life history of the chief exponents, past and present",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-3",
+              "name": "Knowledge of terms",
+              "difficulty": null,
+              "subtopics": [
+                "Nritta, Nritya, Natya, Tandava, Lasya",
+                "Lokadharmi, Natyadharmi",
+                "Chaturvidha Abhinaya",
+                "Mukhaja Abhinaya",
+                "Sanchari Bhava, Sattvika Bhava"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "Types of compositions and formats used in Kuchipudi",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-5",
+              "name": "Definitions",
+              "difficulty": null,
+              "subtopics": [
+                "Rangapuja",
+                "Shabdam",
+                "Ashthapadi",
+                "Kalaapam (Bhaama Kalaapam, Golla Kalaapam)"
+              ]
+            },
+            {
+              "id": "t-3-p1",
+              "name": "Practical: One Sabdam",
+              "difficulty": null,
+              "subtopics": [
+                "Dashavatara",
+                "Prahlada Pattabhishekha Shabdam"
+              ]
+            },
+            {
+              "id": "t-3-p2",
+              "name": "Practical: One Swarapallavi, one padam",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-p3",
+              "name": "Practical: One Kshetrayya padam, one Asthapadi",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-p4",
+              "name": "Practical: One Tarangam",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-p5",
+              "name": "Practical: An extract from Bhaama Kalaapam",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-3-p6",
+              "name": "Practical: Recitation of an Aditala Jathi along with Teermanam",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
               "id": "theory",
               "name": "Theory",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "practical",
               "name": "Practical",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -69,14 +374,114 @@
           "number": 4,
           "topics": [
             {
+              "id": "t-4-1",
+              "name": "The three styles of Chhau",
+              "difficulty": null,
+              "subtopics": [
+                "Mayurbhanj",
+                "Seraikella",
+                "Purulia"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "Lives and contribution of the three Gurus",
+              "difficulty": null,
+              "subtopics": [
+                "Guru Pankaj Charan Das",
+                "Guru Kelucharan Mohapatra",
+                "Guru Deba Prasad Das"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "Elementary introduction to the texts",
+              "difficulty": null,
+              "subtopics": [
+                "Natya Shastra",
+                "Abhinaya Darpana",
+                "Abhinaya Chandrika",
+                "Myths regarding the origin of dance according to each text"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Basic understanding of the term Abhinaya",
+              "difficulty": null,
+              "subtopics": [
+                "Angika",
+                "Vachika",
+                "Aharya",
+                "Sattvik"
+              ]
+            },
+            {
+              "id": "t-4-5",
+              "name": "Rasa: definition and short explanation of the nine rasas",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-6",
+              "name": "Short notes",
+              "difficulty": null,
+              "subtopics": [
+                "The Aharya of Odissi",
+                "The music accompaniment of Odissi"
+              ]
+            },
+            {
+              "id": "t-4-7",
+              "name": "Brief explanation of terms",
+              "difficulty": null,
+              "subtopics": [
+                "Nritta, Nritya and Natya",
+                "Matra, Laya, Taal, Avartana, Vibhaga (Anga)",
+                "Tandava and Lasya",
+                "Natyadharmi and Lokdharmi"
+              ]
+            },
+            {
+              "id": "t-4-8",
+              "name": "Folk Dances of Odisha",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-p1",
+              "name": "Practical: Learning and practice of one Pallavi",
+              "difficulty": null,
+              "subtopics": [
+                "Definition of the term Pallavi",
+                "Demonstration of the item",
+                "Recitation of the ukutas of the item with hands",
+                "Identification of the Raga, Taal and the Choreographer of the item",
+                "Identification of the hastas and the bhangis used in the item"
+              ]
+            },
+            {
+              "id": "t-4-p2",
+              "name": "Practical: Different Paad bhedas and bramaris",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-4-p3",
+              "name": "Practical: Patak Hasta Mudra Viniyog according to Abhinaya Darpan",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
               "id": "theory",
               "name": "Theory",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "practical",
               "name": "Practical",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -86,14 +491,115 @@
           "number": 5,
           "topics": [
             {
+              "id": "t-5-1",
+              "name": "Life history of chief exponents past and present of the dance form",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-2",
+              "name": "Contents of Abhinaya Darpana",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-3",
+              "name": "Knowledge of terms",
+              "difficulty": null,
+              "subtopics": [
+                "Nritta, Nritya and Natya",
+                "Tandava, Lasya, Loka Dharmi, Natya Dharmi",
+                "Abhinaya: Angika, Vachika, Aharya and Satvika",
+                "Sangeet: Tala Laya",
+                "Rasa: Sthayi Bhava, Sanchari Bhava"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "Technical terms of the style",
+              "difficulty": null,
+              "subtopics": [
+                "Chali, Bhangi, Longlei, Uplei",
+                "Choloms: Kartal Cholom, Khubak Isei Cholom, Pung Cholom",
+                "Sankirtan",
+                "Different Talas, Rajmel, Menkup, Tanchap",
+                "Different kinds of Raas"
+              ]
+            },
+            {
+              "id": "t-5-5",
+              "name": "Traditional costumes and make up",
+              "difficulty": null,
+              "subtopics": [
+                "Potloi and its different components for Radha and Gopis",
+                "Krishna's costume",
+                "Traditional make up and Vaishnava Tilak"
+              ]
+            },
+            {
+              "id": "t-5-p1",
+              "name": "Practical: Basic stance and movements of Pung and Kartal Choloms",
+              "difficulty": null,
+              "subtopics": [
+                "Choloms in Rajmel, Menkup and Tanchap"
+              ]
+            },
+            {
+              "id": "t-5-p2",
+              "name": "Practical: Bhangi Pareng Achouba and Goshtha Bhangi Pareng",
+              "difficulty": null,
+              "subtopics": [
+                "Punglon Jagoi and Isei Jagoi"
+              ]
+            },
+            {
+              "id": "t-5-p3",
+              "name": "Practical: Khurumba Bhangi Pareng and other items",
+              "difficulty": null,
+              "subtopics": [
+                "Krishna Abhisar, Radha Abhisar",
+                "Krishna Nartan, Radha Nartan",
+                "Advanced Cholom in Char Tal"
+              ]
+            },
+            {
+              "id": "t-5-p4",
+              "name": "Practical: Background of ritual and Raas traditions",
+              "difficulty": null,
+              "subtopics": [
+                "Nata Sankirtan and Ariba Pala",
+                "Lai Haraoba",
+                "Maharaas, Vasant Raas, Kunja Raas, Nitya Raas and Diva Raas",
+                "Goshtha Leela, Udukhal Leela"
+              ]
+            },
+            {
+              "id": "t-5-p5",
+              "name": "Practical: Biographies of great Jagoi Gurus",
+              "difficulty": null,
+              "subtopics": [
+                "Guru Amubi Singh",
+                "Guru Atomba Singh",
+                "Guru Amudon Sharma"
+              ]
+            },
+            {
+              "id": "t-5-p6",
+              "name": "Practical: Stories of Nongpok Ningthou and Panthoibi, Khamba and Thoibi",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
               "id": "theory",
               "name": "Theory",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "practical",
               "name": "Practical",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -103,18 +609,138 @@
           "number": 6,
           "topics": [
             {
+              "id": "t-6-1",
+              "name": "Life history of the great masters of the dance form",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-2",
+              "name": "Contents of the Hastha Lakshana Deepika and Natyasasthra",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-3",
+              "name": "Knowledge of terms",
+              "difficulty": null,
+              "subtopics": [
+                "Nritta, Nritya, Natya, Tandava, Lasya, Lokadharmi, Natyadharmi",
+                "Anga, Upanga, Prathyanga",
+                "Abhinaya (Angika, Vachika, Satvika, Aharaya)",
+                "Hasta-Abhinaya, Mukhaja-Abhinaya and Netra-Abhinaya",
+                "Sangeeta, Tala, Laya",
+                "Rasa, Rasadhrishti, Sthaayibhava, Sthaayidrishti",
+                "Sancharibhava, Bhaava, Vibhaava, Anubhaava and Sathvika Bhaava"
+              ]
+            },
+            {
+              "id": "t-6-4",
+              "name": "Technical terminology of the art forms",
+              "difficulty": null,
+              "subtopics": [
+                "Mutiyettu, Theyyam, Kootiyaattam, Ramanattam, Krishnattam, Ottanthullal, and Kalarippayattu",
+                "Hastas: Samyutha, Asamyuta, Mishra, Nanartha",
+                "Kaal Sadhakam Irativatam",
+                "Kalassam, Ashtakalasam, Ilakiyattam, Cholliyattam",
+                "Keli, Arangu Keli (Shuddha Maddalam), Todayam, Purappadu, Melapada, and Dhanaasi",
+                "Chutti, Pachchha, Kathi, Thaadi, Kari, Minukku",
+                "Manodharma",
+                "Writing in notation the talas learnt"
+              ]
+            },
+            {
+              "id": "t-6-5",
+              "name": "Traditional costumes and makeup",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-6",
+              "name": "Kathakali music both vocal and percussion",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-p1",
+              "name": "Practical: Purappadu",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-p2",
+              "name": "Practical: Pakuthipurappadu",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-p3",
+              "name": "Practical: Different kalaasams in different thaalams",
+              "difficulty": null,
+              "subtopics": [
+                "Vattamvechu Kalaasam",
+                "Iratti",
+                "Atakkam",
+                "Thonkaaram",
+                "Idakkalaasam",
+                "Eduthukalaasam",
+                "Naalaaratti",
+                "Sthreevesha Kalaasam",
+                "Saaree Dance",
+                "Kummi"
+              ]
+            },
+            {
+              "id": "t-6-p4",
+              "name": "Practical: Theru kootikkettal",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-p5",
+              "name": "Practical: Thiranokku – Idamattil",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-p6",
+              "name": "Practical: Eight types of Ilakiyaattam",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-6-p7",
+              "name": "Practical: Padams of the character from the Kathakali plays",
+              "difficulty": null,
+              "subtopics": [
+                "Subhadraharanam – Sree Krishna – \"Kim Bho Sukham\"",
+                "Dakshayaagam – Shiva – \"Kuvalayavilochane\"",
+                "Uttaraswayamvaram – Uttara – \"Veera Sodara Sumathe\"",
+                "Dakshayaagam – Sathi – \"Lokaadhipa Kaantha\""
+              ]
+            },
+            {
+              "id": "t-6-p8",
+              "name": "Practical: Recite various kalaasams with rhythm",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
               "id": "theory",
               "name": "Theory",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "practical",
               "name": "Practical",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "topics_complete": true
 }

@@ -16,19 +16,150 @@
           "number": 1,
           "topics": [
             {
+              "id": "t-1-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Static electricity"
+              ]
+            },
+            {
+              "id": "t-1-2",
+              "name": "Electric Charge",
+              "difficulty": null,
+              "subtopics": [
+                "Like charges repel and unlike charges attract each other",
+                "Gold-leaf electroscope"
+              ]
+            },
+            {
+              "id": "t-1-3",
+              "name": "Conductors and Insulators",
+              "difficulty": null,
+              "subtopics": [
+                "Conductors",
+                "Insulators"
+              ]
+            },
+            {
+              "id": "t-1-4",
+              "name": "Basic Properties of Electric Charge",
+              "difficulty": null,
+              "subtopics": [
+                "Additivity of charges",
+                "Charge is conserved",
+                "Quantisation of charge"
+              ]
+            },
+            {
+              "id": "t-1-5",
+              "name": "Coulomb's Law",
+              "difficulty": null,
+              "subtopics": [
+                "Force between two point charges",
+                "Torsion balance",
+                "Coulomb's law in the vector notation"
+              ]
+            },
+            {
+              "id": "t-1-6",
+              "name": "Forces between Multiple Charges",
+              "difficulty": null,
+              "subtopics": [
+                "Principle of superposition"
+              ]
+            },
+            {
+              "id": "t-1-7",
+              "name": "Electric Field",
+              "difficulty": null,
+              "subtopics": [
+                "Source charge and test charge",
+                "Electric field due to a system of charges",
+                "Physical significance of electric field"
+              ]
+            },
+            {
+              "id": "t-1-8",
+              "name": "Electric Field Lines",
+              "difficulty": null,
+              "subtopics": [
+                "Properties of field lines"
+              ]
+            },
+            {
+              "id": "t-1-9",
+              "name": "Electric Flux",
+              "difficulty": null,
+              "subtopics": [
+                "Area element as a vector"
+              ]
+            },
+            {
+              "id": "t-1-10",
+              "name": "Electric Dipole",
+              "difficulty": null,
+              "subtopics": [
+                "The field of an electric dipole",
+                "For points on the axis",
+                "For points on the equatorial plane",
+                "Physical significance of dipoles"
+              ]
+            },
+            {
+              "id": "t-1-11",
+              "name": "Dipole in a Uniform External Field",
+              "difficulty": null,
+              "subtopics": [
+                "Torque on a dipole"
+              ]
+            },
+            {
+              "id": "t-1-12",
+              "name": "Continuous Charge Distribution",
+              "difficulty": null,
+              "subtopics": [
+                "Linear, surface and volume charge densities"
+              ]
+            },
+            {
+              "id": "t-1-13",
+              "name": "Gauss's Law",
+              "difficulty": null,
+              "subtopics": [
+                "Electric flux through a closed surface",
+                "Gaussian surface"
+              ]
+            },
+            {
+              "id": "t-1-14",
+              "name": "Applications of Gauss's Law",
+              "difficulty": null,
+              "subtopics": [
+                "Field due to an infinitely long straight uniformly charged wire",
+                "Field due to a uniformly charged infinite plane sheet",
+                "Field due to a uniformly charged thin spherical shell",
+                "Field outside the shell",
+                "Field inside the shell"
+              ]
+            },
+            {
               "id": "coulomb-s-law",
               "name": "Coulomb's law",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "electric-field",
               "name": "Electric field",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "gauss-s-law",
               "name": "Gauss's law",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -38,19 +169,158 @@
           "number": 2,
           "topics": [
             {
+              "id": "t-2-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Electrostatic potential energy",
+                "Potential energy difference"
+              ]
+            },
+            {
+              "id": "t-2-2",
+              "name": "Electrostatic Potential",
+              "difficulty": null,
+              "subtopics": [
+                "Potential difference",
+                "Potential as work done per unit positive charge"
+              ]
+            },
+            {
+              "id": "t-2-3",
+              "name": "Potential due to a Point Charge",
+              "difficulty": null,
+              "subtopics": [
+                "Variation of potential with distance"
+              ]
+            },
+            {
+              "id": "t-2-4",
+              "name": "Potential due to an Electric Dipole",
+              "difficulty": null,
+              "subtopics": [
+                "Potential on the dipole axis",
+                "Potential in the equatorial plane"
+              ]
+            },
+            {
+              "id": "t-2-5",
+              "name": "Potential due to a System of Charges",
+              "difficulty": null,
+              "subtopics": [
+                "Superposition principle for potential",
+                "Potential of a uniformly charged spherical shell"
+              ]
+            },
+            {
+              "id": "t-2-6",
+              "name": "Equipotential Surfaces",
+              "difficulty": null,
+              "subtopics": [
+                "Relation between field and potential"
+              ]
+            },
+            {
+              "id": "t-2-7",
+              "name": "Potential Energy of a System of Charges",
+              "difficulty": null,
+              "subtopics": [
+                "Potential energy of a system of two charges",
+                "Potential energy of a system of three charges"
+              ]
+            },
+            {
+              "id": "t-2-8",
+              "name": "Potential Energy in an External Field",
+              "difficulty": null,
+              "subtopics": [
+                "Potential energy of a single charge",
+                "Potential energy of a system of two charges in an external field",
+                "Potential energy of a dipole in an external field"
+              ]
+            },
+            {
+              "id": "t-2-9",
+              "name": "Electrostatics of Conductors",
+              "difficulty": null,
+              "subtopics": [
+                "Inside a conductor, electrostatic field is zero",
+                "At the surface of a charged conductor, electrostatic field must be normal to the surface at every point",
+                "The interior of a conductor can have no excess charge in the static situation",
+                "Electrostatic potential is constant throughout the volume of the conductor and has the same value (as inside) on its surface",
+                "Electric field at the surface of a charged conductor",
+                "Electrostatic shielding"
+              ]
+            },
+            {
+              "id": "t-2-10",
+              "name": "Dielectrics and Polarisation",
+              "difficulty": null,
+              "subtopics": [
+                "Polar and non-polar molecules",
+                "Electric susceptibility"
+              ]
+            },
+            {
+              "id": "t-2-11",
+              "name": "Capacitors and Capacitance",
+              "difficulty": null,
+              "subtopics": [
+                "Capacitance",
+                "Dielectric strength"
+              ]
+            },
+            {
+              "id": "t-2-12",
+              "name": "The Parallel Plate Capacitor",
+              "difficulty": null,
+              "subtopics": [
+                "Capacitance of a parallel plate capacitor"
+              ]
+            },
+            {
+              "id": "t-2-13",
+              "name": "Effect of Dielectric on Capacitance",
+              "difficulty": null,
+              "subtopics": [
+                "Permittivity of the medium",
+                "Dielectric constant"
+              ]
+            },
+            {
+              "id": "t-2-14",
+              "name": "Combination of Capacitors",
+              "difficulty": null,
+              "subtopics": [
+                "Capacitors in series",
+                "Capacitors in parallel"
+              ]
+            },
+            {
+              "id": "t-2-15",
+              "name": "Energy Stored in a Capacitor",
+              "difficulty": null,
+              "subtopics": [
+                "Energy density"
+              ]
+            },
+            {
               "id": "electric-potential",
               "name": "Electric potential",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "capacitors",
               "name": "Capacitors",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "capacitance",
               "name": "Capacitance",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -60,19 +330,137 @@
           "number": 3,
           "topics": [
             {
+              "id": "t-3-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Charges in motion"
+              ]
+            },
+            {
+              "id": "t-3-2",
+              "name": "Electric Current",
+              "difficulty": null,
+              "subtopics": [
+                "Steady current",
+                "Ampere"
+              ]
+            },
+            {
+              "id": "t-3-3",
+              "name": "Electric Currents in Conductors",
+              "difficulty": null,
+              "subtopics": [
+                "Free electrons in a metallic conductor"
+              ]
+            },
+            {
+              "id": "t-3-4",
+              "name": "Ohm's Law",
+              "difficulty": null,
+              "subtopics": [
+                "Resistance",
+                "Resistivity",
+                "Current density",
+                "Conductivity"
+              ]
+            },
+            {
+              "id": "t-3-5",
+              "name": "Drift of Electrons and the Origin of Resistivity",
+              "difficulty": null,
+              "subtopics": [
+                "Drift velocity",
+                "Relaxation time",
+                "Mobility"
+              ]
+            },
+            {
+              "id": "t-3-6",
+              "name": "Limitations of Ohm's Law",
+              "difficulty": null,
+              "subtopics": [
+                "Non-linear V-I characteristics"
+              ]
+            },
+            {
+              "id": "t-3-7",
+              "name": "Resistivity of Various Materials",
+              "difficulty": null,
+              "subtopics": [
+                "Conductors, semiconductors and insulators"
+              ]
+            },
+            {
+              "id": "t-3-8",
+              "name": "Temperature Dependence of Resistivity",
+              "difficulty": null,
+              "subtopics": [
+                "Temperature co-efficient of resistivity",
+                "Resistivity of semiconductors"
+              ]
+            },
+            {
+              "id": "t-3-9",
+              "name": "Electrical Energy, Power",
+              "difficulty": null,
+              "subtopics": [
+                "Power loss (ohmic loss)",
+                "Power transmission"
+              ]
+            },
+            {
+              "id": "t-3-10",
+              "name": "Cells, emf, Internal Resistance",
+              "difficulty": null,
+              "subtopics": [
+                "Electromotive force (emf)",
+                "Internal resistance"
+              ]
+            },
+            {
+              "id": "t-3-11",
+              "name": "Cells in Series and in Parallel",
+              "difficulty": null,
+              "subtopics": [
+                "Series combination of cells",
+                "Parallel combination of cells"
+              ]
+            },
+            {
+              "id": "t-3-12",
+              "name": "Kirchhoff's Rules",
+              "difficulty": null,
+              "subtopics": [
+                "Junction rule",
+                "Loop rule"
+              ]
+            },
+            {
+              "id": "t-3-13",
+              "name": "Wheatstone Bridge",
+              "difficulty": null,
+              "subtopics": [
+                "Balance condition"
+              ]
+            },
+            {
               "id": "ohm-s-law",
               "name": "Ohm s law",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "kirchhoff-s-laws",
               "name": "Kirchhoff's laws",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "resistivity",
               "name": "Resistivity",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -82,19 +470,112 @@
           "number": 4,
           "topics": [
             {
+              "id": "t-4-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Oersted's experiment"
+              ]
+            },
+            {
+              "id": "t-4-2",
+              "name": "Magnetic Force",
+              "difficulty": null,
+              "subtopics": [
+                "Sources and fields",
+                "Magnetic Field, Lorentz Force",
+                "Magnetic force on a current-carrying conductor"
+              ]
+            },
+            {
+              "id": "t-4-3",
+              "name": "Motion in a Magnetic Field",
+              "difficulty": null,
+              "subtopics": [
+                "Circular motion",
+                "Helical motion"
+              ]
+            },
+            {
+              "id": "t-4-4",
+              "name": "Magnetic Field due to a Current Element, Biot-Savart Law",
+              "difficulty": null,
+              "subtopics": [
+                "Permeability of free space",
+                "Comparison with Coulomb's law"
+              ]
+            },
+            {
+              "id": "t-4-5",
+              "name": "Magnetic Field on the Axis of a Circular Current Loop",
+              "difficulty": null,
+              "subtopics": [
+                "Field at the centre of the loop",
+                "Right-hand thumb rule"
+              ]
+            },
+            {
+              "id": "t-4-6",
+              "name": "Ampere's Circuital Law",
+              "difficulty": null,
+              "subtopics": [
+                "Amperian loop",
+                "Magnetic field of a straight infinite current-carrying wire"
+              ]
+            },
+            {
+              "id": "t-4-7",
+              "name": "The Solenoid",
+              "difficulty": null,
+              "subtopics": [
+                "Magnetic field of a long solenoid"
+              ]
+            },
+            {
+              "id": "t-4-8",
+              "name": "Force between Two Parallel Currents, the Ampere",
+              "difficulty": null,
+              "subtopics": [
+                "Definition of the ampere"
+              ]
+            },
+            {
+              "id": "t-4-9",
+              "name": "Torque on Current Loop, Magnetic Dipole",
+              "difficulty": null,
+              "subtopics": [
+                "Torque on a rectangular current loop in a uniform magnetic field",
+                "Circular current loop as a magnetic dipole"
+              ]
+            },
+            {
+              "id": "t-4-10",
+              "name": "The Moving Coil Galvanometer",
+              "difficulty": null,
+              "subtopics": [
+                "Current sensitivity",
+                "Voltage sensitivity",
+                "Conversion of a galvanometer to an ammeter",
+                "Conversion of a galvanometer to a voltmeter"
+              ]
+            },
+            {
               "id": "magnetic-force",
               "name": "Magnetic force",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "biot-savart-law",
               "name": "Biot-Savart law",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "ampere-s-law",
               "name": "Ampere's law",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -104,19 +585,71 @@
           "number": 5,
           "topics": [
             {
+              "id": "t-5-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Behaviour of magnets"
+              ]
+            },
+            {
+              "id": "t-5-2",
+              "name": "The Bar Magnet",
+              "difficulty": null,
+              "subtopics": [
+                "The magnetic field lines",
+                "Bar magnet as an equivalent solenoid",
+                "The dipole in a uniform magnetic field",
+                "The electrostatic analog"
+              ]
+            },
+            {
+              "id": "t-5-3",
+              "name": "Magnetism and Gauss's Law",
+              "difficulty": null,
+              "subtopics": [
+                "Net magnetic flux through a closed surface"
+              ]
+            },
+            {
+              "id": "t-5-4",
+              "name": "Magnetisation and Magnetic Intensity",
+              "difficulty": null,
+              "subtopics": [
+                "Magnetisation",
+                "Magnetic intensity",
+                "Magnetic susceptibility",
+                "Relative magnetic permeability"
+              ]
+            },
+            {
+              "id": "t-5-5",
+              "name": "Magnetic Properties of Materials",
+              "difficulty": null,
+              "subtopics": [
+                "Diamagnetism",
+                "Paramagnetism",
+                "Ferromagnetism",
+                "Effect of temperature on magnetic properties"
+              ]
+            },
+            {
               "id": "bar-magnets",
               "name": "Bar Magnets",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "earths-magnetism",
               "name": "Earth’s Magnetism",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "magnetic-materials",
               "name": "Magnetic Materials",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -126,19 +659,89 @@
           "number": 6,
           "topics": [
             {
+              "id": "t-6-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Electromagnetic induction"
+              ]
+            },
+            {
+              "id": "t-6-2",
+              "name": "The Experiments of Faraday and Henry",
+              "difficulty": null,
+              "subtopics": [
+                "Experiment 6.1: bar magnet and coil",
+                "Experiment 6.2: relative motion between two coils",
+                "Experiment 6.3: two stationary coils"
+              ]
+            },
+            {
+              "id": "t-6-3",
+              "name": "Magnetic Flux",
+              "difficulty": null,
+              "subtopics": [
+                "SI unit of magnetic flux"
+              ]
+            },
+            {
+              "id": "t-6-4",
+              "name": "Faraday's Law of Induction",
+              "difficulty": null,
+              "subtopics": [
+                "Induced emf"
+              ]
+            },
+            {
+              "id": "t-6-5",
+              "name": "Lenz's Law and Conservation of Energy",
+              "difficulty": null,
+              "subtopics": [
+                "Direction of induced current"
+              ]
+            },
+            {
+              "id": "t-6-6",
+              "name": "Motional Electromotive Force",
+              "difficulty": null,
+              "subtopics": [
+                "Motional emf"
+              ]
+            },
+            {
+              "id": "t-6-7",
+              "name": "Inductance",
+              "difficulty": null,
+              "subtopics": [
+                "Mutual inductance",
+                "Self-inductance"
+              ]
+            },
+            {
+              "id": "t-6-8",
+              "name": "AC Generator",
+              "difficulty": null,
+              "subtopics": [
+                "Instantaneous value of the emf"
+              ]
+            },
+            {
               "id": "faraday-s-law",
               "name": "Faraday's law",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "lenz-s-law",
               "name": "Lenz's law",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "induced-emf",
               "name": "Induced emf",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -148,19 +751,104 @@
           "number": 7,
           "topics": [
             {
+              "id": "t-7-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Alternating voltage and alternating current"
+              ]
+            },
+            {
+              "id": "t-7-2",
+              "name": "AC Voltage Applied to a Resistor",
+              "difficulty": null,
+              "subtopics": [
+                "Average power",
+                "Root mean square (rms) current",
+                "rms voltage"
+              ]
+            },
+            {
+              "id": "t-7-3",
+              "name": "Representation of AC Current and Voltage by Rotating Vectors — Phasors",
+              "difficulty": null,
+              "subtopics": [
+                "Phasors"
+              ]
+            },
+            {
+              "id": "t-7-4",
+              "name": "AC Voltage Applied to an Inductor",
+              "difficulty": null,
+              "subtopics": [
+                "Inductive reactance",
+                "Power supplied to an inductor"
+              ]
+            },
+            {
+              "id": "t-7-5",
+              "name": "AC Voltage Applied to a Capacitor",
+              "difficulty": null,
+              "subtopics": [
+                "Capacitive reactance",
+                "Power supplied to a capacitor"
+              ]
+            },
+            {
+              "id": "t-7-6",
+              "name": "AC Voltage Applied to a Series LCR Circuit",
+              "difficulty": null,
+              "subtopics": [
+                "Phasor-diagram solution",
+                "Impedance",
+                "Resonance"
+              ]
+            },
+            {
+              "id": "t-7-7",
+              "name": "Power in AC Circuit: The Power Factor",
+              "difficulty": null,
+              "subtopics": [
+                "Resistive circuit",
+                "Purely inductive or capacitive circuit",
+                "Wattless current",
+                "LCR series circuit",
+                "Power dissipated at resonance in LCR circuit"
+              ]
+            },
+            {
+              "id": "t-7-8",
+              "name": "Transformers",
+              "difficulty": null,
+              "subtopics": [
+                "Step-up transformer",
+                "Step-down transformer",
+                "Energy losses in transformers"
+              ]
+            },
+            {
+              "id": "t-7-c1",
+              "name": "AC generator",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
               "id": "ac-circuits",
               "name": "AC circuits",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "reactance",
               "name": "Reactance",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "transformers",
               "name": "Transformers",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -170,19 +858,62 @@
           "number": 8,
           "topics": [
             {
+              "id": "t-8-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Maxwell's prediction of electromagnetic waves"
+              ]
+            },
+            {
+              "id": "t-8-2",
+              "name": "Displacement Current",
+              "difficulty": null,
+              "subtopics": [
+                "Conduction current and displacement current",
+                "Ampere-Maxwell law"
+              ]
+            },
+            {
+              "id": "t-8-3",
+              "name": "Electromagnetic Waves",
+              "difficulty": null,
+              "subtopics": [
+                "Sources of electromagnetic waves",
+                "Nature of electromagnetic waves"
+              ]
+            },
+            {
+              "id": "t-8-4",
+              "name": "Electromagnetic Spectrum",
+              "difficulty": null,
+              "subtopics": [
+                "Radio waves",
+                "Microwaves",
+                "Infrared waves",
+                "Visible rays",
+                "Ultraviolet rays",
+                "X-rays",
+                "Gamma rays"
+              ]
+            },
+            {
               "id": "electromagnetic-spectrum",
               "name": "Electromagnetic spectrum",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "wave-properties",
               "name": "Wave properties",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "uses-of-electromagnetic-waves",
               "name": "Uses of electromagnetic waves",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -192,19 +923,95 @@
           "number": 9,
           "topics": [
             {
+              "id": "t-9-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Ray of light and beam of light"
+              ]
+            },
+            {
+              "id": "t-9-2",
+              "name": "Reflection of Light by Spherical Mirrors",
+              "difficulty": null,
+              "subtopics": [
+                "Sign convention",
+                "Focal length of spherical mirrors",
+                "The mirror equation"
+              ]
+            },
+            {
+              "id": "t-9-3",
+              "name": "Refraction",
+              "difficulty": null,
+              "subtopics": [
+                "Snell's law of refraction",
+                "Refractive index"
+              ]
+            },
+            {
+              "id": "t-9-4",
+              "name": "Total Internal Reflection",
+              "difficulty": null,
+              "subtopics": [
+                "Critical angle",
+                "Total internal reflection in nature and its technological applications",
+                "Prism",
+                "Optical fibres"
+              ]
+            },
+            {
+              "id": "t-9-5",
+              "name": "Refraction at Spherical Surfaces and by Lenses",
+              "difficulty": null,
+              "subtopics": [
+                "Refraction at a spherical surface",
+                "Refraction by a lens",
+                "Lens maker's formula",
+                "Thin lens formula",
+                "Power of a lens",
+                "Combination of thin lenses in contact"
+              ]
+            },
+            {
+              "id": "t-9-6",
+              "name": "Refraction through a Prism",
+              "difficulty": null,
+              "subtopics": [
+                "Angle of deviation",
+                "Minimum deviation"
+              ]
+            },
+            {
+              "id": "t-9-7",
+              "name": "Optical Instruments",
+              "difficulty": null,
+              "subtopics": [
+                "The microscope",
+                "Simple microscope",
+                "Compound microscope",
+                "Telescope",
+                "Refracting telescopes",
+                "Reflecting telescopes"
+              ]
+            },
+            {
               "id": "reflection-and-refraction",
               "name": "Reflection and refraction",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "lens-formula",
               "name": "Lens formula",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "optical-instruments",
               "name": "Optical instruments",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -214,19 +1021,80 @@
           "number": 10,
           "topics": [
             {
+              "id": "t-10-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Corpuscular model and wave theory of light"
+              ]
+            },
+            {
+              "id": "t-10-2",
+              "name": "Huygens Principle",
+              "difficulty": null,
+              "subtopics": [
+                "Wavefront",
+                "Secondary wavelets"
+              ]
+            },
+            {
+              "id": "t-10-3",
+              "name": "Refraction and Reflection of Plane Waves using Huygens Principle",
+              "difficulty": null,
+              "subtopics": [
+                "Refraction of a plane wave",
+                "Refraction at a rarer medium",
+                "Reflection of a plane wave by a plane surface"
+              ]
+            },
+            {
+              "id": "t-10-4",
+              "name": "Coherent and Incoherent Addition of Waves",
+              "difficulty": null,
+              "subtopics": [
+                "Coherent sources",
+                "Constructive interference",
+                "Destructive interference",
+                "Incoherent sources"
+              ]
+            },
+            {
+              "id": "t-10-5",
+              "name": "Interference of Light Waves and Young's Experiment",
+              "difficulty": null,
+              "subtopics": [
+                "Young's arrangement to produce interference pattern",
+                "Position of bright and dark fringes",
+                "Fringe width"
+              ]
+            },
+            {
+              "id": "t-10-6",
+              "name": "Diffraction",
+              "difficulty": null,
+              "subtopics": [
+                "The single slit",
+                "Width of central maximum",
+                "Seeing the single slit diffraction pattern"
+              ]
+            },
+            {
               "id": "interference",
               "name": "Interference",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "diffraction",
               "name": "Diffraction",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "polarisation",
               "name": "Polarisation",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -236,19 +1104,94 @@
           "number": 11,
           "topics": [
             {
+              "id": "t-11-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Discovery of the electron"
+              ]
+            },
+            {
+              "id": "t-11-2",
+              "name": "Electron Emission",
+              "difficulty": null,
+              "subtopics": [
+                "Work function",
+                "Thermionic emission",
+                "Field emission",
+                "Photoelectric emission"
+              ]
+            },
+            {
+              "id": "t-11-3",
+              "name": "Photoelectric Effect",
+              "difficulty": null,
+              "subtopics": [
+                "Hertz's observations",
+                "Hallwachs' and Lenard's observations"
+              ]
+            },
+            {
+              "id": "t-11-4",
+              "name": "Experimental Study of Photoelectric Effect",
+              "difficulty": null,
+              "subtopics": [
+                "Effect of intensity of light on photocurrent",
+                "Effect of potential on photoelectric current",
+                "Effect of frequency of incident radiation on stopping potential"
+              ]
+            },
+            {
+              "id": "t-11-5",
+              "name": "Photoelectric Effect and Wave Theory of Light",
+              "difficulty": null,
+              "subtopics": [
+                "Failure of the wave picture to explain photoelectric emission"
+              ]
+            },
+            {
+              "id": "t-11-6",
+              "name": "Einstein's Photoelectric Equation: Energy Quantum of Radiation",
+              "difficulty": null,
+              "subtopics": [
+                "Quanta of energy of radiation",
+                "Threshold frequency"
+              ]
+            },
+            {
+              "id": "t-11-7",
+              "name": "Particle Nature of Light: The Photon",
+              "difficulty": null,
+              "subtopics": [
+                "Photon picture of electromagnetic radiation"
+              ]
+            },
+            {
+              "id": "t-11-8",
+              "name": "Wave Nature of Matter",
+              "difficulty": null,
+              "subtopics": [
+                "de Broglie relation",
+                "de Broglie wavelength"
+              ]
+            },
+            {
               "id": "photoelectric-effect",
               "name": "Photoelectric effect",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "matter-waves",
               "name": "Matter waves",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "de-broglie-wavelength",
               "name": "de Broglie wavelength",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -258,19 +1201,78 @@
           "number": 12,
           "topics": [
             {
+              "id": "t-12-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Thomson's model of atom"
+              ]
+            },
+            {
+              "id": "t-12-2",
+              "name": "Alpha-particle Scattering and Rutherford's Nuclear Model of Atom",
+              "difficulty": null,
+              "subtopics": [
+                "Geiger-Marsden scattering experiment",
+                "Alpha-particle trajectory",
+                "Electron orbits"
+              ]
+            },
+            {
+              "id": "t-12-3",
+              "name": "Atomic Spectra",
+              "difficulty": null,
+              "subtopics": [
+                "Emission line spectrum",
+                "Absorption spectrum"
+              ]
+            },
+            {
+              "id": "t-12-4",
+              "name": "Bohr Model of the Hydrogen Atom",
+              "difficulty": null,
+              "subtopics": [
+                "Bohr's postulates",
+                "Radius of the orbit",
+                "Velocity of the electron in the nth orbit",
+                "Total energy of the electron in the stationary states",
+                "Energy levels"
+              ]
+            },
+            {
+              "id": "t-12-5",
+              "name": "The Line Spectra of the Hydrogen Atom",
+              "difficulty": null,
+              "subtopics": [
+                "Transitions between energy levels"
+              ]
+            },
+            {
+              "id": "t-12-6",
+              "name": "de Broglie's Explanation of Bohr's Second Postulate of Quantisation",
+              "difficulty": null,
+              "subtopics": [
+                "Standing particle wave on a circular orbit",
+                "Limitations of Bohr's model"
+              ]
+            },
+            {
               "id": "atomic-models",
               "name": "Atomic models",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "bohr-model",
               "name": "Bohr model",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "atomic-spectra",
               "name": "Atomic spectra",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -280,19 +1282,80 @@
           "number": 13,
           "topics": [
             {
+              "id": "t-13-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Nucleus compared with the atom"
+              ]
+            },
+            {
+              "id": "t-13-2",
+              "name": "Atomic Masses and Composition of Nucleus",
+              "difficulty": null,
+              "subtopics": [
+                "Atomic mass unit",
+                "Isotopes",
+                "Discovery of Neutron",
+                "Isobars and isotones"
+              ]
+            },
+            {
+              "id": "t-13-3",
+              "name": "Size of the Nucleus",
+              "difficulty": null,
+              "subtopics": [
+                "Nuclear radius and mass number",
+                "Density of nuclear matter"
+              ]
+            },
+            {
+              "id": "t-13-4",
+              "name": "Mass-Energy and Nuclear Binding Energy",
+              "difficulty": null,
+              "subtopics": [
+                "Mass – Energy",
+                "Nuclear binding energy",
+                "Mass defect",
+                "Binding energy per nucleon",
+                "Variation of binding energy per nucleon with mass number"
+              ]
+            },
+            {
+              "id": "t-13-5",
+              "name": "Nuclear Force",
+              "difficulty": null,
+              "subtopics": [
+                "Features of the nuclear force"
+              ]
+            },
+            {
+              "id": "t-13-7",
+              "name": "Nuclear Energy",
+              "difficulty": null,
+              "subtopics": [
+                "Fission",
+                "Nuclear fusion – energy generation in stars",
+                "Controlled thermonuclear fusion"
+              ]
+            },
+            {
               "id": "radioactivity",
               "name": "Radioactivity",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "binding-energy",
               "name": "Binding energy",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "fission-and-fusion",
               "name": "Fission and fusion",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         },
@@ -302,23 +1365,95 @@
           "number": 14,
           "topics": [
             {
+              "id": "t-14-1",
+              "name": "Introduction",
+              "difficulty": null,
+              "subtopics": [
+                "Vacuum tubes and semiconductor devices"
+              ]
+            },
+            {
+              "id": "t-14-2",
+              "name": "Classification of Metals, Conductors and Semiconductors",
+              "difficulty": null,
+              "subtopics": [
+                "On the basis of conductivity",
+                "Elemental semiconductors",
+                "Compound semiconductors",
+                "On the basis of energy bands"
+              ]
+            },
+            {
+              "id": "t-14-3",
+              "name": "Intrinsic Semiconductor",
+              "difficulty": null,
+              "subtopics": [
+                "Electrons and holes"
+              ]
+            },
+            {
+              "id": "t-14-4",
+              "name": "Extrinsic Semiconductor",
+              "difficulty": null,
+              "subtopics": [
+                "Doping",
+                "n-type semiconductor",
+                "p-type semiconductor"
+              ]
+            },
+            {
+              "id": "t-14-5",
+              "name": "p-n Junction",
+              "difficulty": null,
+              "subtopics": [
+                "p-n junction formation",
+                "Depletion region",
+                "Barrier potential"
+              ]
+            },
+            {
+              "id": "t-14-6",
+              "name": "Semiconductor Diode",
+              "difficulty": null,
+              "subtopics": [
+                "p-n junction diode under forward bias",
+                "p-n junction diode under reverse bias",
+                "V-I characteristics",
+                "Threshold voltage"
+              ]
+            },
+            {
+              "id": "t-14-7",
+              "name": "Application of Junction Diode as a Rectifier",
+              "difficulty": null,
+              "subtopics": [
+                "Half-wave rectifier",
+                "Full-wave rectifier",
+                "Capacitor filter"
+              ]
+            },
+            {
               "id": "semiconductors",
               "name": "Semiconductors",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "p-n-junction",
               "name": "p-n junction",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             },
             {
               "id": "rectifiers",
               "name": "Rectifiers",
-              "difficulty": null
+              "difficulty": null,
+              "status": "retired"
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "topics_complete": true
 }

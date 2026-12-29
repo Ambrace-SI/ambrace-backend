@@ -26,7 +26,7 @@ import json
 from app.evaluation.contracts import EvaluationInput
 from app.evaluation.grounding import NumberedTurn
 
-PROMPT_VERSION = "v6"
+PROMPT_VERSION = "v8"
 
 _DATA_RULES = """\
 <data_rules>
@@ -82,9 +82,15 @@ For each exchange, fill:
 - question_pattern: the kind of question asked.
 - question_turn: the ref of the examiner turn that asked it.
 - answer_turns: refs of the student turns answering it, including later \
-corrections.
-- student_quote: a few words copied character for character from those student \
-turns that best show their understanding.
+corrections. List student turns only: an examiner turn between them is not \
+part of the answer.
+- student_quote: a few words that best show their understanding, copied \
+character for character as one unbroken run of words from one of those student \
+turns. Keep the wording as transcribed, in its own language and script, \
+including a spoken formula ("one by R" stays "one by R"). When the answer is \
+spread over two turns, quote the turn that shows the most. The quote is \
+checked word for word against that turn, and an exchange whose quote is not \
+found there is removed along with the concept it supports.
 - outcome: correct, partly_correct, misconception or no_answer.
 - support: independent, after_hint or explained_to_them.
 - misconception: the wrong idea, only when the student stated one; else null.
@@ -125,6 +131,13 @@ practice of what they already showed.
 - concepts: one finding per concept explored, named as the idea itself (not \
 as a mistake), with its stage, its support, and evidence saying what the \
 student said or did.
+  known_concepts in the session, when present, lists ideas this student met in \
+earlier vivas. Use it only to name a concept this session really tested. When a \
+concept you report is the same idea as a listed one, return its concept_key and \
+keep the listed name, whatever language the session used, so their work on that \
+idea stays together; otherwise leave concept_key empty. Never add a listed \
+concept that the transcript does not show being tested: the list is not \
+evidence about this session.
 - strengths: up to four things the student did, each naming the idea they \
 explained or the way they reasoned: used an example, explained why, corrected \
 themselves, kept going after a hint.
@@ -173,7 +186,7 @@ Better: "Explain in your own words why a plant cannot make food in the dark."
 
 _TASK = (
     "<task>\nBased on the session and transcript above, first list the evidence, "
-    "copying each student_quote exactly from the student's own turns. Then write "
+    "copying each student_quote exactly from one of the student's own turns. Then write "
     'the student\'s feedback to them as "you", from that evidence alone, citing '
     "only answer_turns of your evidence.\n</task>"
 )
@@ -188,6 +201,7 @@ def _context(data: EvaluationInput) -> dict[str, object]:
         "chapter": data.chapter,
         "selected_topics": data.topics,
         "custom_topics": data.custom_topics,
+        "known_concepts": [c.model_dump() for c in data.known_concepts],
     }
     context.update({key: value for key, value in optional.items() if value})
     return context

@@ -10,7 +10,10 @@ import pytest
 from botocore.exceptions import ClientError, EndpointConnectionError
 from moto import mock_aws
 
-from app.db.models import VivaSession, new_session_id, utc_now
+from app.api.deps import get_viva_feedback_service, get_viva_service
+from app.core.config import settings
+from app.db.learning_repository import LearningRepository, SourceGone
+from app.db.models import AssignmentRef, VivaSession, new_session_id, utc_now
 from app.db.profile_repository import UserProfile
 from app.db.session_repository import (
     MAX_ITEM_BYTES,
@@ -22,6 +25,13 @@ from app.db.session_repository import (
     session_item,
 )
 from app.db.transcript_repository import TranscriptRepository
+from app.domain.curriculum import CurriculumSelection, SelectedChapter
+from app.domain.learning import (
+    ChapterLearning,
+    ChapterRef,
+    EvidenceFinding,
+    LearningEvidence,
+)
 from app.evaluation.contracts import (
     REPORT_SCHEMA_VERSION,
     StageCounts,
@@ -29,6 +39,7 @@ from app.evaluation.contracts import (
     VivaReport,
 )
 from app.schemas.viva import VivaStartRequest
+from app.services.learner_memory_service import LearnerMemoryService
 from app.services.viva_service import VivaService
 
 TRANSCRIPT = Transcript(
@@ -47,18 +58,19 @@ LATE = Transcript(
 def repository():
     with mock_aws():
         client = boto3.client("dynamodb", region_name="ap-south-1")
-        client.create_table(
-            TableName="test-sessions",
-            KeySchema=[
-                {"AttributeName": "pk", "KeyType": "HASH"},
-                {"AttributeName": "sk", "KeyType": "RANGE"},
-            ],
-            AttributeDefinitions=[
-                {"AttributeName": "pk", "AttributeType": "S"},
-                {"AttributeName": "sk", "AttributeType": "S"},
-            ],
-            ProvisionedThroughput={"ReadCapacityUnits": 5, "WriteCapacityUnits": 5},
-        )
+        for table_name in ("test-sessions", "test-memory"):
+            client.create_table(
+                TableName=table_name,
+                KeySchema=[
+                    {"AttributeName": "pk", "KeyType": "HASH"},
+                    {"AttributeName": "sk", "KeyType": "RANGE"},
+                ],
+                AttributeDefinitions=[
+                    {"AttributeName": "pk", "AttributeType": "S"},
+                    {"AttributeName": "sk", "AttributeType": "S"},
+                ],
+                ProvisionedThroughput={"ReadCapacityUnits": 5, "WriteCapacityUnits": 5},
+            )
         yield SessionRepository(client, "test-sessions")
         client.close()
 
@@ -296,6 +308,231 @@ def test_deleting_a_viva_deletes_its_transcript(repository):
     asyncio.run(exercise())
 
 
+# ------------------------------------------- what memory learned from a viva
+
+REF = ChapterRef(
+    subject_id="science", class_level=10, chapter_id="ch-05-life-processes"
+)
+
+
+def run(coroutine):
+    return asyncio.run(coroutine)
+
+
+@pytest.fixture
+def memory_repo(repository):
+    return LearningRepository(repository.client, "test-memory", "test-sessions")
+
+
+@pytest.fixture
+def memory(memory_repo):
+    return LearnerMemoryService(memory_repo, enabled=True)
+
+
+def chapter_viva(repository, chapter: ChapterRef = REF) -> VivaSession:
+    """A stored viva on that chapter."""
+    saved = session(
+        curriculum_selection=CurriculumSelection(
+            class_level=chapter.class_level,
+            subject_id=chapter.subject_id,
+            subject_name="Science",
+            chapters=[SelectedChapter(id=chapter.chapter_id, name="Life Processes")],
+        )
+    )
+    run(repository.create_session(saved))
+    return saved
+
+
+def evidence_from(viva: VivaSession, chapter: ChapterRef = REF) -> LearningEvidence:
+    return LearningEvidence(
+        source="viva",
+        source_id=viva.id,
+        at=viva.started_at,
+        chapter=chapter,
+        subject_name="Science",
+        chapter_name="Life Processes",
+        findings=[
+            EvidenceFinding(
+                concept_key="c-osmosis",
+                name="Osmosis",
+                stage="building",
+                support="independent",
+            )
+        ],
+    )
+
+
+def deleting(repository, memory) -> VivaService:
+    return VivaService(
+        SimpleNamespace(),
+        repository,
+        transcripts=transcripts(repository),
+        memory=memory,
+    )
+
+
+def test_deleting_a_viva_removes_what_memory_learned_from_it(repository, memory):
+    viva = chapter_viva(repository)
+    run(memory.record("owner", evidence_from(viva)))
+    assert run(memory.chapter("owner", REF)) is not None
+
+    run(deleting(repository, memory).delete_session(viva.id, "owner"))
+
+    assert run(memory.chapter("owner", REF)) is None
+
+
+def test_deleting_a_viva_keeps_what_other_vivas_showed(repository, memory):
+    first, second = chapter_viva(repository), chapter_viva(repository)
+    run(memory.record("owner", evidence_from(first)))
+    run(memory.record("owner", evidence_from(second)))
+
+    run(deleting(repository, memory).delete_session(first.id, "owner"))
+
+    record = run(memory.chapter("owner", REF))
+    assert [source.source_id for source in record.sources] == [second.id]
+
+
+def test_deleting_a_viva_forgets_it_even_when_memory_is_switched_off(
+    repository, memory, memory_repo
+):
+    viva = chapter_viva(repository)
+    run(memory.record("owner", evidence_from(viva)))
+    switched_off = LearnerMemoryService(memory_repo, enabled=False)
+
+    run(deleting(repository, switched_off).delete_session(viva.id, "owner"))
+
+    assert run(memory_repo.get("owner", REF, consistent=True)) is None
+
+
+def test_a_report_recorded_while_its_viva_is_being_deleted_is_forgotten(
+    repository, memory, memory_repo
+):
+    """It commits after the first forget and before the session goes."""
+    viva = chapter_viva(repository)
+
+    class RecordsMeanwhile(TranscriptRepository):
+        async def delete(self, user_id, session_id):
+            await super().delete(user_id, session_id)
+            await memory.record(user_id, evidence_from(viva))
+
+    service = deleting(repository, memory)
+    service.transcripts = RecordsMeanwhile(repository.client, repository.table_name)
+    run(service.delete_session(viva.id, "owner"))
+
+    assert run(memory_repo.get("owner", REF, consistent=True)) is None
+
+
+def test_a_report_recorded_after_its_viva_was_deleted_is_refused(
+    repository, memory, memory_repo
+):
+    viva = chapter_viva(repository)
+    run(deleting(repository, memory).delete_session(viva.id, "owner"))
+
+    with pytest.raises(SourceGone):
+        run(memory.record("owner", evidence_from(viva)))
+
+    assert run(memory_repo.get("owner", REF, consistent=True)) is None
+
+
+def test_if_forgetting_fails_the_viva_is_not_deleted(repository):
+    viva = chapter_viva(repository)
+    store = transcripts(repository)
+    run(store.save("owner", viva.id, TRANSCRIPT))
+    failing = SimpleNamespace(
+        forget=AsyncMock(side_effect=RepositoryUnavailable("Memory is unavailable"))
+    )
+
+    with pytest.raises(RepositoryUnavailable):
+        run(deleting(repository, failing).delete_session(viva.id, "owner"))
+
+    assert run(repository.get_session_for_user("owner", viva.id)) == viva
+    assert run(store.get("owner", viva.id)) == TRANSCRIPT
+
+
+def test_if_only_the_second_forget_fails_the_viva_is_still_deleted(repository, caplog):
+    viva = chapter_viva(repository)
+    failing = SimpleNamespace(
+        forget=AsyncMock(side_effect=[None, RepositoryUnavailable("private-secret")])
+    )
+
+    result = run(deleting(repository, failing).delete_session(viva.id, "owner"))
+
+    assert result["status"] == "success"
+    with pytest.raises(SessionNotFound):
+        run(repository.get_session_for_user("owner", viva.id))
+    assert (
+        "event=learner_memory_forget_failed error_type=RepositoryUnavailable"
+        in caplog.text
+    )
+    assert "private-secret" not in caplog.text
+    assert viva.id not in caplog.text
+
+
+def test_deleting_a_viva_on_a_chapter_the_catalog_no_longer_knows_still_forgets(
+    repository, memory, memory_repo
+):
+    gone = ChapterRef(subject_id="science", class_level=10, chapter_id="ch-99-retired")
+    viva = chapter_viva(repository, gone)
+    record = ChapterLearning.model_validate(
+        {
+            "class_level": gone.class_level,
+            "subject_id": gone.subject_id,
+            "subject_name": "Science",
+            "chapter_id": gone.chapter_id,
+            "chapter_name": "Retired",
+            "updated_at": viva.started_at,
+            "sources": [
+                {"source": "viva", "source_id": viva.id, "at": viva.started_at}
+            ],
+        }
+    )
+    run(memory_repo.save("owner", record, session_id=viva.id))
+
+    run(deleting(repository, memory).delete_session(viva.id, "owner"))
+
+    assert run(memory_repo.get("owner", gone, consistent=True)) is None
+
+
+def test_deleting_a_typed_topic_viva_touches_no_memory(repository):
+    viva = session()
+    run(repository.create_session(viva))
+    untouched = SimpleNamespace(forget=AsyncMock())
+
+    run(deleting(repository, untouched).delete_session(viva.id, "owner"))
+
+    untouched.forget.assert_not_awaited()
+    with pytest.raises(SessionNotFound):
+        run(repository.get_session_for_user("owner", viva.id))
+
+
+def test_the_viva_service_is_given_memory_even_when_it_is_switched_off(
+    repository, monkeypatch
+):
+    monkeypatch.setattr(settings, "MEMORY_TABLE_NAME", "test-memory")
+    monkeypatch.setattr(settings, "LEARNER_MEMORY_ENABLED", False)
+    monkeypatch.setattr("app.api.deps.get_repository", lambda: repository)
+    monkeypatch.setattr("app.api.deps.init_db", AsyncMock())
+
+    service = run(get_viva_service(SimpleNamespace(), SimpleNamespace()))
+
+    assert isinstance(service.memory, LearnerMemoryService)
+    assert service.memory.repository.table_name == "test-memory"
+
+
+def test_the_feedback_service_is_given_memory_even_when_it_is_switched_off(
+    repository, monkeypatch
+):
+    monkeypatch.setattr(settings, "MEMORY_TABLE_NAME", "test-memory")
+    monkeypatch.setattr(settings, "LEARNER_MEMORY_ENABLED", False)
+    monkeypatch.setattr("app.api.deps.get_repository", lambda: repository)
+    monkeypatch.setattr("app.api.deps.init_db", AsyncMock())
+
+    service = run(get_viva_feedback_service(SimpleNamespace(), SimpleNamespace()))
+
+    assert isinstance(service.memory, LearnerMemoryService)
+    assert service.memory.repository.table_name == "test-memory"
+
+
 def test_service_create_complete_read_history_and_cross_user_writes(repository):
     async def exercise():
         llm = SimpleNamespace(
@@ -393,6 +630,166 @@ def test_the_board_comes_from_the_profile_not_the_client(repository, board, expe
         assert stored.board == expected
 
     asyncio.run(exercise())
+
+
+# ------------------------------------------- what memory tells the examiner
+
+ASSIGNMENT = AssignmentRef(group_id="g", assignment_id="a")
+FORGED = {"concepts": [{"concept": "Forged"}]}
+
+
+def chapter_request(chapter_id: str = REF.chapter_id, **changes) -> VivaStartRequest:
+    return VivaStartRequest.model_validate(
+        {
+            "student_name": "Riya",
+            "topic": "Life Processes",
+            "class_level": str(REF.class_level),
+            "curriculum_selection": {
+                "class_level": REF.class_level,
+                "subject_id": REF.subject_id,
+                "subject_name": "Science",
+                "chapters": [{"id": chapter_id, "name": "Life Processes"}],
+            },
+        }
+        | changes
+    )
+
+
+def minted_request(repository, memory, request, assignment=None) -> VivaStartRequest:
+    """Start a viva and return the request its examiner was built from."""
+    llm = SimpleNamespace(
+        create_ephemeral_token=AsyncMock(
+            return_value={
+                "token": "t",
+                "voice_name": "Kore",
+                "session_duration_minutes": 5,
+            }
+        )
+    )
+    service = VivaService(llm, repository, memory=memory)
+    started = run(service.start_new_viva_session(request, "owner", assignment))
+    # Whatever memory did, the viva started.
+    run(repository.get_session_for_user("owner", started["viva_session_id"]))
+    return llm.create_ephemeral_token.await_args.args[0]
+
+
+@pytest.fixture
+def remembered(repository, memory):
+    """Memory that holds Osmosis for the chapter."""
+    run(memory.record("owner", evidence_from(chapter_viva(repository))))
+    return memory
+
+
+@pytest.mark.parametrize(
+    "request_",
+    [
+        chapter_request(),
+        VivaStartRequest.model_validate(
+            {
+                "student_name": "Riya",
+                "topic": "Life Processes",
+                "class_level": "10",
+                "curriculum_scope": {
+                    "subject_id": "science",
+                    "chapter_id": "ch-05-life-processes",
+                },
+            }
+        ),
+    ],
+    ids=["curriculum_selection", "curriculum_scope"],
+)
+def test_a_self_started_viva_on_a_known_chapter_carries_prior_learning(
+    repository, remembered, request_
+):
+    minted = minted_request(repository, remembered, request_)
+
+    assert minted.prior_learning is not None
+    assert minted.prior_learning["concepts"][0]["concept"] == "Osmosis"
+
+
+@pytest.mark.parametrize(
+    ("request_", "assignment"),
+    [
+        (chapter_request(prior_learning=FORGED), None),
+        (
+            VivaStartRequest(
+                student_name="Riya",
+                topic="Plants",
+                class_level="7",
+                prior_learning=FORGED,
+            ),
+            None,
+        ),
+        (chapter_request(prior_learning=FORGED), ASSIGNMENT),
+    ],
+    ids=["known chapter", "typed topic", "set viva"],
+)
+@pytest.mark.parametrize("has_memory", [True, False])
+def test_prior_learning_sent_by_a_client_never_reaches_the_examiner(
+    repository, memory, request_, assignment, has_memory
+):
+    # The client's value parses, so only the server's overwrite removes it.
+    assert request_.prior_learning == FORGED
+
+    minted = minted_request(
+        repository, memory if has_memory else None, request_, assignment
+    )
+
+    assert minted.prior_learning is None
+
+
+def test_a_set_viva_gets_no_prior_learning(repository, remembered):
+    minted = minted_request(repository, remembered, chapter_request(), ASSIGNMENT)
+
+    assert minted.prior_learning is None
+
+
+def test_a_chapter_the_catalog_lacks_gets_no_prior_learning(repository):
+    memory = SimpleNamespace(chapter=AsyncMock())
+
+    minted = minted_request(repository, memory, chapter_request("ch-99-retired"))
+
+    assert minted.prior_learning is None
+    memory.chapter.assert_not_awaited()
+
+
+def test_a_slow_memory_read_does_not_hold_up_the_viva(repository, monkeypatch, caplog):
+    monkeypatch.setattr("app.services.viva_service.MEMORY_READ_TIMEOUT_SECONDS", 0.05)
+
+    async def slow(user_id, chapter):
+        await asyncio.sleep(5)
+
+    minted = minted_request(
+        repository, SimpleNamespace(chapter=slow), chapter_request()
+    )
+
+    assert minted.prior_learning is None
+    assert "event=learner_memory_read_failed error_type=TimeoutError" in caplog.text
+
+
+def test_a_failed_memory_read_starts_the_viva_without_it(repository, caplog):
+    failing = SimpleNamespace(
+        chapter=AsyncMock(side_effect=RepositoryUnavailable("private-secret"))
+    )
+
+    minted = minted_request(repository, failing, chapter_request())
+
+    assert minted.prior_learning is None
+    assert (
+        "event=learner_memory_read_failed error_type=RepositoryUnavailable"
+        in caplog.text
+    )
+    assert "private-secret" not in caplog.text
+
+
+def test_with_memory_switched_off_there_is_no_prior_learning(
+    repository, remembered, memory_repo
+):
+    switched_off = LearnerMemoryService(memory_repo, enabled=False)
+
+    minted = minted_request(repository, switched_off, chapter_request())
+
+    assert minted.prior_learning is None
 
 
 # Feedback written before AMBRACE-91, exactly as the old code stored it.

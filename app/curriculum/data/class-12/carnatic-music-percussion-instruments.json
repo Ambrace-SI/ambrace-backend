@@ -1,0 +1,220 @@
+{
+  "id": "carnatic-music-percussion-instruments",
+  "name": "Carnatic Music (Percussion Instruments)",
+  "streams": [
+    "science",
+    "commerce",
+    "humanities"
+  ],
+  "status": "ready",
+  "books": [
+    {
+      "id": "main",
+      "name": "Carnatic Music (Percussion Instruments)",
+      "chapters": [
+        {
+          "id": "ch-01-lakshana-granthas-on-tala-and-percussion",
+          "name": "Lakshana Granthas on Tala and Percussion",
+          "number": 1,
+          "topics": [
+            {
+              "id": "t-1-1",
+              "name": "An outline knowledge of Lakshana Granthas with special reference to Tala and percussion",
+              "difficulty": null,
+              "subtopics": [
+                "Chaturdandi Prakashika",
+                "Sangita Ratnakara",
+                "Ragavibhodha",
+                "Svaramela Kalanidhi"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-02-great-percussion-artists",
+          "name": "Great Percussion Artists",
+          "number": 2,
+          "topics": [
+            {
+              "id": "t-2-1",
+              "name": "Short life sketch and contributions of luminaries",
+              "difficulty": null,
+              "subtopics": [
+                "Needamangalam Meenakshi Sundaram Pillai",
+                "Tanjore Vaidyanatha Iyer",
+                "Palghat Mani Iyer",
+                "Umaiyalpuram Kodanda Rama Iyer",
+                "Palani Subramania Pillai",
+                "Vilvadri Iyer"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-03-musical-forms",
+          "name": "Musical Forms",
+          "number": 3,
+          "topics": [
+            {
+              "id": "t-3-1",
+              "name": "Study of the musical forms",
+              "difficulty": null,
+              "subtopics": [
+                "Pallavi",
+                "Sollukattu",
+                "Tillana",
+                "Padam",
+                "Javali"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-04-definitions-of-tala-terms",
+          "name": "Definitions of Tala Terms",
+          "number": 4,
+          "topics": [
+            {
+              "id": "t-4-1",
+              "name": "Definition and explanation of terms",
+              "difficulty": null,
+              "subtopics": [
+                "Arudi",
+                "Eduppu",
+                "Gati-bheda",
+                "Anuloma",
+                "Pratiloma",
+                "Tisram",
+                "Trikalam",
+                "Theka",
+                "Shadangas",
+                "Talas"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-05-classification-and-history-of-instruments",
+          "name": "Classification and History of Instruments",
+          "number": 5,
+          "topics": [
+            {
+              "id": "t-5-1",
+              "name": "Classification of Percussion instruments in general",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-5-2",
+              "name": "Brief history of the instrument opted for",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        },
+        {
+          "id": "ch-06-technical-terms",
+          "name": "Technical Terms",
+          "number": 6,
+          "topics": [
+            {
+              "id": "t-6-1",
+              "name": "Laya terms",
+              "difficulty": null,
+              "subtopics": [
+                "Vilamba",
+                "Madhya",
+                "Druta",
+                "Atitam",
+                "Anagatam",
+                "Kalapramanam"
+              ]
+            },
+            {
+              "id": "t-6-2",
+              "name": "Playing terms",
+              "difficulty": null,
+              "subtopics": [
+                "Pharan",
+                "Ghumki",
+                "Konnakkol",
+                "Choru",
+                "Varu",
+                "Toppi"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-07-other-percussion-instruments",
+          "name": "Other Percussion Instruments",
+          "number": 7,
+          "topics": [
+            {
+              "id": "t-7-1",
+              "name": "Fundamental structure, technique and playing of other percussion instruments",
+              "difficulty": null,
+              "subtopics": [
+                "Morsing",
+                "Tabla",
+                "Chenda",
+                "Edakka",
+                "Gettu Vadyam"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch-08-practical",
+          "name": "Practical",
+          "number": 8,
+          "topics": [
+            {
+              "id": "t-8-1",
+              "name": "Mohra and Korvai",
+              "difficulty": null,
+              "subtopics": [
+                "Khanda jati Ata talam",
+                "Triputa tala"
+              ]
+            },
+            {
+              "id": "t-8-2",
+              "name": "An exhibition of accompanying ability",
+              "difficulty": null,
+              "subtopics": [
+                "Accompanying techniques for Vocal Music and Instrumental Music",
+                "Accompanying techniques for Trikalam in pallavi singing"
+              ]
+            },
+            {
+              "id": "t-8-3",
+              "name": "Demonstration of the various types and usages of Gumki",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-4",
+              "name": "Tani Avartanam in Misra and Khanda Chapu Talas",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-5",
+              "name": "Tuning of the instrument",
+              "difficulty": null,
+              "subtopics": []
+            },
+            {
+              "id": "t-8-6",
+              "name": "Reciting the sollukattu with tala",
+              "difficulty": null,
+              "subtopics": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "topics_complete": true
+}
