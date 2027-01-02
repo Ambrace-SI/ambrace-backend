@@ -31,3 +31,6 @@ google_android_client_ids = [
   "652030700316-nsd0tk0vtlmcuc2t07pjrun7pgjnd7mb.apps.googleusercontent.com", # Play app signing key 2
   "652030700316-jtqm4qu477j1u8s1smsvj9272bjhen8a.apps.googleusercontent.com", # Play app signing key 3
 ]
+
+# Student memory (AMBRACE-126). To back it out, set this to false; never clear the table name.
+learner_memory_enabled = true
